@@ -60,6 +60,11 @@ public class QuestListGui {
                 String amt = parts.length > 1 ? parts[1].trim() : "1";
                 lore.add("  <aqua>• " + amt + "x " + plugin.getOraxenHook().friendlyName(id) + "</aqua>");
             }
+            if (plugin.getRecipeManager() != null) {
+                for (String recItemId : plugin.getRecipeManager().getUnlockedItemIdsForQuest(q.id())) {
+                    lore.add("  <gold>• 🔨 Mở khóa công thức: <yellow>" + plugin.getOraxenHook().friendlyName(recItemId) + "</yellow>");
+                }
+            }
             if (!q.unlockTitle().isEmpty()) {
                 lore.add("  <light_purple>• Danh hiệu: " + q.unlockTitle());
             }

@@ -53,13 +53,13 @@ public class PlayerActivityListener implements Listener {
         }
         plugin.getQuestManager().handleProgress(player, QuestType.REACH_LEVEL, "LEVEL", player.getLevel());
         if (plugin.getRecipeManager() != null) {
-            plugin.getRecipeManager().discoverAll(player);
+            plugin.getRecipeManager().syncUnlockedRecipes(player, profile);
         }
 
         Bukkit.getScheduler().runTaskLater(plugin, () -> {
             if (!player.isOnline()) return;
             if (plugin.getRecipeManager() != null) {
-                plugin.getRecipeManager().discoverAll(player);
+                plugin.getRecipeManager().syncUnlockedRecipes(player, profile);
             }
             plugin.getCompanionManager().spawnOrRespawn(player, profile);
             plugin.getSpellManager().sendManaActionBar(player, profile);

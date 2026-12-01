@@ -5,6 +5,8 @@ api-version: '26.3'
 description: Cốt truyện Vô Tận Lữ Khách (EndlessTraveler) cho Paper 26.3 kết hợp Oraxen & MythicMobs Free
 authors:
   - EndlessTravelerTeam
+libraries:
+  - dev.triumphteam:triumph-gui:3.1.13
 softdepend:
   - Vault
   - VaultUnlocked

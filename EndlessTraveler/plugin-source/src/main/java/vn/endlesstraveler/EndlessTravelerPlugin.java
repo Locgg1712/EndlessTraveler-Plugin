@@ -82,6 +82,7 @@ public class EndlessTravelerPlugin extends JavaPlugin {
         pm.registerEvents(backpackManager, this);
         pm.registerEvents(elementManager, this);
         pm.registerEvents(originManager, this);
+        pm.registerEvents(recipeManager, this);
         pm.registerEvents(new PlayerActivityListener(this), this);
         if (mythicMobsHook.isAvailable()) {
             pm.registerEvents(new MythicMobsListener(this), this);

@@ -1,6 +1,7 @@
 # Old client modpack folder (local reference only, never commit)
 /overrides/
 /modrinth.index.json
+/tools/
 
 # Gradle & Java build outputs
 **/.gradle/

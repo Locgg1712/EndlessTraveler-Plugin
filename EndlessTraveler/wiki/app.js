@@ -51,6 +51,8 @@
 
   const state = {
     section: "portal",
+    globalQuery: "",
+    searchGroup: "ALL",
     itemCategory: "ALL",
     itemFilter: "ALL",
     itemQuery: "",
@@ -117,22 +119,32 @@
 
   function renderCraftingGui(recipe, resultIcon, resultName) {
     if (!recipe) return "";
+    const unlockNote = recipe.unlockQuestTitle
+      ? `<div class="mc-unlock-note">📜 Mở khóa sau nhiệm vụ: <strong>${esc(recipe.unlockQuestTitle)}</strong>${recipe.unlockChapterTitle ? ` · <span>${esc(recipe.unlockChapterTitle)}</span>` : ""}</div>`
+      : "";
     return `
-      <div class="mc-craft-wrap" title="Công thức Bàn Chế Tạo (tự mở khóa sẵn trong Sách Công Thức)">
-        <div class="mc-grid-3x3">
-          ${recipe.grid
-            .map((cell) =>
-              cell
-                ? `<div class="mc-slot filled" style="color:${esc(cell.color)}" title="${esc(cell.name)}">${esc(cell.short)}</div>`
-                : `<div class="mc-slot"></div>`
-            )
-            .join("")}
+      <div>
+        <div class="mc-craft-wrap" title="Công thức Bàn Chế Tạo (mở khóa theo cốt truyện)">
+          <div class="mc-grid-3x3">
+            ${recipe.grid
+              .map((cell) =>
+                cell
+                  ? `<div class="mc-slot filled" data-tip="${esc(cell.name)}" title="${esc(cell.name)}">${
+                      cell.icon
+                        ? `<img class="px-icon mc-ing-img" src="${esc(cell.icon)}" alt="${esc(cell.name)}" />`
+                        : `<span style="color:${esc(cell.color)}">${esc(cell.short)}</span>`
+                    }</div>`
+                  : `<div class="mc-slot"></div>`
+              )
+              .join("")}
+          </div>
+          <div class="mc-arrow">➔</div>
+          <div class="mc-slot out" data-tip="${esc(resultName)}" title="${esc(resultName)}">
+            ${resultIcon ? `<img class="px-icon" src="${esc(resultIcon)}" width="38" height="38" alt="${esc(resultName)}" />` : "✦"}
+            ${recipe.outputAmount > 1 ? `<span class="mc-count-badge">${recipe.outputAmount}</span>` : ""}
+          </div>
         </div>
-        <div class="mc-arrow">➔</div>
-        <div class="mc-slot out" title="${esc(resultName)}">
-          ${resultIcon ? `<img class="px-icon" src="${esc(resultIcon)}" width="38" height="38" alt="${esc(resultName)}" />` : "✦"}
-          ${recipe.outputAmount > 1 ? `<span class="mc-count-badge">${recipe.outputAmount}</span>` : ""}
-        </div>
+        ${unlockNote}
       </div>`;
   }
 
@@ -180,9 +192,11 @@
 
   // --- Navigation ---
   function navigate(sectionId) {
-    if (!ALL_SECTIONS.some((s) => s.id === sectionId)) sectionId = "portal";
+    if (sectionId !== "search" && !ALL_SECTIONS.some((s) => s.id === sectionId)) sectionId = "portal";
     state.section = sectionId;
-    window.location.hash = sectionId;
+    window.location.hash = sectionId === "search" && state.globalQuery.trim()
+      ? `search?q=${encodeURIComponent(state.globalQuery.trim())}`
+      : sectionId;
     renderNav();
     renderMain();
     closeSidebarMobile();
@@ -212,7 +226,9 @@
     const tabRec = document.getElementById("tabRecipes");
     const tabSrc = document.getElementById("tabSources");
     if (tabArt && tabRec && tabSrc) {
-      const currentLabel = ALL_SECTIONS.find((s) => s.id === state.section)?.label || "Trang Chính";
+      const currentLabel = state.section === "search"
+        ? "Kết Quả Tìm Kiếm"
+        : (ALL_SECTIONS.find((s) => s.id === state.section)?.label || "Trang Chính");
       tabArt.textContent = state.section === "portal" ? "Trang Chính" : currentLabel;
       tabArt.setAttribute("data-nav", state.section);
       tabArt.classList.toggle("active", state.section !== "items" && state.section !== "sources");
@@ -265,7 +281,7 @@
       <section class="portal-banner">
         <h2 class="hero-wordmark">ENDLESSTRAVELER</h2>
         <div class="hero-ornament"></div>
-        <p>Thế giới nhập vai 100% Minecraft Vanilla Client: khám phá hơn <strong>125 quần xã sinh học mới</strong> trên khắp Overworld – Nether – The End, chinh phục <strong>${c.bosses} Đại Thủ Lĩnh</strong>, rèn <strong>${c.items} trang bị</strong> với <strong>${c.recipes} công thức Bàn Chế Tạo</strong> mở khóa sẵn khi tham gia.</p>
+        <p>Thế giới nhập vai 100% Minecraft Vanilla Client: khám phá hơn <strong>125 quần xã sinh học mới</strong> trên khắp Overworld – Nether – The End, chinh phục <strong>${c.bosses} Đại Thủ Lĩnh</strong>, rèn <strong>${c.items} trang bị</strong> với <strong>${c.recipes} công thức Bàn Chế Tạo</strong> mở khóa theo từng chặng cốt truyện.</p>
         <div class="portal-platform-links">
           <button type="button" data-nav="guide">Cẩm Nang Tân Thủ</button>
           <span>·</span>
@@ -305,7 +321,7 @@
             </div>
             <div class="faq-item">
               <div class="faq-q">Làm sao chế tạo vật phẩm riêng của EndlessTraveler?</div>
-              <p class="faq-a">Mở bất kỳ <strong>Bàn Chế Tạo (Crafting Table)</strong> nào và bấm nút Sách Công Thức: cả <strong>${c.recipes} công thức</strong> đã tự động mở khóa ngay khi bạn vào server.</p>
+              <p class="faq-a">Mỗi món trong <strong>${c.recipes} công thức</strong> được mở khóa dần trong Sách Công Thức của <strong>Bàn Chế Tạo</strong> ngay sau khi bạn hoàn thành nhiệm vụ cốt truyện tương ứng.</p>
             </div>
             <div class="faq-item">
               <div class="faq-q">Làm sao triệu hồi lại Rồng Ender trong Stellarity?</div>
@@ -340,7 +356,7 @@
       <div class="wiki-section-bar">Ảnh Thực Tế Trong Game — Thế Giới &amp; Công Trình</div>
       ${renderGallery(portalHighlights)}
 
-      <div class="wiki-section-bar">Công Thức Bàn Chế Tạo Nổi Bật (Mở Khóa Sẵn Khi Vào Game)</div>
+      <div class="wiki-section-bar">Công Thức Bàn Chế Tạo Nổi Bật (Mở Khóa Theo Cốt Truyện)</div>
       <div class="grid-2">
         ${sampleRecipes
           .map((rid) => {
@@ -374,7 +390,7 @@
       <div class="wiki-title-bar">
         <div>
           <h1>Kho ${DATA.meta.counts.items} Trang Bị &amp; ${DATA.meta.counts.recipes} Công Thức Bàn Chế Tạo</h1>
-          <p class="wiki-subtitle">Toàn bộ 21 công thức dưới đây <strong>tự động mở khóa trong Sách Công Thức</strong> khi vào game. Nhấn vào từng vật phẩm để xem chi tiết.</p>
+          <p class="wiki-subtitle">Từng công thức trong 21 món dưới đây <strong>tự động mở khóa trong Sách Công Thức</strong> ngay khi bạn hoàn thành nhiệm vụ cốt truyện tương ứng. Nhấn vào từng vật phẩm để xem chi tiết.</p>
         </div>
       </div>
 
@@ -1048,7 +1064,7 @@
         <h4>Vừa Vào Game Có Gì?</h4>
         <ul class="clean">
           <li>Nhận ngay <strong>Sổ Tay Vô Tận Lữ Khách</strong> &amp; <strong>Cẩm Nang 10 Trang</strong> (cả 2 đều gắn kết linh hồn — chết không rơi).</li>
-          <li><strong>21 công thức chế tạo EndlessTraveler tự động mở khóa sẵn trong Sách Công Thức</strong> mỗi khi bạn mở Bàn Chế Tạo (Crafting Table)!</li>
+          <li><strong>21 công thức chế tạo EndlessTraveler mở khóa dần theo cốt truyện</strong> vào Sách Công Thức ngay sau khi bạn nhận thưởng nhiệm vụ tương ứng!</li>
           <li>Hệ thống tự quay 1 Hệ Ngũ Hành MU và mở bảng chọn 1 trong 9 Chủng Tộc Origins.</li>
         </ul>
       </div>
@@ -1112,7 +1128,7 @@
       ${it.lore.length ? `<div class="lore-box">${it.lore.map(esc).join("<br>")}</div>` : ""}
       ${it.weaponSkill ? `<div class="lore-box"><strong style="color:var(--gold-bright)">Kỹ Năng Chuột Phải (${it.weaponSkill.mana} Mana · ${it.weaponSkill.cooldown}s):</strong><br>${esc(it.weaponSkill.effect)}</div>` : ""}
       ${it.spells ? `<div class="lore-box"><strong>3 Bí Thuật:</strong><ul class="clean">${it.spells.map((s) => `<li><strong>${esc(s.name)}</strong> (${s.mana} Mana, ${s.cooldown}s): ${esc(s.desc)}</li>`).join("")}</ul></div>` : ""}
-      ${it.recipe ? `<div style="margin-top:14px"><strong>Công Thức Bàn Chế Tạo (tự mở khóa trong Sách Công Thức):</strong><div style="margin-top:8px">${renderCraftingGui(it.recipe, it.icon, it.name)}</div><ul class="clean" style="margin-top:8px">${it.recipe.summary.map((s) => `<li>${esc(s)}</li>`).join("")}</ul></div>` : ""}
+      ${it.recipe ? `<div style="margin-top:14px"><strong>Công Thức Bàn Chế Tạo (mở khóa theo cốt truyện):</strong><div style="margin-top:8px">${renderCraftingGui(it.recipe, it.icon, it.name)}</div><ul class="clean" style="margin-top:8px">${it.recipe.summary.map((s) => `<li>${esc(s)}</li>`).join("")}</ul></div>` : ""}
       ${it.droppedBy.length ? `<div style="margin-top:12px"><strong>Rơi Từ Boss:</strong><ul class="clean">${it.droppedBy.map((d) => `<li>${esc(d.bossName)} — ${d.amount}× (${d.chancePct}%)</li>`).join("")}</ul></div>` : ""}
       ${it.questRewards.length ? `<div style="margin-top:12px"><strong>Thưởng Nhiệm Vụ:</strong><ul class="clean">${it.questRewards.map((q) => `<li>${esc(q.chapterTitle)}: ${esc(q.questTitle)} (×${q.amount})</li>`).join("")}</ul></div>` : ""}
       ${it.shop ? `<div style="margin-top:12px"><strong>Vô Tận Lữ Quán:</strong> Mua ×${it.shop.amount} với $${fmt(it.shop.buyVault)}${it.shop.buyCoins ? ` + ${it.shop.buyCoins} Xu` : ""}${it.shop.sellVault ? ` | Bán lại: $${fmt(it.shop.sellVault)}` : ""}</div>` : ""}
@@ -1148,67 +1164,424 @@
     document.getElementById("lightboxModal").classList.add("open");
   }
 
-  function searchAll(query) {
-    const q = query.trim().toLowerCase();
-    const res = [];
-    if (!q) {
-      return [
-        { type: "Stellarity", title: "Stellarity Wiki (The End)", sub: "24 Biomes, Rồng Ender Rework, Empress of Light, Altar", nav: "dp_stellarity", icon: DATA.datapackWikis.stellarity.media.logo },
-        { type: "Chế tạo", title: "21 Công Thức Bàn Chế Tạo", sub: "Tự động mở khóa trong Sách Công Thức khi vào server", nav: "items", icon: "assets/icons/et_orb_rebirth.png" },
-        { type: "Incendium", title: "Incendium Wiki (The Nether)", sub: "8 Biomes, Forbidden Castle, Sanctum, Hovering Inferno", nav: "dp_incendium", icon: DATA.datapackWikis.incendium.media.logo },
-        { type: "Terralith", title: "Terralith Wiki (Overworld)", sub: "95+ Biomes, Yellowstone, Núi lửa, Đảo bay Skylands", nav: "dp_terralith", icon: DATA.datapackWikis.terralith.media.logo },
-      ];
+  // --- Cross-Wiki Accent-Insensitive + Synonym-Aware Search Engine ---
+  const norm = (str) =>
+    String(str ?? "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[đĐ]/g, "d")
+      .toLowerCase();
+
+  const QUICK_CHIPS = ["Vũ khí", "Công thức", "Boss", "Rồng", "Sách phép", "Biome", "Hầm ngục", "Phù phép", "Pet"];
+
+  const KEYWORD_GROUPS = [
+    ["vu khi", "weapon", "kiem", "dai kiem", "doan dao", "thuong than", "bua", "luoi hai", "cung ten", "khien", "dinh ba", "quyen truong"],
+    ["cong thuc", "che tao", "ban che tao", "craft", "recipe", "nguyen lieu"],
+    ["boss", "thu linh", "trum", "dragon", "rong"],
+    ["map", "ban do", "the gioi", "biome", "quan xa", "overworld", "nether", "the end"],
+    ["ham nguc", "cong trinh", "cau truc", "dungeon", "structure", "thap", "lau dai", "quan ruou"],
+    ["phu phep", "enchant", "enchantment"],
+    ["sach phep", "phep thuat", "chieu thuc", "bi thuat", "spell", "mana"],
+    ["phu kien", "curios", "nhan", "day chuyen", "vuong mien"],
+    ["pet", "dong hanh", "thu cung"],
+    ["lo ren", "cuong hoa", "dap do"],
+    ["nau an", "thuc an", "am thuc", "cau ca"],
+    ["chung toc", "origin", "ngu hanh", "luan hoi", "nhiem vu", "cot truyen", "shop", "lu quan"],
+  ];
+
+  const KEYWORD_RES = KEYWORD_GROUPS.map((grp) => ({
+    joined: grp.join(" "),
+    res: grp.map((kw) => new RegExp(`(?:^|\\s)${kw}(?:$|\\s)`)),
+  }));
+
+  function expandSynTerms(normText) {
+    const padded = ` ${normText.replace(/[^a-z0-9]+/g, " ")} `;
+    const extra = [];
+    for (const grp of KEYWORD_RES) {
+      if (grp.res.some((rx) => rx.test(padded))) {
+        extra.push(grp.joined);
+      }
     }
+    return extra.join(" ");
+  }
+
+  function buildSearchIndex() {
+    const idx = [];
+    const push = (entry) => {
+      const nTitle = norm(entry.title);
+      const nCat = norm(entry.group);
+      const nText = norm(`${entry.title} ${entry.sub} ${entry.tags || ""} ${entry.group}`);
+      const syn = expandSynTerms(nText);
+      idx.push({ ...entry, _nTitle: nTitle, _nCat: nCat, _hay: `${nText} ${syn}` });
+    };
+
+    // 1. Items & Weapons & Crafting Recipes (EndlessTraveler)
     DATA.items.forEach((it) => {
-      if (it.name.toLowerCase().includes(q) || it.lore.some((l) => l.toLowerCase().includes(q))) {
-        res.push({ type: it.recipe ? "Công thức & Trang bị" : it.category, title: it.name, sub: it.recipe ? `Chế tạo: ${it.recipe.summary.join(", ")}` : it.lore[0] || "", openItem: it.id, icon: it.icon });
-      }
+      const dmg = it.attributes.find((a) => a.attribute === "ATTACK_DAMAGE");
+      const isWeaponCat = it.category.includes("Vũ Khí") || it.category.includes("Sách Phép") || !!dmg || !!it.weaponSkill;
+      const tags = [
+        it.category,
+        isWeaponCat ? "vu khi trang bi chien dau" : "trang bi vat pham",
+        it.soulbound ? "soulbound linh hon gan ket khong mat" : "",
+        it.recipe ? `che tao ban che tao cong thuc mo khoa ${it.recipe.unlockQuestTitle || ""} ${it.recipe.summary.join(" ")}` : "",
+        it.weaponSkill ? it.weaponSkill.effect : "",
+        it.spells ? it.spells.map((s) => `${s.name} ${s.desc}`).join(" ") : "",
+        it.droppedBy.map((d) => d.bossName).join(" "),
+      ].join(" ");
+      push({
+        group: isWeaponCat ? "Vũ Khí & Trang Bị" : it.category,
+        type: it.category,
+        title: it.name,
+        sub: it.recipe ? `Chế tạo: ${it.recipe.summary.join(", ")}` : (it.lore[0] || it.category),
+        tags,
+        openItem: it.id,
+        itemObj: it,
+        icon: it.icon,
+      });
     });
+
+    // 2. Bosses (EndlessTraveler + Stellarity + Incendium)
     DATA.bosses.forEach((b) => {
-      if (b.name.toLowerCase().includes(q) || b.drops.some((d) => d.name.toLowerCase().includes(q))) {
-        res.push({ type: "Boss", title: b.name, sub: `${fmt(b.hp)} HP · ${elemInfo(b.element).name}`, openBoss: b.id, icon: b.summonIcon || b.helmetIcon });
-      }
+      push({
+        group: "Đại Thủ Lĩnh (Boss)",
+        type: "Boss EndlessTraveler",
+        title: b.name,
+        sub: `${fmt(b.hp)} HP · ${b.damage} ST · ${elemInfo(b.element).name} · ${b.dungeonStructures[0] || ""}`,
+        tags: `boss thu linh ${b.element} ${elemInfo(b.element).name} ${b.skills.join(" ")} ${b.drops.map((d) => d.name).join(" ")} ${b.dungeonStructures.join(" ")}`,
+        openBoss: b.id,
+        bossObj: b,
+        icon: b.summonIcon || b.helmetIcon || b.weaponIcon,
+      });
     });
+    DATA.datapackWikis.stellarity.bosses.forEach((sb) => {
+      push({
+        group: "Đại Thủ Lĩnh (Boss)",
+        type: "Boss Stellarity",
+        title: sb.name,
+        sub: `${sb.location} · ${sb.desc}`,
+        tags: `boss stellarity the end rong ${sb.howToSummon} ${sb.drops.join(" ")}`,
+        nav: "dp_stellarity",
+        icon: DATA.datapackWikis.stellarity.media.logo,
+      });
+    });
+    const incBoss = DATA.datapackWikis.incendium.boss;
+    push({
+      group: "Đại Thủ Lĩnh (Boss)",
+      type: "Boss Incendium",
+      title: incBoss.name,
+      sub: `${incBoss.location} · ${incBoss.desc}`,
+      tags: `boss incendium nether ${incBoss.howToSummon} ${incBoss.drops.join(" ")}`,
+      nav: "dp_incendium",
+      icon: DATA.datapackWikis.incendium.media.logo,
+    });
+
+    // 3. Datapack Weapons & Artifacts (Stellarity + Incendium)
     DATA.datapackWikis.stellarity.featuredItems.forEach((si) => {
-      if (si.name.toLowerCase().includes(q) || si.desc.toLowerCase().includes(q)) {
-        res.push({ type: "Stellarity", title: si.name, sub: si.desc, nav: "dp_stellarity", icon: si.icon });
-      }
+      const catLow = norm(si.category + " " + si.name + " " + si.desc);
+      const isWep = /vu khi|can chien|tam xa|cung|no|kiem|bua|dao|gaulet|khien|phep|sword|hammer|bow|dagger/.test(catLow);
+      push({
+        group: isWep ? "Vũ Khí & Trang Bị" : "Vật Phẩm Datapack",
+        type: `Stellarity · ${si.category}`,
+        title: si.name,
+        sub: si.desc,
+        tags: `stellarity the end ${isWep ? "vu khi trang bi" : ""} ${si.category}`,
+        nav: "dp_stellarity",
+        icon: si.icon,
+      });
     });
+    DATA.datapackWikis.incendium.artifacts.forEach((a) => {
+      push({
+        group: "Vũ Khí & Trang Bị",
+        type: `Incendium · ${a.source}`,
+        title: a.name,
+        sub: a.desc,
+        tags: `incendium nether vu khi thanh vat ${a.source}`,
+        nav: "dp_incendium",
+        icon: DATA.datapackWikis.incendium.media.logo,
+      });
+    });
+
+    // 4. Enchantments (Stellarity + Dungeons & Taverns)
     DATA.datapackWikis.stellarity.enchantments.forEach((e) => {
-      if (e.name.toLowerCase().includes(q) || e.viDesc.toLowerCase().includes(q)) {
-        res.push({ type: "Phù phép Stellarity", title: e.name, sub: e.viDesc, nav: "dp_stellarity", icon: DATA.datapackWikis.stellarity.media.logo });
-      }
+      push({
+        group: "Phù Phép (Enchantments)",
+        type: "Phù phép Stellarity",
+        title: e.name,
+        sub: e.viDesc || e.enDesc,
+        tags: `phu phep enchant stellarity ${e.enDesc}`,
+        nav: "dp_stellarity",
+        icon: DATA.datapackWikis.stellarity.media.logo,
+      });
     });
     DATA.datapackWikis.dnt.enchantments.forEach((e) => {
-      if (e.name.toLowerCase().includes(q) || e.viDesc.toLowerCase().includes(q)) {
-        res.push({ type: "Phù phép DnT", title: e.name, sub: e.viDesc, nav: "dp_dnt", icon: DATA.datapackWikis.dnt.media.logo });
-      }
+      push({
+        group: "Phù Phép (Enchantments)",
+        type: "Phù phép DnT",
+        title: e.name,
+        sub: `${e.viDesc} (Max Lv.${e.maxLevel})`,
+        tags: `phu phep enchant dungeons taverns ${e.supported}`,
+        nav: "dp_dnt",
+        icon: DATA.datapackWikis.dnt.media.logo,
+      });
     });
-    Object.values(DATA.datapackWikis.terralith.biomeGroups).forEach((arr) => {
+
+    // 5. Biomes & World Map (Terralith + Incendium + Stellarity)
+    Object.entries(DATA.datapackWikis.terralith.biomeGroups).forEach(([grp, arr]) => {
       arr.forEach((bName) => {
-        if (bName.toLowerCase().includes(q)) {
-          res.push({ type: "Terralith Biome", title: bName, sub: "Quần xã Overworld (Terralith)", nav: "dp_terralith", icon: DATA.datapackWikis.terralith.media.logo });
-        }
+        push({
+          group: "Bản Đồ & Quần Xã (Biome)",
+          type: "Biome Overworld (Terralith)",
+          title: bName,
+          sub: grp,
+          tags: `map ban do overworld terralith biome quan xa ${grp}`,
+          nav: "dp_terralith",
+          icon: DATA.datapackWikis.terralith.media.logo,
+        });
       });
     });
     DATA.datapackWikis.incendium.biomes.forEach((b) => {
-      if (b.name.toLowerCase().includes(q) || b.desc.toLowerCase().includes(q)) {
-        res.push({ type: "Incendium Biome", title: b.name, sub: b.desc, nav: "dp_incendium", icon: DATA.datapackWikis.incendium.media.logo });
-      }
+      push({
+        group: "Bản Đồ & Quần Xã (Biome)",
+        type: "Biome Nether (Incendium)",
+        title: b.name,
+        sub: b.desc,
+        tags: "map ban do nether incendium biome quan xa",
+        nav: "dp_incendium",
+        icon: DATA.datapackWikis.incendium.media.logo,
+      });
     });
+    Object.entries(DATA.datapackWikis.stellarity.biomeGroups).forEach(([grp, arr]) => {
+      arr.forEach((b) => {
+        push({
+          group: "Bản Đồ & Quần Xã (Biome)",
+          type: "Biome The End (Stellarity)",
+          title: b.name,
+          sub: grp,
+          tags: `map ban do the end stellarity biome quan xa ${grp}`,
+          nav: "dp_stellarity",
+          icon: DATA.datapackWikis.stellarity.media.logo,
+        });
+      });
+    });
+
+    // 6. Structures, Dungeons & Towers
+    DATA.datapackWikis.incendium.structures.forEach((s) => {
+      push({
+        group: "Công Trình & Hầm Ngục",
+        type: "Công trình Incendium",
+        title: s.name,
+        sub: `${s.biome} — ${s.desc}`,
+        tags: `ham nguc cong trinh nether map ${s.biome}`,
+        nav: "dp_incendium",
+        icon: DATA.datapackWikis.incendium.media.logo,
+      });
+    });
+    DATA.datapackWikis.terralith.structures.forEach((s) => {
+      push({
+        group: "Công Trình & Hầm Ngục",
+        type: "Công trình Terralith",
+        title: s.name,
+        sub: s.desc,
+        tags: "ham nguc cong trinh overworld map terralith",
+        nav: "dp_terralith",
+        icon: DATA.datapackWikis.terralith.media.logo,
+      });
+    });
+    DATA.datapackWikis.dnt.structures.concat(DATA.datapackWikis.dnt.overhauls).forEach((s) => {
+      push({
+        group: "Công Trình & Hầm Ngục",
+        type: `DnT ${s.dim || "Overhaul"}`,
+        title: s.name,
+        sub: s.desc,
+        tags: `ham nguc cong trinh dungeons taverns overhaul map ${s.dim || ""}`,
+        nav: "dp_dnt",
+        icon: DATA.datapackWikis.dnt.media.logo,
+      });
+    });
+    DATA.datapackWikis.stellarity.structures.forEach((s) => {
+      push({
+        group: "Công Trình & Hầm Ngục",
+        type: "Công trình Stellarity",
+        title: s.name,
+        sub: s.desc,
+        tags: "ham nguc cong trinh the end stellarity map",
+        nav: "dp_stellarity",
+        icon: DATA.datapackWikis.stellarity.media.logo,
+      });
+    });
+    DATA.datapackWikis.structory_towers.towers.forEach((t) => {
+      push({
+        group: "Công Trình & Hầm Ngục",
+        type: `Tháp (${t.dim})`,
+        title: t.name,
+        sub: `Ngọn tháp Structory tại ${t.dim}`,
+        tags: `thap tower structory map cong trinh ${t.dim}`,
+        nav: "dp_structory",
+        icon: DATA.datapackWikis.structory_towers.media.logo,
+      });
+    });
+
+    // 7. Origins & MU Elements & Quests & Mechanics & Shop
     DATA.origins.forEach((o) => {
-      if (o.name.toLowerCase().includes(q) || o.activeName.toLowerCase().includes(q)) {
-        res.push({ type: "Chủng Tộc", title: `${o.emoji} ${o.name}`, sub: `Shift+F: ${o.activeName}`, nav: "origins", icon: "" });
-      }
+      push({
+        group: "Chủng Tộc & Ngũ Hành",
+        type: "Chủng Tộc Origin",
+        title: `${o.emoji} ${o.name}`,
+        sub: `Shift+F: ${o.activeName} — ${o.activeDesc}`,
+        tags: `chung toc origin ${o.powers.join(" ")} ${o.weaknesses.join(" ")}`,
+        nav: "origins",
+        icon: "assets/icons/et_orb_rebirth.png",
+      });
+    });
+    DATA.elements.list.filter((e) => e.id !== "NONE").forEach((el) => {
+      push({
+        group: "Chủng Tộc & Ngũ Hành",
+        type: "Hệ Ngũ Hành MU",
+        title: `${el.emoji} Hệ ${el.name}`,
+        sub: el.passive,
+        tags: "ngu hanh he mu tuong khac luan hoi",
+        nav: "elements",
+        icon: "assets/icons/et_spellbook_fire.png",
+      });
     });
     DATA.chapters.forEach((ch) => {
       ch.quests.forEach((qu) => {
-        if (qu.title.toLowerCase().includes(q)) {
-          res.push({ type: "Nhiệm Vụ", title: qu.title, sub: ch.title, nav: "quests", icon: "" });
-        }
+        push({
+          group: "Cốt Truyện & Nhiệm Vụ",
+          type: `${ch.branch} · Chương #${ch.order}`,
+          title: qu.title,
+          sub: `${ch.title} — ${qu.description.join(" ")}`,
+          tags: `nhiem vu cot truyen quest ${ch.title} ${qu.rewards.items.map((x) => x.name).join(" ")}`,
+          nav: "quests",
+          icon: "assets/icons/et_handbook.png",
+        });
       });
     });
-    return res.slice(0, 30);
+    DATA.mechanics.pets.list.forEach((p) => {
+      push({
+        group: "Cơ Chế RPG & Lữ Quán",
+        type: "Bạn Đồng Hành (Pet)",
+        title: p.name,
+        sub: `${p.abilityDetail} (Mua: $${fmt(p.buyVault)} + ${p.buyCoins} Xu)`,
+        tags: "pet ban dong hanh thu cung co che",
+        nav: "mechanics",
+        icon: "assets/icons/et_honey_cake.png",
+      });
+    });
+    DATA.mechanics.cooking.forEach((ck) => {
+      push({
+        group: "Cơ Chế RPG & Lữ Quán",
+        type: "Nồi Nấu Lữ Khách",
+        title: ck.name,
+        sub: ck.effects.join(" · "),
+        tags: `nau an am thuc thuc an noi nau ${ck.ingredients.map((i) => i.name).join(" ")}`,
+        openItem: ck.resultItemId,
+        icon: ck.icon,
+      });
+    });
+    DATA.mechanics.utilities.forEach((u) => {
+      push({
+        group: "Cơ Chế RPG & Lữ Quán",
+        type: "Tiện Ích RPG",
+        title: u.name,
+        sub: u.desc,
+        tags: "co che tien ich ba lo waystone mana",
+        nav: "mechanics",
+        icon: u.icon,
+      });
+    });
+    push({
+      group: "Cơ Chế RPG & Lữ Quán",
+      type: "Cơ Chế Chiến Đấu",
+      title: "Lò Rèn Cường Hóa (+1 ~ +10) & Phản Đòn Parry",
+      sub: "Cường hóa tăng ST cận chiến / Sức mạnh phép (không vỡ đồ) & Giơ khiên phản đòn hồi 15 Mana.",
+      tags: "lo ren cuong hoa dap do parry phan don khien combo better combat",
+      nav: "mechanics",
+      icon: "assets/icons/et_upgrade_stone.png",
+    });
+
+    return idx;
+  }
+
+  const SEARCH_INDEX = buildSearchIndex();
+
+  function searchAll(query) {
+    const nq = norm(query).trim();
+    if (!nq) return [];
+    const tokens = nq.split(/\s+/).filter(Boolean);
+    const scored = [];
+
+    for (const item of SEARCH_INDEX) {
+      if (!tokens.every((tk) => item._hay.includes(tk))) continue;
+      let score = 0;
+      if (item._nTitle === nq) score += 120;
+      else if (item._nTitle.startsWith(nq)) score += 80;
+      else if (item._nTitle.includes(nq)) score += 55;
+      if (item._nCat.includes(nq)) score += 30;
+      if (item.itemObj?.recipe) score += 10;
+      scored.push({ ...item, _score: score });
+    }
+    scored.sort((a, b) => b._score - a._score || a.title.localeCompare(b.title, "vi"));
+    return scored;
+  }
+
+  function renderSearchPage() {
+    const q = state.globalQuery.trim();
+    const hits = searchAll(q);
+    const groups = {};
+    hits.forEach((h) => {
+      (groups[h.group] = groups[h.group] || []).push(h);
+    });
+    const groupNames = Object.keys(groups);
+    const activeGrp = state.searchGroup !== "ALL" && groups[state.searchGroup] ? state.searchGroup : "ALL";
+    const visibleHits = activeGrp === "ALL" ? hits : groups[activeGrp];
+
+    return `
+      ${breadcrumbs("Tìm Kiếm Toàn Bộ Wiki")}
+      <div class="wiki-title-bar">
+        <div>
+          <h1>Kết Quả Tìm Kiếm: ${q ? `"${esc(q)}"` : "Nhập từ khóa bất kỳ"}</h1>
+          <p class="wiki-subtitle">Tìm thấy <strong>${hits.length}</strong> mục liên quan trên toàn bộ hệ thống (bất kể bạn đang ở trang nào).</p>
+        </div>
+      </div>
+
+      <div class="ls-chips" style="margin-bottom:14px">
+        ${QUICK_CHIPS.map((ch) => `<button class="ls-chip" data-quick-search="${esc(ch)}" type="button">${esc(ch)}</button>`).join("")}
+      </div>
+
+      ${
+        groupNames.length
+          ? `<div class="tab-pills" style="margin-bottom:16px">
+              <button class="tab-btn ${activeGrp === "ALL" ? "active" : ""}" data-sgrp="ALL" type="button">Tất cả (${hits.length})</button>
+              ${groupNames.map((g) => `<button class="tab-btn ${activeGrp === g ? "active" : ""}" data-sgrp="${esc(g)}" type="button">${esc(g)} (${groups[g].length})</button>`).join("")}
+            </div>`
+          : ""
+      }
+
+      ${
+        visibleHits.length
+          ? `<div class="grid-3">
+              ${visibleHits
+                .map((r) => {
+                  const attr = r.openItem ? `data-open-item="${esc(r.openItem)}"` : r.openBoss ? `data-open-boss="${esc(r.openBoss)}"` : `data-nav="${esc(r.nav)}"`;
+                  const recipeHtml = r.itemObj?.recipe ? `<div style="margin-top:8px">${renderCraftingGui(r.itemObj.recipe, r.itemObj.icon, r.itemObj.name)}</div>` : "";
+                  return `
+                    <div class="card clickable" ${attr}>
+                      <div class="card-title-row">
+                        ${itemSlot(r.icon, r.title)}
+                        <div style="flex:1;min-width:0">
+                          <h3>${esc(r.title)}</h3>
+                          <div class="badge-row"><span class="badge burgundy">${esc(r.type)}</span></div>
+                        </div>
+                      </div>
+                      <div style="font-size:0.8rem;color:var(--text-muted)">${esc(r.sub)}</div>
+                      ${recipeHtml}
+                    </div>`;
+                })
+                .join("")}
+            </div>`
+          : `<div class="callout warn"><h4>Không tìm thấy "${esc(q)}"</h4><p style="margin:0">Thử từ khóa ngắn hơn hoặc chọn gợi ý phía trên (VD: <code>vũ khí</code>, <code>công thức</code>, <code>boss</code>, <code>biome</code>, <code>phù phép</code>).</p></div>`
+      }`;
   }
 
   function renderMain() {
@@ -1228,6 +1601,7 @@
       dp_dnt: renderDnT,
       dp_structory: renderStructory,
       sources: renderSources,
+      search: renderSearchPage,
     };
     document.getElementById("appContent").innerHTML = (map[state.section] || renderPortal)() + renderNavboxAndFooter();
     bindEvents();
@@ -1271,6 +1645,8 @@
     const bsi = document.getElementById("biomeSearchInput");
     if (bsi) bsi.addEventListener("input", (e) => { state.biomeQuery = e.target.value; renderMain(); focusKeep("biomeSearchInput", e.target.selectionStart); });
 
+    document.querySelectorAll("[data-sgrp]").forEach((b) => b.addEventListener("click", () => { state.searchGroup = b.dataset.sgrp; renderMain(); }));
+
     const cA = document.getElementById("calcAtkSelect");
     const cM = document.getElementById("calcModeSelect");
     const cB = document.getElementById("calcDefBossSelect");
@@ -1286,37 +1662,119 @@
     document.getElementById("sidebarScrim").classList.remove("open");
   }
 
+  // --- Live Inline Search Dropdown Controller ---
+  const liveInput = document.getElementById("liveSearchInput");
+  const liveDropdown = document.getElementById("liveSearchDropdown");
+  const liveClear = document.getElementById("liveSearchClear");
+
+  function closeDropdown() {
+    liveDropdown.hidden = true;
+  }
+
   function closeAllModals() {
-    document.getElementById("searchModal").classList.remove("open");
+    closeDropdown();
     document.getElementById("detailModal").classList.remove("open");
     document.getElementById("lightboxModal").classList.remove("open");
   }
 
-  function openSearch() {
-    document.getElementById("searchModal").classList.add("open");
-    const inp = document.getElementById("globalSearchInput");
-    inp.value = "";
-    renderSearch("");
-    setTimeout(() => inp.focus(), 30);
-  }
+  function renderLiveDropdown(query) {
+    const q = (query || "").trim();
+    liveClear.hidden = !q;
+    const chipsHtml = `<div class="ls-chips">${QUICK_CHIPS.map((ch) => `<button class="ls-chip" data-quick-search="${esc(ch)}" type="button">${esc(ch)}</button>`).join("")}</div>`;
 
-  function renderSearch(q) {
-    const list = searchAll(q);
-    document.getElementById("globalSearchResults").innerHTML = list.length
-      ? list
-          .map(
-            (r) => `
+    if (!q) {
+      const quickExamples = [
+        { type: "Vũ khí", title: "Xem tất cả Vũ Khí & Khiên 3D", sub: "EndlessTraveler · Stellarity · Incendium", quick: "Vũ khí", icon: "assets/icons/et_greatsword_endless.png" },
+        { type: "Chế tạo", title: "Xem 21 Công Thức Bàn Chế Tạo", sub: "Tự động mở khóa trong Sách Công Thức", nav: "items", icon: "assets/icons/et_orb_rebirth.png" },
+        { type: "Boss", title: "Tất cả Đại Thủ Lĩnh (Boss)", sub: "18 Boss RPG + Rồng Stellarity + Hovering Inferno", quick: "Boss", icon: "assets/icons/et_summon_firedragon.png" },
+      ];
+      liveDropdown.innerHTML = chipsHtml + quickExamples.map((r) => `
+        <div class="search-result" ${r.quick ? `data-quick-search="${esc(r.quick)}"` : `data-nav="${esc(r.nav)}"`}>
+          ${itemSlot(r.icon, r.title, "sm")}
+          <div style="flex:1;min-width:0"><div style="font-weight:700">${esc(r.title)}</div><div class="sub-id">${esc(r.sub)}</div></div>
+          <span class="badge burgundy">${esc(r.type)}</span>
+        </div>`).join("");
+      liveDropdown.hidden = false;
+      return;
+    }
+
+    const hits = searchAll(q);
+    if (!hits.length) {
+      liveDropdown.innerHTML = chipsHtml + '<div style="padding:14px;text-align:center;color:var(--text-muted)">Không tìm thấy kết quả phù hợp.</div>';
+      liveDropdown.hidden = false;
+      return;
+    }
+
+    const groups = {};
+    hits.forEach((h) => { (groups[h.group] = groups[h.group] || []).push(h); });
+    const bodyHtml = Object.entries(groups)
+      .slice(0, 6)
+      .map(([gName, arr]) => `
+        <div class="ls-group-head"><span>${esc(gName)}</span><span>${arr.length} mục</span></div>
+        ${arr.slice(0, 4).map((r) => `
           <div class="search-result" ${r.openItem ? `data-open-item="${esc(r.openItem)}"` : r.openBoss ? `data-open-boss="${esc(r.openBoss)}"` : `data-nav="${esc(r.nav)}"`}>
             ${itemSlot(r.icon, r.title, "sm")}
             <div style="flex:1;min-width:0"><div style="font-weight:700">${esc(r.title)}</div><div class="sub-id" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(r.sub)}</div></div>
             <span class="badge burgundy">${esc(r.type)}</span>
-          </div>`
-          )
-          .join("")
-      : '<div style="padding:16px;text-align:center;color:var(--text-muted)">Không tìm thấy kết quả phù hợp.</div>';
+          </div>`).join("")}
+      `).join("");
+
+    liveDropdown.innerHTML =
+      chipsHtml +
+      bodyHtml +
+      `<button class="ls-footer-btn" data-open-search-page="1" type="button">Xem đầy đủ tất cả ${hits.length} kết quả (kèm Bàn Chế Tạo) ➔</button>`;
+    liveDropdown.hidden = false;
   }
 
+  function openSearchPage(q) {
+    state.globalQuery = (q ?? liveInput.value).trim();
+    state.searchGroup = "ALL";
+    liveInput.value = state.globalQuery;
+    liveClear.hidden = !state.globalQuery;
+    closeDropdown();
+    navigate("search");
+  }
+
+  liveInput.addEventListener("focus", () => renderLiveDropdown(liveInput.value));
+  liveInput.addEventListener("input", (e) => {
+    state.globalQuery = e.target.value;
+    renderLiveDropdown(state.globalQuery);
+    if (state.section === "search") renderMain();
+  });
+  liveInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      openSearchPage(liveInput.value);
+    } else if (e.key === "Escape") {
+      closeDropdown();
+      liveInput.blur();
+    }
+  });
+  liveClear.addEventListener("click", () => {
+    liveInput.value = "";
+    state.globalQuery = "";
+    renderLiveDropdown("");
+    liveInput.focus();
+  });
+
   document.addEventListener("click", (e) => {
+    const wrap = document.getElementById("liveSearchWrap");
+    if (wrap && !wrap.contains(e.target)) {
+      closeDropdown();
+    }
+    const qs = e.target.closest("[data-quick-search]");
+    if (qs) {
+      e.stopPropagation();
+      const kw = qs.dataset.quickSearch;
+      liveInput.value = kw;
+      openSearchPage(kw);
+      return;
+    }
+    const sp = e.target.closest("[data-open-search-page]");
+    if (sp) {
+      openSearchPage(liveInput.value);
+      return;
+    }
     const lb = e.target.closest("[data-lightbox-src]");
     if (lb) {
       openLightbox(lb.dataset.lightboxSrc, lb.dataset.lightboxCaption);
@@ -1324,20 +1782,20 @@
     }
     const oi = e.target.closest("[data-open-item]");
     if (oi) {
-      document.getElementById("searchModal").classList.remove("open");
+      closeDropdown();
       openItemModal(oi.dataset.openItem);
       return;
     }
     const ob = e.target.closest("[data-open-boss]");
     if (ob) {
-      document.getElementById("searchModal").classList.remove("open");
+      closeDropdown();
       openBossModal(ob.dataset.openBoss);
       return;
     }
     const nv = e.target.closest("[data-nav]");
     if (nv) {
       e.preventDefault();
-      document.getElementById("searchModal").classList.remove("open");
+      closeDropdown();
       navigate(nv.dataset.nav);
     }
   });
@@ -1347,14 +1805,10 @@
     document.getElementById("sidebarScrim").classList.toggle("open");
   });
   document.getElementById("sidebarScrim").addEventListener("click", closeSidebarMobile);
-  document.getElementById("searchTrigger").addEventListener("click", openSearch);
-  document.getElementById("closeSearchBtn").addEventListener("click", () => document.getElementById("searchModal").classList.remove("open"));
   document.getElementById("closeDetailBtn").addEventListener("click", () => document.getElementById("detailModal").classList.remove("open"));
   document.getElementById("closeLightboxBtn").addEventListener("click", () => document.getElementById("lightboxModal").classList.remove("open"));
-  document.getElementById("searchModal").addEventListener("click", (e) => { if (e.target.id === "searchModal") e.target.classList.remove("open"); });
   document.getElementById("detailModal").addEventListener("click", (e) => { if (e.target.id === "detailModal") e.target.classList.remove("open"); });
   document.getElementById("lightboxModal").addEventListener("click", (e) => { if (e.target.id === "lightboxModal") e.target.classList.remove("open"); });
-  document.getElementById("globalSearchInput").addEventListener("input", (e) => renderSearch(e.target.value));
 
   document.getElementById("themeToggle").addEventListener("click", () => {
     const isLight = document.documentElement.getAttribute("data-theme") === "light";
@@ -1366,23 +1820,41 @@
   document.addEventListener("keydown", (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
       e.preventDefault();
-      openSearch();
+      liveInput.focus();
+      liveInput.select();
+      renderLiveDropdown(liveInput.value);
     } else if (e.key === "Escape") {
       closeAllModals();
     }
   });
 
+  function applyHash() {
+    const raw = (window.location.hash || "").replace(/^#/, "");
+    if (raw.startsWith("search")) {
+      const m = raw.match(/\?q=(.+)$/);
+      if (m) {
+        state.globalQuery = decodeURIComponent(m[1]);
+        liveInput.value = state.globalQuery;
+        liveClear.hidden = !state.globalQuery;
+      }
+      state.section = "search";
+      return true;
+    }
+    if (ALL_SECTIONS.some((s) => s.id === raw)) {
+      state.section = raw;
+      return true;
+    }
+    return false;
+  }
+
   window.addEventListener("hashchange", () => {
-    const h = (window.location.hash || "").replace(/^#/, "");
-    if (ALL_SECTIONS.some((s) => s.id === h)) {
-      state.section = h;
+    if (applyHash()) {
       renderNav();
       renderMain();
     }
   });
 
-  const h0 = (window.location.hash || "").replace(/^#/, "");
-  if (ALL_SECTIONS.some((s) => s.id === h0)) state.section = h0;
+  applyHash();
   renderNav();
   renderMain();
 })();

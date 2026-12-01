@@ -49,11 +49,13 @@
           <button class="wiki-tab" id="tabRecipes" data-nav="items" type="button">21 Công Thức</button>
           <button class="wiki-tab" id="tabSources" data-nav="sources" type="button">Nguồn &amp; Credits</button>
         </div>
-        <button class="wiki-search-box" id="searchTrigger" type="button">
-          <span>🔍</span>
-          <span class="placeholder">Tìm vật phẩm, boss, biome, công thức...</span>
-          <code>Ctrl+K</code>
-        </button>
+        <div class="wiki-live-search" id="liveSearchWrap">
+          <span class="search-ico" aria-hidden="true">🔍</span>
+          <input type="search" id="liveSearchInput" placeholder="Tìm mọi thứ (vũ khí, công thức, boss, biome, phù phép)..." autocomplete="off" />
+          <button class="search-clear-btn" id="liveSearchClear" type="button" title="Xóa từ khóa" hidden>✕</button>
+          <kbd class="search-kbd">Ctrl+K</kbd>
+          <div class="live-search-dropdown" id="liveSearchDropdown" hidden></div>
+        </div>
       </div>
 
       <main>
@@ -61,18 +63,6 @@
           Đang tải Bách Khoa Toàn Thư EndlessTraveler...
         </article>
       </main>
-    </div>
-  </div>
-
-  <!-- Global Search Modal -->
-  <div class="modal-backdrop" id="searchModal" role="dialog" aria-modal="true" aria-label="Tìm kiếm Wiki">
-    <div class="modal-panel">
-      <div class="modal-head">
-        <span>🔍</span>
-        <input type="text" id="globalSearchInput" placeholder="Nhập tên Trang bị, Công thức, Boss, Biome, Phù phép, Datapack..." autocomplete="off" />
-        <button class="pill-btn" id="closeSearchBtn" type="button">ESC</button>
-      </div>
-      <div class="modal-body" id="globalSearchResults"></div>
     </div>
   </div>
 

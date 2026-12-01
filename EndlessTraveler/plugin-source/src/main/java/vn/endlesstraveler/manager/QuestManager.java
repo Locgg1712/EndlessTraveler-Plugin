@@ -302,6 +302,10 @@ public class QuestManager {
         plugin.getMessages().send(player, "quest-claimed", Map.of("quest", quest.title()));
         player.playSound(player.getLocation(), Sound.UI_TOAST_CHALLENGE_COMPLETE, 0.9f, 1.15f);
 
+        if (plugin.getRecipeManager() != null) {
+            plugin.getRecipeManager().unlockForQuest(player, quest.id());
+        }
+
         if (isChapterCompleted(profile, ch) && ch.nextChapters() != null) {
             for (String nextId : ch.nextChapters()) {
                 unlockChapter(player, profile, nextId);

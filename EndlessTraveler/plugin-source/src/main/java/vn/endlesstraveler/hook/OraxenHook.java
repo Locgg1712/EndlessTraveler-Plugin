@@ -16,13 +16,11 @@ import java.util.List;
 public class OraxenHook {
     private final EndlessTravelerPlugin plugin;
     private final NamespacedKey customIdKey;
-    private final boolean available;
 
     public OraxenHook(EndlessTravelerPlugin plugin) {
         this.plugin = plugin;
         this.customIdKey = new NamespacedKey(plugin, "et_item_id");
-        this.available = plugin.getServer().getPluginManager().isPluginEnabled("Oraxen");
-        if (available) {
+        if (isAvailable()) {
             plugin.getLogger().info("Đã phát hiện Oraxen! Kích hoạt vật phẩm & model 3D tùy chỉnh.");
         } else {
             plugin.getLogger().info("Chưa cài Oraxen -> Chạy chế độ tương thích (vật phẩm PDC Vanilla).");
@@ -30,7 +28,7 @@ public class OraxenHook {
     }
 
     public boolean isAvailable() {
-        return available && plugin.getServer().getPluginManager().isPluginEnabled("Oraxen");
+        return plugin.getServer().getPluginManager().isPluginEnabled("Oraxen");
     }
 
     public ItemStack createGuiIcon(String itemId, Material fallbackMat) {
@@ -170,6 +168,10 @@ public class OraxenHook {
     }
 
     public String friendlyName(String id) {
+        return resolveFriendlyName(id);
+    }
+
+    public static String resolveFriendlyName(String id) {
         if (id == null) return "";
         return switch (id) {
             case "et_handbook" -> "Sổ Tay Vô Tận Lữ Khách";

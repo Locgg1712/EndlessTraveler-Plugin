@@ -13,6 +13,8 @@ quest-completed: "<green>✔ Bạn đã hoàn thành nhiệm vụ <gold>%quest%<
 quest-claimed: "<gold>★ Đã nhận thưởng nhiệm vụ <yellow>%quest%</yellow>!"
 quest-need-items: "<red>Bạn cần mang đủ <yellow>%amount%x %item%</yellow> trong túi để nộp nhiệm vụ!"
 quest-locked: "<red>Nhiệm vụ này đang bị khóa! Hãy hoàn thành nhiệm vụ tiên quyết trước."
+recipe-unlocked: "<gold>🔨 Đã mở khóa Công Thức Bàn Chế Tạo mới: <aqua>%item%</aqua>! <gray>(Xem trong Sách Công Thức)"
+recipe-locked-hint: "<red>🔒 Hoàn thành nhiệm vụ <yellow>%quest%</yellow> <red>để mở khóa chế tạo <gold>%item%</gold>!"
 chapter-unlocked: "<light_purple>✦ Đã mở khóa chương mới: <gold>%chapter%</gold>!"
 chapter-locked: "<red>Chương này đang bị khóa! Hãy hoàn thành chương trước đó."
 

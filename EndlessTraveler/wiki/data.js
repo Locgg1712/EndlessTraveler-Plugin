@@ -396,60 +396,72 @@ window.ET_WIKI_DATA = {
     "rebirthRecipe": {
       "itemId": "et_orb_rebirth",
       "outputAmount": 1,
+      "unlockQuestId": "q1_guardian",
+      "unlockQuestTitle": "Boss Chương I: Hộ Vệ Rừng Sâu",
+      "unlockChapterTitle": "Chương I: 《Bước Chân Khởi Đầu》",
       "grid": [
         {
           "material": "AMETHYST_SHARD",
           "name": "Mảnh Thạch Anh",
           "short": "Thạch Anh",
-          "color": "#c084fc"
+          "color": "#c084fc",
+          "icon": "assets/mc/amethyst_shard.png"
         },
         {
           "material": "DIAMOND",
           "name": "Kim Cương",
           "short": "Kim Cương",
-          "color": "#22d3ee"
+          "color": "#22d3ee",
+          "icon": "assets/mc/diamond.png"
         },
         {
           "material": "AMETHYST_SHARD",
           "name": "Mảnh Thạch Anh",
           "short": "Thạch Anh",
-          "color": "#c084fc"
+          "color": "#c084fc",
+          "icon": "assets/mc/amethyst_shard.png"
         },
         {
           "material": "BLAZE_POWDER",
           "name": "Bột Quỷ Lửa",
           "short": "Bột Lửa",
-          "color": "#fb923c"
+          "color": "#fb923c",
+          "icon": "assets/mc/blaze_powder.png"
         },
         {
           "material": "ENDER_EYE",
           "name": "Mắt Ender",
           "short": "Mắt Ender",
-          "color": "#34d399"
+          "color": "#34d399",
+          "icon": "assets/mc/ender_eye.png"
         },
         {
           "material": "BLAZE_POWDER",
           "name": "Bột Quỷ Lửa",
           "short": "Bột Lửa",
-          "color": "#fb923c"
+          "color": "#fb923c",
+          "icon": "assets/mc/blaze_powder.png"
         },
         {
           "material": "AMETHYST_SHARD",
           "name": "Mảnh Thạch Anh",
           "short": "Thạch Anh",
-          "color": "#c084fc"
+          "color": "#c084fc",
+          "icon": "assets/mc/amethyst_shard.png"
         },
         {
           "material": "DIAMOND",
           "name": "Kim Cương",
           "short": "Kim Cương",
-          "color": "#22d3ee"
+          "color": "#22d3ee",
+          "icon": "assets/mc/diamond.png"
         },
         {
           "material": "AMETHYST_SHARD",
           "name": "Mảnh Thạch Anh",
           "short": "Thạch Anh",
-          "color": "#c084fc"
+          "color": "#c084fc",
+          "icon": "assets/mc/amethyst_shard.png"
         }
       ],
       "summary": [
@@ -1672,39 +1684,47 @@ window.ET_WIKI_DATA = {
       "recipe": {
         "itemId": "et_blade_origin",
         "outputAmount": 1,
+        "unlockQuestId": "q1_wood",
+        "unlockQuestTitle": "Thu Thập Gỗ Khởi Đầu",
+        "unlockChapterTitle": "Chương I: 《Bước Chân Khởi Đầu》",
         "grid": [
           null,
           {
             "material": "IRON_INGOT",
             "name": "Phôi Sắt",
             "short": "Sắt",
-            "color": "#e2e8f0"
+            "color": "#e2e8f0",
+            "icon": "assets/mc/iron_ingot.png"
           },
           null,
           {
             "material": "AMETHYST_SHARD",
             "name": "Mảnh Thạch Anh",
             "short": "Thạch Anh",
-            "color": "#c084fc"
+            "color": "#c084fc",
+            "icon": "assets/mc/amethyst_shard.png"
           },
           {
             "material": "IRON_INGOT",
             "name": "Phôi Sắt",
             "short": "Sắt",
-            "color": "#e2e8f0"
+            "color": "#e2e8f0",
+            "icon": "assets/mc/iron_ingot.png"
           },
           {
             "material": "AMETHYST_SHARD",
             "name": "Mảnh Thạch Anh",
             "short": "Thạch Anh",
-            "color": "#c084fc"
+            "color": "#c084fc",
+            "icon": "assets/mc/amethyst_shard.png"
           },
           null,
           {
             "material": "STICK",
             "name": "Que Gỗ",
             "short": "Que Gỗ",
-            "color": "#a16207"
+            "color": "#a16207",
+            "icon": "assets/mc/stick.png"
           },
           null
         ],
@@ -2404,60 +2424,72 @@ window.ET_WIKI_DATA = {
       "recipe": {
         "itemId": "et_shield_medusa",
         "outputAmount": 1,
+        "unlockQuestId": "q2_naga",
+        "unlockQuestTitle": "Boss: Xà Vương Mộ Quang",
+        "unlockChapterTitle": "Chương II: 《Rừng Mộ Quang》",
         "grid": [
           {
             "material": "EMERALD",
             "name": "Ngọc Lục Bảo",
             "short": "Lục Bảo",
-            "color": "#10b981"
+            "color": "#10b981",
+            "icon": "assets/mc/emerald.png"
           },
           {
             "material": "OBSIDIAN",
             "name": "Hắc Diện Thạch",
             "short": "Obsidian",
-            "color": "#6b21a8"
+            "color": "#6b21a8",
+            "icon": "assets/mc/obsidian.png"
           },
           {
             "material": "EMERALD",
             "name": "Ngọc Lục Bảo",
             "short": "Lục Bảo",
-            "color": "#10b981"
+            "color": "#10b981",
+            "icon": "assets/mc/emerald.png"
           },
           {
             "material": "FERMENTED_SPIDER_EYE",
             "name": "Mắt Nhện Lên Men",
             "short": "Mắt Nhện",
-            "color": "#fb7185"
+            "color": "#fb7185",
+            "icon": "assets/mc/fermented_spider_eye.png"
           },
           {
             "material": "SHIELD",
             "name": "Khiên Sắt Thường",
             "short": "Khiên",
-            "color": "#94a3b8"
+            "color": "#94a3b8",
+            "icon": "assets/mc/shield.png"
           },
           {
             "material": "FERMENTED_SPIDER_EYE",
             "name": "Mắt Nhện Lên Men",
             "short": "Mắt Nhện",
-            "color": "#fb7185"
+            "color": "#fb7185",
+            "icon": "assets/mc/fermented_spider_eye.png"
           },
           {
             "material": "EMERALD",
             "name": "Ngọc Lục Bảo",
             "short": "Lục Bảo",
-            "color": "#10b981"
+            "color": "#10b981",
+            "icon": "assets/mc/emerald.png"
           },
           {
             "material": "OBSIDIAN",
             "name": "Hắc Diện Thạch",
             "short": "Obsidian",
-            "color": "#6b21a8"
+            "color": "#6b21a8",
+            "icon": "assets/mc/obsidian.png"
           },
           {
             "material": "EMERALD",
             "name": "Ngọc Lục Bảo",
             "short": "Lục Bảo",
-            "color": "#10b981"
+            "color": "#10b981",
+            "icon": "assets/mc/emerald.png"
           }
         ],
         "summary": [
@@ -2503,60 +2535,72 @@ window.ET_WIKI_DATA = {
       "recipe": {
         "itemId": "et_spellbook_fire",
         "outputAmount": 1,
+        "unlockQuestId": "q2_lich",
+        "unlockQuestTitle": "Boss: Pháp Sư Bất Tử",
+        "unlockChapterTitle": "Chương II: 《Rừng Mộ Quang》",
         "grid": [
           {
             "material": "BLAZE_POWDER",
             "name": "Bột Quỷ Lửa",
             "short": "Bột Lửa",
-            "color": "#fb923c"
+            "color": "#fb923c",
+            "icon": "assets/mc/blaze_powder.png"
           },
           {
             "material": "FIRE_CHARGE",
             "name": "Cầu Lửa",
             "short": "Cầu Lửa",
-            "color": "#f97316"
+            "color": "#f97316",
+            "icon": "assets/mc/fire_charge.png"
           },
           {
             "material": "BLAZE_POWDER",
             "name": "Bột Quỷ Lửa",
             "short": "Bột Lửa",
-            "color": "#fb923c"
+            "color": "#fb923c",
+            "icon": "assets/mc/blaze_powder.png"
           },
           {
             "material": "BLAZE_POWDER",
             "name": "Bột Quỷ Lửa",
             "short": "Bột Lửa",
-            "color": "#fb923c"
+            "color": "#fb923c",
+            "icon": "assets/mc/blaze_powder.png"
           },
           {
             "material": "BOOK",
             "name": "Sách Thường",
             "short": "Sách",
-            "color": "#b45309"
+            "color": "#b45309",
+            "icon": "assets/mc/book.png"
           },
           {
             "material": "BLAZE_POWDER",
             "name": "Bột Quỷ Lửa",
             "short": "Bột Lửa",
-            "color": "#fb923c"
+            "color": "#fb923c",
+            "icon": "assets/mc/blaze_powder.png"
           },
           {
             "material": "DIAMOND",
             "name": "Kim Cương",
             "short": "Kim Cương",
-            "color": "#22d3ee"
+            "color": "#22d3ee",
+            "icon": "assets/mc/diamond.png"
           },
           {
             "material": "MAGMA_CREAM",
             "name": "Kem Magma",
             "short": "Kem Magma",
-            "color": "#fb7185"
+            "color": "#fb7185",
+            "icon": "assets/mc/magma_cream.png"
           },
           {
             "material": "DIAMOND",
             "name": "Kim Cương",
             "short": "Kim Cương",
-            "color": "#22d3ee"
+            "color": "#22d3ee",
+            "icon": "assets/mc/diamond.png"
           }
         ],
         "summary": [
@@ -2633,60 +2677,72 @@ window.ET_WIKI_DATA = {
       "recipe": {
         "itemId": "et_spellbook_frost",
         "outputAmount": 1,
+        "unlockQuestId": "qci_frost",
+        "unlockQuestTitle": "Săn Băng Long Viễn Cổ",
+        "unlockChapterTitle": "Khúc Ca Băng Hỏa",
         "grid": [
           {
             "material": "PACKED_ICE",
             "name": "Băng Nén",
             "short": "Băng Nén",
-            "color": "#7dd3fc"
+            "color": "#7dd3fc",
+            "icon": "assets/mc/packed_ice.png"
           },
           {
             "material": "BLUE_ICE",
             "name": "Băng Xanh",
             "short": "Băng Xanh",
-            "color": "#38bdf8"
+            "color": "#38bdf8",
+            "icon": "assets/mc/blue_ice.png"
           },
           {
             "material": "PACKED_ICE",
             "name": "Băng Nén",
             "short": "Băng Nén",
-            "color": "#7dd3fc"
+            "color": "#7dd3fc",
+            "icon": "assets/mc/packed_ice.png"
           },
           {
             "material": "PRISMARINE_CRYSTALS",
             "name": "Tinh Thể Hải Lân",
             "short": "Hải Lân",
-            "color": "#5eead4"
+            "color": "#5eead4",
+            "icon": "assets/mc/prismarine_crystals.png"
           },
           {
             "material": "BOOK",
             "name": "Sách Thường",
             "short": "Sách",
-            "color": "#b45309"
+            "color": "#b45309",
+            "icon": "assets/mc/book.png"
           },
           {
             "material": "PRISMARINE_CRYSTALS",
             "name": "Tinh Thể Hải Lân",
             "short": "Hải Lân",
-            "color": "#5eead4"
+            "color": "#5eead4",
+            "icon": "assets/mc/prismarine_crystals.png"
           },
           {
             "material": "DIAMOND",
             "name": "Kim Cương",
             "short": "Kim Cương",
-            "color": "#22d3ee"
+            "color": "#22d3ee",
+            "icon": "assets/mc/diamond.png"
           },
           {
             "material": "PACKED_ICE",
             "name": "Băng Nén",
             "short": "Băng Nén",
-            "color": "#7dd3fc"
+            "color": "#7dd3fc",
+            "icon": "assets/mc/packed_ice.png"
           },
           {
             "material": "DIAMOND",
             "name": "Kim Cương",
             "short": "Kim Cương",
-            "color": "#22d3ee"
+            "color": "#22d3ee",
+            "icon": "assets/mc/diamond.png"
           }
         ],
         "summary": [
@@ -2763,60 +2819,72 @@ window.ET_WIKI_DATA = {
       "recipe": {
         "itemId": "et_spellbook_lightning",
         "outputAmount": 1,
+        "unlockQuestId": "q4_valkyrie",
+        "unlockQuestTitle": "Boss: Nữ Thần Valkyrie",
+        "unlockChapterTitle": "Chương IV: 《Không Vực Thiên Cảnh》",
         "grid": [
           {
             "material": "COPPER_INGOT",
             "name": "Phôi Đồng",
             "short": "Đồng",
-            "color": "#ea580c"
+            "color": "#ea580c",
+            "icon": "assets/mc/copper_ingot.png"
           },
           {
             "material": "LIGHTNING_ROD",
             "name": "Cột Thu Lôi",
             "short": "Thu Lôi",
-            "color": "#f97316"
+            "color": "#f97316",
+            "icon": "assets/mc/lightning_rod.png"
           },
           {
             "material": "COPPER_INGOT",
             "name": "Phôi Đồng",
             "short": "Đồng",
-            "color": "#ea580c"
+            "color": "#ea580c",
+            "icon": "assets/mc/copper_ingot.png"
           },
           {
             "material": "AMETHYST_SHARD",
             "name": "Mảnh Thạch Anh",
             "short": "Thạch Anh",
-            "color": "#c084fc"
+            "color": "#c084fc",
+            "icon": "assets/mc/amethyst_shard.png"
           },
           {
             "material": "BOOK",
             "name": "Sách Thường",
             "short": "Sách",
-            "color": "#b45309"
+            "color": "#b45309",
+            "icon": "assets/mc/book.png"
           },
           {
             "material": "AMETHYST_SHARD",
             "name": "Mảnh Thạch Anh",
             "short": "Thạch Anh",
-            "color": "#c084fc"
+            "color": "#c084fc",
+            "icon": "assets/mc/amethyst_shard.png"
           },
           {
             "material": "DIAMOND",
             "name": "Kim Cương",
             "short": "Kim Cương",
-            "color": "#22d3ee"
+            "color": "#22d3ee",
+            "icon": "assets/mc/diamond.png"
           },
           {
             "material": "COPPER_INGOT",
             "name": "Phôi Đồng",
             "short": "Đồng",
-            "color": "#ea580c"
+            "color": "#ea580c",
+            "icon": "assets/mc/copper_ingot.png"
           },
           {
             "material": "DIAMOND",
             "name": "Kim Cương",
             "short": "Kim Cương",
-            "color": "#22d3ee"
+            "color": "#22d3ee",
+            "icon": "assets/mc/diamond.png"
           }
         ],
         "summary": [
@@ -2886,60 +2954,72 @@ window.ET_WIKI_DATA = {
       "recipe": {
         "itemId": "et_spellbook_void",
         "outputAmount": 1,
+        "unlockQuestId": "q3_echo",
+        "unlockQuestTitle": "Boss: Tiếng Vọng Viễn Cổ",
+        "unlockChapterTitle": "Chương III: 《Vườn Địa Hạ & Viễn Cổ》",
         "grid": [
           {
             "material": "OBSIDIAN",
             "name": "Hắc Diện Thạch",
             "short": "Obsidian",
-            "color": "#6b21a8"
+            "color": "#6b21a8",
+            "icon": "assets/mc/obsidian.png"
           },
           {
             "material": "CRYING_OBSIDIAN",
             "name": "Hắc Diện Thạch Khóc",
             "short": "Cry. Obs.",
-            "color": "#a855f7"
+            "color": "#a855f7",
+            "icon": "assets/mc/crying_obsidian.png"
           },
           {
             "material": "OBSIDIAN",
             "name": "Hắc Diện Thạch",
             "short": "Obsidian",
-            "color": "#6b21a8"
+            "color": "#6b21a8",
+            "icon": "assets/mc/obsidian.png"
           },
           {
             "material": "ENDER_EYE",
             "name": "Mắt Ender",
             "short": "Mắt Ender",
-            "color": "#34d399"
+            "color": "#34d399",
+            "icon": "assets/mc/ender_eye.png"
           },
           {
             "material": "BOOK",
             "name": "Sách Thường",
             "short": "Sách",
-            "color": "#b45309"
+            "color": "#b45309",
+            "icon": "assets/mc/book.png"
           },
           {
             "material": "ENDER_EYE",
             "name": "Mắt Ender",
             "short": "Mắt Ender",
-            "color": "#34d399"
+            "color": "#34d399",
+            "icon": "assets/mc/ender_eye.png"
           },
           {
             "material": "DIAMOND",
             "name": "Kim Cương",
             "short": "Kim Cương",
-            "color": "#22d3ee"
+            "color": "#22d3ee",
+            "icon": "assets/mc/diamond.png"
           },
           {
             "material": "ECHO_SHARD",
             "name": "Mảnh Tiếng Vọng",
             "short": "Echo Shard",
-            "color": "#0891b2"
+            "color": "#0891b2",
+            "icon": "assets/mc/echo_shard.png"
           },
           {
             "material": "DIAMOND",
             "name": "Kim Cương",
             "short": "Kim Cương",
-            "color": "#22d3ee"
+            "color": "#22d3ee",
+            "icon": "assets/mc/diamond.png"
           }
         ],
         "summary": [
@@ -3017,60 +3097,72 @@ window.ET_WIKI_DATA = {
       "recipe": {
         "itemId": "et_spellbook_holy",
         "outputAmount": 1,
+        "unlockQuestId": "q4b_starlight",
+        "unlockQuestTitle": "Boss: Vệ Binh Tinh Tú",
+        "unlockChapterTitle": "Chương IV-B: 《Phồn Tinh Điểm Đăng》",
         "grid": [
           {
             "material": "GOLD_INGOT",
             "name": "Phôi Vàng",
             "short": "Vàng",
-            "color": "#facc15"
+            "color": "#facc15",
+            "icon": "assets/mc/gold_ingot.png"
           },
           {
             "material": "GOLDEN_APPLE",
             "name": "Táo Vàng",
             "short": "Táo Vàng",
-            "color": "#fde047"
+            "color": "#fde047",
+            "icon": "assets/mc/golden_apple.png"
           },
           {
             "material": "GOLD_INGOT",
             "name": "Phôi Vàng",
             "short": "Vàng",
-            "color": "#facc15"
+            "color": "#facc15",
+            "icon": "assets/mc/gold_ingot.png"
           },
           {
             "material": "GLOWSTONE_DUST",
             "name": "Bụi Đá Phát Sáng",
             "short": "Đá Sáng",
-            "color": "#fde047"
+            "color": "#fde047",
+            "icon": "assets/mc/glowstone_dust.png"
           },
           {
             "material": "BOOK",
             "name": "Sách Thường",
             "short": "Sách",
-            "color": "#b45309"
+            "color": "#b45309",
+            "icon": "assets/mc/book.png"
           },
           {
             "material": "GLOWSTONE_DUST",
             "name": "Bụi Đá Phát Sáng",
             "short": "Đá Sáng",
-            "color": "#fde047"
+            "color": "#fde047",
+            "icon": "assets/mc/glowstone_dust.png"
           },
           {
             "material": "DIAMOND",
             "name": "Kim Cương",
             "short": "Kim Cương",
-            "color": "#22d3ee"
+            "color": "#22d3ee",
+            "icon": "assets/mc/diamond.png"
           },
           {
             "material": "GOLD_INGOT",
             "name": "Phôi Vàng",
             "short": "Vàng",
-            "color": "#facc15"
+            "color": "#facc15",
+            "icon": "assets/mc/gold_ingot.png"
           },
           {
             "material": "DIAMOND",
             "name": "Kim Cương",
             "short": "Kim Cương",
-            "color": "#22d3ee"
+            "color": "#22d3ee",
+            "icon": "assets/mc/diamond.png"
           }
         ],
         "summary": [
@@ -3157,55 +3249,66 @@ window.ET_WIKI_DATA = {
       "recipe": {
         "itemId": "et_ring_mana",
         "outputAmount": 1,
+        "unlockQuestId": "ql_cook_soup",
+        "unlockQuestTitle": "Đầu Bếp Thảo Dược",
+        "unlockChapterTitle": "Mỹ Thực & Thần Nông",
         "grid": [
           {
             "material": "GOLD_INGOT",
             "name": "Phôi Vàng",
             "short": "Vàng",
-            "color": "#facc15"
+            "color": "#facc15",
+            "icon": "assets/mc/gold_ingot.png"
           },
           {
             "material": "AMETHYST_SHARD",
             "name": "Mảnh Thạch Anh",
             "short": "Thạch Anh",
-            "color": "#c084fc"
+            "color": "#c084fc",
+            "icon": "assets/mc/amethyst_shard.png"
           },
           {
             "material": "GOLD_INGOT",
             "name": "Phôi Vàng",
             "short": "Vàng",
-            "color": "#facc15"
+            "color": "#facc15",
+            "icon": "assets/mc/gold_ingot.png"
           },
           {
             "material": "GOLD_INGOT",
             "name": "Phôi Vàng",
             "short": "Vàng",
-            "color": "#facc15"
+            "color": "#facc15",
+            "icon": "assets/mc/gold_ingot.png"
           },
           null,
           {
             "material": "GOLD_INGOT",
             "name": "Phôi Vàng",
             "short": "Vàng",
-            "color": "#facc15"
+            "color": "#facc15",
+            "icon": "assets/mc/gold_ingot.png"
           },
           {
             "material": "GOLD_INGOT",
             "name": "Phôi Vàng",
             "short": "Vàng",
-            "color": "#facc15"
+            "color": "#facc15",
+            "icon": "assets/mc/gold_ingot.png"
           },
           {
             "material": "LAPIS_BLOCK",
             "name": "Khối Lưu Ly",
             "short": "Khối Lapis",
-            "color": "#2563eb"
+            "color": "#2563eb",
+            "icon": "assets/mc/lapis_block.png"
           },
           {
             "material": "GOLD_INGOT",
             "name": "Phôi Vàng",
             "short": "Vàng",
-            "color": "#facc15"
+            "color": "#facc15",
+            "icon": "assets/mc/gold_ingot.png"
           }
         ],
         "summary": [
@@ -3260,55 +3363,66 @@ window.ET_WIKI_DATA = {
       "recipe": {
         "itemId": "et_ring_power",
         "outputAmount": 1,
+        "unlockQuestId": "qci_fire",
+        "unlockQuestTitle": "Săn Hỏa Long Luyện Ngục",
+        "unlockChapterTitle": "Khúc Ca Băng Hỏa",
         "grid": [
           {
             "material": "GOLD_INGOT",
             "name": "Phôi Vàng",
             "short": "Vàng",
-            "color": "#facc15"
+            "color": "#facc15",
+            "icon": "assets/mc/gold_ingot.png"
           },
           {
             "material": "BLAZE_POWDER",
             "name": "Bột Quỷ Lửa",
             "short": "Bột Lửa",
-            "color": "#fb923c"
+            "color": "#fb923c",
+            "icon": "assets/mc/blaze_powder.png"
           },
           {
             "material": "GOLD_INGOT",
             "name": "Phôi Vàng",
             "short": "Vàng",
-            "color": "#facc15"
+            "color": "#facc15",
+            "icon": "assets/mc/gold_ingot.png"
           },
           {
             "material": "GOLD_INGOT",
             "name": "Phôi Vàng",
             "short": "Vàng",
-            "color": "#facc15"
+            "color": "#facc15",
+            "icon": "assets/mc/gold_ingot.png"
           },
           null,
           {
             "material": "GOLD_INGOT",
             "name": "Phôi Vàng",
             "short": "Vàng",
-            "color": "#facc15"
+            "color": "#facc15",
+            "icon": "assets/mc/gold_ingot.png"
           },
           {
             "material": "GOLD_INGOT",
             "name": "Phôi Vàng",
             "short": "Vàng",
-            "color": "#facc15"
+            "color": "#facc15",
+            "icon": "assets/mc/gold_ingot.png"
           },
           {
             "material": "DIAMOND",
             "name": "Kim Cương",
             "short": "Kim Cương",
-            "color": "#22d3ee"
+            "color": "#22d3ee",
+            "icon": "assets/mc/diamond.png"
           },
           {
             "material": "GOLD_INGOT",
             "name": "Phôi Vàng",
             "short": "Vàng",
-            "color": "#facc15"
+            "color": "#facc15",
+            "icon": "assets/mc/gold_ingot.png"
           }
         ],
         "summary": [
@@ -3363,55 +3477,66 @@ window.ET_WIKI_DATA = {
       "recipe": {
         "itemId": "et_ring_vampiric",
         "outputAmount": 1,
+        "unlockQuestId": "q2c_warden",
+        "unlockQuestTitle": "Boss: Cai Ngục Tế Bào",
+        "unlockChapterTitle": "Chương II-C: 《Hầm Ngục Tế Bào》",
         "grid": [
           {
             "material": "GOLD_INGOT",
             "name": "Phôi Vàng",
             "short": "Vàng",
-            "color": "#facc15"
+            "color": "#facc15",
+            "icon": "assets/mc/gold_ingot.png"
           },
           {
             "material": "REDSTONE_BLOCK",
             "name": "Khối Redstone",
             "short": "Khối Đá Đỏ",
-            "color": "#ef4444"
+            "color": "#ef4444",
+            "icon": "assets/mc/redstone_block.png"
           },
           {
             "material": "GOLD_INGOT",
             "name": "Phôi Vàng",
             "short": "Vàng",
-            "color": "#facc15"
+            "color": "#facc15",
+            "icon": "assets/mc/gold_ingot.png"
           },
           {
             "material": "GOLD_INGOT",
             "name": "Phôi Vàng",
             "short": "Vàng",
-            "color": "#facc15"
+            "color": "#facc15",
+            "icon": "assets/mc/gold_ingot.png"
           },
           null,
           {
             "material": "GOLD_INGOT",
             "name": "Phôi Vàng",
             "short": "Vàng",
-            "color": "#facc15"
+            "color": "#facc15",
+            "icon": "assets/mc/gold_ingot.png"
           },
           {
             "material": "GOLD_INGOT",
             "name": "Phôi Vàng",
             "short": "Vàng",
-            "color": "#facc15"
+            "color": "#facc15",
+            "icon": "assets/mc/gold_ingot.png"
           },
           {
             "material": "NETHERITE_SCRAP",
             "name": "Mảnh Netherite",
             "short": "Mảnh Neth.",
-            "color": "#a8a29e"
+            "color": "#a8a29e",
+            "icon": "assets/mc/netherite_scrap.png"
           },
           {
             "material": "GOLD_INGOT",
             "name": "Phôi Vàng",
             "short": "Vàng",
-            "color": "#facc15"
+            "color": "#facc15",
+            "icon": "assets/mc/gold_ingot.png"
           }
         ],
         "summary": [
@@ -3472,45 +3597,54 @@ window.ET_WIKI_DATA = {
       "recipe": {
         "itemId": "et_amulet_vitality",
         "outputAmount": 1,
+        "unlockQuestId": "q2b_queen",
+        "unlockQuestTitle": "Boss: Ong Chúa Mật Ngọt",
+        "unlockChapterTitle": "Chương II-B: 《Thế Giới Mật Ngọt》",
         "grid": [
           null,
           {
             "material": "STRING",
             "name": "Sợi Chỉ",
             "short": "Chỉ",
-            "color": "#e2e8f0"
+            "color": "#e2e8f0",
+            "icon": "assets/mc/string.png"
           },
           null,
           {
             "material": "STRING",
             "name": "Sợi Chỉ",
             "short": "Chỉ",
-            "color": "#e2e8f0"
+            "color": "#e2e8f0",
+            "icon": "assets/mc/string.png"
           },
           null,
           {
             "material": "STRING",
             "name": "Sợi Chỉ",
             "short": "Chỉ",
-            "color": "#e2e8f0"
+            "color": "#e2e8f0",
+            "icon": "assets/mc/string.png"
           },
           {
             "material": "GOLD_INGOT",
             "name": "Phôi Vàng",
             "short": "Vàng",
-            "color": "#facc15"
+            "color": "#facc15",
+            "icon": "assets/mc/gold_ingot.png"
           },
           {
             "material": "GOLDEN_APPLE",
             "name": "Táo Vàng",
             "short": "Táo Vàng",
-            "color": "#fde047"
+            "color": "#fde047",
+            "icon": "assets/mc/golden_apple.png"
           },
           {
             "material": "GOLD_INGOT",
             "name": "Phôi Vàng",
             "short": "Vàng",
-            "color": "#facc15"
+            "color": "#facc15",
+            "icon": "assets/mc/gold_ingot.png"
           }
         ],
         "summary": [
@@ -3572,45 +3706,54 @@ window.ET_WIKI_DATA = {
       "recipe": {
         "itemId": "et_amulet_wind",
         "outputAmount": 1,
+        "unlockQuestId": "ql_upgrade_pet",
+        "unlockQuestTitle": "Gắn Kết Đồng Hành",
+        "unlockChapterTitle": "Bạn Đồng Hành Thân Thiết",
         "grid": [
           null,
           {
             "material": "STRING",
             "name": "Sợi Chỉ",
             "short": "Chỉ",
-            "color": "#e2e8f0"
+            "color": "#e2e8f0",
+            "icon": "assets/mc/string.png"
           },
           null,
           {
             "material": "STRING",
             "name": "Sợi Chỉ",
             "short": "Chỉ",
-            "color": "#e2e8f0"
+            "color": "#e2e8f0",
+            "icon": "assets/mc/string.png"
           },
           null,
           {
             "material": "STRING",
             "name": "Sợi Chỉ",
             "short": "Chỉ",
-            "color": "#e2e8f0"
+            "color": "#e2e8f0",
+            "icon": "assets/mc/string.png"
           },
           {
             "material": "FEATHER",
             "name": "Lông Vũ",
             "short": "Lông Vũ",
-            "color": "#f1f5f9"
+            "color": "#f1f5f9",
+            "icon": "assets/mc/feather.png"
           },
           {
             "material": "PHANTOM_MEMBRANE",
             "name": "Màng Phantom",
             "short": "Màng Ma",
-            "color": "#cbd5e1"
+            "color": "#cbd5e1",
+            "icon": "assets/mc/phantom_membrane.png"
           },
           {
             "material": "FEATHER",
             "name": "Lông Vũ",
             "short": "Lông Vũ",
-            "color": "#f1f5f9"
+            "color": "#f1f5f9",
+            "icon": "assets/mc/feather.png"
           }
         ],
         "summary": [
@@ -3665,60 +3808,72 @@ window.ET_WIKI_DATA = {
       "recipe": {
         "itemId": "et_belt_lantern",
         "outputAmount": 1,
+        "unlockQuestId": "qc_undead",
+        "unlockQuestTitle": "Thanh Trừng Bóng Tối",
+        "unlockChapterTitle": "Chiến Đấu Phiên: Khảo Nghiệm",
         "grid": [
           {
             "material": "LEATHER",
             "name": "Da Bò",
             "short": "Da",
-            "color": "#b45309"
+            "color": "#b45309",
+            "icon": "assets/mc/leather.png"
           },
           {
             "material": "IRON_INGOT",
             "name": "Phôi Sắt",
             "short": "Sắt",
-            "color": "#e2e8f0"
+            "color": "#e2e8f0",
+            "icon": "assets/mc/iron_ingot.png"
           },
           {
             "material": "LEATHER",
             "name": "Da Bò",
             "short": "Da",
-            "color": "#b45309"
+            "color": "#b45309",
+            "icon": "assets/mc/leather.png"
           },
           {
             "material": "IRON_INGOT",
             "name": "Phôi Sắt",
             "short": "Sắt",
-            "color": "#e2e8f0"
+            "color": "#e2e8f0",
+            "icon": "assets/mc/iron_ingot.png"
           },
           {
             "material": "LANTERN",
             "name": "Đèn Lồng",
             "short": "Đèn Lồng",
-            "color": "#f59e0b"
+            "color": "#f59e0b",
+            "icon": "assets/mc/lantern.png"
           },
           {
             "material": "IRON_INGOT",
             "name": "Phôi Sắt",
             "short": "Sắt",
-            "color": "#e2e8f0"
+            "color": "#e2e8f0",
+            "icon": "assets/mc/iron_ingot.png"
           },
           {
             "material": "LEATHER",
             "name": "Da Bò",
             "short": "Da",
-            "color": "#b45309"
+            "color": "#b45309",
+            "icon": "assets/mc/leather.png"
           },
           {
             "material": "IRON_INGOT",
             "name": "Phôi Sắt",
             "short": "Sắt",
-            "color": "#e2e8f0"
+            "color": "#e2e8f0",
+            "icon": "assets/mc/iron_ingot.png"
           },
           {
             "material": "LEATHER",
             "name": "Da Bò",
             "short": "Da",
-            "color": "#b45309"
+            "color": "#b45309",
+            "icon": "assets/mc/leather.png"
           }
         ],
         "summary": [
@@ -3773,60 +3928,72 @@ window.ET_WIKI_DATA = {
       "recipe": {
         "itemId": "et_emblem_scholar",
         "outputAmount": 1,
+        "unlockQuestId": "q4b_explore",
+        "unlockQuestTitle": "Khám Phá Quần Xã",
+        "unlockChapterTitle": "Chương IV-B: 《Phồn Tinh Điểm Đăng》",
         "grid": [
           {
             "material": "GOLD_INGOT",
             "name": "Phôi Vàng",
             "short": "Vàng",
-            "color": "#facc15"
+            "color": "#facc15",
+            "icon": "assets/mc/gold_ingot.png"
           },
           {
             "material": "EMERALD",
             "name": "Ngọc Lục Bảo",
             "short": "Lục Bảo",
-            "color": "#10b981"
+            "color": "#10b981",
+            "icon": "assets/mc/emerald.png"
           },
           {
             "material": "GOLD_INGOT",
             "name": "Phôi Vàng",
             "short": "Vàng",
-            "color": "#facc15"
+            "color": "#facc15",
+            "icon": "assets/mc/gold_ingot.png"
           },
           {
             "material": "BOOK",
             "name": "Sách Thường",
             "short": "Sách",
-            "color": "#b45309"
+            "color": "#b45309",
+            "icon": "assets/mc/book.png"
           },
           {
             "material": "DIAMOND",
             "name": "Kim Cương",
             "short": "Kim Cương",
-            "color": "#22d3ee"
+            "color": "#22d3ee",
+            "icon": "assets/mc/diamond.png"
           },
           {
             "material": "BOOK",
             "name": "Sách Thường",
             "short": "Sách",
-            "color": "#b45309"
+            "color": "#b45309",
+            "icon": "assets/mc/book.png"
           },
           {
             "material": "GOLD_INGOT",
             "name": "Phôi Vàng",
             "short": "Vàng",
-            "color": "#facc15"
+            "color": "#facc15",
+            "icon": "assets/mc/gold_ingot.png"
           },
           {
             "material": "EMERALD",
             "name": "Ngọc Lục Bảo",
             "short": "Lục Bảo",
-            "color": "#10b981"
+            "color": "#10b981",
+            "icon": "assets/mc/emerald.png"
           },
           {
             "material": "GOLD_INGOT",
             "name": "Phôi Vàng",
             "short": "Vàng",
-            "color": "#facc15"
+            "color": "#facc15",
+            "icon": "assets/mc/gold_ingot.png"
           }
         ],
         "summary": [
@@ -4706,39 +4873,47 @@ window.ET_WIKI_DATA = {
       "recipe": {
         "itemId": "et_mana_elixir",
         "outputAmount": 2,
+        "unlockQuestId": "q1_iron",
+        "unlockQuestTitle": "Rèn Giũa Tinh Thần",
+        "unlockChapterTitle": "Chương I: 《Bước Chân Khởi Đầu》",
         "grid": [
           null,
           {
             "material": "AMETHYST_SHARD",
             "name": "Mảnh Thạch Anh",
             "short": "Thạch Anh",
-            "color": "#c084fc"
+            "color": "#c084fc",
+            "icon": "assets/mc/amethyst_shard.png"
           },
           null,
           {
             "material": "LAPIS_LAZULI",
             "name": "Ngọc Lưu Ly (Lapis)",
             "short": "Lapis",
-            "color": "#3b82f6"
+            "color": "#3b82f6",
+            "icon": "assets/mc/lapis_lazuli.png"
           },
           {
             "material": "GLASS_BOTTLE",
             "name": "Chai Thủy Tinh",
             "short": "Chai Kính",
-            "color": "#cbd5e1"
+            "color": "#cbd5e1",
+            "icon": "assets/mc/glass_bottle.png"
           },
           {
             "material": "LAPIS_LAZULI",
             "name": "Ngọc Lưu Ly (Lapis)",
             "short": "Lapis",
-            "color": "#3b82f6"
+            "color": "#3b82f6",
+            "icon": "assets/mc/lapis_lazuli.png"
           },
           null,
           {
             "material": "LAPIS_LAZULI",
             "name": "Ngọc Lưu Ly (Lapis)",
             "short": "Lapis",
-            "color": "#3b82f6"
+            "color": "#3b82f6",
+            "icon": "assets/mc/lapis_lazuli.png"
           },
           null
         ],
@@ -4801,60 +4976,72 @@ window.ET_WIKI_DATA = {
       "recipe": {
         "itemId": "et_upgrade_stone",
         "outputAmount": 1,
+        "unlockQuestId": "q1_level",
+        "unlockQuestTitle": "Trưởng Thành Qua Thử Thách",
+        "unlockChapterTitle": "Chương I: 《Bước Chân Khởi Đầu》",
         "grid": [
           {
             "material": "QUARTZ",
             "name": "Thạch Anh Nether",
             "short": "Quartz",
-            "color": "#f1f5f9"
+            "color": "#f1f5f9",
+            "icon": "assets/mc/quartz.png"
           },
           {
             "material": "AMETHYST_SHARD",
             "name": "Mảnh Thạch Anh",
             "short": "Thạch Anh",
-            "color": "#c084fc"
+            "color": "#c084fc",
+            "icon": "assets/mc/amethyst_shard.png"
           },
           {
             "material": "QUARTZ",
             "name": "Thạch Anh Nether",
             "short": "Quartz",
-            "color": "#f1f5f9"
+            "color": "#f1f5f9",
+            "icon": "assets/mc/quartz.png"
           },
           {
             "material": "AMETHYST_SHARD",
             "name": "Mảnh Thạch Anh",
             "short": "Thạch Anh",
-            "color": "#c084fc"
+            "color": "#c084fc",
+            "icon": "assets/mc/amethyst_shard.png"
           },
           {
             "material": "DIAMOND",
             "name": "Kim Cương",
             "short": "Kim Cương",
-            "color": "#22d3ee"
+            "color": "#22d3ee",
+            "icon": "assets/mc/diamond.png"
           },
           {
             "material": "AMETHYST_SHARD",
             "name": "Mảnh Thạch Anh",
             "short": "Thạch Anh",
-            "color": "#c084fc"
+            "color": "#c084fc",
+            "icon": "assets/mc/amethyst_shard.png"
           },
           {
             "material": "QUARTZ",
             "name": "Thạch Anh Nether",
             "short": "Quartz",
-            "color": "#f1f5f9"
+            "color": "#f1f5f9",
+            "icon": "assets/mc/quartz.png"
           },
           {
             "material": "AMETHYST_SHARD",
             "name": "Mảnh Thạch Anh",
             "short": "Thạch Anh",
-            "color": "#c084fc"
+            "color": "#c084fc",
+            "icon": "assets/mc/amethyst_shard.png"
           },
           {
             "material": "QUARTZ",
             "name": "Thạch Anh Nether",
             "short": "Quartz",
-            "color": "#f1f5f9"
+            "color": "#f1f5f9",
+            "icon": "assets/mc/quartz.png"
           }
         ],
         "summary": [
@@ -5244,60 +5431,72 @@ window.ET_WIKI_DATA = {
       "recipe": {
         "itemId": "et_backpack",
         "outputAmount": 1,
+        "unlockQuestId": "qcf_slime",
+        "unlockQuestTitle": "Boss: Vua Slime Hội Lưu",
+        "unlockChapterTitle": "Hội Lưu Lai Thế: Tam Vương",
         "grid": [
           {
             "material": "LEATHER",
             "name": "Da Bò",
             "short": "Da",
-            "color": "#b45309"
+            "color": "#b45309",
+            "icon": "assets/mc/leather.png"
           },
           {
             "material": "LEATHER",
             "name": "Da Bò",
             "short": "Da",
-            "color": "#b45309"
+            "color": "#b45309",
+            "icon": "assets/mc/leather.png"
           },
           {
             "material": "LEATHER",
             "name": "Da Bò",
             "short": "Da",
-            "color": "#b45309"
+            "color": "#b45309",
+            "icon": "assets/mc/leather.png"
           },
           {
             "material": "LEATHER",
             "name": "Da Bò",
             "short": "Da",
-            "color": "#b45309"
+            "color": "#b45309",
+            "icon": "assets/mc/leather.png"
           },
           {
             "material": "CHEST",
             "name": "Rương Gỗ",
             "short": "Rương",
-            "color": "#d97706"
+            "color": "#d97706",
+            "icon": "assets/mc/chest.png"
           },
           {
             "material": "LEATHER",
             "name": "Da Bò",
             "short": "Da",
-            "color": "#b45309"
+            "color": "#b45309",
+            "icon": "assets/mc/leather.png"
           },
           {
             "material": "LEATHER",
             "name": "Da Bò",
             "short": "Da",
-            "color": "#b45309"
+            "color": "#b45309",
+            "icon": "assets/mc/leather.png"
           },
           {
             "material": "IRON_INGOT",
             "name": "Phôi Sắt",
             "short": "Sắt",
-            "color": "#e2e8f0"
+            "color": "#e2e8f0",
+            "icon": "assets/mc/iron_ingot.png"
           },
           {
             "material": "LEATHER",
             "name": "Da Bò",
             "short": "Da",
-            "color": "#b45309"
+            "color": "#b45309",
+            "icon": "assets/mc/leather.png"
           }
         ],
         "summary": [
@@ -5347,39 +5546,47 @@ window.ET_WIKI_DATA = {
       "recipe": {
         "itemId": "et_waystone_scroll",
         "outputAmount": 1,
+        "unlockQuestId": "qcf_pumpkin",
+        "unlockQuestTitle": "Boss: Lãnh Chúa Bí Ngô",
+        "unlockChapterTitle": "Hội Lưu Lai Thế: Tam Vương",
         "grid": [
           null,
           {
             "material": "PAPER",
             "name": "Giấy",
             "short": "Giấy",
-            "color": "#f8fafc"
+            "color": "#f8fafc",
+            "icon": "assets/mc/paper.png"
           },
           null,
           {
             "material": "PAPER",
             "name": "Giấy",
             "short": "Giấy",
-            "color": "#f8fafc"
+            "color": "#f8fafc",
+            "icon": "assets/mc/paper.png"
           },
           {
             "material": "ENDER_PEARL",
             "name": "Ngọc Ender",
             "short": "Ender Pearl",
-            "color": "#2dd4bf"
+            "color": "#2dd4bf",
+            "icon": "assets/mc/ender_pearl.png"
           },
           {
             "material": "PAPER",
             "name": "Giấy",
             "short": "Giấy",
-            "color": "#f8fafc"
+            "color": "#f8fafc",
+            "icon": "assets/mc/paper.png"
           },
           null,
           {
             "material": "LAPIS_LAZULI",
             "name": "Ngọc Lưu Ly (Lapis)",
             "short": "Lapis",
-            "color": "#3b82f6"
+            "color": "#3b82f6",
+            "icon": "assets/mc/lapis_lazuli.png"
           },
           null
         ],
@@ -5424,60 +5631,72 @@ window.ET_WIKI_DATA = {
       "recipe": {
         "itemId": "et_orb_rebirth",
         "outputAmount": 1,
+        "unlockQuestId": "q1_guardian",
+        "unlockQuestTitle": "Boss Chương I: Hộ Vệ Rừng Sâu",
+        "unlockChapterTitle": "Chương I: 《Bước Chân Khởi Đầu》",
         "grid": [
           {
             "material": "AMETHYST_SHARD",
             "name": "Mảnh Thạch Anh",
             "short": "Thạch Anh",
-            "color": "#c084fc"
+            "color": "#c084fc",
+            "icon": "assets/mc/amethyst_shard.png"
           },
           {
             "material": "DIAMOND",
             "name": "Kim Cương",
             "short": "Kim Cương",
-            "color": "#22d3ee"
+            "color": "#22d3ee",
+            "icon": "assets/mc/diamond.png"
           },
           {
             "material": "AMETHYST_SHARD",
             "name": "Mảnh Thạch Anh",
             "short": "Thạch Anh",
-            "color": "#c084fc"
+            "color": "#c084fc",
+            "icon": "assets/mc/amethyst_shard.png"
           },
           {
             "material": "BLAZE_POWDER",
             "name": "Bột Quỷ Lửa",
             "short": "Bột Lửa",
-            "color": "#fb923c"
+            "color": "#fb923c",
+            "icon": "assets/mc/blaze_powder.png"
           },
           {
             "material": "ENDER_EYE",
             "name": "Mắt Ender",
             "short": "Mắt Ender",
-            "color": "#34d399"
+            "color": "#34d399",
+            "icon": "assets/mc/ender_eye.png"
           },
           {
             "material": "BLAZE_POWDER",
             "name": "Bột Quỷ Lửa",
             "short": "Bột Lửa",
-            "color": "#fb923c"
+            "color": "#fb923c",
+            "icon": "assets/mc/blaze_powder.png"
           },
           {
             "material": "AMETHYST_SHARD",
             "name": "Mảnh Thạch Anh",
             "short": "Thạch Anh",
-            "color": "#c084fc"
+            "color": "#c084fc",
+            "icon": "assets/mc/amethyst_shard.png"
           },
           {
             "material": "DIAMOND",
             "name": "Kim Cương",
             "short": "Kim Cương",
-            "color": "#22d3ee"
+            "color": "#22d3ee",
+            "icon": "assets/mc/diamond.png"
           },
           {
             "material": "AMETHYST_SHARD",
             "name": "Mảnh Thạch Anh",
             "short": "Thạch Anh",
-            "color": "#c084fc"
+            "color": "#c084fc",
+            "icon": "assets/mc/amethyst_shard.png"
           }
         ],
         "summary": [
@@ -5539,39 +5758,47 @@ window.ET_WIKI_DATA = {
       "recipe": {
         "itemId": "et_stew_traveler",
         "outputAmount": 1,
+        "unlockQuestId": "ql_eat",
+        "unlockQuestTitle": "Thưởng Thức Mỹ Thực",
+        "unlockChapterTitle": "Lưu Thủy Chi Âm: Sinh Tồn",
         "grid": [
           null,
           {
             "material": "CARROT",
             "name": "Cà Rốt",
             "short": "Cà Rốt",
-            "color": "#fb923c"
+            "color": "#fb923c",
+            "icon": "assets/mc/carrot.png"
           },
           null,
           {
             "material": "POTATO",
             "name": "Khoai Tây",
             "short": "Khoai Tây",
-            "color": "#fde047"
+            "color": "#fde047",
+            "icon": "assets/mc/potato.png"
           },
           {
             "material": "COOKED_BEEF",
             "name": "Thịt Bò Nướng",
             "short": "Bò Nướng",
-            "color": "#f87171"
+            "color": "#f87171",
+            "icon": "assets/mc/cooked_beef.png"
           },
           {
             "material": "POTATO",
             "name": "Khoai Tây",
             "short": "Khoai Tây",
-            "color": "#fde047"
+            "color": "#fde047",
+            "icon": "assets/mc/potato.png"
           },
           null,
           {
             "material": "BOWL",
             "name": "Bát Gỗ",
             "short": "Bát Gỗ",
-            "color": "#a16207"
+            "color": "#a16207",
+            "icon": "assets/mc/bowl.png"
           },
           null
         ],
@@ -5621,49 +5848,59 @@ window.ET_WIKI_DATA = {
       "recipe": {
         "itemId": "et_honey_cake",
         "outputAmount": 1,
+        "unlockQuestId": "q2b_honey",
+        "unlockQuestTitle": "Thu Hoạch Sáp Mật",
+        "unlockChapterTitle": "Chương II-B: 《Thế Giới Mật Ngọt》",
         "grid": [
           {
             "material": "SUGAR",
             "name": "Đường",
             "short": "Đường",
-            "color": "#f8fafc"
+            "color": "#f8fafc",
+            "icon": "assets/mc/sugar.png"
           },
           {
             "material": "HONEY_BOTTLE",
             "name": "Chai Mật Ong",
             "short": "Mật Ong",
-            "color": "#facc15"
+            "color": "#facc15",
+            "icon": "assets/mc/honey_bottle.png"
           },
           {
             "material": "SUGAR",
             "name": "Đường",
             "short": "Đường",
-            "color": "#f8fafc"
+            "color": "#f8fafc",
+            "icon": "assets/mc/sugar.png"
           },
           {
             "material": "WHEAT",
             "name": "Lúa Mì",
             "short": "Lúa Mì",
-            "color": "#eab308"
+            "color": "#eab308",
+            "icon": "assets/mc/wheat.png"
           },
           {
             "material": "WHEAT",
             "name": "Lúa Mì",
             "short": "Lúa Mì",
-            "color": "#eab308"
+            "color": "#eab308",
+            "icon": "assets/mc/wheat.png"
           },
           {
             "material": "WHEAT",
             "name": "Lúa Mì",
             "short": "Lúa Mì",
-            "color": "#eab308"
+            "color": "#eab308",
+            "icon": "assets/mc/wheat.png"
           },
           null,
           {
             "material": "EGG",
             "name": "Trứng Gà",
             "short": "Trứng",
-            "color": "#fef08a"
+            "color": "#fef08a",
+            "icon": "assets/mc/egg.png"
           },
           null
         ],
@@ -5966,60 +6203,72 @@ window.ET_WIKI_DATA = {
     {
       "itemId": "et_orb_rebirth",
       "outputAmount": 1,
+      "unlockQuestId": "q1_guardian",
+      "unlockQuestTitle": "Boss Chương I: Hộ Vệ Rừng Sâu",
+      "unlockChapterTitle": "Chương I: 《Bước Chân Khởi Đầu》",
       "grid": [
         {
           "material": "AMETHYST_SHARD",
           "name": "Mảnh Thạch Anh",
           "short": "Thạch Anh",
-          "color": "#c084fc"
+          "color": "#c084fc",
+          "icon": "assets/mc/amethyst_shard.png"
         },
         {
           "material": "DIAMOND",
           "name": "Kim Cương",
           "short": "Kim Cương",
-          "color": "#22d3ee"
+          "color": "#22d3ee",
+          "icon": "assets/mc/diamond.png"
         },
         {
           "material": "AMETHYST_SHARD",
           "name": "Mảnh Thạch Anh",
           "short": "Thạch Anh",
-          "color": "#c084fc"
+          "color": "#c084fc",
+          "icon": "assets/mc/amethyst_shard.png"
         },
         {
           "material": "BLAZE_POWDER",
           "name": "Bột Quỷ Lửa",
           "short": "Bột Lửa",
-          "color": "#fb923c"
+          "color": "#fb923c",
+          "icon": "assets/mc/blaze_powder.png"
         },
         {
           "material": "ENDER_EYE",
           "name": "Mắt Ender",
           "short": "Mắt Ender",
-          "color": "#34d399"
+          "color": "#34d399",
+          "icon": "assets/mc/ender_eye.png"
         },
         {
           "material": "BLAZE_POWDER",
           "name": "Bột Quỷ Lửa",
           "short": "Bột Lửa",
-          "color": "#fb923c"
+          "color": "#fb923c",
+          "icon": "assets/mc/blaze_powder.png"
         },
         {
           "material": "AMETHYST_SHARD",
           "name": "Mảnh Thạch Anh",
           "short": "Thạch Anh",
-          "color": "#c084fc"
+          "color": "#c084fc",
+          "icon": "assets/mc/amethyst_shard.png"
         },
         {
           "material": "DIAMOND",
           "name": "Kim Cương",
           "short": "Kim Cương",
-          "color": "#22d3ee"
+          "color": "#22d3ee",
+          "icon": "assets/mc/diamond.png"
         },
         {
           "material": "AMETHYST_SHARD",
           "name": "Mảnh Thạch Anh",
           "short": "Thạch Anh",
-          "color": "#c084fc"
+          "color": "#c084fc",
+          "icon": "assets/mc/amethyst_shard.png"
         }
       ],
       "summary": [
@@ -6032,39 +6281,47 @@ window.ET_WIKI_DATA = {
     {
       "itemId": "et_mana_elixir",
       "outputAmount": 2,
+      "unlockQuestId": "q1_iron",
+      "unlockQuestTitle": "Rèn Giũa Tinh Thần",
+      "unlockChapterTitle": "Chương I: 《Bước Chân Khởi Đầu》",
       "grid": [
         null,
         {
           "material": "AMETHYST_SHARD",
           "name": "Mảnh Thạch Anh",
           "short": "Thạch Anh",
-          "color": "#c084fc"
+          "color": "#c084fc",
+          "icon": "assets/mc/amethyst_shard.png"
         },
         null,
         {
           "material": "LAPIS_LAZULI",
           "name": "Ngọc Lưu Ly (Lapis)",
           "short": "Lapis",
-          "color": "#3b82f6"
+          "color": "#3b82f6",
+          "icon": "assets/mc/lapis_lazuli.png"
         },
         {
           "material": "GLASS_BOTTLE",
           "name": "Chai Thủy Tinh",
           "short": "Chai Kính",
-          "color": "#cbd5e1"
+          "color": "#cbd5e1",
+          "icon": "assets/mc/glass_bottle.png"
         },
         {
           "material": "LAPIS_LAZULI",
           "name": "Ngọc Lưu Ly (Lapis)",
           "short": "Lapis",
-          "color": "#3b82f6"
+          "color": "#3b82f6",
+          "icon": "assets/mc/lapis_lazuli.png"
         },
         null,
         {
           "material": "LAPIS_LAZULI",
           "name": "Ngọc Lưu Ly (Lapis)",
           "short": "Lapis",
-          "color": "#3b82f6"
+          "color": "#3b82f6",
+          "icon": "assets/mc/lapis_lazuli.png"
         },
         null
       ],
@@ -6077,60 +6334,72 @@ window.ET_WIKI_DATA = {
     {
       "itemId": "et_upgrade_stone",
       "outputAmount": 1,
+      "unlockQuestId": "q1_level",
+      "unlockQuestTitle": "Trưởng Thành Qua Thử Thách",
+      "unlockChapterTitle": "Chương I: 《Bước Chân Khởi Đầu》",
       "grid": [
         {
           "material": "QUARTZ",
           "name": "Thạch Anh Nether",
           "short": "Quartz",
-          "color": "#f1f5f9"
+          "color": "#f1f5f9",
+          "icon": "assets/mc/quartz.png"
         },
         {
           "material": "AMETHYST_SHARD",
           "name": "Mảnh Thạch Anh",
           "short": "Thạch Anh",
-          "color": "#c084fc"
+          "color": "#c084fc",
+          "icon": "assets/mc/amethyst_shard.png"
         },
         {
           "material": "QUARTZ",
           "name": "Thạch Anh Nether",
           "short": "Quartz",
-          "color": "#f1f5f9"
+          "color": "#f1f5f9",
+          "icon": "assets/mc/quartz.png"
         },
         {
           "material": "AMETHYST_SHARD",
           "name": "Mảnh Thạch Anh",
           "short": "Thạch Anh",
-          "color": "#c084fc"
+          "color": "#c084fc",
+          "icon": "assets/mc/amethyst_shard.png"
         },
         {
           "material": "DIAMOND",
           "name": "Kim Cương",
           "short": "Kim Cương",
-          "color": "#22d3ee"
+          "color": "#22d3ee",
+          "icon": "assets/mc/diamond.png"
         },
         {
           "material": "AMETHYST_SHARD",
           "name": "Mảnh Thạch Anh",
           "short": "Thạch Anh",
-          "color": "#c084fc"
+          "color": "#c084fc",
+          "icon": "assets/mc/amethyst_shard.png"
         },
         {
           "material": "QUARTZ",
           "name": "Thạch Anh Nether",
           "short": "Quartz",
-          "color": "#f1f5f9"
+          "color": "#f1f5f9",
+          "icon": "assets/mc/quartz.png"
         },
         {
           "material": "AMETHYST_SHARD",
           "name": "Mảnh Thạch Anh",
           "short": "Thạch Anh",
-          "color": "#c084fc"
+          "color": "#c084fc",
+          "icon": "assets/mc/amethyst_shard.png"
         },
         {
           "material": "QUARTZ",
           "name": "Thạch Anh Nether",
           "short": "Quartz",
-          "color": "#f1f5f9"
+          "color": "#f1f5f9",
+          "icon": "assets/mc/quartz.png"
         }
       ],
       "summary": [
@@ -6142,60 +6411,72 @@ window.ET_WIKI_DATA = {
     {
       "itemId": "et_backpack",
       "outputAmount": 1,
+      "unlockQuestId": "qcf_slime",
+      "unlockQuestTitle": "Boss: Vua Slime Hội Lưu",
+      "unlockChapterTitle": "Hội Lưu Lai Thế: Tam Vương",
       "grid": [
         {
           "material": "LEATHER",
           "name": "Da Bò",
           "short": "Da",
-          "color": "#b45309"
+          "color": "#b45309",
+          "icon": "assets/mc/leather.png"
         },
         {
           "material": "LEATHER",
           "name": "Da Bò",
           "short": "Da",
-          "color": "#b45309"
+          "color": "#b45309",
+          "icon": "assets/mc/leather.png"
         },
         {
           "material": "LEATHER",
           "name": "Da Bò",
           "short": "Da",
-          "color": "#b45309"
+          "color": "#b45309",
+          "icon": "assets/mc/leather.png"
         },
         {
           "material": "LEATHER",
           "name": "Da Bò",
           "short": "Da",
-          "color": "#b45309"
+          "color": "#b45309",
+          "icon": "assets/mc/leather.png"
         },
         {
           "material": "CHEST",
           "name": "Rương Gỗ",
           "short": "Rương",
-          "color": "#d97706"
+          "color": "#d97706",
+          "icon": "assets/mc/chest.png"
         },
         {
           "material": "LEATHER",
           "name": "Da Bò",
           "short": "Da",
-          "color": "#b45309"
+          "color": "#b45309",
+          "icon": "assets/mc/leather.png"
         },
         {
           "material": "LEATHER",
           "name": "Da Bò",
           "short": "Da",
-          "color": "#b45309"
+          "color": "#b45309",
+          "icon": "assets/mc/leather.png"
         },
         {
           "material": "IRON_INGOT",
           "name": "Phôi Sắt",
           "short": "Sắt",
-          "color": "#e2e8f0"
+          "color": "#e2e8f0",
+          "icon": "assets/mc/iron_ingot.png"
         },
         {
           "material": "LEATHER",
           "name": "Da Bò",
           "short": "Da",
-          "color": "#b45309"
+          "color": "#b45309",
+          "icon": "assets/mc/leather.png"
         }
       ],
       "summary": [
@@ -6207,39 +6488,47 @@ window.ET_WIKI_DATA = {
     {
       "itemId": "et_waystone_scroll",
       "outputAmount": 1,
+      "unlockQuestId": "qcf_pumpkin",
+      "unlockQuestTitle": "Boss: Lãnh Chúa Bí Ngô",
+      "unlockChapterTitle": "Hội Lưu Lai Thế: Tam Vương",
       "grid": [
         null,
         {
           "material": "PAPER",
           "name": "Giấy",
           "short": "Giấy",
-          "color": "#f8fafc"
+          "color": "#f8fafc",
+          "icon": "assets/mc/paper.png"
         },
         null,
         {
           "material": "PAPER",
           "name": "Giấy",
           "short": "Giấy",
-          "color": "#f8fafc"
+          "color": "#f8fafc",
+          "icon": "assets/mc/paper.png"
         },
         {
           "material": "ENDER_PEARL",
           "name": "Ngọc Ender",
           "short": "Ender Pearl",
-          "color": "#2dd4bf"
+          "color": "#2dd4bf",
+          "icon": "assets/mc/ender_pearl.png"
         },
         {
           "material": "PAPER",
           "name": "Giấy",
           "short": "Giấy",
-          "color": "#f8fafc"
+          "color": "#f8fafc",
+          "icon": "assets/mc/paper.png"
         },
         null,
         {
           "material": "LAPIS_LAZULI",
           "name": "Ngọc Lưu Ly (Lapis)",
           "short": "Lapis",
-          "color": "#3b82f6"
+          "color": "#3b82f6",
+          "icon": "assets/mc/lapis_lazuli.png"
         },
         null
       ],
@@ -6252,39 +6541,47 @@ window.ET_WIKI_DATA = {
     {
       "itemId": "et_stew_traveler",
       "outputAmount": 1,
+      "unlockQuestId": "ql_eat",
+      "unlockQuestTitle": "Thưởng Thức Mỹ Thực",
+      "unlockChapterTitle": "Lưu Thủy Chi Âm: Sinh Tồn",
       "grid": [
         null,
         {
           "material": "CARROT",
           "name": "Cà Rốt",
           "short": "Cà Rốt",
-          "color": "#fb923c"
+          "color": "#fb923c",
+          "icon": "assets/mc/carrot.png"
         },
         null,
         {
           "material": "POTATO",
           "name": "Khoai Tây",
           "short": "Khoai Tây",
-          "color": "#fde047"
+          "color": "#fde047",
+          "icon": "assets/mc/potato.png"
         },
         {
           "material": "COOKED_BEEF",
           "name": "Thịt Bò Nướng",
           "short": "Bò Nướng",
-          "color": "#f87171"
+          "color": "#f87171",
+          "icon": "assets/mc/cooked_beef.png"
         },
         {
           "material": "POTATO",
           "name": "Khoai Tây",
           "short": "Khoai Tây",
-          "color": "#fde047"
+          "color": "#fde047",
+          "icon": "assets/mc/potato.png"
         },
         null,
         {
           "material": "BOWL",
           "name": "Bát Gỗ",
           "short": "Bát Gỗ",
-          "color": "#a16207"
+          "color": "#a16207",
+          "icon": "assets/mc/bowl.png"
         },
         null
       ],
@@ -6298,49 +6595,59 @@ window.ET_WIKI_DATA = {
     {
       "itemId": "et_honey_cake",
       "outputAmount": 1,
+      "unlockQuestId": "q2b_honey",
+      "unlockQuestTitle": "Thu Hoạch Sáp Mật",
+      "unlockChapterTitle": "Chương II-B: 《Thế Giới Mật Ngọt》",
       "grid": [
         {
           "material": "SUGAR",
           "name": "Đường",
           "short": "Đường",
-          "color": "#f8fafc"
+          "color": "#f8fafc",
+          "icon": "assets/mc/sugar.png"
         },
         {
           "material": "HONEY_BOTTLE",
           "name": "Chai Mật Ong",
           "short": "Mật Ong",
-          "color": "#facc15"
+          "color": "#facc15",
+          "icon": "assets/mc/honey_bottle.png"
         },
         {
           "material": "SUGAR",
           "name": "Đường",
           "short": "Đường",
-          "color": "#f8fafc"
+          "color": "#f8fafc",
+          "icon": "assets/mc/sugar.png"
         },
         {
           "material": "WHEAT",
           "name": "Lúa Mì",
           "short": "Lúa Mì",
-          "color": "#eab308"
+          "color": "#eab308",
+          "icon": "assets/mc/wheat.png"
         },
         {
           "material": "WHEAT",
           "name": "Lúa Mì",
           "short": "Lúa Mì",
-          "color": "#eab308"
+          "color": "#eab308",
+          "icon": "assets/mc/wheat.png"
         },
         {
           "material": "WHEAT",
           "name": "Lúa Mì",
           "short": "Lúa Mì",
-          "color": "#eab308"
+          "color": "#eab308",
+          "icon": "assets/mc/wheat.png"
         },
         null,
         {
           "material": "EGG",
           "name": "Trứng Gà",
           "short": "Trứng",
-          "color": "#fef08a"
+          "color": "#fef08a",
+          "icon": "assets/mc/egg.png"
         },
         null
       ],
@@ -6354,60 +6661,72 @@ window.ET_WIKI_DATA = {
     {
       "itemId": "et_belt_lantern",
       "outputAmount": 1,
+      "unlockQuestId": "qc_undead",
+      "unlockQuestTitle": "Thanh Trừng Bóng Tối",
+      "unlockChapterTitle": "Chiến Đấu Phiên: Khảo Nghiệm",
       "grid": [
         {
           "material": "LEATHER",
           "name": "Da Bò",
           "short": "Da",
-          "color": "#b45309"
+          "color": "#b45309",
+          "icon": "assets/mc/leather.png"
         },
         {
           "material": "IRON_INGOT",
           "name": "Phôi Sắt",
           "short": "Sắt",
-          "color": "#e2e8f0"
+          "color": "#e2e8f0",
+          "icon": "assets/mc/iron_ingot.png"
         },
         {
           "material": "LEATHER",
           "name": "Da Bò",
           "short": "Da",
-          "color": "#b45309"
+          "color": "#b45309",
+          "icon": "assets/mc/leather.png"
         },
         {
           "material": "IRON_INGOT",
           "name": "Phôi Sắt",
           "short": "Sắt",
-          "color": "#e2e8f0"
+          "color": "#e2e8f0",
+          "icon": "assets/mc/iron_ingot.png"
         },
         {
           "material": "LANTERN",
           "name": "Đèn Lồng",
           "short": "Đèn Lồng",
-          "color": "#f59e0b"
+          "color": "#f59e0b",
+          "icon": "assets/mc/lantern.png"
         },
         {
           "material": "IRON_INGOT",
           "name": "Phôi Sắt",
           "short": "Sắt",
-          "color": "#e2e8f0"
+          "color": "#e2e8f0",
+          "icon": "assets/mc/iron_ingot.png"
         },
         {
           "material": "LEATHER",
           "name": "Da Bò",
           "short": "Da",
-          "color": "#b45309"
+          "color": "#b45309",
+          "icon": "assets/mc/leather.png"
         },
         {
           "material": "IRON_INGOT",
           "name": "Phôi Sắt",
           "short": "Sắt",
-          "color": "#e2e8f0"
+          "color": "#e2e8f0",
+          "icon": "assets/mc/iron_ingot.png"
         },
         {
           "material": "LEATHER",
           "name": "Da Bò",
           "short": "Da",
-          "color": "#b45309"
+          "color": "#b45309",
+          "icon": "assets/mc/leather.png"
         }
       ],
       "summary": [
@@ -6419,55 +6738,66 @@ window.ET_WIKI_DATA = {
     {
       "itemId": "et_ring_mana",
       "outputAmount": 1,
+      "unlockQuestId": "ql_cook_soup",
+      "unlockQuestTitle": "Đầu Bếp Thảo Dược",
+      "unlockChapterTitle": "Mỹ Thực & Thần Nông",
       "grid": [
         {
           "material": "GOLD_INGOT",
           "name": "Phôi Vàng",
           "short": "Vàng",
-          "color": "#facc15"
+          "color": "#facc15",
+          "icon": "assets/mc/gold_ingot.png"
         },
         {
           "material": "AMETHYST_SHARD",
           "name": "Mảnh Thạch Anh",
           "short": "Thạch Anh",
-          "color": "#c084fc"
+          "color": "#c084fc",
+          "icon": "assets/mc/amethyst_shard.png"
         },
         {
           "material": "GOLD_INGOT",
           "name": "Phôi Vàng",
           "short": "Vàng",
-          "color": "#facc15"
+          "color": "#facc15",
+          "icon": "assets/mc/gold_ingot.png"
         },
         {
           "material": "GOLD_INGOT",
           "name": "Phôi Vàng",
           "short": "Vàng",
-          "color": "#facc15"
+          "color": "#facc15",
+          "icon": "assets/mc/gold_ingot.png"
         },
         null,
         {
           "material": "GOLD_INGOT",
           "name": "Phôi Vàng",
           "short": "Vàng",
-          "color": "#facc15"
+          "color": "#facc15",
+          "icon": "assets/mc/gold_ingot.png"
         },
         {
           "material": "GOLD_INGOT",
           "name": "Phôi Vàng",
           "short": "Vàng",
-          "color": "#facc15"
+          "color": "#facc15",
+          "icon": "assets/mc/gold_ingot.png"
         },
         {
           "material": "LAPIS_BLOCK",
           "name": "Khối Lưu Ly",
           "short": "Khối Lapis",
-          "color": "#2563eb"
+          "color": "#2563eb",
+          "icon": "assets/mc/lapis_block.png"
         },
         {
           "material": "GOLD_INGOT",
           "name": "Phôi Vàng",
           "short": "Vàng",
-          "color": "#facc15"
+          "color": "#facc15",
+          "icon": "assets/mc/gold_ingot.png"
         }
       ],
       "summary": [
@@ -6479,55 +6809,66 @@ window.ET_WIKI_DATA = {
     {
       "itemId": "et_ring_power",
       "outputAmount": 1,
+      "unlockQuestId": "qci_fire",
+      "unlockQuestTitle": "Săn Hỏa Long Luyện Ngục",
+      "unlockChapterTitle": "Khúc Ca Băng Hỏa",
       "grid": [
         {
           "material": "GOLD_INGOT",
           "name": "Phôi Vàng",
           "short": "Vàng",
-          "color": "#facc15"
+          "color": "#facc15",
+          "icon": "assets/mc/gold_ingot.png"
         },
         {
           "material": "BLAZE_POWDER",
           "name": "Bột Quỷ Lửa",
           "short": "Bột Lửa",
-          "color": "#fb923c"
+          "color": "#fb923c",
+          "icon": "assets/mc/blaze_powder.png"
         },
         {
           "material": "GOLD_INGOT",
           "name": "Phôi Vàng",
           "short": "Vàng",
-          "color": "#facc15"
+          "color": "#facc15",
+          "icon": "assets/mc/gold_ingot.png"
         },
         {
           "material": "GOLD_INGOT",
           "name": "Phôi Vàng",
           "short": "Vàng",
-          "color": "#facc15"
+          "color": "#facc15",
+          "icon": "assets/mc/gold_ingot.png"
         },
         null,
         {
           "material": "GOLD_INGOT",
           "name": "Phôi Vàng",
           "short": "Vàng",
-          "color": "#facc15"
+          "color": "#facc15",
+          "icon": "assets/mc/gold_ingot.png"
         },
         {
           "material": "GOLD_INGOT",
           "name": "Phôi Vàng",
           "short": "Vàng",
-          "color": "#facc15"
+          "color": "#facc15",
+          "icon": "assets/mc/gold_ingot.png"
         },
         {
           "material": "DIAMOND",
           "name": "Kim Cương",
           "short": "Kim Cương",
-          "color": "#22d3ee"
+          "color": "#22d3ee",
+          "icon": "assets/mc/diamond.png"
         },
         {
           "material": "GOLD_INGOT",
           "name": "Phôi Vàng",
           "short": "Vàng",
-          "color": "#facc15"
+          "color": "#facc15",
+          "icon": "assets/mc/gold_ingot.png"
         }
       ],
       "summary": [
@@ -6539,55 +6880,66 @@ window.ET_WIKI_DATA = {
     {
       "itemId": "et_ring_vampiric",
       "outputAmount": 1,
+      "unlockQuestId": "q2c_warden",
+      "unlockQuestTitle": "Boss: Cai Ngục Tế Bào",
+      "unlockChapterTitle": "Chương II-C: 《Hầm Ngục Tế Bào》",
       "grid": [
         {
           "material": "GOLD_INGOT",
           "name": "Phôi Vàng",
           "short": "Vàng",
-          "color": "#facc15"
+          "color": "#facc15",
+          "icon": "assets/mc/gold_ingot.png"
         },
         {
           "material": "REDSTONE_BLOCK",
           "name": "Khối Redstone",
           "short": "Khối Đá Đỏ",
-          "color": "#ef4444"
+          "color": "#ef4444",
+          "icon": "assets/mc/redstone_block.png"
         },
         {
           "material": "GOLD_INGOT",
           "name": "Phôi Vàng",
           "short": "Vàng",
-          "color": "#facc15"
+          "color": "#facc15",
+          "icon": "assets/mc/gold_ingot.png"
         },
         {
           "material": "GOLD_INGOT",
           "name": "Phôi Vàng",
           "short": "Vàng",
-          "color": "#facc15"
+          "color": "#facc15",
+          "icon": "assets/mc/gold_ingot.png"
         },
         null,
         {
           "material": "GOLD_INGOT",
           "name": "Phôi Vàng",
           "short": "Vàng",
-          "color": "#facc15"
+          "color": "#facc15",
+          "icon": "assets/mc/gold_ingot.png"
         },
         {
           "material": "GOLD_INGOT",
           "name": "Phôi Vàng",
           "short": "Vàng",
-          "color": "#facc15"
+          "color": "#facc15",
+          "icon": "assets/mc/gold_ingot.png"
         },
         {
           "material": "NETHERITE_SCRAP",
           "name": "Mảnh Netherite",
           "short": "Mảnh Neth.",
-          "color": "#a8a29e"
+          "color": "#a8a29e",
+          "icon": "assets/mc/netherite_scrap.png"
         },
         {
           "material": "GOLD_INGOT",
           "name": "Phôi Vàng",
           "short": "Vàng",
-          "color": "#facc15"
+          "color": "#facc15",
+          "icon": "assets/mc/gold_ingot.png"
         }
       ],
       "summary": [
@@ -6599,45 +6951,54 @@ window.ET_WIKI_DATA = {
     {
       "itemId": "et_amulet_vitality",
       "outputAmount": 1,
+      "unlockQuestId": "q2b_queen",
+      "unlockQuestTitle": "Boss: Ong Chúa Mật Ngọt",
+      "unlockChapterTitle": "Chương II-B: 《Thế Giới Mật Ngọt》",
       "grid": [
         null,
         {
           "material": "STRING",
           "name": "Sợi Chỉ",
           "short": "Chỉ",
-          "color": "#e2e8f0"
+          "color": "#e2e8f0",
+          "icon": "assets/mc/string.png"
         },
         null,
         {
           "material": "STRING",
           "name": "Sợi Chỉ",
           "short": "Chỉ",
-          "color": "#e2e8f0"
+          "color": "#e2e8f0",
+          "icon": "assets/mc/string.png"
         },
         null,
         {
           "material": "STRING",
           "name": "Sợi Chỉ",
           "short": "Chỉ",
-          "color": "#e2e8f0"
+          "color": "#e2e8f0",
+          "icon": "assets/mc/string.png"
         },
         {
           "material": "GOLD_INGOT",
           "name": "Phôi Vàng",
           "short": "Vàng",
-          "color": "#facc15"
+          "color": "#facc15",
+          "icon": "assets/mc/gold_ingot.png"
         },
         {
           "material": "GOLDEN_APPLE",
           "name": "Táo Vàng",
           "short": "Táo Vàng",
-          "color": "#fde047"
+          "color": "#fde047",
+          "icon": "assets/mc/golden_apple.png"
         },
         {
           "material": "GOLD_INGOT",
           "name": "Phôi Vàng",
           "short": "Vàng",
-          "color": "#facc15"
+          "color": "#facc15",
+          "icon": "assets/mc/gold_ingot.png"
         }
       ],
       "summary": [
@@ -6649,45 +7010,54 @@ window.ET_WIKI_DATA = {
     {
       "itemId": "et_amulet_wind",
       "outputAmount": 1,
+      "unlockQuestId": "ql_upgrade_pet",
+      "unlockQuestTitle": "Gắn Kết Đồng Hành",
+      "unlockChapterTitle": "Bạn Đồng Hành Thân Thiết",
       "grid": [
         null,
         {
           "material": "STRING",
           "name": "Sợi Chỉ",
           "short": "Chỉ",
-          "color": "#e2e8f0"
+          "color": "#e2e8f0",
+          "icon": "assets/mc/string.png"
         },
         null,
         {
           "material": "STRING",
           "name": "Sợi Chỉ",
           "short": "Chỉ",
-          "color": "#e2e8f0"
+          "color": "#e2e8f0",
+          "icon": "assets/mc/string.png"
         },
         null,
         {
           "material": "STRING",
           "name": "Sợi Chỉ",
           "short": "Chỉ",
-          "color": "#e2e8f0"
+          "color": "#e2e8f0",
+          "icon": "assets/mc/string.png"
         },
         {
           "material": "FEATHER",
           "name": "Lông Vũ",
           "short": "Lông Vũ",
-          "color": "#f1f5f9"
+          "color": "#f1f5f9",
+          "icon": "assets/mc/feather.png"
         },
         {
           "material": "PHANTOM_MEMBRANE",
           "name": "Màng Phantom",
           "short": "Màng Ma",
-          "color": "#cbd5e1"
+          "color": "#cbd5e1",
+          "icon": "assets/mc/phantom_membrane.png"
         },
         {
           "material": "FEATHER",
           "name": "Lông Vũ",
           "short": "Lông Vũ",
-          "color": "#f1f5f9"
+          "color": "#f1f5f9",
+          "icon": "assets/mc/feather.png"
         }
       ],
       "summary": [
@@ -6699,60 +7069,72 @@ window.ET_WIKI_DATA = {
     {
       "itemId": "et_emblem_scholar",
       "outputAmount": 1,
+      "unlockQuestId": "q4b_explore",
+      "unlockQuestTitle": "Khám Phá Quần Xã",
+      "unlockChapterTitle": "Chương IV-B: 《Phồn Tinh Điểm Đăng》",
       "grid": [
         {
           "material": "GOLD_INGOT",
           "name": "Phôi Vàng",
           "short": "Vàng",
-          "color": "#facc15"
+          "color": "#facc15",
+          "icon": "assets/mc/gold_ingot.png"
         },
         {
           "material": "EMERALD",
           "name": "Ngọc Lục Bảo",
           "short": "Lục Bảo",
-          "color": "#10b981"
+          "color": "#10b981",
+          "icon": "assets/mc/emerald.png"
         },
         {
           "material": "GOLD_INGOT",
           "name": "Phôi Vàng",
           "short": "Vàng",
-          "color": "#facc15"
+          "color": "#facc15",
+          "icon": "assets/mc/gold_ingot.png"
         },
         {
           "material": "BOOK",
           "name": "Sách Thường",
           "short": "Sách",
-          "color": "#b45309"
+          "color": "#b45309",
+          "icon": "assets/mc/book.png"
         },
         {
           "material": "DIAMOND",
           "name": "Kim Cương",
           "short": "Kim Cương",
-          "color": "#22d3ee"
+          "color": "#22d3ee",
+          "icon": "assets/mc/diamond.png"
         },
         {
           "material": "BOOK",
           "name": "Sách Thường",
           "short": "Sách",
-          "color": "#b45309"
+          "color": "#b45309",
+          "icon": "assets/mc/book.png"
         },
         {
           "material": "GOLD_INGOT",
           "name": "Phôi Vàng",
           "short": "Vàng",
-          "color": "#facc15"
+          "color": "#facc15",
+          "icon": "assets/mc/gold_ingot.png"
         },
         {
           "material": "EMERALD",
           "name": "Ngọc Lục Bảo",
           "short": "Lục Bảo",
-          "color": "#10b981"
+          "color": "#10b981",
+          "icon": "assets/mc/emerald.png"
         },
         {
           "material": "GOLD_INGOT",
           "name": "Phôi Vàng",
           "short": "Vàng",
-          "color": "#facc15"
+          "color": "#facc15",
+          "icon": "assets/mc/gold_ingot.png"
         }
       ],
       "summary": [
@@ -6765,60 +7147,72 @@ window.ET_WIKI_DATA = {
     {
       "itemId": "et_spellbook_fire",
       "outputAmount": 1,
+      "unlockQuestId": "q2_lich",
+      "unlockQuestTitle": "Boss: Pháp Sư Bất Tử",
+      "unlockChapterTitle": "Chương II: 《Rừng Mộ Quang》",
       "grid": [
         {
           "material": "BLAZE_POWDER",
           "name": "Bột Quỷ Lửa",
           "short": "Bột Lửa",
-          "color": "#fb923c"
+          "color": "#fb923c",
+          "icon": "assets/mc/blaze_powder.png"
         },
         {
           "material": "FIRE_CHARGE",
           "name": "Cầu Lửa",
           "short": "Cầu Lửa",
-          "color": "#f97316"
+          "color": "#f97316",
+          "icon": "assets/mc/fire_charge.png"
         },
         {
           "material": "BLAZE_POWDER",
           "name": "Bột Quỷ Lửa",
           "short": "Bột Lửa",
-          "color": "#fb923c"
+          "color": "#fb923c",
+          "icon": "assets/mc/blaze_powder.png"
         },
         {
           "material": "BLAZE_POWDER",
           "name": "Bột Quỷ Lửa",
           "short": "Bột Lửa",
-          "color": "#fb923c"
+          "color": "#fb923c",
+          "icon": "assets/mc/blaze_powder.png"
         },
         {
           "material": "BOOK",
           "name": "Sách Thường",
           "short": "Sách",
-          "color": "#b45309"
+          "color": "#b45309",
+          "icon": "assets/mc/book.png"
         },
         {
           "material": "BLAZE_POWDER",
           "name": "Bột Quỷ Lửa",
           "short": "Bột Lửa",
-          "color": "#fb923c"
+          "color": "#fb923c",
+          "icon": "assets/mc/blaze_powder.png"
         },
         {
           "material": "DIAMOND",
           "name": "Kim Cương",
           "short": "Kim Cương",
-          "color": "#22d3ee"
+          "color": "#22d3ee",
+          "icon": "assets/mc/diamond.png"
         },
         {
           "material": "MAGMA_CREAM",
           "name": "Kem Magma",
           "short": "Kem Magma",
-          "color": "#fb7185"
+          "color": "#fb7185",
+          "icon": "assets/mc/magma_cream.png"
         },
         {
           "material": "DIAMOND",
           "name": "Kim Cương",
           "short": "Kim Cương",
-          "color": "#22d3ee"
+          "color": "#22d3ee",
+          "icon": "assets/mc/diamond.png"
         }
       ],
       "summary": [
@@ -6832,60 +7226,72 @@ window.ET_WIKI_DATA = {
     {
       "itemId": "et_spellbook_frost",
       "outputAmount": 1,
+      "unlockQuestId": "qci_frost",
+      "unlockQuestTitle": "Săn Băng Long Viễn Cổ",
+      "unlockChapterTitle": "Khúc Ca Băng Hỏa",
       "grid": [
         {
           "material": "PACKED_ICE",
           "name": "Băng Nén",
           "short": "Băng Nén",
-          "color": "#7dd3fc"
+          "color": "#7dd3fc",
+          "icon": "assets/mc/packed_ice.png"
         },
         {
           "material": "BLUE_ICE",
           "name": "Băng Xanh",
           "short": "Băng Xanh",
-          "color": "#38bdf8"
+          "color": "#38bdf8",
+          "icon": "assets/mc/blue_ice.png"
         },
         {
           "material": "PACKED_ICE",
           "name": "Băng Nén",
           "short": "Băng Nén",
-          "color": "#7dd3fc"
+          "color": "#7dd3fc",
+          "icon": "assets/mc/packed_ice.png"
         },
         {
           "material": "PRISMARINE_CRYSTALS",
           "name": "Tinh Thể Hải Lân",
           "short": "Hải Lân",
-          "color": "#5eead4"
+          "color": "#5eead4",
+          "icon": "assets/mc/prismarine_crystals.png"
         },
         {
           "material": "BOOK",
           "name": "Sách Thường",
           "short": "Sách",
-          "color": "#b45309"
+          "color": "#b45309",
+          "icon": "assets/mc/book.png"
         },
         {
           "material": "PRISMARINE_CRYSTALS",
           "name": "Tinh Thể Hải Lân",
           "short": "Hải Lân",
-          "color": "#5eead4"
+          "color": "#5eead4",
+          "icon": "assets/mc/prismarine_crystals.png"
         },
         {
           "material": "DIAMOND",
           "name": "Kim Cương",
           "short": "Kim Cương",
-          "color": "#22d3ee"
+          "color": "#22d3ee",
+          "icon": "assets/mc/diamond.png"
         },
         {
           "material": "PACKED_ICE",
           "name": "Băng Nén",
           "short": "Băng Nén",
-          "color": "#7dd3fc"
+          "color": "#7dd3fc",
+          "icon": "assets/mc/packed_ice.png"
         },
         {
           "material": "DIAMOND",
           "name": "Kim Cương",
           "short": "Kim Cương",
-          "color": "#22d3ee"
+          "color": "#22d3ee",
+          "icon": "assets/mc/diamond.png"
         }
       ],
       "summary": [
@@ -6899,60 +7305,72 @@ window.ET_WIKI_DATA = {
     {
       "itemId": "et_spellbook_lightning",
       "outputAmount": 1,
+      "unlockQuestId": "q4_valkyrie",
+      "unlockQuestTitle": "Boss: Nữ Thần Valkyrie",
+      "unlockChapterTitle": "Chương IV: 《Không Vực Thiên Cảnh》",
       "grid": [
         {
           "material": "COPPER_INGOT",
           "name": "Phôi Đồng",
           "short": "Đồng",
-          "color": "#ea580c"
+          "color": "#ea580c",
+          "icon": "assets/mc/copper_ingot.png"
         },
         {
           "material": "LIGHTNING_ROD",
           "name": "Cột Thu Lôi",
           "short": "Thu Lôi",
-          "color": "#f97316"
+          "color": "#f97316",
+          "icon": "assets/mc/lightning_rod.png"
         },
         {
           "material": "COPPER_INGOT",
           "name": "Phôi Đồng",
           "short": "Đồng",
-          "color": "#ea580c"
+          "color": "#ea580c",
+          "icon": "assets/mc/copper_ingot.png"
         },
         {
           "material": "AMETHYST_SHARD",
           "name": "Mảnh Thạch Anh",
           "short": "Thạch Anh",
-          "color": "#c084fc"
+          "color": "#c084fc",
+          "icon": "assets/mc/amethyst_shard.png"
         },
         {
           "material": "BOOK",
           "name": "Sách Thường",
           "short": "Sách",
-          "color": "#b45309"
+          "color": "#b45309",
+          "icon": "assets/mc/book.png"
         },
         {
           "material": "AMETHYST_SHARD",
           "name": "Mảnh Thạch Anh",
           "short": "Thạch Anh",
-          "color": "#c084fc"
+          "color": "#c084fc",
+          "icon": "assets/mc/amethyst_shard.png"
         },
         {
           "material": "DIAMOND",
           "name": "Kim Cương",
           "short": "Kim Cương",
-          "color": "#22d3ee"
+          "color": "#22d3ee",
+          "icon": "assets/mc/diamond.png"
         },
         {
           "material": "COPPER_INGOT",
           "name": "Phôi Đồng",
           "short": "Đồng",
-          "color": "#ea580c"
+          "color": "#ea580c",
+          "icon": "assets/mc/copper_ingot.png"
         },
         {
           "material": "DIAMOND",
           "name": "Kim Cương",
           "short": "Kim Cương",
-          "color": "#22d3ee"
+          "color": "#22d3ee",
+          "icon": "assets/mc/diamond.png"
         }
       ],
       "summary": [
@@ -6966,60 +7384,72 @@ window.ET_WIKI_DATA = {
     {
       "itemId": "et_spellbook_void",
       "outputAmount": 1,
+      "unlockQuestId": "q3_echo",
+      "unlockQuestTitle": "Boss: Tiếng Vọng Viễn Cổ",
+      "unlockChapterTitle": "Chương III: 《Vườn Địa Hạ & Viễn Cổ》",
       "grid": [
         {
           "material": "OBSIDIAN",
           "name": "Hắc Diện Thạch",
           "short": "Obsidian",
-          "color": "#6b21a8"
+          "color": "#6b21a8",
+          "icon": "assets/mc/obsidian.png"
         },
         {
           "material": "CRYING_OBSIDIAN",
           "name": "Hắc Diện Thạch Khóc",
           "short": "Cry. Obs.",
-          "color": "#a855f7"
+          "color": "#a855f7",
+          "icon": "assets/mc/crying_obsidian.png"
         },
         {
           "material": "OBSIDIAN",
           "name": "Hắc Diện Thạch",
           "short": "Obsidian",
-          "color": "#6b21a8"
+          "color": "#6b21a8",
+          "icon": "assets/mc/obsidian.png"
         },
         {
           "material": "ENDER_EYE",
           "name": "Mắt Ender",
           "short": "Mắt Ender",
-          "color": "#34d399"
+          "color": "#34d399",
+          "icon": "assets/mc/ender_eye.png"
         },
         {
           "material": "BOOK",
           "name": "Sách Thường",
           "short": "Sách",
-          "color": "#b45309"
+          "color": "#b45309",
+          "icon": "assets/mc/book.png"
         },
         {
           "material": "ENDER_EYE",
           "name": "Mắt Ender",
           "short": "Mắt Ender",
-          "color": "#34d399"
+          "color": "#34d399",
+          "icon": "assets/mc/ender_eye.png"
         },
         {
           "material": "DIAMOND",
           "name": "Kim Cương",
           "short": "Kim Cương",
-          "color": "#22d3ee"
+          "color": "#22d3ee",
+          "icon": "assets/mc/diamond.png"
         },
         {
           "material": "ECHO_SHARD",
           "name": "Mảnh Tiếng Vọng",
           "short": "Echo Shard",
-          "color": "#0891b2"
+          "color": "#0891b2",
+          "icon": "assets/mc/echo_shard.png"
         },
         {
           "material": "DIAMOND",
           "name": "Kim Cương",
           "short": "Kim Cương",
-          "color": "#22d3ee"
+          "color": "#22d3ee",
+          "icon": "assets/mc/diamond.png"
         }
       ],
       "summary": [
@@ -7034,60 +7464,72 @@ window.ET_WIKI_DATA = {
     {
       "itemId": "et_spellbook_holy",
       "outputAmount": 1,
+      "unlockQuestId": "q4b_starlight",
+      "unlockQuestTitle": "Boss: Vệ Binh Tinh Tú",
+      "unlockChapterTitle": "Chương IV-B: 《Phồn Tinh Điểm Đăng》",
       "grid": [
         {
           "material": "GOLD_INGOT",
           "name": "Phôi Vàng",
           "short": "Vàng",
-          "color": "#facc15"
+          "color": "#facc15",
+          "icon": "assets/mc/gold_ingot.png"
         },
         {
           "material": "GOLDEN_APPLE",
           "name": "Táo Vàng",
           "short": "Táo Vàng",
-          "color": "#fde047"
+          "color": "#fde047",
+          "icon": "assets/mc/golden_apple.png"
         },
         {
           "material": "GOLD_INGOT",
           "name": "Phôi Vàng",
           "short": "Vàng",
-          "color": "#facc15"
+          "color": "#facc15",
+          "icon": "assets/mc/gold_ingot.png"
         },
         {
           "material": "GLOWSTONE_DUST",
           "name": "Bụi Đá Phát Sáng",
           "short": "Đá Sáng",
-          "color": "#fde047"
+          "color": "#fde047",
+          "icon": "assets/mc/glowstone_dust.png"
         },
         {
           "material": "BOOK",
           "name": "Sách Thường",
           "short": "Sách",
-          "color": "#b45309"
+          "color": "#b45309",
+          "icon": "assets/mc/book.png"
         },
         {
           "material": "GLOWSTONE_DUST",
           "name": "Bụi Đá Phát Sáng",
           "short": "Đá Sáng",
-          "color": "#fde047"
+          "color": "#fde047",
+          "icon": "assets/mc/glowstone_dust.png"
         },
         {
           "material": "DIAMOND",
           "name": "Kim Cương",
           "short": "Kim Cương",
-          "color": "#22d3ee"
+          "color": "#22d3ee",
+          "icon": "assets/mc/diamond.png"
         },
         {
           "material": "GOLD_INGOT",
           "name": "Phôi Vàng",
           "short": "Vàng",
-          "color": "#facc15"
+          "color": "#facc15",
+          "icon": "assets/mc/gold_ingot.png"
         },
         {
           "material": "DIAMOND",
           "name": "Kim Cương",
           "short": "Kim Cương",
-          "color": "#22d3ee"
+          "color": "#22d3ee",
+          "icon": "assets/mc/diamond.png"
         }
       ],
       "summary": [
@@ -7101,39 +7543,47 @@ window.ET_WIKI_DATA = {
     {
       "itemId": "et_blade_origin",
       "outputAmount": 1,
+      "unlockQuestId": "q1_wood",
+      "unlockQuestTitle": "Thu Thập Gỗ Khởi Đầu",
+      "unlockChapterTitle": "Chương I: 《Bước Chân Khởi Đầu》",
       "grid": [
         null,
         {
           "material": "IRON_INGOT",
           "name": "Phôi Sắt",
           "short": "Sắt",
-          "color": "#e2e8f0"
+          "color": "#e2e8f0",
+          "icon": "assets/mc/iron_ingot.png"
         },
         null,
         {
           "material": "AMETHYST_SHARD",
           "name": "Mảnh Thạch Anh",
           "short": "Thạch Anh",
-          "color": "#c084fc"
+          "color": "#c084fc",
+          "icon": "assets/mc/amethyst_shard.png"
         },
         {
           "material": "IRON_INGOT",
           "name": "Phôi Sắt",
           "short": "Sắt",
-          "color": "#e2e8f0"
+          "color": "#e2e8f0",
+          "icon": "assets/mc/iron_ingot.png"
         },
         {
           "material": "AMETHYST_SHARD",
           "name": "Mảnh Thạch Anh",
           "short": "Thạch Anh",
-          "color": "#c084fc"
+          "color": "#c084fc",
+          "icon": "assets/mc/amethyst_shard.png"
         },
         null,
         {
           "material": "STICK",
           "name": "Que Gỗ",
           "short": "Que Gỗ",
-          "color": "#a16207"
+          "color": "#a16207",
+          "icon": "assets/mc/stick.png"
         },
         null
       ],
@@ -7146,60 +7596,72 @@ window.ET_WIKI_DATA = {
     {
       "itemId": "et_shield_medusa",
       "outputAmount": 1,
+      "unlockQuestId": "q2_naga",
+      "unlockQuestTitle": "Boss: Xà Vương Mộ Quang",
+      "unlockChapterTitle": "Chương II: 《Rừng Mộ Quang》",
       "grid": [
         {
           "material": "EMERALD",
           "name": "Ngọc Lục Bảo",
           "short": "Lục Bảo",
-          "color": "#10b981"
+          "color": "#10b981",
+          "icon": "assets/mc/emerald.png"
         },
         {
           "material": "OBSIDIAN",
           "name": "Hắc Diện Thạch",
           "short": "Obsidian",
-          "color": "#6b21a8"
+          "color": "#6b21a8",
+          "icon": "assets/mc/obsidian.png"
         },
         {
           "material": "EMERALD",
           "name": "Ngọc Lục Bảo",
           "short": "Lục Bảo",
-          "color": "#10b981"
+          "color": "#10b981",
+          "icon": "assets/mc/emerald.png"
         },
         {
           "material": "FERMENTED_SPIDER_EYE",
           "name": "Mắt Nhện Lên Men",
           "short": "Mắt Nhện",
-          "color": "#fb7185"
+          "color": "#fb7185",
+          "icon": "assets/mc/fermented_spider_eye.png"
         },
         {
           "material": "SHIELD",
           "name": "Khiên Sắt Thường",
           "short": "Khiên",
-          "color": "#94a3b8"
+          "color": "#94a3b8",
+          "icon": "assets/mc/shield.png"
         },
         {
           "material": "FERMENTED_SPIDER_EYE",
           "name": "Mắt Nhện Lên Men",
           "short": "Mắt Nhện",
-          "color": "#fb7185"
+          "color": "#fb7185",
+          "icon": "assets/mc/fermented_spider_eye.png"
         },
         {
           "material": "EMERALD",
           "name": "Ngọc Lục Bảo",
           "short": "Lục Bảo",
-          "color": "#10b981"
+          "color": "#10b981",
+          "icon": "assets/mc/emerald.png"
         },
         {
           "material": "OBSIDIAN",
           "name": "Hắc Diện Thạch",
           "short": "Obsidian",
-          "color": "#6b21a8"
+          "color": "#6b21a8",
+          "icon": "assets/mc/obsidian.png"
         },
         {
           "material": "EMERALD",
           "name": "Ngọc Lục Bảo",
           "short": "Lục Bảo",
-          "color": "#10b981"
+          "color": "#10b981",
+          "icon": "assets/mc/emerald.png"
         }
       ],
       "summary": [
@@ -10851,7 +11313,7 @@ window.ET_WIKI_DATA = {
       },
       {
         "action": "Mở Bàn Chế Tạo (Crafting Table)",
-        "desc": "Mở Sách Công Thức (nút xanh lá bên trái) để xem ngay toàn bộ 21 công thức vật phẩm EndlessTraveler đã được tự động mở khóa sẵn khi vào game!"
+        "desc": "Mở Sách Công Thức (nút xanh lá bên trái) để xem các công thức EndlessTraveler đã được mở khóa dần qua từng nhiệm vụ cốt truyện."
       },
       {
         "action": "Chuột phải Ngọc Luân Hồi / Đá Triệu Hồi / Rương Vực Sâu / Xu",
