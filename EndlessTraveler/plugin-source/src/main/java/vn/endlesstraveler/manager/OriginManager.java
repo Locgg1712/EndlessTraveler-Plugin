@@ -19,7 +19,6 @@ import org.bukkit.event.player.PlayerItemConsumeEvent;
 import org.bukkit.event.player.PlayerSwapHandItemsEvent;
 import org.bukkit.event.player.PlayerTeleportEvent;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.ShapedRecipe;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
@@ -63,7 +62,6 @@ public class OriginManager implements Listener {
     private final NamespacedKey reachEntityKey;
     private final NamespacedKey reachBlockKey;
     private final NamespacedKey pearlKey;
-    private final NamespacedKey recipeKey;
 
     private final Map<UUID, Long> activeCooldowns = new HashMap<>();
     private final Map<UUID, Long> phantomGhostUntil = new HashMap<>();
@@ -79,24 +77,12 @@ public class OriginManager implements Listener {
         this.reachEntityKey = new NamespacedKey(plugin, "et_origin_reach_entity");
         this.reachBlockKey = new NamespacedKey(plugin, "et_origin_reach_block");
         this.pearlKey = new NamespacedKey(plugin, "et_origin_pearl");
-        this.recipeKey = new NamespacedKey(plugin, "et_orb_rebirth_recipe");
         startPassiveTask();
     }
 
     public void registerRebirthRecipe() {
-        try {
-            Bukkit.removeRecipe(recipeKey);
-            ItemStack result = plugin.getOraxenHook().createItem("et_orb_rebirth", 1);
-            if (result == null) return;
-            ShapedRecipe recipe = new ShapedRecipe(recipeKey, result);
-            recipe.shape("ADA", "BEB", "ADA");
-            recipe.setIngredient('A', Material.AMETHYST_SHARD);
-            recipe.setIngredient('D', Material.DIAMOND);
-            recipe.setIngredient('B', Material.BLAZE_POWDER);
-            recipe.setIngredient('E', Material.ENDER_EYE);
-            Bukkit.addRecipe(recipe);
-        } catch (Throwable e) {
-            plugin.getLogger().warning("Không thể đăng ký công thức Ngọc Luân Hồi: " + e.getMessage());
+        if (plugin.getRecipeManager() != null) {
+            plugin.getRecipeManager().registerAll();
         }
     }
 

@@ -52,9 +52,15 @@ public class PlayerActivityListener implements Listener {
             vn.endlesstraveler.gui.GuideBookGui.giveIfNotOwned(plugin, player);
         }
         plugin.getQuestManager().handleProgress(player, QuestType.REACH_LEVEL, "LEVEL", player.getLevel());
+        if (plugin.getRecipeManager() != null) {
+            plugin.getRecipeManager().discoverAll(player);
+        }
 
         Bukkit.getScheduler().runTaskLater(plugin, () -> {
             if (!player.isOnline()) return;
+            if (plugin.getRecipeManager() != null) {
+                plugin.getRecipeManager().discoverAll(player);
+            }
             plugin.getCompanionManager().spawnOrRespawn(player, profile);
             plugin.getSpellManager().sendManaActionBar(player, profile);
         }, 10L);

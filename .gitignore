@@ -28,28 +28,3 @@ desktop.ini
 *.db
 *.db-journal
 *.db-wal
-
-**/build/
-**/bin/
-**/out/
-*.class
-
-# IDE & Editor files
-.idea/
-*.iml
-.vscode/
-.classpath
-.project
-.settings/
-
-# OS & Temporary files
-.DS_Store
-Thumbs.db
-desktop.ini
-*.log
-*.tmp
-
-# Minecraft runtime data (if testing locally)
-*.db
-*.db-journal
-*.db-wal

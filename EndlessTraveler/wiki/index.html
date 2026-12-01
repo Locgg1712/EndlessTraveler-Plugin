@@ -3,66 +3,103 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EndlessTraveler Wiki — Bách Khoa Vô Tận Lữ Khách (v2.2.0)</title>
+  <title>EndlessTraveler Wiki — Bách Khoa Vô Tận Lữ Khách &amp; 5 Datapack</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <header class="wiki-global-bar">
+    <div class="global-left">
+      <button class="menu-btn" id="menuToggle" type="button" aria-label="Mở danh mục Wiki">☰</button>
+      <div class="global-brand" data-nav="portal">
+        <span>ENDLESSTRAVELER WIKI</span>
+      </div>
+      <span class="global-tag">PaperMC 26.3 • 100% Vanilla Client</span>
+    </div>
+    <div class="global-actions">
+      <button class="theme-btn" id="themeToggle" type="button">☀ Chế Độ Sáng / 🌙 Tối</button>
+    </div>
+  </header>
+
   <div class="sidebar-scrim" id="sidebarScrim"></div>
 
-  <div class="app-shell">
-    <!-- Sidebar Navigation -->
-    <aside class="sidebar" id="sidebar">
-      <div class="sidebar-brand">
-        <div class="brand-crest">⚔</div>
-        <div>
-          <div class="brand-title">EndlessTraveler</div>
-          <div class="brand-sub">Wiki Bách Khoa • v2.2.0</div>
+  <div class="wiki-frame">
+    <aside class="wiki-rail" id="sidebar" aria-label="Thanh điều hướng Wiki">
+      <div class="rail-emblem-card" data-nav="portal" title="Về Trang Chính Wiki">
+        <div class="rail-crest-frame">
+          <img class="px-icon" src="assets/icons/et_crown_overlord.png" width="56" height="56" alt="EndlessTraveler" />
         </div>
+        <div class="rail-site-name">EndlessTraveler</div>
+        <div class="rail-site-sub">Bách Khoa Toàn Thư • v2.2.0</div>
       </div>
 
-      <nav class="nav-list" id="navList" aria-label="Điều hướng Wiki"></nav>
+      <nav id="navList" aria-label="Danh mục trang"></nav>
 
-      <div class="sidebar-footer">
-        <div>Paper 26.3 • Vanilla Client Safe</div>
-        <div>Nhấn <span class="kbd">Ctrl</span> + <span class="kbd">K</span> để tìm nhanh</div>
+      <div class="rail-meta">
+        <div>Tìm nhanh: <code>Ctrl + K</code></div>
       </div>
     </aside>
 
-    <!-- Main Workspace -->
-    <div class="main-wrap">
-      <header class="topbar">
-        <button class="menu-btn" id="menuToggle" aria-label="Mở menu">☰</button>
-        <button class="search-trigger" id="searchTrigger" type="button">
-          <span>🔍</span>
-          <span class="placeholder">Tìm Boss, Vật Phẩm, Sách Phép, Chủng Tộc, Nhiệm Vụ, Lệnh...</span>
-          <span class="kbd">Ctrl+K</span>
-        </button>
-        <div class="topbar-pills">
-          <span class="pill gold">100% Vanilla Client</span>
-          <span class="pill">Paper 26.3</span>
+    <div class="wiki-column">
+      <div class="wiki-tabs-bar">
+        <div class="wiki-tabs-group">
+          <button class="wiki-tab active" id="tabArticle" data-nav="portal" type="button">Trang Chính</button>
+          <button class="wiki-tab" id="tabRecipes" data-nav="items" type="button">21 Công Thức</button>
+          <button class="wiki-tab" id="tabSources" data-nav="sources" type="button">Nguồn &amp; Credits</button>
         </div>
-      </header>
+        <button class="wiki-search-box" id="searchTrigger" type="button">
+          <span>🔍</span>
+          <span class="placeholder">Tìm vật phẩm, boss, biome, công thức...</span>
+          <code>Ctrl+K</code>
+        </button>
+      </div>
 
-      <main class="content" id="appContent">
-        <div class="card">Đang tải dữ liệu Bách Khoa Vô Tận Lữ Khách...</div>
+      <main>
+        <article class="wiki-sheet" id="appContent">
+          Đang tải Bách Khoa Toàn Thư EndlessTraveler...
+        </article>
       </main>
     </div>
   </div>
 
   <!-- Global Search Modal -->
-  <div class="modal-backdrop" id="searchModal" role="dialog" aria-modal="true" aria-label="Tìm kiếm toàn Wiki">
+  <div class="modal-backdrop" id="searchModal" role="dialog" aria-modal="true" aria-label="Tìm kiếm Wiki">
     <div class="modal-panel">
       <div class="modal-head">
         <span>🔍</span>
-        <input type="text" id="globalSearchInput" placeholder="Nhập tên Boss, Vật phẩm, Chủng tộc, Hệ MU, Phép thuật, Công trình hoặc Lệnh..." autocomplete="off" />
-        <button class="copy-btn" id="closeSearchBtn" type="button">ESC</button>
+        <input type="text" id="globalSearchInput" placeholder="Nhập tên Trang bị, Công thức, Boss, Biome, Phù phép, Datapack..." autocomplete="off" />
+        <button class="pill-btn" id="closeSearchBtn" type="button">ESC</button>
       </div>
       <div class="modal-body" id="globalSearchResults"></div>
     </div>
   </div>
 
-  <!-- Toast Notification -->
-  <div class="toast" id="toast">Đã sao chép vào Clipboard!</div>
+  <!-- Wiki Article Detail Modal (Item / Boss / Recipe Infobox) -->
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-label="Chi tiết bài viết">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <strong id="detailTitle" class="wiki-serif" style="flex:1;color:var(--gold-bright)">Chi tiết</strong>
+        <button class="pill-btn" id="closeDetailBtn" type="button">Đóng</button>
+      </div>
+      <div class="modal-body" id="detailBody"></div>
+    </div>
+  </div>
+
+  <!-- Screenshot Lightbox Modal -->
+  <div class="modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to">
+    <div class="modal-panel lightbox-panel">
+      <div class="modal-head">
+        <strong id="lightboxTitle" class="wiki-serif" style="flex:1;color:var(--gold-bright)">Ảnh Thực Tế Trong Game</strong>
+        <button class="pill-btn" id="closeLightboxBtn" type="button">Đóng</button>
+      </div>
+      <div class="modal-body" style="padding:10px">
+        <img class="lightbox-img" id="lightboxImg" src="" alt="" />
+        <div id="lightboxCaption" style="margin-top:8px;font-size:0.86rem;color:var(--text-muted);text-align:center"></div>
+      </div>
+    </div>
+  </div>
 
   <script src="data.js"></script>
   <script src="app.js"></script>

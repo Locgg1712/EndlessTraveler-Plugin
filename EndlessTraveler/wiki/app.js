@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EndlessTraveler Wiki — Interactive Client Engine (Offline & Online Safe)
+   EndlessTraveler Wiki — Dark Fantasy Encyclopedia Engine (Wiki.gg Style)
    ========================================================================== */
 (function () {
   "use strict";
@@ -7,1003 +7,328 @@
   const DATA = window.ET_WIKI_DATA;
   if (!DATA) {
     document.getElementById("appContent").innerHTML =
-      '<div class="callout danger"><h4>Không tải được data.js</h4><p>Hãy chắc chắn file <code>data.js</code> nằm cùng thư mục với <code>index.html</code>.</p></div>';
+      '<div class="callout warn"><h4>Không tải được data.js</h4><p>Hãy đảm bảo file <code>data.js</code> nằm cùng thư mục với <code>index.html</code>.</p></div>';
     return;
   }
 
-  const SECTIONS = [
-    { id: "overview", label: "Tổng Quan & Tân Thủ", icon: "📖", badge: "Start" },
-    { id: "quests", label: "Cốt Truyện & Nhiệm Vụ", icon: "📜", badge: DATA.meta.counts.quests },
-    { id: "origins", label: "9 Chủng Tộc (Origins)", icon: "🧬", badge: DATA.meta.counts.origins },
-    { id: "elements", label: "Ngũ Hành MU & Luân Hồi", icon: "☯", badge: "5 Hệ" },
-    { id: "bosses", label: "18 Boss & Rồng Ender", icon: "🐉", badge: DATA.meta.counts.bosses + "+1" },
-    { id: "items", label: "Kho Vật Phẩm & Phép", icon: "🗡", badge: DATA.meta.counts.items },
-    { id: "mechanics", label: "Chiến Đấu, Rèn, Nấu & Pet", icon: "⚒", badge: "RPG" },
-    { id: "shop", label: "Vô Tận Lữ Quán (Shop)", icon: "🪙", badge: DATA.meta.counts.shop },
-    { id: "world", label: "Thế Giới & 10 Datapack", icon: "🌍", badge: DATA.meta.counts.datapacks },
-    { id: "commands", label: "Tra Cứu Lệnh & Phím Tắt", icon: "⌨", badge: "Cmd" },
+  const NAV_GROUPS = [
+    {
+      label: "Điều Hướng",
+      items: [
+        { id: "portal", label: "Trang Chính", badge: "Portal" },
+        { id: "guide", label: "Cẩm Nang Tân Thủ", badge: "Hướng dẫn" },
+      ],
+    },
+    {
+      label: "EndlessTraveler",
+      items: [
+        { id: "items", label: "Kho Trang Bị & Chế Tạo", badge: `${DATA.meta.counts.recipes} CT` },
+        { id: "bosses", label: "18 Đại Thủ Lĩnh", badge: DATA.meta.counts.bosses },
+        { id: "origins", label: "9 Chủng Tộc Origins", badge: DATA.meta.counts.origins },
+        { id: "elements", label: "Ngũ Hành MU & Luân Hồi", badge: "5 Hệ" },
+        { id: "quests", label: "Cốt Truyện & Nhiệm Vụ", badge: DATA.meta.counts.quests },
+        { id: "mechanics", label: "Chiến Đấu · Rèn · Nấu · Pet", badge: "RPG" },
+        { id: "shop", label: "Vô Tận Lữ Quán", badge: DATA.meta.counts.shop },
+      ],
+    },
+    {
+      label: "5 Bộ Datapack",
+      items: [
+        { id: "dp_stellarity", label: "Stellarity (The End)", badge: "24 Biome" },
+        { id: "dp_incendium", label: "Incendium (Nether)", badge: "8 Biome" },
+        { id: "dp_terralith", label: "Terralith (Overworld)", badge: "95+ Biome" },
+        { id: "dp_dnt", label: "Dungeons & Taverns", badge: "100+ HM" },
+        { id: "dp_structory", label: "Structory: Towers", badge: "21 Tháp" },
+      ],
+    },
+    {
+      label: "Tham Khảo",
+      items: [{ id: "sources", label: "Nguồn Wiki Chính Thức", badge: "Credits" }],
+    },
   ];
 
+  const ALL_SECTIONS = NAV_GROUPS.flatMap((g) => g.items);
+
   const state = {
-    section: "overview",
-    highlightId: null,
-    questBranch: "ALL",
-    questQuery: "",
+    section: "portal",
+    itemCategory: "ALL",
+    itemFilter: "ALL",
+    itemQuery: "",
     bossQuery: "",
     bossElement: "ALL",
-    bossType: "ALL",
-    itemCategory: "ALL",
-    itemQuery: "",
-    itemFlag: "ALL",
+    questBranch: "ALL",
+    questQuery: "",
     shopQuery: "",
     shopCategory: "ALL",
     shopSort: { col: "buyVault", asc: true },
+    biomeQuery: "",
     calcAtk: "WATER",
-    calcTargetMode: "BOSS",
+    calcMode: "BOSS",
+    calcDefBoss: DATA.bosses[0]?.id || "ET_FireDragon",
     calcDefElem: "FIRE",
-    calcDefBoss: DATA.bosses[0] ? DATA.bosses[0].id : "ET_FireDragon",
   };
 
-  // --- Utilities ---
-  function esc(val) {
-    return String(val ?? "")
+  try {
+    const savedTheme = localStorage.getItem("et_wiki_theme");
+    if (savedTheme === "light" || savedTheme === "dark") {
+      document.documentElement.setAttribute("data-theme", savedTheme);
+    }
+  } catch (_) {}
+
+  const esc = (v) =>
+    String(v ?? "")
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;")
       .replace(/'/g, "&#39;");
-  }
 
-  function fmtNum(n) {
+  const fmt = (n) => {
     const x = Number(n || 0);
     return Number.isInteger(x) ? x.toLocaleString("vi-VN") : x.toLocaleString("vi-VN", { maximumFractionDigits: 1 });
-  }
+  };
 
-  function elemInfo(id) {
-    return DATA.elements.list.find((e) => e.id === id) || DATA.elements.list[DATA.elements.list.length - 1];
-  }
-
-  function elemBadge(id) {
+  const elemInfo = (id) => DATA.elements.list.find((e) => e.id === id) || DATA.elements.list[DATA.elements.list.length - 1];
+  const elemBadge = (id) => {
     const e = elemInfo(id);
     return `<span class="badge el-${esc(e.id)}">${e.emoji} ${esc(e.name)}</span>`;
+  };
+
+  function itemSlot(icon, alt, size = "") {
+    if (!icon) return `<div class="item-slot ${size}"><span>✦</span></div>`;
+    return `<div class="item-slot ${size}"><img class="px-icon" src="${esc(icon)}" alt="${esc(alt)}" /></div>`;
   }
 
-  function cmdChip(cmd) {
-    return `<span class="cmd-chip"><code>${esc(cmd)}</code><button class="copy-btn" data-copy="${esc(cmd)}" type="button">Copy</button></span>`;
-  }
-
-  function itemSlot(icon, alt, sizeClass = "") {
-    if (!icon) return `<div class="item-slot ${sizeClass}"><span>✦</span></div>`;
-    return `<div class="item-slot ${sizeClass}"><img class="px-icon" src="${esc(icon)}" alt="${esc(alt)}" loading="lazy" /></div>`;
-  }
-
-  function showToast(msg) {
-    const t = document.getElementById("toast");
-    t.textContent = msg;
-    t.classList.add("show");
-    clearTimeout(showToast._timer);
-    showToast._timer = setTimeout(() => t.classList.remove("show"), 2000);
-  }
-
-  function copyText(text) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(() => showToast("Đã sao chép: " + text));
-    } else {
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      ta.remove();
-      showToast("Đã sao chép: " + text);
-    }
-  }
-
-  // --- Navigation & Deep-linking ---
-  function navigate(sectionId, highlightId = null) {
-    if (!SECTIONS.some((s) => s.id === sectionId)) sectionId = "overview";
-    state.section = sectionId;
-    state.highlightId = highlightId;
-    window.location.hash = highlightId ? `${sectionId}:${highlightId}` : sectionId;
-    renderNav();
-    renderMain();
-    closeSidebarMobile();
-    if (highlightId) {
-      requestAnimationFrame(() => {
-        const el = document.getElementById("card-" + highlightId);
-        if (el) {
-          el.scrollIntoView({ behavior: "smooth", block: "center" });
-          el.classList.add("highlight-pulse");
-        } else {
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        }
-      });
-    } else {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-  }
-
-  function parseHash() {
-    const h = (window.location.hash || "").replace(/^#/, "");
-    if (!h) return;
-    const [sec, hi] = h.split(":");
-    if (SECTIONS.some((s) => s.id === sec)) {
-      state.section = sec;
-      state.highlightId = hi || null;
-    }
-  }
-
-  function renderNav() {
-    const nav = document.getElementById("navList");
-    nav.innerHTML = SECTIONS.map(
-      (s) => `
-      <button class="nav-item ${state.section === s.id ? "active" : ""}" data-nav="${s.id}" type="button">
-        <span class="nav-ico">${s.icon}</span>
-        <span>${esc(s.label)}</span>
-        <span class="nav-badge">${esc(s.badge)}</span>
-      </button>`
-    ).join("");
-  }
-
-  // --- Section 1: Overview & Starter Guide ---
-  function renderOverview() {
-    const c = DATA.meta.counts;
-    const soul = DATA.meta.soulboundItems;
+  function renderGallery(gallery) {
+    if (!gallery || !gallery.length) return "";
     return `
-      <section class="hero">
-        <h1>⚔ Bách Khoa Toàn Thư EndlessTraveler v${esc(DATA.meta.version)}</h1>
-        <p>Tài liệu tra cứu chính thức toàn bộ thế giới RPG <strong>Vô Tận Lữ Khách</strong> trên nền <strong>${esc(DATA.meta.serverVersion)}</strong> — chạy <strong>${esc(DATA.meta.clientRequirement)}</strong>. Tra cứu tức thì 18 Boss, 85 Vật phẩm 3D, 9 Chủng Tộc Origins, 5 Hệ Ngũ Hành MU, 39 Nhiệm vụ, Lò Rèn, Pet & bản đồ 10 Datapack.</p>
-      </section>
-
-      <div class="stat-grid">
-        <div class="stat-card" data-jump="bosses"><div class="stat-val">${c.bosses} + Rồng</div><div class="stat-lbl">Đại Thủ Lĩnh & Ender Dragon</div></div>
-        <div class="stat-card" data-jump="items"><div class="stat-val">${c.items}</div><div class="stat-lbl">Vật phẩm, Vũ khí 3D & Đá</div></div>
-        <div class="stat-card" data-jump="quests"><div class="stat-val">${c.chapters} / ${c.quests}</div><div class="stat-lbl">Chương truyện & Nhiệm vụ</div></div>
-        <div class="stat-card" data-jump="origins"><div class="stat-val">${c.origins}</div><div class="stat-lbl">Chủng Tộc Origins (Shift+F)</div></div>
-        <div class="stat-card" data-jump="elements"><div class="stat-val">5 Hệ</div><div class="stat-lbl">Ngũ Hành MU Khắc Chế</div></div>
-        <div class="stat-card" data-jump="items"><div class="stat-val">${c.spells}</div><div class="stat-lbl">Kỹ năng Vũ khí & Sách Phép</div></div>
-        <div class="stat-card" data-jump="shop"><div class="stat-val">${c.shop}</div><div class="stat-lbl">Mặt hàng Vô Tận Lữ Quán</div></div>
-        <div class="stat-card" data-jump="world"><div class="stat-val">${c.datapacks}</div><div class="stat-lbl">Datapack Chuẩn MC 26.3</div></div>
-      </div>
-
-      <div class="callout success">
-        <h4>🐉 Tin Mới Bản Vá Stellarity Ender Dragon</h4>
-        <p style="margin:0 0 8px">Lỗi <strong>không thể triệu hồi Rồng Ender</strong> trong Stellarity 6.0.1 (do dấu cách thừa sau <code>\\</code> ở hàm <code>conditions.mcfunction</code> và cổng vanilla đè lên bàn thờ) đã được vá triệt để! Khi vào The End, hãy đặt 4 End Crystal lên đúng <strong>4 trụ Bedrock ±4</strong>: <code>(4,62,0)</code>, <code>(-4,62,0)</code>, <code>(0,62,4)</code>, <code>(0,62,-4)</code>. Nếu world cũ đã bị đè cổng, Admin chỉ cần gõ:</p>
-        ${cmdChip(DATA.stellarityDragon.fixCommand)}
-        <button class="tab-btn" style="margin-left:8px" data-jump="bosses" type="button">Xem hướng dẫn chi tiết →</button>
-      </div>
-
-      <div class="grid-2" style="margin-top:18px">
-        <div class="card">
-          <h3>🚀 Chuẩn Bị Resource Pack Cho Người Chơi</h3>
-          <ul class="clean">
-            <li><strong>Gói Server Oraxen (Tự động):</strong> Khi vào server, chọn <strong>Accept / Có</strong> khi game hỏi tải Server Resource Pack để thấy toàn bộ 3D Vương Miện, Vũ Khí, Sách Phép và thanh Mana nhỏ gọn.</li>
-            <li><strong>Gói The End (Stellarity 6.0.1 RP):</strong> Bắt buộc để hiển thị đúng toàn bộ vật phẩm & giao diện mở rộng ở The End. Server đã hỗ trợ ép gói qua <code>server.properties</code> (hoặc người chơi chép <code>Stellarity-6.0.1-RP.zip</code> vào <code>.minecraft/resourcepacks/</code>).</li>
-          </ul>
-          <div class="lore-box">
-            <div><strong>URL Resource Pack Stellarity:</strong></div>
-            <div style="word-break:break-all;font-size:0.76rem;color:var(--cyan);margin:4px 0">${esc(DATA.meta.stellarityRpUrl)}</div>
-            <div><strong>SHA1:</strong> <code>${esc(DATA.meta.stellarityRpSha1)}</code></div>
-          </div>
-        </div>
-
-        <div class="card">
-          <h3>⏱ Lộ Trình 5 Phút Dành Cho Tân Thủ</h3>
-          <ol class="clean" style="padding-left:20px">
-            <li>Vào game nhận ngay <strong>Sổ Tay Lữ Khách</strong>, <strong>Cẩm Nang 10 Trang</strong>, và <strong>${DATA.meta.startingCoins} Xu Lữ Khách</strong> khởi đầu.</li>
-            <li>Hệ thống tự quay ngẫu nhiên cho bạn 1 trong <strong>5 Hệ Ngũ Hành MU</strong> và mở bảng chọn <strong>9 Chủng Tộc Origins</strong>.</li>
-            <li>Chuột phải vào <strong>Sổ Tay</strong> (hoặc gõ <code>/et</code>) để nhận nhiệm vụ Chương I (<code>16 Gỗ Sồi</code> → nhận ngay <em>Kiếm Khởi Nguyên 3D</em>).</li>
-            <li>Dùng <strong>Phím <code>Shift + F</code></strong> để thi triển kỹ năng Chủng Tộc, bấm <code>Chuột Phải</code> khi cầm khiên để <strong>Parry</strong> hồi <code>+15 Mana</code>.</li>
-            <li>Đạt cấp cao hãy săn 18 Boss, cường hóa vũ khí lên <code>+10</code> tại <code>/et forge</code> và tiến vào Nether & Stellarity The End!</li>
-          </ol>
-        </div>
-      </div>
-
-      <div class="card" style="margin-top:18px">
-        <h3>🛡 ${soul.length} Vật Phẩm Linh Hồn Gắn Kết (Soulbound — Không Bao Giờ Rơi Khi Chết)</h3>
-        <div class="grid-3" style="margin-top:12px">
-          ${soul
-            .map(
-              (it) => `
-            <div class="quest-box clickable" data-jump="items:${esc(it.id)}" style="display:flex;align-items:center;gap:10px;cursor:pointer">
-              ${itemSlot(it.icon, it.name, "sm")}
-              <div>
-                <div style="font-weight:700;font-size:0.9rem">${esc(it.name)}</div>
-                <div class="sub-id">${esc(it.id)}</div>
-              </div>
-            </div>`
-            )
-            .join("")}
-        </div>
-      </div>
-    `;
-  }
-
-  // --- Section 2: Story & 39 Quests ---
-  function renderQuests() {
-    const q = state.questQuery.trim().toLowerCase();
-    const branchLabels = {
-      ALL: "Tất Cả (16 Chương / 39 Nhiệm Vụ)",
-      MAIN: "⚔ Tuyến Chính (MAIN)",
-      COMBAT: "🔥 Tuyến Chiến Đấu (COMBAT)",
-      LEISURE: "🎣 Tuyến Sinh Tồn (LEISURE)",
-    };
-
-    const filteredChapters = DATA.chapters.filter((ch) => {
-      if (state.questBranch !== "ALL" && ch.branch !== state.questBranch) return false;
-      if (!q) return true;
-      if (ch.title.toLowerCase().includes(q) || ch.subtitle.toLowerCase().includes(q)) return true;
-      return ch.quests.some(
-        (qu) =>
-          qu.title.toLowerCase().includes(q) ||
-          qu.description.some((d) => d.toLowerCase().includes(q)) ||
-          qu.rewards.items.some((ri) => ri.name.toLowerCase().includes(q))
-      );
-    });
-
-    return `
-      <div class="section-header">
-        <h2>📜 Biên Niên Sử & ${DATA.meta.counts.quests} Nhiệm Vụ Theo Cây Phụ Thuộc</h2>
-        <p>Chia thành 3 nhánh lớn: <strong>MAIN</strong> (8 Chương cốt truyện Vô Tận Giới), <strong>COMBAT</strong> (săn Boss mở rộng & Khúc Ca Băng Hỏa) và <strong>LEISURE</strong> (Nấu ăn, Câu cá, Phụ kiện & Đồng hành).</p>
-      </div>
-
-      <div class="filter-bar">
-        <input class="filter-input" id="questSearchInput" type="search" placeholder="Tìm nhiệm vụ, boss, vật phẩm thưởng..." value="${esc(state.questQuery)}" />
-        <div class="tab-pills">
-          ${Object.entries(branchLabels)
-            .map(
-              ([k, lbl]) => `<button class="tab-btn ${state.questBranch === k ? "active" : ""}" data-qbranch="${k}" type="button">${esc(lbl)}</button>`
-            )
-            .join("")}
-        </div>
-      </div>
-
-      ${
-        filteredChapters.length === 0
-          ? '<div class="callout warn"><h4>Không tìm thấy chương/nhiệm vụ phù hợp</h4></div>'
-          : filteredChapters
-              .map((ch) => {
-                const questsToShow = !q
-                  ? ch.quests
-                  : ch.quests.filter(
-                      (qu) =>
-                        ch.title.toLowerCase().includes(q) ||
-                        qu.title.toLowerCase().includes(q) ||
-                        qu.description.some((d) => d.toLowerCase().includes(q)) ||
-                        qu.rewards.items.some((ri) => ri.name.toLowerCase().includes(q))
-                    );
-                return `
-                <div class="chapter-card" id="card-${esc(ch.id)}">
-                  <div class="chapter-head">
-                    <div>
-                      <div class="badge-row" style="margin:0 0 6px">
-                        <span class="badge gold">${esc(ch.branch)} • #${ch.order}</span>
-                        ${ch.unlockedByDefault ? '<span class="badge emerald">Mở sẵn khi vào game</span>' : `<span class="badge">Mở sau: ${esc(ch.prerequisiteChapter)}</span>`}
-                        <span class="badge cyan">${ch.quests.length} Nhiệm vụ</span>
-                      </div>
-                      <h3 style="margin:0;font-size:1.15rem">${esc(ch.title)}</h3>
-                      <div style="font-size:0.86rem;color:var(--text-muted)">${esc(ch.subtitle)}</div>
-                    </div>
-                    <div class="sub-id">${esc(ch.id)}</div>
-                  </div>
-                  ${ch.lore.length ? `<div class="lore-box" style="margin:12px 18px 0">${ch.lore.map(esc).join("<br>")}</div>` : ""}
-                  <div class="quest-list">
-                    ${questsToShow
-                      .map((qu) => {
-                        const r = qu.rewards;
-                        return `
-                        <div class="quest-box" id="card-${esc(qu.id)}">
-                          <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
-                            <strong style="color:#fff;font-size:0.95rem">${esc(qu.title)}</strong>
-                            <span class="badge">${esc(qu.type)} (${qu.amount})</span>
-                          </div>
-                          <div style="font-size:0.82rem;color:var(--text-muted);margin:6px 0">
-                            ${qu.description.map(esc).join("<br>")}
-                          </div>
-                          ${qu.prerequisites.length ? `<div class="sub-id" style="margin-bottom:6px">Yêu cầu xong: ${qu.prerequisites.map(esc).join(", ")}</div>` : ""}
-                          <div class="badge-row">
-                            ${r.vault ? `<span class="badge emerald">+$${fmtNum(r.vault)}</span>` : ""}
-                            ${r.coins ? `<span class="badge gold">+${r.coins} Xu</span>` : ""}
-                            ${r.xp ? `<span class="badge cyan">+${fmtNum(r.xp)} XP</span>` : ""}
-                            ${r.title ? `<span class="badge purple">Danh hiệu: ${esc(r.title)}</span>` : ""}
-                          </div>
-                          ${
-                            r.items.length
-                              ? `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">
-                                  ${r.items
-                                    .map(
-                                      (ri) => `
-                                    <button class="copy-btn" style="display:inline-flex;align-items:center;gap:6px;padding:4px 8px" data-jump="items:${esc(ri.itemId)}" type="button">
-                                      ${ri.icon ? `<img class="px-icon" src="${esc(ri.icon)}" width="18" height="18" alt="">` : "🎁"}
-                                      <span>${ri.amount}× ${esc(ri.name)}</span>
-                                    </button>`
-                                    )
-                                    .join("")}
-                                </div>`
-                              : ""
-                          }
-                        </div>`;
-                      })
-                      .join("")}
-                  </div>
-                </div>`;
-              })
-              .join("")
-      }
-    `;
-  }
-
-  // --- Section 3: 9 Origins ---
-  function renderOrigins() {
-    return `
-      <div class="section-header">
-        <h2>🧬 9 Chủng Tộc Huyết Thống (Origins — Vanilla Safe)</h2>
-        <p>Người chơi mới được chọn miễn phí 1 trong 9 Chủng Tộc (mở lại hồ sơ bằng <code>/et origin</code>). Kích hoạt kỹ năng chủ động bằng <strong><code>Shift + F</code></strong> hoặc <code>/et power</code>, và có thể đổi tộc bất kỳ lúc nào bằng <strong>Ngọc Luân Hồi</strong>.</p>
-      </div>
-
-      <div class="grid-3">
-        ${DATA.origins
+      <div class="wiki-gallery">
+        ${gallery
           .map(
-            (o) => `
-          <div class="card" id="card-${esc(o.id)}">
-            <div class="card-title-row">
-              <div class="item-slot" style="font-size:1.55rem">${o.emoji}</div>
-              <div>
-                <h3>${esc(o.name)}</h3>
-                <div class="sub-id">${esc(o.id)}</div>
-              </div>
-            </div>
-
-            <div style="font-size:0.8rem;font-weight:700;color:var(--emerald);margin-top:6px">✦ NĂNG LỰC ĐẶC TRƯNG</div>
-            <ul class="clean">
-              ${o.powers.map((p) => `<li>${esc(p)}</li>`).join("")}
-            </ul>
-
-            <div style="font-size:0.8rem;font-weight:700;color:var(--crimson);margin-top:10px">⚠ ĐIỂM YẾU</div>
-            <ul class="clean">
-              ${o.weaknesses.map((w) => `<li>${esc(w)}</li>`).join("")}
-            </ul>
-
-            <div class="lore-box" style="margin-top:12px">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
-                <strong style="color:var(--cyan)">⚡ ${esc(o.activeName)}</strong>
-                <span class="badge cyan">${o.activeMana} Mana • ${o.activeCooldown}s</span>
-              </div>
-              <div style="margin-top:4px;color:var(--text-muted)">${esc(o.activeDesc)}</div>
-            </div>
-          </div>`
+            (g) => `
+          <figure class="gallery-card" style="margin:0" data-lightbox-src="${esc(g.src)}" data-lightbox-caption="${esc(g.caption)}">
+            <img src="${esc(g.src)}" alt="${esc(g.caption)}" loading="lazy" />
+            <figcaption class="gallery-caption">${esc(g.caption)}</figcaption>
+          </figure>`
           )
           .join("")}
-      </div>
-    `;
+      </div>`;
   }
 
-  // --- Section 4: MU 5 Elements & Rebirth Orb ---
-  function renderCalcResult() {
-    const atk = elemInfo(state.calcAtk);
-    let defElemId = state.calcDefElem;
-    let targetLabel = "";
-    if (state.calcTargetMode === "BOSS") {
-      const b = DATA.bosses.find((x) => x.id === state.calcDefBoss) || DATA.bosses[0];
-      defElemId = b.element;
-      targetLabel = `${b.name} (${elemInfo(defElemId).name})`;
-    } else {
-      targetLabel = `Mục tiêu Hệ ${elemInfo(defElemId).name}`;
-    }
-
-    const multOut = DATA.elements.matrix[atk.id]?.[defElemId] ?? 1.0;
-    const multIn = DATA.elements.matrix[defElemId]?.[atk.id] ?? 1.0;
-    const pctOut = Math.round(multOut * 100);
-    const pctIn = Math.round(multIn * 100);
-
-    let verdict = "Cân Bằng (100%)";
-    let verdictCls = "cyan";
-    if (pctOut >= 120) {
-      verdict = "KHẮC CHẾ CỰC MẠNH! (+20% ST)";
-      verdictCls = "emerald";
-    } else if (pctOut >= 110) {
-      verdict = "Khắc Chế Nhẹ (+10% ST)";
-      verdictCls = "cyan";
-    } else if (pctOut <= 80) {
-      verdict = "BỊ KHẮC CHẾ NẶNG! (-20% ST)";
-      verdictCls = "crimson";
-    } else if (pctOut <= 90) {
-      verdict = "Bất Lợi Nhẹ (-10% ST)";
-      verdictCls = "gold";
-    }
-
-    // Recommend best elements vs this defender
-    const counters = DATA.elements.list
-      .filter((e) => e.id !== "NONE" && (DATA.elements.matrix[e.id]?.[defElemId] ?? 1.0) >= 1.1)
-      .sort((a, b) => DATA.elements.matrix[b.id][defElemId] - DATA.elements.matrix[a.id][defElemId]);
-
+  function renderCraftingGui(recipe, resultIcon, resultName) {
+    if (!recipe) return "";
     return `
-      <div class="calc-result">
-        <div>
-          <div style="font-size:0.8rem;color:var(--text-muted)">${elemInfo(atk.id).emoji} ${esc(atk.name)} ➔ ${esc(targetLabel)}</div>
-          <div class="calc-big" style="color:${pctOut >= 110 ? "var(--emerald)" : pctOut <= 90 ? "var(--crimson)" : "#fff"}">${pctOut}% Sát Thương Gây Ra</div>
-          <span class="badge ${verdictCls}">${verdict}</span>
+      <div class="mc-craft-wrap" title="Công thức Bàn Chế Tạo (tự mở khóa sẵn trong Sách Công Thức)">
+        <div class="mc-grid-3x3">
+          ${recipe.grid
+            .map((cell) =>
+              cell
+                ? `<div class="mc-slot filled" style="color:${esc(cell.color)}" title="${esc(cell.name)}">${esc(cell.short)}</div>`
+                : `<div class="mc-slot"></div>`
+            )
+            .join("")}
         </div>
-        <div>
-          <div style="font-size:0.8rem;color:var(--text-muted)">Sát thương bạn nhận lại từ mục tiêu</div>
-          <div style="font-size:1.35rem;font-weight:800;color:${pctIn >= 110 ? "var(--crimson)" : "var(--cyan)"}">${pctIn}%</div>
-          <div style="font-size:0.8rem;color:var(--text-muted);margin-top:4px">Khắc chế khuyên dùng: ${counters.map((c) => `${c.emoji} ${esc(c.name)} (${Math.round(DATA.elements.matrix[c.id][defElemId] * 100)}%)`).join(", ") || "Mọi hệ"}</div>
+        <div class="mc-arrow">➔</div>
+        <div class="mc-slot out" title="${esc(resultName)}">
+          ${resultIcon ? `<img class="px-icon" src="${esc(resultIcon)}" width="38" height="38" alt="${esc(resultName)}" />` : "✦"}
+          ${recipe.outputAmount > 1 ? `<span class="mc-count-badge">${recipe.outputAmount}</span>` : ""}
         </div>
       </div>`;
   }
 
-  function renderElements() {
-    const playable = DATA.elements.list.filter((e) => e.id !== "NONE");
-    const rec = DATA.elements.rebirthRecipe;
+  function breadcrumbs(label) {
+    return `<div class="wiki-breadcrumbs"><a href="#portal" data-nav="portal">Trang Chính</a> <span>›</span> <span>${esc(label)}</span></div>`;
+  }
+
+  function renderNavboxAndFooter() {
     return `
-      <div class="section-header">
-        <h2>☯ Ngũ Hành MU Online & Ngọc Luân Hồi</h2>
-        <p>Mỗi người chơi được ấn định ngẫu nhiên 1 trong 5 Hệ nguyên tố (Hỏa / Thủy / Thổ / Phong / Bóng Tối), tạo nên vòng tương khắc <strong>80% – 120% sát thương</strong> khi PvP, săn Boss và đánh quái.</p>
-      </div>
-
-      <!-- Interactive Matchup Calculator -->
-      <div class="card" style="margin-bottom:20px;border-color:var(--border-gold)">
-        <h3>🧮 Máy Tính Tương Khắc Ngũ Hành Trực Tiếp</h3>
-        <p style="font-size:0.85rem;color:var(--text-muted);margin:4px 0 14px">Chọn Hệ của bạn và chọn Boss hoặc Hệ đối thủ để xem ngay hệ số sát thương thực chiến (chưa tính thêm nội tại +6% Hỏa khi mục tiêu cháy hoặc +10% Bóng Tối nơi tối).</p>
-        <div class="calc-grid">
-          <div>
-            <label style="font-size:0.8rem;color:var(--text-muted);display:block;margin-bottom:4px">Hệ của bạn</label>
-            <select class="filter-select" id="calcAtkSelect" style="width:100%">
-              ${playable.map((e) => `<option value="${e.id}" ${state.calcAtk === e.id ? "selected" : ""}>${e.emoji} ${esc(e.name)}</option>`).join("")}
-            </select>
-          </div>
-          <div>
-            <label style="font-size:0.8rem;color:var(--text-muted);display:block;margin-bottom:4px">Loại đối thủ</label>
-            <select class="filter-select" id="calcModeSelect" style="width:100%">
-              <option value="BOSS" ${state.calcTargetMode === "BOSS" ? "selected" : ""}>🐉 18 Boss Dị Giới</option>
-              <option value="ELEM" ${state.calcTargetMode === "ELEM" ? "selected" : ""}>⚔ Người chơi / Quái theo Hệ</option>
-            </select>
-          </div>
-          <div>
-            <label style="font-size:0.8rem;color:var(--text-muted);display:block;margin-bottom:4px">Chọn mục tiêu</label>
-            ${
-              state.calcTargetMode === "BOSS"
-                ? `<select class="filter-select" id="calcDefBossSelect" style="width:100%">
-                    ${DATA.bosses.map((b) => `<option value="${b.id}" ${state.calcDefBoss === b.id ? "selected" : ""}>${esc(b.name)} [${elemInfo(b.element).emoji} ${elemInfo(b.element).name}]</option>`).join("")}
-                  </select>`
-                : `<select class="filter-select" id="calcDefElemSelect" style="width:100%">
-                    ${DATA.elements.list.map((e) => `<option value="${e.id}" ${state.calcDefElem === e.id ? "selected" : ""}>${e.emoji} ${esc(e.name)}</option>`).join("")}
-                  </select>`
-            }
+      <div class="wiki-navbox">
+        <div class="wiki-navbox-head">Bách Khoa Toàn Thư EndlessTraveler &amp; 5 Bộ Datapack</div>
+        <div class="wiki-navbox-row">
+          <div class="wiki-navbox-key">EndlessTraveler RPG</div>
+          <div class="wiki-navbox-val">
+            <a href="#items" data-nav="items">Kho Trang Bị &amp; 21 Công Thức</a>
+            <a href="#bosses" data-nav="bosses">18 Đại Thủ Lĩnh</a>
+            <a href="#origins" data-nav="origins">9 Chủng Tộc Origins</a>
+            <a href="#elements" data-nav="elements">Ngũ Hành MU</a>
+            <a href="#quests" data-nav="quests">39 Nhiệm Vụ</a>
+            <a href="#mechanics" data-nav="mechanics">Chiến Đấu · Rèn · Nấu · Pet</a>
+            <a href="#shop" data-nav="shop">Vô Tận Lữ Quán</a>
           </div>
         </div>
-        <div id="calcOutput">${renderCalcResult()}</div>
-      </div>
-
-      <!-- 5x5 Matrix Table -->
-      <div class="card" style="margin-bottom:20px">
-        <h3>📊 Ma Trận Sát Thương Ngũ Hành (Hàng ngang tấn công ➔ Cột dọc phòng thủ)</h3>
-        <div class="table-wrap" style="margin-top:12px">
-          <table>
-            <thead>
-              <tr>
-                <th>Tấn Công \ Phòng Thủ</th>
-                ${DATA.elements.list.map((d) => `<th style="text-align:center">${d.emoji} ${esc(d.name)}</th>`).join("")}
-              </tr>
-            </thead>
-            <tbody>
-              ${playable
-                .map(
-                  (atk) => `
-                <tr>
-                  <td><strong>${atk.emoji} ${esc(atk.name)}</strong></td>
-                  ${DATA.elements.list
-                    .map((def) => {
-                      const pct = Math.round(DATA.elements.matrix[atk.id][def.id] * 100);
-                      const cls = pct >= 120 ? "mx-good" : pct >= 110 ? "mx-ok" : pct <= 80 ? "mx-bad" : pct <= 90 ? "mx-meh" : "mx-neutral";
-                      return `<td class="${cls}">${pct}%</td>`;
-                    })
-                    .join("")}
-                </tr>`
-                )
-                .join("")}
-            </tbody>
-          </table>
+        <div class="wiki-navbox-row">
+          <div class="wiki-navbox-key">5 Bộ Datapack</div>
+          <div class="wiki-navbox-val">
+            <a href="#dp_stellarity" data-nav="dp_stellarity">Stellarity (The End)</a>
+            <a href="#dp_incendium" data-nav="dp_incendium">Incendium (The Nether)</a>
+            <a href="#dp_terralith" data-nav="dp_terralith">Terralith (Overworld)</a>
+            <a href="#dp_dnt" data-nav="dp_dnt">Dungeons &amp; Taverns + 5 Overhauls</a>
+            <a href="#dp_structory" data-nav="dp_structory">Structory: Towers</a>
+          </div>
         </div>
       </div>
 
-      <!-- 5 Elements Cards + Rebirth Crafting Recipe -->
-      <div class="grid-3" style="margin-bottom:20px">
-        ${DATA.elements.list
+      <footer class="wiki-sources-footer">
+        <strong>Nguồn Dữ Liệu Chính Thức:</strong>
+        Đối chiếu trực tiếp từ <a href="https://prismaticshards.wiki.gg/wiki/Stellarity" target="_blank" rel="noopener">Prismatic Shards Wiki (Stellarity)</a>,
+        <a href="https://stardustlabs.miraheze.org/wiki/Main_Page" target="_blank" rel="noopener">Stardust Labs Miraheze Wiki (Terralith · Incendium · Structory)</a>,
+        <a href="https://modrinth.com/datapack/dungeons-and-taverns" target="_blank" rel="noopener">NovaWostra (Dungeons &amp; Taverns)</a>
+        và dữ liệu thực tế của EndlessTraveler v${esc(DATA.meta.version)}.
+        <a href="#sources" data-nav="sources" style="margin-left:6px">Xem trang Nguồn &amp; Credits →</a>
+      </footer>`;
+  }
+
+  // --- Navigation ---
+  function navigate(sectionId) {
+    if (!ALL_SECTIONS.some((s) => s.id === sectionId)) sectionId = "portal";
+    state.section = sectionId;
+    window.location.hash = sectionId;
+    renderNav();
+    renderMain();
+    closeSidebarMobile();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function renderNav() {
+    document.getElementById("navList").innerHTML = NAV_GROUPS.map(
+      (g) => `
+      <div class="rail-box" style="margin-bottom:8px">
+        <div class="rail-box-head">${esc(g.label)}</div>
+        <div class="rail-links">
+          ${g.items
+            .map(
+              (s) => `
+            <button class="nav-item ${state.section === s.id ? "active" : ""}" data-nav="${s.id}" type="button">
+              <span>${esc(s.label)}</span>
+              <span class="nav-badge">${esc(s.badge)}</span>
+            </button>`
+            )
+            .join("")}
+        </div>
+      </div>`
+    ).join("");
+
+    const tabArt = document.getElementById("tabArticle");
+    const tabRec = document.getElementById("tabRecipes");
+    const tabSrc = document.getElementById("tabSources");
+    if (tabArt && tabRec && tabSrc) {
+      const currentLabel = ALL_SECTIONS.find((s) => s.id === state.section)?.label || "Trang Chính";
+      tabArt.textContent = state.section === "portal" ? "Trang Chính" : currentLabel;
+      tabArt.setAttribute("data-nav", state.section);
+      tabArt.classList.toggle("active", state.section !== "items" && state.section !== "sources");
+      tabRec.classList.toggle("active", state.section === "items");
+      tabSrc.classList.toggle("active", state.section === "sources");
+    }
+  }
+
+  // --- Page 1: Portal (Prismatic Shards Wiki.gg Architecture) ---
+  function renderPortal() {
+    const c = DATA.meta.counts;
+    const w = DATA.datapackWikis;
+    const sampleRecipes = ["et_orb_rebirth", "et_spellbook_fire", "et_backpack", "et_shield_medusa"];
+
+    const contentTiles = [
+      { nav: "items", icon: "assets/icons/et_greatsword_endless.png", title: "Trang Bị & Chế Tạo", sub: `${c.items} món · ${c.recipes} CT` },
+      { nav: "bosses", icon: "assets/icons/et_summon_firedragon.png", title: "Đại Thủ Lĩnh", sub: `${c.bosses} Boss 3D` },
+      { nav: "origins", icon: "assets/icons/et_orb_rebirth.png", title: "Chủng Tộc Origins", sub: `${c.origins} Huyết thống` },
+      { nav: "elements", icon: "assets/icons/et_spellbook_fire.png", title: "Ngũ Hành MU", sub: "5 Hệ khắc chế" },
+      { nav: "quests", icon: "assets/icons/et_handbook.png", title: "Cốt Truyện", sub: `${c.quests} Nhiệm vụ` },
+      { nav: "mechanics", icon: "assets/icons/et_backpack.png", title: "Rèn · Nấu · Pet", sub: "Cơ chế RPG" },
+      { nav: "shop", icon: "assets/icons/et_coin.png", title: "Vô Tận Lữ Quán", sub: `${c.shop} Mặt hàng` },
+    ];
+
+    const packCards = [
+      { nav: "dp_stellarity", logo: w.stellarity.media.logo, title: "Stellarity (The End)", sub: "24 Biome · Rồng Rework · Empress · Altar" },
+      { nav: "dp_incendium", logo: w.incendium.media.logo, title: "Incendium (Nether)", sub: "8 Biome 3D · Forbidden Castle · Inferno" },
+      { nav: "dp_terralith", logo: w.terralith.media.logo, title: "Terralith (Overworld)", sub: "95+ Quần xã · Đảo bay · Hang tinh thể" },
+      { nav: "dp_dnt", logo: w.dnt.media.logo, title: "Dungeons & Taverns", sub: "100+ Hầm ngục · 5 Overhauls · 14 Phù phép" },
+      { nav: "dp_structory", logo: w.structory_towers.media.logo, title: "Structory: Towers", sub: "21 Ngọn tháp trải dài 3 chiều không gian" },
+      { nav: "guide", logo: "assets/icons/et_guide_book.png", title: "Cẩm Nang Tân Thủ", sub: "Thao tác, Resource Pack & Bắt đầu nhanh" },
+    ];
+
+    const portalHighlights = [
+      w.stellarity.media.gallery[0],
+      w.terralith.media.gallery[0],
+      w.incendium.media.gallery[0],
+      w.dnt.media.gallery[0],
+    ].filter(Boolean);
+
+    return `
+      ${breadcrumbs("Trang Chính")}
+      <div class="wiki-title-bar">
+        <div>
+          <h1>EndlessTraveler Wiki</h1>
+          <p class="wiki-subtitle">Bách khoa toàn thư dành cho người chơi — tổng hợp plugin EndlessTraveler v${esc(DATA.meta.version)} và 5 bộ Datapack chính thức.</p>
+        </div>
+      </div>
+
+      <section class="portal-banner">
+        <h2 class="hero-wordmark">ENDLESSTRAVELER</h2>
+        <div class="hero-ornament"></div>
+        <p>Thế giới nhập vai 100% Minecraft Vanilla Client: khám phá hơn <strong>125 quần xã sinh học mới</strong> trên khắp Overworld – Nether – The End, chinh phục <strong>${c.bosses} Đại Thủ Lĩnh</strong>, rèn <strong>${c.items} trang bị</strong> với <strong>${c.recipes} công thức Bàn Chế Tạo</strong> mở khóa sẵn khi tham gia.</p>
+        <div class="portal-platform-links">
+          <button type="button" data-nav="guide">Cẩm Nang Tân Thủ</button>
+          <span>·</span>
+          <a href="https://prismaticshards.wiki.gg/wiki/Stellarity" target="_blank" rel="noopener">Prismatic Shards Wiki ↗</a>
+          <span>·</span>
+          <a href="https://stardustlabs.miraheze.org/wiki/Main_Page" target="_blank" rel="noopener">Stardust Labs Wiki ↗</a>
+          <span>·</span>
+          <a href="https://modrinth.com/datapack/dungeons-and-taverns" target="_blank" rel="noopener">NovaWostra Modrinth ↗</a>
+        </div>
+      </section>
+
+      <div class="wiki-section-bar">Nội Dung Chính</div>
+      <div class="content-strip">
+        ${contentTiles
           .map(
-            (e) => `
-          <div class="card" id="card-${esc(e.id)}">
-            <div class="card-title-row">
-              <div class="item-slot" style="font-size:1.5rem">${e.emoji}</div>
-              <div>
-                <h3 style="color:${esc(e.color)}">${esc(e.name)}</h3>
-                <div class="sub-id">${esc(e.id)}</div>
-              </div>
+            (t) => `
+          <div class="content-tile" data-nav="${t.nav}">
+            <div class="content-tile-img">
+              <img class="px-icon" src="${esc(t.icon)}" alt="${esc(t.title)}" loading="lazy" />
             </div>
-            <div class="lore-box"><strong>Nội tại:</strong> ${esc(e.passive)}</div>
-            ${
-              DATA.elements.vanillaMobs[e.id]
-                ? `<div style="margin-top:8px;font-size:0.78rem;color:var(--text-muted)"><strong>Quái Vanilla thuộc hệ:</strong> ${DATA.elements.vanillaMobs[e.id].slice(0, 8).join(", ")}${DATA.elements.vanillaMobs[e.id].length > 8 ? "..." : ""}</div>`
-                : ""
-            }
-          </div>`
-          )
-          .join("")}
-      </div>
-
-      <div class="card" id="card-et_orb_rebirth">
-        <h3>🔮 Cách Chế Tạo & Dùng Ngọc Luân Hồi Tộc & Hệ (<code>et_orb_rebirth</code>)</h3>
-        <p style="font-size:0.88rem;color:var(--text-muted);margin:4px 0 14px">Ghép trên Bàn Chế Tạo (3×3), sau đó <strong>Chuột phải</strong> vào Ngọc (hoặc gõ <code>/et rebirth</code>) để chọn: <strong>Đổi Chủng Tộc (Origins)</strong>, <strong>Đổi Hệ Ngũ Hành</strong>, hoặc <strong>Tái Sinh Cả Hai</strong>.</p>
-        <div class="craft-box">
-          <div class="craft-grid-3x3">
-            ${rec.pattern
-              .map((k) => {
-                const l = rec.legend[k];
-                return `<div class="craft-cell" style="color:${l.color};border-color:${l.color}44" title="${esc(l.name)}">${esc(l.short)}</div>`;
-              })
-              .join("")}
-          </div>
-          <div class="craft-arrow">➔</div>
-          <div style="display:flex;align-items:center;gap:12px">
-            ${itemSlot(rec.resultIcon, rec.resultName, "lg")}
             <div>
-              <strong style="color:var(--purple);font-size:1.05rem">${esc(rec.resultName)}</strong>
-              <div class="sub-id">et_orb_rebirth × 1</div>
-              <ul class="clean" style="margin-top:4px">
-                <li>4× Mảnh Thạch Anh (4 góc)</li>
-                <li>2× Kim Cương (trên & dưới tâm)</li>
-                <li>2× Bột Quỷ Lửa (trái & phải tâm)</li>
-                <li>1× Mắt Ender (ô chính giữa)</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    `;
-  }
-
-  // --- Section 5: 18 Bosses & Stellarity Ender Dragon ---
-  function renderBosses() {
-    const dr = DATA.stellarityDragon;
-    const q = state.bossQuery.trim().toLowerCase();
-    const filtered = DATA.bosses.filter((b) => {
-      if (state.bossElement !== "ALL" && b.element !== state.bossElement) return false;
-      if (state.bossType === "WORLDBOSS" && !b.isWorldBoss) return false;
-      if (q) {
-        const hit =
-          b.name.toLowerCase().includes(q) ||
-          b.id.toLowerCase().includes(q) ||
-          b.drops.some((d) => d.name.toLowerCase().includes(q)) ||
-          b.dungeonStructures.some((s) => s.toLowerCase().includes(q));
-        if (!hit) return false;
-      }
-      return true;
-    });
-
-    return `
-      <div class="section-header">
-        <h2>🐉 Bách Khoa ${DATA.meta.counts.bosses} Boss & Rồng Ender (Stellarity)</h2>
-        <p>Tất cả 18 Boss đều hỗ trợ Client Vanilla/Offline-Mode 100%, hiển thị trang bị & vương miện 3D qua Oraxen và có Hệ Ngũ Hành riêng.</p>
-      </div>
-
-      <!-- Featured Stellarity Ender Dragon Card -->
-      <div class="card" id="card-stellarity-dragon" style="margin-bottom:22px;border-color:rgba(168, 85, 247, 0.55);background:linear-gradient(135deg, rgba(168,85,247,0.12), rgba(19,26,45,0.92))">
-        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center">
-          <div>
-            <div class="badge-row" style="margin:0 0 6px">
-              <span class="badge purple">THE END BOSS</span>
-              ${elemBadge(dr.element)}
-              <span class="badge gold">HP mặc định: ${dr.hpConfigDefault} • Giáp: ${dr.armor}</span>
-            </div>
-            <h3 style="font-size:1.25rem;color:#e9d5ff">${esc(dr.name)}</h3>
-          </div>
-          ${cmdChip(dr.fixCommand)}
-        </div>
-
-        <div class="callout success" style="margin:12px 0">
-          <h4>✔ Đã Vá Lỗi Không Triệu Hồi Được Rồng</h4>
-          <p style="margin:0;font-size:0.86rem">${esc(dr.bugFixedNote)}</p>
-        </div>
-
-        <div class="grid-2">
-          <div>
-            <h4 style="margin:6px 0;color:var(--gold-bright)">📍 Tọa Độ Đặt 4 End Crystal Bắt Buộc (±4 từ tâm 0,61,0)</h4>
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th>Hướng</th><th>Đặt End Crystal tại</th><th>Khối Bedrock bên dưới</th></tr></thead>
-                <tbody>
-                  ${dr.crystalSpots
-                    .map(
-                      (sp) => `<tr><td><strong>${esc(sp.dir)}</strong></td><td><code>${esc(sp.crystalPos)}</code></td><td>${esc(sp.blockBelow)}</td></tr>`
-                    )
-                    .join("")}
-                </tbody>
-              </table>
-            </div>
-            <p style="font-size:0.81rem;color:var(--cyan);margin:8px 0 0">🎁 Rương tiếp tế sẵn 4 End Crystal nằm tại: <code>${esc(dr.lootChest)}</code></p>
-          </div>
-          <div>
-            <h4 style="margin:6px 0;color:var(--gold-bright)">⚔ Cơ Chế Chiến Đấu & Khắc Phục Map Cũ</h4>
-            <ul class="clean">
-              ${dr.mechanics.map((m) => `<li>${esc(m)}</li>`).join("")}
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <!-- Filters -->
-      <div class="filter-bar">
-        <input class="filter-input" id="bossSearchInput" type="search" placeholder="Tìm tên Boss, vật phẩm rơi ra, hoặc công trình..." value="${esc(state.bossQuery)}" />
-        <select class="filter-select" id="bossElemFilter">
-          <option value="ALL">Mọi Hệ Ngũ Hành</option>
-          ${DATA.elements.list
-            .filter((e) => e.id !== "NONE")
-            .map((e) => `<option value="${e.id}" ${state.bossElement === e.id ? "selected" : ""}>${e.emoji} ${esc(e.name)}</option>`)
-            .join("")}
-        </select>
-        <div class="tab-pills">
-          <button class="tab-btn ${state.bossType === "ALL" ? "active" : ""}" data-btype="ALL" type="button">Tất cả (18)</button>
-          <button class="tab-btn ${state.bossType === "WORLDBOSS" ? "active" : ""}" data-btype="WORLDBOSS" type="button">World Boss Pool (10)</button>
-        </div>
-      </div>
-
-      <div class="grid-2">
-        ${filtered
-          .map(
-            (b) => `
-          <div class="card" id="card-${esc(b.id)}">
-            <div class="card-title-row">
-              ${itemSlot(b.summonIcon || b.helmetIcon || b.weaponIcon, b.name, "lg")}
-              <div style="flex:1;min-width:0">
-                <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
-                  <h3>${esc(b.name)}</h3>
-                  <button class="copy-btn" data-copy="/et admin summon ${esc(b.id)}" type="button">Copy Summon</button>
-                </div>
-                <div class="sub-id">${esc(b.id)} • Gốc: ${esc(b.vanillaBase)} • Scale ×${b.scale}</div>
-                <div class="badge-row">
-                  ${elemBadge(b.element)}
-                  <span class="badge crimson">❤ ${fmtNum(b.hp)} HP</span>
-                  <span class="badge gold">⚔ ${b.damage} ST</span>
-                  <span class="badge">🛡 ${b.armor} Giáp</span>
-                  ${b.isWorldBoss ? '<span class="badge cyan">🌍 World Boss</span>' : ""}
-                </div>
-              </div>
-            </div>
-
-            <div style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0">
-              ${
-                b.summonItemId
-                  ? `<button class="copy-btn" data-jump="items:${esc(b.summonItemId)}" type="button">🪨 Đá: ${esc(b.summonItemId)}</button>`
-                  : ""
-              }
-              ${
-                b.helmetId
-                  ? `<button class="copy-btn" data-jump="items:${esc(b.helmetId)}" type="button">👑 Mũ: ${esc(b.helmetName)}</button>`
-                  : ""
-              }
-              ${
-                b.weaponId
-                  ? `<button class="copy-btn" data-jump="items:${esc(b.weaponId)}" type="button">⚔ Vũ khí: ${esc(b.weaponName)}</button>`
-                  : ""
-              }
-            </div>
-
-            <div class="lore-box">
-              <strong>Kỹ năng & Giai đoạn:</strong>
-              <ul class="clean">${b.skills.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>
-            </div>
-
-            <div style="margin-top:10px;font-size:0.82rem;color:var(--text-muted)">
-              <strong>🏰 Canh giữ công trình:</strong> ${b.dungeonStructures.map(esc).join(" | ")}
-            </div>
-
-            <div style="margin-top:10px">
-              <div style="font-size:0.8rem;font-weight:700;color:var(--gold-bright);margin-bottom:6px">🎁 Vật Phẩm Rơi (+${fmtNum(b.expDrop)} EXP)</div>
-              <div style="display:flex;flex-wrap:wrap;gap:6px">
-                ${b.drops
-                  .map((d) =>
-                    d.type === "custom"
-                      ? `<button class="copy-btn" style="display:inline-flex;align-items:center;gap:5px;border-color:rgba(245,185,66,0.35)" data-jump="items:${esc(d.itemId)}" type="button">
-                          ${d.icon ? `<img class="px-icon" src="${esc(d.icon)}" width="16" height="16" alt="">` : ""}
-                          <span>${d.amount}× ${esc(d.name)}</span>
-                          <span style="color:var(--emerald)">(${d.chancePct}%)</span>
-                        </button>`
-                      : `<span class="badge">${d.amount}× ${esc(d.name)} (${d.chancePct}%)</span>`
-                  )
-                  .join("")}
-              </div>
+              <div class="content-tile-title">${esc(t.title)}</div>
+              <div class="content-tile-sub">${esc(t.sub)}</div>
             </div>
           </div>`
           )
           .join("")}
       </div>
-    `;
-  }
 
-  // --- Section 6: 85 Items & 5 Spellbooks ---
-  function renderItems() {
-    const cats = ["ALL", ...new Set(DATA.items.map((i) => i.category))];
-    const q = state.itemQuery.trim().toLowerCase();
-
-    const filtered = DATA.items.filter((it) => {
-      if (state.itemCategory !== "ALL" && it.category !== state.itemCategory) return false;
-      if (state.itemFlag === "3D" && !it.is3d) return false;
-      if (state.itemFlag === "SOULBOUND" && !it.soulbound) return false;
-      if (state.itemFlag === "SKILL" && !it.weaponSkill && !it.spells) return false;
-      if (q) {
-        const hit =
-          it.name.toLowerCase().includes(q) ||
-          it.id.toLowerCase().includes(q) ||
-          it.lore.some((l) => l.toLowerCase().includes(q));
-        if (!hit) return false;
-      }
-      return true;
-    });
-
-    return `
-      <div class="section-header">
-        <h2>🗡 Kho ${DATA.meta.counts.items} Vật Phẩm, Vũ Khí 3D & 5 Sách Phép</h2>
-        <p>Tất cả icon thực tế trích xuất & render trực tiếp từ Oraxen Pack. Dùng nút bên dưới để lọc theo nhóm, tìm chỉ số hoặc tra nguồn rơi từ Boss & Nhiệm vụ.</p>
-      </div>
-
-      <div class="filter-bar">
-        <input class="filter-input" id="itemSearchInput" type="search" placeholder="Tìm tên vật phẩm, mã Oraxen (et_...), hiệu ứng..." value="${esc(state.itemQuery)}" />
-        <select class="filter-select" id="itemFlagSelect">
-          <option value="ALL" ${state.itemFlag === "ALL" ? "selected" : ""}>Mọi thuộc tính</option>
-          <option value="3D" ${state.itemFlag === "3D" ? "selected" : ""}>Chỉ Model 3D</option>
-          <option value="SKILL" ${state.itemFlag === "SKILL" ? "selected" : ""}>Có Chiêu Thức / Phép</option>
-          <option value="SOULBOUND" ${state.itemFlag === "SOULBOUND" ? "selected" : ""}>Linh Hồn Gắn Kết (Soulbound)</option>
-        </select>
-        <div class="tab-pills">
-          ${cats
-            .map(
-              (c) =>
-                `<button class="tab-btn ${state.itemCategory === c ? "active" : ""}" data-icat="${esc(c)}" type="button">${c === "ALL" ? "Tất cả (" + DATA.items.length + ")" : esc(c)}</button>`
-            )
-            .join("")}
-        </div>
-      </div>
-
-      <div class="grid-3">
-        ${filtered
-          .map((it) => {
-            const dmgAttr = it.attributes.find((a) => a.attribute === "ATTACK_DAMAGE");
-            return `
-            <div class="card" id="card-${esc(it.id)}">
-              <div class="card-title-row">
-                ${itemSlot(it.icon, it.name)}
-                <div style="flex:1;min-width:0">
-                  <div style="display:flex;justify-content:space-between;gap:6px;align-items:flex-start">
-                    <h3>${esc(it.name)}</h3>
-                    <button class="copy-btn" data-copy="/et admin give <ten> ${esc(it.id)} 1" type="button">Copy Give</button>
-                  </div>
-                  <div class="sub-id">${esc(it.id)} • ${esc(it.material)}</div>
-                  <div class="badge-row">
-                    <span class="badge">${esc(it.category)}</span>
-                    ${it.is3d ? '<span class="badge gold">3D Model</span>' : ""}
-                    ${it.soulbound ? '<span class="badge cyan">Soulbound</span>' : ""}
-                    ${dmgAttr ? `<span class="badge crimson">⚔ +${dmgAttr.amount} ST</span>` : ""}
-                  </div>
-                </div>
-              </div>
-
-              ${it.lore.length ? `<div style="font-size:0.81rem;color:var(--text-muted)">${it.lore.map(esc).join("<br>")}</div>` : ""}
-
-              ${
-                it.weaponSkill
-                  ? `<div class="lore-box"><strong style="color:var(--cyan)">⚡ Kỹ năng Chuột phải (${it.weaponSkill.mana} Mana • ${it.weaponSkill.cooldown}s):</strong><br>${esc(it.weaponSkill.effect)}</div>`
-                  : ""
-              }
-
-              ${
-                it.spells
-                  ? `<div class="lore-box"><strong style="color:var(--gold-bright)">📖 3 Bí Thuật (Shift+Chuột phải để đổi):</strong>
-                      <ul class="clean">${it.spells.map((s) => `<li><strong>${esc(s.name)}</strong> (${s.mana} Mana, ${s.cooldown}s): ${esc(s.desc)}</li>`).join("")}</ul>
-                    </div>`
-                  : ""
-              }
-
-              ${
-                it.accessory
-                  ? `<div class="lore-box"><strong style="color:var(--emerald)">💍 Ô Phụ Kiện: ${esc(it.accessory.slot)}</strong><br>
-                      ${[
-                        it.accessory.maxHp ? `+${it.accessory.maxHp} HP tối đa` : "",
-                        it.accessory.attackDmg ? `+${it.accessory.attackDmg} ST cận chiến` : "",
-                        it.accessory.moveSpeedPct ? `+${it.accessory.moveSpeedPct}% Tốc độ` : "",
-                        it.accessory.maxMana ? `+${it.accessory.maxMana} Mana tối đa` : "",
-                        it.accessory.manaRegen ? `+${it.accessory.manaRegen} Hồi Mana/s` : "",
-                        it.accessory.spellPowerPct ? `+${it.accessory.spellPowerPct}% ST Phép` : "",
-                        it.accessory.xpBonusPct ? `+${it.accessory.xpBonusPct}% XP` : "",
-                        it.accessory.dynamicLight ? "Đèn chiếu sáng động quanh người" : "",
-                        it.accessory.vampiric ? "Hút 8% máu khi đánh (tối đa 4 HP/đòn)" : "",
-                      ]
-                        .filter(Boolean)
-                        .join(" • ")}
-                    </div>`
-                  : ""
-              }
-
-              <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;font-size:0.77rem">
-                ${
-                  it.shop
-                    ? `<button class="copy-btn" data-jump="shop" type="button">🪙 Mua: $${fmtNum(it.shop.buyVault)} + ${it.shop.buyCoins} Xu${it.shop.sellVault > 0 ? ` | Bán: $${fmtNum(it.shop.sellVault)}` : ""}</button>`
-                    : ""
-                }
-                ${it.droppedBy
-                  .map(
-                    (d) =>
-                      `<button class="copy-btn" data-jump="bosses:${esc(d.bossId)}" type="button">🐉 Rơi từ ${esc(d.bossName)} (${d.chancePct}%)</button>`
-                  )
-                  .join("")}
-                ${it.questRewards
-                  .map(
-                    (q) =>
-                      `<button class="copy-btn" data-jump="quests:${esc(q.chapterId)}" type="button">📜 Thưởng: ${esc(q.questTitle)}</button>`
-                  )
-                  .join("")}
-              </div>
-            </div>`;
-          })
-          .join("")}
-      </div>
-    `;
-  }
-
-  // --- Section 7: RPG Mechanics (Combat, Forge, Cooking, Pets, Fishing, Utilities) ---
-  function renderMechanics() {
-    const m = DATA.mechanics;
-    return `
-      <div class="section-header">
-        <h2>⚒ Cơ Chế RPG: Chiến Đấu, Lò Rèn, Nấu Ăn, Pet & Câu Cá</h2>
-        <p>Chi tiết công thức chuẩn trực tiếp từ mã nguồn Java của plugin EndlessTraveler v2.2.0.</p>
-      </div>
-
-      <!-- Combat & Parry -->
-      <div class="grid-2" style="margin-bottom:18px">
-        <div class="card">
-          <h3>⚔ Better Combat: Hệ Thống Combo 3 Đòn</h3>
-          <p style="font-size:0.84rem;color:var(--text-muted);margin:4px 0 10px">Áp dụng cho Kiếm, Rìu, Đinh Ba, Chùy và mọi Vũ Khí 3D khi đánh với thanh hồi chiêu ≥ 75% trong vòng 2.6 giây.</p>
-          <ul class="clean">
-            ${m.combat.combo.map((c) => `<li><strong>${esc(c.step)} (<span style="color:var(--gold-bright)">${esc(c.multiplier)}</span>):</strong> ${esc(c.desc)}</li>`).join("")}
-          </ul>
-        </div>
-
-        <div class="card">
-          <h3>🛡 Phản Đòn Khiên (Shield Parry)</h3>
-          <p style="font-size:0.84rem;color:var(--text-muted);margin:4px 0 10px">Giơ khiên trong <strong>${esc(m.combat.parry.window)}</strong> khi trúng đòn → <strong>${esc(m.combat.parry.damageReduction)}</strong> & hồi <strong style="color:var(--cyan)">${esc(m.combat.parry.manaGain)}</strong>!</p>
-          <ul class="clean">
-            ${m.combat.parry.shields.map((s) => `<li><strong>${esc(s.name)}:</strong> Phản <code>${esc(s.reflect)}</code> — ${esc(s.bonus)}</li>`).join("")}
-          </ul>
-        </div>
-      </div>
-
-      <!-- Forge Table -->
-      <div class="card" style="margin-bottom:18px">
-        <h3>🔨 Bảng Cường Hóa Lò Rèn (<code>/et forge</code> — Tối đa +10)</h3>
-        <p style="font-size:0.84rem;color:var(--text-muted);margin:4px 0 12px">Cường hóa thất bại <strong>KHÔNG làm vỡ hay tụt cấp vũ khí</strong> (chỉ tiêu hao nguyên liệu của lần ép đó). Áp dụng cho Vũ Khí 3D, Sách Phép và vũ khí Vanilla.</p>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Cấp đạt</th>
-                <th>Đá Tinh Luyện</th>
-                <th>Tiền Vault</th>
-                <th>Xu Lữ Khách</th>
-                <th>Tỷ Lệ Thành Công</th>
-                <th>+ST Cận Chiến</th>
-                <th>+Sức Mạnh Phép</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${m.forge
-                .map(
-                  (row) => `
-                <tr>
-                  <td><strong style="color:var(--gold-bright)">+${row.targetLevel}</strong></td>
-                  <td>${row.stones} viên</td>
-                  <td>$${fmtNum(row.vault)}</td>
-                  <td>${row.coins > 0 ? row.coins + " Xu" : "0"}</td>
-                  <td><span class="badge ${row.chancePct === 100 ? "emerald" : row.chancePct >= 65 ? "gold" : "crimson"}">${row.chancePct}%</span></td>
-                  <td style="color:var(--crimson)">+${row.bonusMeleeDmg} ST</td>
-                  <td style="color:var(--cyan)">+${row.bonusSpellPct}%</td>
-                </tr>`
-                )
-                .join("")}
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- Cooking -->
-      <div class="card" style="margin-bottom:18px">
-        <h3>🍲 Nồi Nấu Lữ Khách (<code>/et cook</code> — 5 Món Thượng Hạng)</h3>
-        <div class="grid-3" style="margin-top:12px">
-          ${m.cooking
-            .map(
-              (r) => `
-            <div class="quest-box" id="card-cook-${esc(r.id)}">
-              <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
-                ${itemSlot(r.icon, r.name, "sm")}
-                <div>
-                  <strong style="color:var(--gold-bright)">${esc(r.name)}</strong>
-                  <div class="sub-id">${esc(r.resultItemId)}</div>
-                </div>
-              </div>
-              <div style="font-size:0.82rem;color:var(--emerald)">${r.effects.map(esc).join("<br>")}</div>
-              <div style="font-size:0.8rem;color:var(--text-muted);margin-top:8px">
-                <strong>Nguyên liệu:</strong>
-                <ul class="clean">${r.ingredients.map((ig) => `<li>${ig.amount}× ${esc(ig.name)}</li>`).join("")}</ul>
-              </div>
-            </div>`
-            )
-            .join("")}
-        </div>
-      </div>
-
-      <!-- Companion Pets -->
-      <div class="card" style="margin-bottom:18px">
-        <h3>🐾 Hệ Thống Bạn Đồng Hành (<code>/et pet</code> — Mua Bằng Tiền, Có Máu & Cooldown ${m.pets.respawnCooldownSec}s)</h3>
-        <ul class="clean" style="margin-bottom:12px">
-          ${m.pets.rules.map((x) => `<li>${esc(x)}</li>`).join("")}
-          <li><strong>Nâng cấp (Lv.1 → Lv.5):</strong> ${esc(m.pets.upgradeFormula)}</li>
-        </ul>
-        <div class="grid-2">
-          ${m.pets.list
-            .map(
-              (p) => `
-            <div class="quest-box" id="card-pet-${esc(p.id)}">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-                <strong style="font-size:1rem;color:#fff">${esc(p.name)}</strong>
-                <span class="badge gold">Mua: $${fmtNum(p.buyVault)} + ${p.buyCoins} Xu</span>
-              </div>
-              <p style="font-size:0.84rem;color:var(--text-muted);margin:6px 0">${esc(p.abilityDetail)}</p>
-              <div class="badge-row">
-                ${p.hpByLevel.map((hp, i) => `<span class="badge crimson">Lv.${i + 1}: ❤ ${hp} HP</span>`).join("")}
-              </div>
-            </div>`
-            )
-            .join("")}
-        </div>
-      </div>
-
-      <!-- Fishing & Utilities -->
-      <div class="grid-2">
-        <div class="card">
-          <h3>🎣 Thời Gian Câu Cá & Thảo Dược</h3>
-          <div class="table-wrap" style="margin-top:10px">
-            <table>
-              <thead><tr><th>Vật phẩm</th><th>Tỷ lệ</th><th>Điều kiện</th></tr></thead>
-              <tbody>
-                ${m.fishing.rates
-                  .map(
-                    (f) => `
-                  <tr>
-                    <td style="display:flex;align-items:center;gap:8px">${itemSlot(f.icon, f.name, "sm")}<strong>${esc(f.name)}</strong></td>
-                    <td><span class="badge cyan">${esc(f.chance)}</span></td>
-                    <td style="font-size:0.8rem;color:var(--text-muted)">${esc(f.condition)}</td>
-                  </tr>`
-                  )
-                  .join("")}
-              </tbody>
-            </table>
+      <div class="portal-lower-grid">
+        <div>
+          <div class="wiki-section-bar">Câu Hỏi Thường Gặp</div>
+          <div class="faq-list">
+            <div class="faq-item">
+              <div class="faq-q">Tại sao một số vật phẩm The End chưa hiện hình ảnh?</div>
+              <p class="faq-a">Hãy bật tùy chọn chấp nhận <strong>Server Resource Pack</strong> khi vào máy chủ (tích hợp sẵn <code>Stellarity-6.0.1-RP</code> &amp; gói hình ảnh EndlessTraveler).</p>
+            </div>
+            <div class="faq-item">
+              <div class="faq-q">Làm sao chế tạo vật phẩm riêng của EndlessTraveler?</div>
+              <p class="faq-a">Mở bất kỳ <strong>Bàn Chế Tạo (Crafting Table)</strong> nào và bấm nút Sách Công Thức: cả <strong>${c.recipes} công thức</strong> đã tự động mở khóa ngay khi bạn vào server.</p>
+            </div>
+            <div class="faq-item">
+              <div class="faq-q">Làm sao triệu hồi lại Rồng Ender trong Stellarity?</div>
+              <p class="faq-a">Lấy 4 End Crystal tại rương <code>(7, 60, 0)</code> ở đảo trung tâm The End và đặt lên đúng 4 trụ Bedrock phát sáng <code>(±4, 62, 0)</code> và <code>(0, 62, ±4)</code>.</p>
+            </div>
+            <div class="faq-item">
+              <div class="faq-q">Có thể đổi Chủng Tộc hoặc Hệ Ngũ Hành sau này không?</div>
+              <p class="faq-a">Có! Hãy chế tạo <strong>Ngọc Luân Hồi</strong> tại Bàn Chế Tạo (hoặc mua ở Vô Tận Lữ Quán) rồi bấm Chuột phải để chọn lại Tộc và quay Hệ Ngũ Hành.</p>
+            </div>
           </div>
-          <div class="lore-box" style="margin-top:10px">${esc(m.fishing.abyssChestLoot)}</div>
         </div>
 
-        <div class="card">
-          <h3>🎒 Tiện Ích Lữ Khách (Ba Lô, Waystone, Mana, Biome)</h3>
-          <div style="display:flex;flex-direction:column;gap:10px;margin-top:10px">
-            ${m.utilities
+        <div>
+          <div class="wiki-section-bar">Các Bộ Datapack Tích Hợp</div>
+          <div class="packs-grid">
+            ${packCards
               .map(
-                (u) => `
-              <div class="quest-box" style="display:flex;align-items:center;gap:10px">
-                ${itemSlot(u.icon, u.name, "sm")}
-                <div style="flex:1">
-                  <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
-                    <strong style="color:#fff">${esc(u.name)}</strong>
-                    ${cmdChip(u.cmd)}
-                  </div>
-                  <div style="font-size:0.81rem;color:var(--text-muted);margin-top:3px">${esc(u.desc)}</div>
+                (p) => `
+              <div class="pack-tile" data-nav="${p.nav}">
+                <img class="pack-logo sm" src="${esc(p.logo)}" alt="${esc(p.title)}" loading="lazy" />
+                <div class="pack-tile-meta">
+                  <div class="pack-tile-title">${esc(p.title)}</div>
+                  <div class="pack-tile-sub">${esc(p.sub)}</div>
                 </div>
               </div>`
               )
@@ -1011,247 +336,929 @@
           </div>
         </div>
       </div>
-    `;
+
+      <div class="wiki-section-bar">Ảnh Thực Tế Trong Game — Thế Giới &amp; Công Trình</div>
+      ${renderGallery(portalHighlights)}
+
+      <div class="wiki-section-bar">Công Thức Bàn Chế Tạo Nổi Bật (Mở Khóa Sẵn Khi Vào Game)</div>
+      <div class="grid-2">
+        ${sampleRecipes
+          .map((rid) => {
+            const it = DATA.items.find((x) => x.id === rid);
+            if (!it || !it.recipe) return "";
+            return `
+              <div class="card clickable" data-open-item="${esc(it.id)}">
+                <div style="font-weight:700;color:var(--gold-bright);margin-bottom:8px">${esc(it.name)}</div>
+                ${renderCraftingGui(it.recipe, it.icon, it.name)}
+              </div>`;
+          })
+          .join("")}
+      </div>`;
   }
 
-  // --- Section 8: Shop ---
-  function renderShop() {
-    const cats = ["ALL", ...new Set(DATA.shop.map((s) => s.category))];
-    const q = state.shopQuery.trim().toLowerCase();
-    let list = DATA.shop.filter((s) => {
-      if (state.shopCategory !== "ALL" && s.category !== state.shopCategory) return false;
-      if (q && !s.name.toLowerCase().includes(q) && !s.itemId.toLowerCase().includes(q)) return false;
+  // --- Page 2: Items & 21 Crafting Recipes ---
+  function renderItems() {
+    const cats = ["ALL", ...new Set(DATA.items.map((i) => i.category))];
+    const q = state.itemQuery.trim().toLowerCase();
+    const filtered = DATA.items.filter((it) => {
+      if (state.itemCategory !== "ALL" && it.category !== state.itemCategory) return false;
+      if (state.itemFilter === "CRAFTABLE" && !it.recipe) return false;
+      if (state.itemFilter === "SKILL" && !it.weaponSkill && !it.spells) return false;
+      if (state.itemFilter === "SOULBOUND" && !it.soulbound) return false;
+      if (q && !it.name.toLowerCase().includes(q) && !it.lore.some((l) => l.toLowerCase().includes(q))) return false;
       return true;
     });
 
-    const { col, asc } = state.shopSort;
-    list.sort((a, b) => {
-      const va = a[col];
-      const vb = b[col];
-      if (typeof va === "string") return asc ? va.localeCompare(vb) : vb.localeCompare(va);
-      return asc ? va - vb : vb - va;
-    });
-
-    const arrow = (c) => (col === c ? (asc ? " ▲" : " ▼") : "");
     return `
-      <div class="section-header">
-        <h2>🪙 Vô Tận Lữ Quán — Bảng Giá ${DATA.meta.counts.shop} Mặt Hàng (<code>/et shop</code>)</h2>
-        <p>Click vào tiêu đề cột để sắp xếp theo Giá Vault, Xu Lữ Khách hoặc Giá Thu Mua. Bấm vào vật phẩm để xem chi tiết.</p>
+      ${breadcrumbs("Kho Trang Bị & Bàn Chế Tạo")}
+      <div class="wiki-title-bar">
+        <div>
+          <h1>Kho ${DATA.meta.counts.items} Trang Bị &amp; ${DATA.meta.counts.recipes} Công Thức Bàn Chế Tạo</h1>
+          <p class="wiki-subtitle">Toàn bộ 21 công thức dưới đây <strong>tự động mở khóa trong Sách Công Thức</strong> khi vào game. Nhấn vào từng vật phẩm để xem chi tiết.</p>
+        </div>
       </div>
 
       <div class="filter-bar">
-        <input class="filter-input" id="shopSearchInput" type="search" placeholder="Tìm vật phẩm trong cửa hàng..." value="${esc(state.shopQuery)}" />
-        <select class="filter-select" id="shopCatSelect">
-          ${cats.map((c) => `<option value="${esc(c)}" ${state.shopCategory === c ? "selected" : ""}>${c === "ALL" ? "Tất cả phân loại" : esc(c)}</option>`).join("")}
+        <input class="filter-input" id="itemSearchInput" type="search" placeholder="Tìm tên trang bị, công thức, kỹ năng hoặc công dụng..." value="${esc(state.itemQuery)}" />
+        <select class="filter-select" id="itemFlagSelect">
+          <option value="ALL" ${state.itemFilter === "ALL" ? "selected" : ""}>Mọi vật phẩm (${DATA.items.length})</option>
+          <option value="CRAFTABLE" ${state.itemFilter === "CRAFTABLE" ? "selected" : ""}>Có Công Thức Bàn Chế Tạo (${DATA.meta.counts.recipes})</option>
+          <option value="SKILL" ${state.itemFilter === "SKILL" ? "selected" : ""}>Có Kỹ Năng / Sách Phép</option>
+          <option value="SOULBOUND" ${state.itemFilter === "SOULBOUND" ? "selected" : ""}>Linh Hồn Gắn Kết (Không mất khi chết)</option>
+        </select>
+        <div class="tab-pills">
+          ${cats.map((c) => `<button class="tab-btn ${state.itemCategory === c ? "active" : ""}" data-icat="${esc(c)}" type="button">${c === "ALL" ? "Tất cả" : esc(c)}</button>`).join("")}
+        </div>
+      </div>
+
+      <div class="grid-3">
+        ${filtered
+          .map((it) => {
+            const dmg = it.attributes.find((a) => a.attribute === "ATTACK_DAMAGE");
+            return `
+            <div class="card clickable" data-open-item="${esc(it.id)}">
+              <div class="card-title-row">
+                ${itemSlot(it.icon, it.name)}
+                <div style="flex:1;min-width:0">
+                  <h3>${esc(it.name)}</h3>
+                  <div class="badge-row">
+                    <span class="badge">${esc(it.category)}</span>
+                    ${it.recipe ? '<span class="badge emerald">Chế tạo được</span>' : ""}
+                    ${it.soulbound ? '<span class="badge steel">Soulbound</span>' : ""}
+                    ${dmg ? `<span class="badge crimson">+${dmg.amount} ST</span>` : ""}
+                  </div>
+                </div>
+              </div>
+              <div style="font-size:0.81rem;color:var(--text-muted)">${it.lore.slice(0, 2).map(esc).join("<br>")}</div>
+              ${it.recipe ? `<div style="margin-top:10px">${renderCraftingGui(it.recipe, it.icon, it.name)}</div>` : ""}
+              <div style="margin-top:8px;font-size:0.75rem;color:var(--link)">Xem bài viết chi tiết →</div>
+            </div>`;
+          })
+          .join("")}
+      </div>`;
+  }
+
+  // --- Page 3: 18 Bosses ---
+  function renderBosses() {
+    const q = state.bossQuery.trim().toLowerCase();
+    const list = DATA.bosses.filter((b) => {
+      if (state.bossElement !== "ALL" && b.element !== state.bossElement) return false;
+      if (q && !b.name.toLowerCase().includes(q) && !b.drops.some((d) => d.name.toLowerCase().includes(q))) return false;
+      return true;
+    });
+
+    return `
+      ${breadcrumbs("18 Đại Thủ Lĩnh (Boss)")}
+      <div class="wiki-title-bar">
+        <div>
+          <h1>Bách Khoa ${DATA.meta.counts.bosses} Đại Thủ Lĩnh</h1>
+          <p class="wiki-subtitle">Triệu hồi bằng <strong>Đá Triệu Hồi</strong>, săn Boss tự nhiên tại các <strong>Hầm Ngục &amp; Lâu Đài</strong>, hoặc tham gia sự kiện <strong>World Boss</strong> toàn máy chủ.</p>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <input class="filter-input" id="bossSearchInput" type="search" placeholder="Tìm tên Boss hoặc vật phẩm rơi..." value="${esc(state.bossQuery)}" />
+        <select class="filter-select" id="bossElemFilter">
+          <option value="ALL">Mọi Hệ Ngũ Hành</option>
+          ${DATA.elements.list.filter((e) => e.id !== "NONE").map((e) => `<option value="${e.id}" ${state.bossElement === e.id ? "selected" : ""}>${e.emoji} ${esc(e.name)}</option>`).join("")}
         </select>
       </div>
 
-      <div class="table-wrap">
+      <div class="grid-2">
+        ${list
+          .map(
+            (b) => `
+          <div class="card clickable" data-open-boss="${esc(b.id)}">
+            <div class="card-title-row">
+              ${itemSlot(b.summonIcon || b.helmetIcon || b.weaponIcon, b.name, "lg")}
+              <div style="flex:1;min-width:0">
+                <h3>${esc(b.name)}</h3>
+                <div class="badge-row">
+                  ${elemBadge(b.element)}
+                  <span class="badge crimson">${fmt(b.hp)} HP</span>
+                  <span class="badge gold">${b.damage} ST</span>
+                  <span class="badge">${b.armor} Giáp</span>
+                  ${b.isWorldBoss ? '<span class="badge steel">World Boss</span>' : ""}
+                </div>
+              </div>
+            </div>
+            <div class="lore-box"><strong>Chiêu thức:</strong><ul class="clean">${b.skills.map((s) => `<li>${esc(s)}</li>`).join("")}</ul></div>
+            <div style="margin-top:8px;font-size:0.81rem;color:var(--text-muted)"><strong>Xuất hiện tại:</strong> ${b.dungeonStructures.map(esc).join(" · ")}</div>
+            <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:5px">
+              ${b.drops
+                .filter((d) => d.type === "custom")
+                .map((d) => `<span class="badge gold">${d.amount}× ${esc(d.name)} (${d.chancePct}%)</span>`)
+                .join("")}
+            </div>
+          </div>`
+          )
+          .join("")}
+      </div>`;
+  }
+
+  // --- Page 4: Origins ---
+  function renderOrigins() {
+    return `
+      ${breadcrumbs("9 Chủng Tộc (Origins)")}
+      <div class="wiki-title-bar">
+        <div>
+          <h1>9 Chủng Tộc Huyết Thống (Origins)</h1>
+          <p class="wiki-subtitle">Chọn miễn phí khi vào thế giới. Nhấn <code>Shift + F</code> để kích hoạt kỹ năng chủ động và có thể đổi tộc bằng <strong>Ngọc Luân Hồi</strong>.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        ${DATA.origins
+          .map(
+            (o) => `
+          <div class="card">
+            <div class="card-title-row">
+              <div class="item-slot" style="font-size:1.35rem">${o.emoji}</div>
+              <div><h3>${esc(o.name)}</h3></div>
+            </div>
+            <div style="font-size:0.78rem;font-weight:700;color:var(--emerald)">ĐIỂM MẠNH</div>
+            <ul class="clean">${o.powers.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
+            <div style="font-size:0.78rem;font-weight:700;color:var(--crimson);margin-top:8px">ĐIỂM YẾU</div>
+            <ul class="clean">${o.weaknesses.map((w) => `<li>${esc(w)}</li>`).join("")}</ul>
+            <div class="lore-box">
+              <strong style="color:var(--gold-bright)">Shift+F — ${esc(o.activeName)}</strong> (${o.activeMana} Mana · ${o.activeCooldown}s)<br>
+              ${esc(o.activeDesc)}
+            </div>
+          </div>`
+          )
+          .join("")}
+      </div>`;
+  }
+
+  // --- Page 5: Elements ---
+  function renderCalcResult() {
+    const atk = elemInfo(state.calcAtk);
+    let defElemId = state.calcDefElem;
+    let label = `Mục tiêu Hệ ${elemInfo(defElemId).name}`;
+    if (state.calcMode === "BOSS") {
+      const b = DATA.bosses.find((x) => x.id === state.calcDefBoss) || DATA.bosses[0];
+      defElemId = b.element;
+      label = `${b.name} (${elemInfo(defElemId).name})`;
+    }
+    const outPct = Math.round((DATA.elements.matrix[atk.id]?.[defElemId] ?? 1) * 100);
+    const inPct = Math.round((DATA.elements.matrix[defElemId]?.[atk.id] ?? 1) * 100);
+    return `
+      <div class="lore-box" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:center;margin-top:12px">
+        <div>
+          <div>${atk.emoji} <strong>${esc(atk.name)}</strong> ➔ <strong>${esc(label)}</strong></div>
+          <div style="font-size:1.55rem;font-weight:800;color:${outPct >= 110 ? "var(--emerald)" : outPct <= 90 ? "var(--crimson)" : "var(--gold-bright)"}">${outPct}% Sát Thương Gây Ra</div>
+        </div>
+        <div>
+          <div>Sát thương nhận lại: <strong style="color:${inPct >= 110 ? "var(--crimson)" : "var(--steel)"}">${inPct}%</strong></div>
+          <div class="sub-id">Khắc chế hiệu quả nhất: ${DATA.elements.list.filter((e) => e.id !== "NONE" && DATA.elements.matrix[e.id][defElemId] >= 1.1).map((e) => `${e.emoji} ${e.name} (${Math.round(DATA.elements.matrix[e.id][defElemId] * 100)}%)`).join(", ")}</div>
+        </div>
+      </div>`;
+  }
+
+  function renderElements() {
+    const playable = DATA.elements.list.filter((e) => e.id !== "NONE");
+    const orb = DATA.items.find((x) => x.id === "et_orb_rebirth");
+    return `
+      ${breadcrumbs("Ngũ Hành MU & Ngọc Luân Hồi")}
+      <div class="wiki-title-bar">
+        <div>
+          <h1>Hệ Thống Ngũ Hành MU Online &amp; Ngọc Luân Hồi</h1>
+          <p class="wiki-subtitle">5 Hệ nguyên tố (Hỏa · Thủy · Thổ · Phong · Bóng Tối) tạo ma trận khắc chế <strong>80% – 120% sát thương</strong> khi giao chiến.</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:16px">
+        <h3>Máy Tính Tương Khắc Trực Tiếp</h3>
+        <div class="grid-3" style="margin-top:10px">
+          <select class="filter-select" id="calcAtkSelect">${playable.map((e) => `<option value="${e.id}" ${state.calcAtk === e.id ? "selected" : ""}>Hệ của bạn: ${e.emoji} ${esc(e.name)}</option>`).join("")}</select>
+          <select class="filter-select" id="calcModeSelect"><option value="BOSS" ${state.calcMode === "BOSS" ? "selected" : ""}>Đối đầu Boss</option><option value="ELEM" ${state.calcMode === "ELEM" ? "selected" : ""}>Đối đầu theo Hệ</option></select>
+          ${
+            state.calcMode === "BOSS"
+              ? `<select class="filter-select" id="calcDefBossSelect">${DATA.bosses.map((b) => `<option value="${b.id}" ${state.calcDefBoss === b.id ? "selected" : ""}>${esc(b.name)} [${elemInfo(b.element).name}]</option>`).join("")}</select>`
+              : `<select class="filter-select" id="calcDefElemSelect">${DATA.elements.list.map((e) => `<option value="${e.id}" ${state.calcDefElem === e.id ? "selected" : ""}>${e.emoji} ${esc(e.name)}</option>`).join("")}</select>`
+          }
+        </div>
+        <div id="calcOutput">${renderCalcResult()}</div>
+      </div>
+
+      <div class="table-wrap" style="margin-bottom:18px">
         <table>
-          <thead>
-            <tr>
-              <th class="sortable" data-sort="name">Vật Phẩm${arrow("name")}</th>
-              <th>Phân Loại</th>
-              <th>SL</th>
-              <th class="sortable" data-sort="buyVault">Mua (Vault)${arrow("buyVault")}</th>
-              <th class="sortable" data-sort="buyCoins">Mua (Xu)${arrow("buyCoins")}</th>
-              <th class="sortable" data-sort="sellVault">Bán Lại${arrow("sellVault")}</th>
-            </tr>
-          </thead>
+          <thead><tr><th>Tấn Công \ Phòng Thủ</th>${DATA.elements.list.map((d) => `<th style="text-align:center">${d.emoji} ${esc(d.name)}</th>`).join("")}</tr></thead>
           <tbody>
-            ${list
+            ${playable
               .map(
-                (s) => `
-              <tr class="clickable" data-jump="items:${esc(s.itemId)}">
-                <td>
-                  <div style="display:flex;align-items:center;gap:10px">
-                    ${itemSlot(s.icon, s.name, "sm")}
-                    <div>
-                      <strong style="color:#fff">${esc(s.name)}</strong>
-                      <div class="sub-id">${esc(s.itemId)}</div>
-                    </div>
-                  </div>
-                </td>
-                <td><span class="badge">${esc(s.category)}</span></td>
-                <td>×${s.amount}</td>
-                <td style="color:var(--emerald);font-weight:700">$${fmtNum(s.buyVault)}</td>
-                <td style="color:var(--gold-bright);font-weight:700">${s.buyCoins > 0 ? s.buyCoins + " Xu" : "—"}</td>
-                <td style="color:var(--cyan)">${s.sellVault > 0 ? "$" + fmtNum(s.sellVault) : "—"}</td>
-              </tr>`
+                (atk) => `<tr><td><strong>${atk.emoji} ${esc(atk.name)}</strong><div class="sub-id">${esc(atk.passive)}</div></td>${DATA.elements.list
+                  .map((def) => {
+                    const p = Math.round(DATA.elements.matrix[atk.id][def.id] * 100);
+                    const cls = p >= 120 ? "mx-good" : p >= 110 ? "mx-ok" : p <= 80 ? "mx-bad" : p <= 90 ? "mx-meh" : "mx-neutral";
+                    return `<td class="${cls}">${p}%</td>`;
+                  })
+                  .join("")}</tr>`
               )
               .join("")}
           </tbody>
         </table>
       </div>
-    `;
+
+      <div class="card">
+        <h3>Chế Tạo Ngọc Luân Hồi (Đổi Chủng Tộc &amp; Đổi Hệ Ngũ Hành)</h3>
+        <p style="font-size:0.86rem;color:var(--text-muted)">Công thức tự động mở khóa sẵn trong Sách Công Thức ở Bàn Chế Tạo. Chế tạo xong bấm <strong>Chuột phải</strong> để kích hoạt.</p>
+        ${renderCraftingGui(DATA.elements.rebirthRecipe, orb?.icon, orb?.name || "Ngọc Luân Hồi")}
+      </div>`;
   }
 
-  // --- Section 9: World, Structures & 10 Datapacks ---
-  function renderWorld() {
+  // --- Page 6: Quests ---
+  function renderQuests() {
+    const q = state.questQuery.trim().toLowerCase();
+    const list = DATA.chapters.filter((ch) => {
+      if (state.questBranch !== "ALL" && ch.branch !== state.questBranch) return false;
+      if (!q) return true;
+      return ch.title.toLowerCase().includes(q) || ch.quests.some((qu) => qu.title.toLowerCase().includes(q) || qu.description.some((d) => d.toLowerCase().includes(q)));
+    });
     return `
-      <div class="section-header">
-        <h2>🌍 Thế Giới, Công Trình Khổng Lồ & ${DATA.meta.counts.datapacks} Datapack Sạch MC 26.3</h2>
-        <p>Đã loại bỏ toàn bộ datapack cũ gây cắt chồng map phẳng. Khi bạn bước vào các đại công trình dưới đây, <strong>Boss 3D canh giữ hầm ngục</strong> sẽ tự động thức tỉnh (hồi sau ${DATA.meta.dungeonBoss["respawn-minutes"] || 30} phút).</p>
+      ${breadcrumbs("Cốt Truyện & 39 Nhiệm Vụ")}
+      <div class="wiki-title-bar">
+        <div>
+          <h1>Cốt Truyện Vô Tận Giới &amp; ${DATA.meta.counts.quests} Nhiệm Vụ</h1>
+          <p class="wiki-subtitle">Theo dõi tiến trình trực tiếp từ <strong>Sổ Tay Lữ Khách</strong> theo 3 nhánh: Tuyến Chính (MAIN), Chiến Đấu (COMBAT) và Sinh Tồn (LEISURE).</p>
+        </div>
       </div>
 
-      <div class="card" style="margin-bottom:18px">
-        <h3>🧭 12 Công Trình Hùng Vĩ & Lệnh <code>/locate structure</code></h3>
-        <div class="table-wrap" style="margin-top:12px">
-          <table>
-            <thead><tr><th>Thế Giới</th><th>Tên Công Trình</th><th>Lệnh tìm nhanh</th><th>Boss 3D Canh Giữ</th></tr></thead>
-            <tbody>
-              ${DATA.world.structures
-                .map(
-                  (st) => `
-                <tr>
-                  <td><span class="badge ${st.world === "Overworld" ? "emerald" : st.world === "The Nether" ? "crimson" : "purple"}">${esc(st.world)}</span></td>
-                  <td><strong>${esc(st.name)}</strong></td>
-                  <td>${cmdChip(st.command)}</td>
-                  <td>
-                    <div style="display:flex;flex-wrap:wrap;gap:5px">
-                      ${st.bosses.map((bid) => `<button class="copy-btn" data-jump="bosses:${esc(bid)}" type="button">${esc(bid)}</button>`).join("")}
-                    </div>
-                  </td>
-                </tr>`
-                )
-                .join("")}
-            </tbody>
-          </table>
+      <div class="filter-bar">
+        <input class="filter-input" id="questSearchInput" type="search" placeholder="Tìm chương, nhiệm vụ hoặc vật phẩm thưởng..." value="${esc(state.questQuery)}" />
+        <div class="tab-pills">
+          ${[["ALL", "Tất cả"], ["MAIN", "Tuyến Chính"], ["COMBAT", "Chiến Đấu"], ["LEISURE", "Sinh Tồn"]]
+            .map(([k, l]) => `<button class="tab-btn ${state.questBranch === k ? "active" : ""}" data-qbranch="${k}" type="button">${l}</button>`)
+            .join("")}
         </div>
+      </div>
+
+      ${list
+        .map(
+          (ch) => `
+        <div class="card" style="margin-bottom:14px">
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-bottom:1px solid var(--border);padding-bottom:8px;margin-bottom:10px">
+            <div>
+              <span class="badge gold">${esc(ch.branch)} · #${ch.order}</span>
+              ${ch.unlockedByDefault ? '<span class="badge emerald">Mở mặc định</span>' : `<span class="badge">Mở sau: ${esc(ch.prerequisiteChapter)}</span>`}
+              <h3 style="margin-top:5px">${esc(ch.title)}</h3>
+              <div class="sub-id">${esc(ch.subtitle)}</div>
+            </div>
+          </div>
+          ${ch.lore.length ? `<div class="lore-box" style="margin-bottom:10px">${ch.lore.map(esc).join("<br>")}</div>` : ""}
+          <div class="grid-3">
+            ${ch.quests
+              .map(
+                (qu) => `
+              <div class="lore-box" style="margin:0">
+                <strong style="color:var(--text)">${esc(qu.title)}</strong>
+                <div style="margin:4px 0">${qu.description.map(esc).join("<br>")}</div>
+                <div class="badge-row">
+                  ${qu.rewards.vault ? `<span class="badge emerald">+$${fmt(qu.rewards.vault)}</span>` : ""}
+                  ${qu.rewards.coins ? `<span class="badge gold">+${qu.rewards.coins} Xu</span>` : ""}
+                  ${qu.rewards.xp ? `<span class="badge steel">+${fmt(qu.rewards.xp)} XP</span>` : ""}
+                  ${qu.rewards.title ? `<span class="badge burgundy">${esc(qu.rewards.title)}</span>` : ""}
+                </div>
+                ${
+                  qu.rewards.items.length
+                    ? `<div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:5px">${qu.rewards.items.map((ri) => `<button class="pill-btn" data-open-item="${esc(ri.itemId)}" type="button">${ri.amount}× ${esc(ri.name)}</button>`).join("")}</div>`
+                    : ""
+                }
+              </div>`
+              )
+              .join("")}
+          </div>
+        </div>`
+        )
+        .join("")}`;
+  }
+
+  // --- Page 7: Mechanics ---
+  function renderMechanics() {
+    const m = DATA.mechanics;
+    return `
+      ${breadcrumbs("Chiến Đấu, Lò Rèn, Nấu Ăn & Pet")}
+      <div class="wiki-title-bar">
+        <div><h1>Cơ Chế RPG: Chiến Đấu, Lò Rèn, Nồi Nấu &amp; Đồng Hành</h1></div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:16px">
+        <div class="card">
+          <h3>Better Combat — Combo 3 Đòn</h3>
+          <ul class="clean">${m.combat.combo.map((c) => `<li><strong>${esc(c.step)} (${esc(c.multiplier)}):</strong> ${esc(c.desc)}</li>`).join("")}</ul>
+        </div>
+        <div class="card">
+          <h3>Phản Đòn Khiên (Parry)</h3>
+          <p style="font-size:0.84rem;color:var(--text-muted)">${esc(m.combat.parry.window)} → <strong>${esc(m.combat.parry.damageReduction)}</strong> &amp; hồi <strong style="color:var(--steel)">${esc(m.combat.parry.manaGain)}</strong></p>
+          <ul class="clean">${m.combat.parry.shields.map((s) => `<li><strong>${esc(s.name)}:</strong> Phản ${esc(s.reflect)} — ${esc(s.bonus)}</li>`).join("")}</ul>
+        </div>
+      </div>
+
+      <h2 class="wiki-h2">Bảng Cường Hóa Lò Rèn (+1 đến +10, Không Vỡ Đồ)</h2>
+      <div class="table-wrap" style="margin-bottom:18px">
+        <table>
+          <thead><tr><th>Cấp</th><th>Đá Tinh Luyện</th><th>Tiền Vault</th><th>Xu Lữ Khách</th><th>Tỷ Lệ</th><th>+ST Cận Chiến</th><th>+Sức Mạnh Phép</th></tr></thead>
+          <tbody>
+            ${m.forge.map((r) => `<tr><td><strong>+${r.targetLevel}</strong></td><td>${r.stones}</td><td>$${fmt(r.vault)}</td><td>${r.coins || "—"}</td><td><span class="badge ${r.chancePct === 100 ? "emerald" : r.chancePct >= 65 ? "gold" : "crimson"}">${r.chancePct}%</span></td><td>+${r.bonusMeleeDmg}</td><td>+${r.bonusSpellPct}%</td></tr>`).join("")}
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="wiki-h2">5 Món Nồi Nấu Lữ Khách</h2>
+      <div class="grid-3" style="margin-bottom:18px">
+        ${m.cooking
+          .map(
+            (r) => `
+          <div class="card clickable" data-open-item="${esc(r.resultItemId)}">
+            <div class="card-title-row">${itemSlot(r.icon, r.name, "sm")}<div><h3>${esc(r.name)}</h3></div></div>
+            <div style="font-size:0.82rem;color:var(--emerald)">${r.effects.map(esc).join("<br>")}</div>
+            <ul class="clean">${r.ingredients.map((ig) => `<li>${ig.amount}× ${esc(ig.name)}</li>`).join("")}</ul>
+          </div>`
+          )
+          .join("")}
+      </div>
+
+      <h2 class="wiki-h2">4 Bạn Đồng Hành (Pet — Có Máu Thực &amp; Cooldown ${m.pets.respawnCooldownSec}s)</h2>
+      <ul class="clean" style="margin-bottom:10px">${m.pets.rules.map((x) => `<li>${esc(x)}</li>`).join("")}<li><strong>Nâng cấp (Lv.1–5):</strong> ${esc(m.pets.upgradeFormula)}</li></ul>
+      <div class="grid-2" style="margin-bottom:18px">
+        ${m.pets.list
+          .map(
+            (p) => `
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center"><h3>${esc(p.name)}</h3><span class="badge gold">Mua: $${fmt(p.buyVault)} + ${p.buyCoins} Xu</span></div>
+            <p style="font-size:0.84rem;color:var(--text-muted);margin:6px 0">${esc(p.abilityDetail)}</p>
+            <div class="badge-row">${p.hpByLevel.map((h, i) => `<span class="badge crimson">Lv.${i + 1}: ${h} HP</span>`).join("")}</div>
+          </div>`
+          )
+          .join("")}
+      </div>
+
+      <h2 class="wiki-h2">Câu Cá, Rương Vực Sâu &amp; Tiện Ích</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Tỷ Lệ Câu Cá &amp; Thảo Dược</h3>
+          <ul class="clean">${m.fishing.rates.map((f) => `<li><strong>${esc(f.name)} (${esc(f.chance)}):</strong> ${esc(f.condition)}</li>`).join("")}</ul>
+          <div class="lore-box">${esc(m.fishing.abyssChestLoot)}</div>
+        </div>
+        <div class="card">
+          <h3>Tiện Ích Sinh Tồn</h3>
+          <ul class="clean">${m.utilities.map((u) => `<li><strong>${esc(u.name)}:</strong> ${esc(u.desc)}</li>`).join("")}</ul>
+        </div>
+      </div>`;
+  }
+
+  // --- Page 8: Shop ---
+  function renderShop() {
+    const cats = ["ALL", ...new Set(DATA.shop.map((s) => s.category))];
+    const q = state.shopQuery.trim().toLowerCase();
+    const list = DATA.shop
+      .filter((s) => (state.shopCategory === "ALL" || s.category === state.shopCategory) && (!q || s.name.toLowerCase().includes(q)))
+      .sort((a, b) => {
+        const va = a[state.shopSort.col], vb = b[state.shopSort.col];
+        return typeof va === "string" ? (state.shopSort.asc ? va.localeCompare(vb) : vb.localeCompare(va)) : (state.shopSort.asc ? va - vb : vb - va);
+      });
+    return `
+      ${breadcrumbs("Vô Tận Lữ Quán")}
+      <div class="wiki-title-bar"><div><h1>Vô Tận Lữ Quán — Bảng Giá ${DATA.meta.counts.shop} Mặt Hàng</h1><p class="wiki-subtitle">Mở trong <strong>Sổ Tay Lữ Khách</strong> để giao dịch bằng Tiền Vault &amp; Xu Lữ Khách.</p></div></div>
+      <div class="filter-bar">
+        <input class="filter-input" id="shopSearchInput" type="search" placeholder="Tìm mặt hàng..." value="${esc(state.shopQuery)}" />
+        <select class="filter-select" id="shopCatSelect">${cats.map((c) => `<option value="${esc(c)}" ${state.shopCategory === c ? "selected" : ""}>${c === "ALL" ? "Tất cả phân loại" : esc(c)}</option>`).join("")}</select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th class="sortable" data-sort="name">Vật Phẩm</th><th>Loại</th><th>SL</th><th class="sortable" data-sort="buyVault">Mua (Vault)</th><th class="sortable" data-sort="buyCoins">Mua (Xu)</th><th class="sortable" data-sort="sellVault">Bán Lại</th></tr></thead>
+          <tbody>
+            ${list
+              .map(
+                (s) => `
+              <tr class="clickable" data-open-item="${esc(s.itemId)}">
+                <td><div style="display:flex;align-items:center;gap:9px">${itemSlot(s.icon, s.name, "sm")}<strong>${esc(s.name)}</strong></div></td>
+                <td><span class="badge">${esc(s.category)}</span></td>
+                <td>×${s.amount}</td>
+                <td style="color:var(--emerald);font-weight:700">$${fmt(s.buyVault)}</td>
+                <td style="color:var(--gold-bright);font-weight:700">${s.buyCoins > 0 ? s.buyCoins + " Xu" : "—"}</td>
+                <td style="color:var(--steel)">${s.sellVault > 0 ? "$" + fmt(s.sellVault) : "—"}</td>
+              </tr>`
+              )
+              .join("")}
+          </tbody>
+        </table>
+      </div>`;
+  }
+
+  // --- Datapack Page: Stellarity ---
+  function renderStellarity() {
+    const dp = DATA.datapackWikis.stellarity;
+    return `
+      ${breadcrumbs("Datapack Wiki › Stellarity")}
+      <div class="wiki-title-bar">
+        <div>
+          <h1>${esc(dp.name)}</h1>
+          <p class="wiki-subtitle">${esc(dp.subtitle)} · Nguồn: <a href="${esc(dp.sourceUrl)}" target="_blank" rel="noopener">${esc(dp.sourceName)}</a></p>
+        </div>
+      </div>
+
+      <div class="wiki-article-layout">
+        <div>
+          <p>${esc(dp.overview)}</p>
+
+          <div class="wiki-toc">
+            <div class="wiki-toc-title">Mục Lục</div>
+            <ol>
+              <li>Hình Ảnh Thực Tế (Modrinth Gallery)</li>
+              <li>Quần Xã Sinh Học The End (24 Biomes)</li>
+              <li>Boss &amp; Cuộc Chiến Chính</li>
+              <li>Cơ Chế Đặc Trưng (Altar · Void Fishing · Cauldron)</li>
+              <li>Công Trình &amp; Phù Phép Mới</li>
+              <li>Kho Vật Phẩm Tiêu Biểu (${dp.featuredItems.length} món)</li>
+            </ol>
+          </div>
+
+          <h2 class="wiki-h2">1. Hình Ảnh Thực Tế Trong Game</h2>
+          ${renderGallery(dp.media.gallery)}
+
+          <h2 class="wiki-h2">2. Quần Xã Sinh Học (24 Biomes)</h2>
+          <div class="grid-2">
+            ${Object.entries(dp.biomeGroups)
+              .map(
+                ([grp, list]) => `
+              <div class="card">
+                <h3>${esc(grp)}</h3>
+                <div class="badge-row" style="margin-top:8px">${list.map((b) => `<span class="badge burgundy">${esc(b.name)}</span>`).join("")}</div>
+              </div>`
+              )
+              .join("")}
+          </div>
+
+          <h2 class="wiki-h2">3. Boss &amp; Sinh Vật Huyền Thoại</h2>
+          <div class="callout burgundy">
+            <h4>Lưu Ý Triệu Hồi Rồng Ender (Đã Vá Lỗi Trên Server)</h4>
+            <p style="margin:0;font-size:0.86rem">Bàn thờ tại tâm đảo <code>(0, 61, 0)</code> sử dụng rương tiếp tế ở <code>(7, 60, 0)</code> chứa sẵn 4 End Crystal. Hãy đặt 4 End Crystal lên đúng <strong>4 trụ Bedrock ±4</strong>: <code>(4,62,0)</code>, <code>(-4,62,0)</code>, <code>(0,62,4)</code>, <code>(0,62,-4)</code>.</p>
+          </div>
+          ${dp.bosses
+            .map(
+              (b) => `
+            <div class="card" style="margin-bottom:12px">
+              <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px"><h3>${esc(b.name)}</h3><span class="badge burgundy">${esc(b.location)}</span></div>
+              <p style="font-size:0.86rem;margin:6px 0">${esc(b.desc)}</p>
+              <div class="lore-box"><strong>Cách gặp / Triệu hồi:</strong> ${esc(b.howToSummon)}<br><strong>Chiến lợi phẩm:</strong> ${b.drops.map(esc).join(" · ")}</div>
+            </div>`
+            )
+            .join("")}
+
+          <h2 class="wiki-h2">4. Cơ Chế Chế Tạo &amp; Câu Cá Độc Quyền</h2>
+          <div class="grid-3">
+            ${dp.mechanics.map((m) => `<div class="card"><h3>${esc(m.name)}</h3><p style="font-size:0.83rem;color:var(--text-muted);margin:6px 0 0">${esc(m.desc)}</p></div>`).join("")}
+          </div>
+
+          <h2 class="wiki-h2">5. Công Trình &amp; ${dp.enchantments.length} Phù Phép Mới</h2>
+          <div class="grid-2" style="margin-bottom:12px">
+            ${dp.structures.map((s) => `<div class="lore-box" style="margin:0"><strong>${esc(s.name)}:</strong> ${esc(s.desc)}</div>`).join("")}
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Phù Phép</th><th>Mô Tả Chính Thức (EN)</th><th>Giải Nghĩa Tiếng Việt</th></tr></thead>
+              <tbody>${dp.enchantments.map((e) => `<tr><td><strong>${esc(e.name)}</strong></td><td class="sub-id">${esc(e.enDesc)}</td><td>${esc(e.viDesc)}</td></tr>`).join("")}</tbody>
+            </table>
+          </div>
+
+          <h2 class="wiki-h2">6. Kho Trang Bị &amp; Vật Phẩm Tiêu Biểu (${dp.featuredItems.length} món)</h2>
+          <div class="grid-3">
+            ${dp.featuredItems
+              .map(
+                (it) => `
+              <div class="card" style="display:flex;gap:10px;align-items:flex-start">
+                ${itemSlot(it.icon, it.name)}
+                <div>
+                  <strong style="font-size:0.91rem;color:var(--gold-bright)">${esc(it.name)}</strong>
+                  <div class="badge-row"><span class="badge burgundy">${esc(it.category)}</span></div>
+                  <div style="font-size:0.79rem;color:var(--text-muted);margin-top:4px">${esc(it.desc)}</div>
+                </div>
+              </div>`
+              )
+              .join("")}
+          </div>
+        </div>
+
+        <aside class="wiki-infobox">
+          <div class="infobox-banner">${esc(dp.name)}</div>
+          <div class="infobox-emblem">
+            <img class="pack-logo" src="${esc(dp.media.logo)}" alt="${esc(dp.name)}" />
+            <div class="sub-id">Prismatic Shards Project</div>
+          </div>
+          <table class="infobox-table">
+            ${Object.entries(dp.infobox).map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}
+            <tr><th>Nguồn Wiki</th><td><a href="${esc(dp.sourceUrl)}" target="_blank" rel="noopener">${esc(dp.sourceName)}</a></td></tr>
+          </table>
+        </aside>
+      </div>`;
+  }
+
+  // --- Datapack Page: Incendium ---
+  function renderIncendium() {
+    const dp = DATA.datapackWikis.incendium;
+    return `
+      ${breadcrumbs("Datapack Wiki › Incendium")}
+      <div class="wiki-title-bar"><div><h1>${esc(dp.name)}</h1><p class="wiki-subtitle">${esc(dp.subtitle)} · Nguồn: <a href="${esc(dp.sourceUrl)}" target="_blank" rel="noopener">${esc(dp.sourceName)}</a></p></div></div>
+      <div class="wiki-article-layout">
+        <div>
+          <p>${esc(dp.overview)}</p>
+          <h2 class="wiki-h2">1. Hình Ảnh Thực Tế Trong Game</h2>
+          ${renderGallery(dp.media.gallery)}
+
+          <h2 class="wiki-h2">2. 8 Quần Xã Địa Ngục 3D</h2>
+          <div class="grid-2">${dp.biomes.map((b) => `<div class="card"><h3>${esc(b.name)}</h3><p style="font-size:0.83rem;color:var(--text-muted);margin:5px 0 0">${esc(b.desc)}</p></div>`).join("")}</div>
+
+          <h2 class="wiki-h2">3. Trùm Cuối: ${esc(dp.boss.name)}</h2>
+          <div class="callout warn">
+            <h4>${esc(dp.boss.name)} (${esc(dp.boss.location)})</h4>
+            <p style="margin:0 0 6px;font-size:0.85rem">${esc(dp.boss.desc)}</p>
+            <div style="font-size:0.84rem"><strong>Cách triệu hồi:</strong> ${esc(dp.boss.howToSummon)}<br><strong>Phần thưởng:</strong> ${dp.boss.drops.map(esc).join(" · ")}</div>
+          </div>
+
+          <h2 class="wiki-h2">4. 9 Công Trình Hùng Vĩ</h2>
+          <div class="grid-2">${dp.structures.map((s) => `<div class="card"><h3>${esc(s.name)}</h3><span class="badge gold">${esc(s.biome)}</span><p style="font-size:0.83rem;color:var(--text-muted);margin:6px 0 0">${esc(s.desc)}</p></div>`).join("")}</div>
+
+          <h2 class="wiki-h2">5. Thánh Vật &amp; Vũ Khí Huyền Thoại</h2>
+          <div class="grid-2">${dp.artifacts.map((a) => `<div class="lore-box" style="margin:0"><strong>${esc(a.name)}</strong> <span class="badge crimson">${esc(a.source)}</span><div style="margin-top:4px">${esc(a.desc)}</div></div>`).join("")}</div>
+        </div>
+        <aside class="wiki-infobox">
+          <div class="infobox-banner">${esc(dp.name)}</div>
+          <div class="infobox-emblem">
+            <img class="pack-logo" src="${esc(dp.media.logo)}" alt="${esc(dp.name)}" />
+            <div class="sub-id">Stardust Labs Nether Expansion</div>
+          </div>
+          <table class="infobox-table">
+            ${Object.entries(dp.infobox).map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}
+            <tr><th>Nguồn Wiki</th><td><a href="${esc(dp.sourceUrl)}" target="_blank" rel="noopener">${esc(dp.sourceName)}</a></td></tr>
+          </table>
+        </aside>
+      </div>`;
+  }
+
+  // --- Datapack Page: Terralith ---
+  function renderTerralith() {
+    const dp = DATA.datapackWikis.terralith;
+    const q = state.biomeQuery.trim().toLowerCase();
+    return `
+      ${breadcrumbs("Datapack Wiki › Terralith")}
+      <div class="wiki-title-bar"><div><h1>${esc(dp.name)}</h1><p class="wiki-subtitle">${esc(dp.subtitle)} · Nguồn: <a href="${esc(dp.sourceUrl)}" target="_blank" rel="noopener">${esc(dp.sourceName)}</a></p></div></div>
+      <div class="wiki-article-layout">
+        <div>
+          <p>${esc(dp.overview)}</p>
+          <h2 class="wiki-h2">1. Hình Ảnh Thực Tế Trong Game</h2>
+          ${renderGallery(dp.media.gallery)}
+
+          <h2 class="wiki-h2">2. Công Trình Nổi Bật</h2>
+          <div class="grid-2">${dp.structures.map((s) => `<div class="card"><h3>${esc(s.name)}</h3><p style="font-size:0.83rem;color:var(--text-muted);margin:5px 0 0">${esc(s.desc)}</p></div>`).join("")}</div>
+
+          <h2 class="wiki-h2">3. Tra Cứu Toàn Bộ Quần Xã Sinh Học</h2>
+          <div class="filter-bar"><input class="filter-input" id="biomeSearchInput" type="search" placeholder="Lọc nhanh tên Biome (ví dụ: Sakura, Skylands, Canyon, Cave...)" value="${esc(state.biomeQuery)}" /></div>
+          <div class="grid-2">
+            ${Object.entries(dp.biomeGroups)
+              .map(([grp, list]) => {
+                const sub = q ? list.filter((b) => b.toLowerCase().includes(q)) : list;
+                if (!sub.length) return "";
+                return `<div class="card"><h3>${esc(grp)} (${sub.length})</h3><div class="badge-row" style="margin-top:8px">${sub.map((b) => `<span class="badge emerald">${esc(b)}</span>`).join("")}</div></div>`;
+              })
+              .join("")}
+          </div>
+        </div>
+        <aside class="wiki-infobox">
+          <div class="infobox-banner">${esc(dp.name)}</div>
+          <div class="infobox-emblem">
+            <img class="pack-logo" src="${esc(dp.media.logo)}" alt="${esc(dp.name)}" />
+            <div class="sub-id">Stardust Labs Overworld</div>
+          </div>
+          <table class="infobox-table">
+            ${Object.entries(dp.infobox).map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}
+            <tr><th>Nguồn Wiki</th><td><a href="${esc(dp.sourceUrl)}" target="_blank" rel="noopener">${esc(dp.sourceName)}</a></td></tr>
+          </table>
+        </aside>
+      </div>`;
+  }
+
+  // --- Datapack Page: Dungeons & Taverns ---
+  function renderDnT() {
+    const dp = DATA.datapackWikis.dnt;
+    return `
+      ${breadcrumbs("Datapack Wiki › Dungeons & Taverns")}
+      <div class="wiki-title-bar"><div><h1>${esc(dp.name)}</h1><p class="wiki-subtitle">${esc(dp.subtitle)} · Nguồn: <a href="${esc(dp.sourceUrl)}" target="_blank" rel="noopener">${esc(dp.sourceName)}</a></p></div></div>
+      <div class="wiki-article-layout">
+        <div>
+          <p>${esc(dp.overview)}</p>
+          <h2 class="wiki-h2">1. Hình Ảnh Thực Tế Trong Game</h2>
+          ${renderGallery(dp.media.gallery)}
+
+          <h2 class="wiki-h2">2. Quán Rượu &amp; Hầm Ngục Tiêu Biểu</h2>
+          <div class="grid-2">${dp.structures.map((s) => `<div class="card"><div style="display:flex;justify-content:space-between;gap:6px"><h3>${esc(s.name)}</h3><span class="badge steel">${esc(s.dim)}</span></div><p style="font-size:0.83rem;color:var(--text-muted);margin:6px 0 0">${esc(s.desc)}</p></div>`).join("")}</div>
+
+          <h2 class="wiki-h2">3. 5 Gói Làm Lại Công Trình Vanilla (Structure Overhauls)</h2>
+          <div class="grid-2">${dp.overhauls.map((o) => `<div class="lore-box" style="margin:0"><strong style="color:var(--gold-bright)">${esc(o.name)}</strong><div style="margin-top:4px">${esc(o.desc)}</div></div>`).join("")}</div>
+
+          <h2 class="wiki-h2">4. ${dp.enchantments.length} Phù Phép Độc Quyền</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Phù Phép</th><th>Cấp Tối Đa</th><th>Trang Bị Hỗ Trợ</th><th>Công Dụng Chi Tiết</th></tr></thead>
+              <tbody>${dp.enchantments.map((e) => `<tr><td><strong>${esc(e.name)}</strong></td><td><span class="badge gold">Lv.${e.maxLevel}</span></td><td><code>${esc(e.supported || "Tùy chọn")}</code></td><td>${esc(e.viDesc)}</td></tr>`).join("")}</tbody>
+            </table>
+          </div>
+        </div>
+        <aside class="wiki-infobox">
+          <div class="infobox-banner">Dungeons &amp; Taverns</div>
+          <div class="infobox-emblem">
+            <img class="pack-logo" src="${esc(dp.media.logo)}" alt="${esc(dp.name)}" />
+            <div class="sub-id">NovaWostra Collection</div>
+          </div>
+          <table class="infobox-table">
+            ${Object.entries(dp.infobox).map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}
+            <tr><th>Nguồn Wiki</th><td><a href="${esc(dp.sourceUrl)}" target="_blank" rel="noopener">${esc(dp.sourceName)}</a></td></tr>
+          </table>
+        </aside>
+      </div>`;
+  }
+
+  // --- Datapack Page: Structory Towers ---
+  function renderStructory() {
+    const dp = DATA.datapackWikis.structory_towers;
+    const dims = ["Overworld", "The Nether", "The End"];
+    return `
+      ${breadcrumbs("Datapack Wiki › Structory: Towers")}
+      <div class="wiki-title-bar"><div><h1>${esc(dp.name)}</h1><p class="wiki-subtitle">${esc(dp.subtitle)} · Nguồn: <a href="${esc(dp.sourceUrl)}" target="_blank" rel="noopener">${esc(dp.sourceName)}</a></p></div></div>
+      <div class="wiki-article-layout">
+        <div>
+          <p>${esc(dp.overview)}</p>
+          <h2 class="wiki-h2">1. Hình Ảnh Thực Tế Trong Game</h2>
+          ${renderGallery(dp.media.gallery)}
+
+          <h2 class="wiki-h2">2. Danh Sách 21 Ngọn Tháp Theo Chiều Không Gian</h2>
+          <div class="grid-3">
+            ${dims
+              .map(
+                (dim) => `
+              <div class="card">
+                <h3>${esc(dim)}</h3>
+                <ul class="clean">${dp.towers.filter((t) => t.dim === dim).map((t) => `<li>${esc(t.name)}</li>`).join("")}</ul>
+              </div>`
+              )
+              .join("")}
+          </div>
+        </div>
+        <aside class="wiki-infobox">
+          <div class="infobox-banner">${esc(dp.name)}</div>
+          <div class="infobox-emblem">
+            <img class="pack-logo" src="${esc(dp.media.logo)}" alt="${esc(dp.name)}" />
+            <div class="sub-id">Stardust Labs Add-on</div>
+          </div>
+          <table class="infobox-table">
+            ${Object.entries(dp.infobox).map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}
+            <tr><th>Nguồn Wiki</th><td><a href="${esc(dp.sourceUrl)}" target="_blank" rel="noopener">${esc(dp.sourceName)}</a></td></tr>
+          </table>
+        </aside>
+      </div>`;
+  }
+
+  // --- Player Guide & Controls (Zero Admin Commands!) ---
+  function renderGuide() {
+    const g = DATA.gameplayGuide;
+    return `
+      ${breadcrumbs("Cẩm Nang Thao Tác & Bắt Đầu")}
+      <div class="wiki-title-bar"><div><h1>Cẩm Nang Thao Tác &amp; Khởi Đầu Hành Trình</h1><p class="wiki-subtitle">Dành cho 100% người chơi Minecraft Vanilla — thao tác tự nhiên bằng chuột, phím tắt &amp; Sổ Tay.</p></div></div>
+
+      <div class="callout success">
+        <h4>Vừa Vào Game Có Gì?</h4>
+        <ul class="clean">
+          <li>Nhận ngay <strong>Sổ Tay Vô Tận Lữ Khách</strong> &amp; <strong>Cẩm Nang 10 Trang</strong> (cả 2 đều gắn kết linh hồn — chết không rơi).</li>
+          <li><strong>21 công thức chế tạo EndlessTraveler tự động mở khóa sẵn trong Sách Công Thức</strong> mỗi khi bạn mở Bàn Chế Tạo (Crafting Table)!</li>
+          <li>Hệ thống tự quay 1 Hệ Ngũ Hành MU và mở bảng chọn 1 trong 9 Chủng Tộc Origins.</li>
+        </ul>
+      </div>
+
+      <h2 class="wiki-h2">Thao Tác Chuột &amp; Phím Tắt Cơ Bản</h2>
+      <div class="table-wrap" style="margin-bottom:18px">
+        <table>
+          <thead><tr><th>Thao Tác</th><th>Công Dụng Trong Game</th></tr></thead>
+          <tbody>${g.controls.map((c) => `<tr><td><strong>${esc(c.action)}</strong></td><td>${esc(c.desc)}</td></tr>`).join("")}</tbody>
+        </table>
+      </div>
+
+      <h2 class="wiki-h2">7 Vật Phẩm Linh Hồn Gắn Kết (Không Bao Giờ Mất Khi Chết)</h2>
+      <div class="grid-4" style="margin-bottom:18px">
+        ${DATA.meta.soulboundItems.map((it) => `<div class="card clickable" data-open-item="${esc(it.id)}" style="display:flex;align-items:center;gap:9px">${itemSlot(it.icon, it.name, "sm")}<strong>${esc(it.name)}</strong></div>`).join("")}
       </div>
 
       <div class="card">
-        <h3>📦 Danh Sách 10 Datapack Chuẩn Paper 26.3 (0 Xung Đột)</h3>
-        <div class="table-wrap" style="margin-top:12px">
-          <table>
-            <thead><tr><th>Tên File Datapack</th><th>Thế Giới</th><th>Dung Lượng</th><th>Mô Tả</th></tr></thead>
-            <tbody>
-              ${DATA.world.datapacks
-                .map(
-                  (dp) => `
-                <tr>
-                  <td><code>${esc(dp.filename)}</code></td>
-                  <td><span class="badge cyan">${esc(dp.dimension)}</span></td>
-                  <td>${fmtNum(dp.sizeKB)} KB</td>
-                  <td style="font-size:0.81rem;color:var(--text-muted)">${esc(dp.description)}</td>
-                </tr>`
-                )
-                .join("")}
-            </tbody>
-          </table>
-        </div>
-      </div>
-    `;
+        <h3>Mẹo Sinh Tồn &amp; Cài Đặt Resource Pack</h3>
+        <ul class="clean">${g.tips.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+      </div>`;
   }
 
-  // --- Section 10: Commands & Keybinds ---
-  function renderCommands() {
-    const c = DATA.commands;
+  // --- Official Sources & Credits ---
+  function renderSources() {
     return `
-      <div class="section-header">
-        <h2>⌨ Bảng Tra Cứu Lệnh & Phím Tắt Toàn Tập</h2>
-        <p>Bấm nút <strong>Copy</strong> để sao chép nhanh lệnh dán thẳng vào khung chat hoặc Console server.</p>
-      </div>
-
-      <div class="card" style="margin-bottom:18px">
-        <h3>🎮 Phím Tắt & Thao Tác Chuột</h3>
-        <div class="table-wrap" style="margin-top:10px">
-          <table>
-            <thead><tr><th>Thao tác</th><th>Công dụng</th></tr></thead>
-            <tbody>
-              ${c.keybinds.map((k) => `<tr><td><strong style="color:var(--gold-bright)">${esc(k.key)}</strong></td><td>${esc(k.action)}</td></tr>`).join("")}
-            </tbody>
-          </table>
-        </div>
-      </div>
-
+      ${breadcrumbs("Nguồn Wiki Chính Thức & Credits")}
+      <div class="wiki-title-bar"><div><h1>Nguồn Tài Liệu Chính Thức &amp; Bản Quyền</h1><p class="wiki-subtitle">Toàn bộ nội dung về các bộ Datapack và hình ảnh được đối chiếu từ trang Wiki/Modrinth chính thức của từng tác giả.</p></div></div>
       <div class="grid-2">
-        <div class="card">
-          <h3>👤 Lệnh Dành Cho Người Chơi</h3>
-          <div class="table-wrap" style="margin-top:10px">
-            <table>
-              <thead><tr><th>Lệnh</th><th>Chức năng</th></tr></thead>
-              <tbody>
-                ${c.player.map((p) => `<tr><td>${cmdChip(p.cmd)}</td><td style="font-size:0.83rem">${esc(p.desc)}</td></tr>`).join("")}
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="card">
-          <h3>👑 Lệnh Admin / Vận Hành Server</h3>
-          <div class="table-wrap" style="margin-top:10px">
-            <table>
-              <thead><tr><th>Lệnh</th><th>Chức năng</th></tr></thead>
-              <tbody>
-                ${c.admin.map((a) => `<tr><td>${cmdChip(a.cmd)}</td><td style="font-size:0.83rem">${esc(a.desc)}</td></tr>`).join("")}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    `;
+        ${DATA.sources
+          .map(
+            (s) => `
+          <div class="card">
+            <h3>${esc(s.name)}</h3>
+            <p style="font-size:0.84rem;color:var(--text-muted);margin:6px 0">${esc(s.scope)}</p>
+            <a href="${esc(s.url)}" target="_blank" rel="noopener">Truy cập trang chính thức ↗</a>
+          </div>`
+          )
+          .join("")}
+      </div>`;
   }
 
-  // --- Render Dispatcher ---
+  // --- Modals (Detail, Search, Screenshot Lightbox) ---
+  function openItemModal(itemId) {
+    const it = DATA.items.find((x) => x.id === itemId);
+    if (!it) return;
+    document.getElementById("detailTitle").textContent = it.name;
+    const dmg = it.attributes.find((a) => a.attribute === "ATTACK_DAMAGE");
+    document.getElementById("detailBody").innerHTML = `
+      <div style="display:flex;gap:14px;align-items:center;margin-bottom:14px">
+        ${itemSlot(it.icon, it.name, "lg")}
+        <div>
+          <h2 style="margin:0;font-size:1.25rem;color:var(--gold-bright)">${esc(it.name)}</h2>
+          <div class="badge-row">
+            <span class="badge burgundy">${esc(it.category)}</span>
+            ${it.soulbound ? '<span class="badge steel">Soulbound</span>' : ""}
+            ${dmg ? `<span class="badge crimson">+${dmg.amount} ST</span>` : ""}
+          </div>
+        </div>
+      </div>
+      ${it.lore.length ? `<div class="lore-box">${it.lore.map(esc).join("<br>")}</div>` : ""}
+      ${it.weaponSkill ? `<div class="lore-box"><strong style="color:var(--gold-bright)">Kỹ Năng Chuột Phải (${it.weaponSkill.mana} Mana · ${it.weaponSkill.cooldown}s):</strong><br>${esc(it.weaponSkill.effect)}</div>` : ""}
+      ${it.spells ? `<div class="lore-box"><strong>3 Bí Thuật:</strong><ul class="clean">${it.spells.map((s) => `<li><strong>${esc(s.name)}</strong> (${s.mana} Mana, ${s.cooldown}s): ${esc(s.desc)}</li>`).join("")}</ul></div>` : ""}
+      ${it.recipe ? `<div style="margin-top:14px"><strong>Công Thức Bàn Chế Tạo (tự mở khóa trong Sách Công Thức):</strong><div style="margin-top:8px">${renderCraftingGui(it.recipe, it.icon, it.name)}</div><ul class="clean" style="margin-top:8px">${it.recipe.summary.map((s) => `<li>${esc(s)}</li>`).join("")}</ul></div>` : ""}
+      ${it.droppedBy.length ? `<div style="margin-top:12px"><strong>Rơi Từ Boss:</strong><ul class="clean">${it.droppedBy.map((d) => `<li>${esc(d.bossName)} — ${d.amount}× (${d.chancePct}%)</li>`).join("")}</ul></div>` : ""}
+      ${it.questRewards.length ? `<div style="margin-top:12px"><strong>Thưởng Nhiệm Vụ:</strong><ul class="clean">${it.questRewards.map((q) => `<li>${esc(q.chapterTitle)}: ${esc(q.questTitle)} (×${q.amount})</li>`).join("")}</ul></div>` : ""}
+      ${it.shop ? `<div style="margin-top:12px"><strong>Vô Tận Lữ Quán:</strong> Mua ×${it.shop.amount} với $${fmt(it.shop.buyVault)}${it.shop.buyCoins ? ` + ${it.shop.buyCoins} Xu` : ""}${it.shop.sellVault ? ` | Bán lại: $${fmt(it.shop.sellVault)}` : ""}</div>` : ""}
+    `;
+    document.getElementById("detailModal").classList.add("open");
+  }
+
+  function openBossModal(bossId) {
+    const b = DATA.bosses.find((x) => x.id === bossId);
+    if (!b) return;
+    document.getElementById("detailTitle").textContent = b.name;
+    document.getElementById("detailBody").innerHTML = `
+      <div style="display:flex;gap:14px;align-items:center;margin-bottom:12px">
+        ${itemSlot(b.summonIcon || b.helmetIcon || b.weaponIcon, b.name, "lg")}
+        <div>
+          <h2 style="margin:0;color:var(--gold-bright)">${esc(b.name)}</h2>
+          <div class="badge-row">${elemBadge(b.element)}<span class="badge crimson">${fmt(b.hp)} HP</span><span class="badge gold">${b.damage} ST</span><span class="badge">${b.armor} Giáp</span></div>
+        </div>
+      </div>
+      <div class="lore-box"><strong>Chiêu thức:</strong><ul class="clean">${b.skills.map((s) => `<li>${esc(s)}</li>`).join("")}</ul></div>
+      <div style="margin-top:10px"><strong>Khu vực canh giữ:</strong> ${b.dungeonStructures.map(esc).join(" · ")}</div>
+      ${b.summonName ? `<div style="margin-top:8px"><strong>Đá triệu hồi:</strong> ${esc(b.summonName)}</div>` : ""}
+      <div style="margin-top:12px"><strong>Toàn Bộ Vật Phẩm Rơi (+${fmt(b.expDrop)} EXP):</strong>
+        <ul class="clean">${b.drops.map((d) => `<li>${d.amount}× ${esc(d.name)} (${d.chancePct}%)</li>`).join("")}</ul>
+      </div>`;
+    document.getElementById("detailModal").classList.add("open");
+  }
+
+  function openLightbox(src, caption) {
+    document.getElementById("lightboxImg").src = src;
+    document.getElementById("lightboxImg").alt = caption || "";
+    document.getElementById("lightboxCaption").textContent = caption || "";
+    document.getElementById("lightboxModal").classList.add("open");
+  }
+
+  function searchAll(query) {
+    const q = query.trim().toLowerCase();
+    const res = [];
+    if (!q) {
+      return [
+        { type: "Stellarity", title: "Stellarity Wiki (The End)", sub: "24 Biomes, Rồng Ender Rework, Empress of Light, Altar", nav: "dp_stellarity", icon: DATA.datapackWikis.stellarity.media.logo },
+        { type: "Chế tạo", title: "21 Công Thức Bàn Chế Tạo", sub: "Tự động mở khóa trong Sách Công Thức khi vào server", nav: "items", icon: "assets/icons/et_orb_rebirth.png" },
+        { type: "Incendium", title: "Incendium Wiki (The Nether)", sub: "8 Biomes, Forbidden Castle, Sanctum, Hovering Inferno", nav: "dp_incendium", icon: DATA.datapackWikis.incendium.media.logo },
+        { type: "Terralith", title: "Terralith Wiki (Overworld)", sub: "95+ Biomes, Yellowstone, Núi lửa, Đảo bay Skylands", nav: "dp_terralith", icon: DATA.datapackWikis.terralith.media.logo },
+      ];
+    }
+    DATA.items.forEach((it) => {
+      if (it.name.toLowerCase().includes(q) || it.lore.some((l) => l.toLowerCase().includes(q))) {
+        res.push({ type: it.recipe ? "Công thức & Trang bị" : it.category, title: it.name, sub: it.recipe ? `Chế tạo: ${it.recipe.summary.join(", ")}` : it.lore[0] || "", openItem: it.id, icon: it.icon });
+      }
+    });
+    DATA.bosses.forEach((b) => {
+      if (b.name.toLowerCase().includes(q) || b.drops.some((d) => d.name.toLowerCase().includes(q))) {
+        res.push({ type: "Boss", title: b.name, sub: `${fmt(b.hp)} HP · ${elemInfo(b.element).name}`, openBoss: b.id, icon: b.summonIcon || b.helmetIcon });
+      }
+    });
+    DATA.datapackWikis.stellarity.featuredItems.forEach((si) => {
+      if (si.name.toLowerCase().includes(q) || si.desc.toLowerCase().includes(q)) {
+        res.push({ type: "Stellarity", title: si.name, sub: si.desc, nav: "dp_stellarity", icon: si.icon });
+      }
+    });
+    DATA.datapackWikis.stellarity.enchantments.forEach((e) => {
+      if (e.name.toLowerCase().includes(q) || e.viDesc.toLowerCase().includes(q)) {
+        res.push({ type: "Phù phép Stellarity", title: e.name, sub: e.viDesc, nav: "dp_stellarity", icon: DATA.datapackWikis.stellarity.media.logo });
+      }
+    });
+    DATA.datapackWikis.dnt.enchantments.forEach((e) => {
+      if (e.name.toLowerCase().includes(q) || e.viDesc.toLowerCase().includes(q)) {
+        res.push({ type: "Phù phép DnT", title: e.name, sub: e.viDesc, nav: "dp_dnt", icon: DATA.datapackWikis.dnt.media.logo });
+      }
+    });
+    Object.values(DATA.datapackWikis.terralith.biomeGroups).forEach((arr) => {
+      arr.forEach((bName) => {
+        if (bName.toLowerCase().includes(q)) {
+          res.push({ type: "Terralith Biome", title: bName, sub: "Quần xã Overworld (Terralith)", nav: "dp_terralith", icon: DATA.datapackWikis.terralith.media.logo });
+        }
+      });
+    });
+    DATA.datapackWikis.incendium.biomes.forEach((b) => {
+      if (b.name.toLowerCase().includes(q) || b.desc.toLowerCase().includes(q)) {
+        res.push({ type: "Incendium Biome", title: b.name, sub: b.desc, nav: "dp_incendium", icon: DATA.datapackWikis.incendium.media.logo });
+      }
+    });
+    DATA.origins.forEach((o) => {
+      if (o.name.toLowerCase().includes(q) || o.activeName.toLowerCase().includes(q)) {
+        res.push({ type: "Chủng Tộc", title: `${o.emoji} ${o.name}`, sub: `Shift+F: ${o.activeName}`, nav: "origins", icon: "" });
+      }
+    });
+    DATA.chapters.forEach((ch) => {
+      ch.quests.forEach((qu) => {
+        if (qu.title.toLowerCase().includes(q)) {
+          res.push({ type: "Nhiệm Vụ", title: qu.title, sub: ch.title, nav: "quests", icon: "" });
+        }
+      });
+    });
+    return res.slice(0, 30);
+  }
+
   function renderMain() {
-    const root = document.getElementById("appContent");
-    const renderers = {
-      overview: renderOverview,
-      quests: renderQuests,
+    const map = {
+      portal: renderPortal,
+      guide: renderGuide,
+      items: renderItems,
+      bosses: renderBosses,
       origins: renderOrigins,
       elements: renderElements,
-      bosses: renderBosses,
-      items: renderItems,
+      quests: renderQuests,
       mechanics: renderMechanics,
       shop: renderShop,
-      world: renderWorld,
-      commands: renderCommands,
+      dp_stellarity: renderStellarity,
+      dp_incendium: renderIncendium,
+      dp_terralith: renderTerralith,
+      dp_dnt: renderDnT,
+      dp_structory: renderStructory,
+      sources: renderSources,
     };
-    root.innerHTML = (renderers[state.section] || renderOverview)();
-    bindSectionEvents();
+    document.getElementById("appContent").innerHTML = (map[state.section] || renderPortal)() + renderNavboxAndFooter();
+    bindEvents();
   }
 
-  function bindSectionEvents() {
-    // Quest filters
-    const qs = document.getElementById("questSearchInput");
-    if (qs) qs.addEventListener("input", (e) => { state.questQuery = e.target.value; renderMain(); focusBack("questSearchInput", e.target.selectionStart); });
-    document.querySelectorAll("[data-qbranch]").forEach((btn) =>
-      btn.addEventListener("click", () => { state.questBranch = btn.dataset.qbranch; renderMain(); })
-    );
-
-    // Elements Calculator
-    const cAtk = document.getElementById("calcAtkSelect");
-    const cMode = document.getElementById("calcModeSelect");
-    const cDefB = document.getElementById("calcDefBossSelect");
-    const cDefE = document.getElementById("calcDefElemSelect");
-    if (cAtk) cAtk.addEventListener("change", (e) => { state.calcAtk = e.target.value; document.getElementById("calcOutput").innerHTML = renderCalcResult(); });
-    if (cMode) cMode.addEventListener("change", (e) => { state.calcTargetMode = e.target.value; renderMain(); });
-    if (cDefB) cDefB.addEventListener("change", (e) => { state.calcDefBoss = e.target.value; document.getElementById("calcOutput").innerHTML = renderCalcResult(); });
-    if (cDefE) cDefE.addEventListener("change", (e) => { state.calcDefElem = e.target.value; document.getElementById("calcOutput").innerHTML = renderCalcResult(); });
-
-    // Boss filters
-    const bs = document.getElementById("bossSearchInput");
-    const be = document.getElementById("bossElemFilter");
-    if (bs) bs.addEventListener("input", (e) => { state.bossQuery = e.target.value; renderMain(); focusBack("bossSearchInput", e.target.selectionStart); });
-    if (be) be.addEventListener("change", (e) => { state.bossElement = e.target.value; renderMain(); });
-    document.querySelectorAll("[data-btype]").forEach((btn) =>
-      btn.addEventListener("click", () => { state.bossType = btn.dataset.btype; renderMain(); })
-    );
-
-    // Item filters
+  function bindEvents() {
+    const focusKeep = (id, pos) => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.focus();
+        el.setSelectionRange(pos, pos);
+      }
+    };
     const is = document.getElementById("itemSearchInput");
+    if (is) is.addEventListener("input", (e) => { state.itemQuery = e.target.value; renderMain(); focusKeep("itemSearchInput", e.target.selectionStart); });
     const ifl = document.getElementById("itemFlagSelect");
-    if (is) is.addEventListener("input", (e) => { state.itemQuery = e.target.value; renderMain(); focusBack("itemSearchInput", e.target.selectionStart); });
-    if (ifl) ifl.addEventListener("change", (e) => { state.itemFlag = e.target.value; renderMain(); });
-    document.querySelectorAll("[data-icat]").forEach((btn) =>
-      btn.addEventListener("click", () => { state.itemCategory = btn.dataset.icat; renderMain(); })
-    );
+    if (ifl) ifl.addEventListener("change", (e) => { state.itemFilter = e.target.value; renderMain(); });
+    document.querySelectorAll("[data-icat]").forEach((b) => b.addEventListener("click", () => { state.itemCategory = b.dataset.icat; renderMain(); }));
 
-    // Shop filters & sort
+    const bs = document.getElementById("bossSearchInput");
+    if (bs) bs.addEventListener("input", (e) => { state.bossQuery = e.target.value; renderMain(); focusKeep("bossSearchInput", e.target.selectionStart); });
+    const be = document.getElementById("bossElemFilter");
+    if (be) be.addEventListener("change", (e) => { state.bossElement = e.target.value; renderMain(); });
+
+    const qs = document.getElementById("questSearchInput");
+    if (qs) qs.addEventListener("input", (e) => { state.questQuery = e.target.value; renderMain(); focusKeep("questSearchInput", e.target.selectionStart); });
+    document.querySelectorAll("[data-qbranch]").forEach((b) => b.addEventListener("click", () => { state.questBranch = b.dataset.qbranch; renderMain(); }));
+
     const ss = document.getElementById("shopSearchInput");
+    if (ss) ss.addEventListener("input", (e) => { state.shopQuery = e.target.value; renderMain(); focusKeep("shopSearchInput", e.target.selectionStart); });
     const sc = document.getElementById("shopCatSelect");
-    if (ss) ss.addEventListener("input", (e) => { state.shopQuery = e.target.value; renderMain(); focusBack("shopSearchInput", e.target.selectionStart); });
     if (sc) sc.addEventListener("change", (e) => { state.shopCategory = e.target.value; renderMain(); });
     document.querySelectorAll("th[data-sort]").forEach((th) =>
       th.addEventListener("click", () => {
@@ -1260,134 +1267,78 @@
         renderMain();
       })
     );
+
+    const bsi = document.getElementById("biomeSearchInput");
+    if (bsi) bsi.addEventListener("input", (e) => { state.biomeQuery = e.target.value; renderMain(); focusKeep("biomeSearchInput", e.target.selectionStart); });
+
+    const cA = document.getElementById("calcAtkSelect");
+    const cM = document.getElementById("calcModeSelect");
+    const cB = document.getElementById("calcDefBossSelect");
+    const cE = document.getElementById("calcDefElemSelect");
+    if (cA) cA.addEventListener("change", (e) => { state.calcAtk = e.target.value; document.getElementById("calcOutput").innerHTML = renderCalcResult(); });
+    if (cM) cM.addEventListener("change", (e) => { state.calcMode = e.target.value; renderMain(); });
+    if (cB) cB.addEventListener("change", (e) => { state.calcDefBoss = e.target.value; document.getElementById("calcOutput").innerHTML = renderCalcResult(); });
+    if (cE) cE.addEventListener("change", (e) => { state.calcDefElem = e.target.value; document.getElementById("calcOutput").innerHTML = renderCalcResult(); });
   }
 
-  function focusBack(id, pos) {
-    const el = document.getElementById(id);
-    if (el) {
-      el.focus();
-      if (typeof pos === "number") el.setSelectionRange(pos, pos);
-    }
-  }
-
-  // --- Global Search Index & Modal ---
-  function buildSearchResults(query) {
-    const q = query.trim().toLowerCase();
-    const res = [];
-    if (!q) {
-      // Quick suggestions
-      return [
-        { type: "Rồng The End", title: DATA.stellarityDragon.name, sub: "Tọa độ đặt 4 End Crystal & lệnh sửa bàn thờ", jump: "bosses:stellarity-dragon", icon: "" },
-        { type: "Boss Cuối", title: "Chúa Tể Vô Tận", sub: "2,400 HP • 3 Giai đoạn • Rơi Huy Hiệu Vô Tận", jump: "bosses:ET_EndlessOverlord", icon: "assets/icons/et_summon_overlord.png" },
-        { type: "Vật phẩm", title: "Ngọc Luân Hồi Tộc & Hệ", sub: "Đổi Chủng Tộc Origins & Hệ Ngũ Hành MU", jump: "items:et_orb_rebirth", icon: "assets/icons/et_orb_rebirth.png" },
-        { type: "Bảng Giá", title: "Vô Tận Lữ Quán (52 món)", sub: "Tra giá mua Vault, Xu & giá bán lại", jump: "shop", icon: "assets/icons/et_coin.png" },
-      ];
-    }
-
-    DATA.bosses.forEach((b) => {
-      if (b.name.toLowerCase().includes(q) || b.id.toLowerCase().includes(q)) {
-        res.push({ type: "Boss", title: b.name, sub: `${fmtNum(b.hp)} HP • ${elemInfo(b.element).name} • ${b.id}`, jump: `bosses:${b.id}`, icon: b.summonIcon || b.helmetIcon });
-      }
-    });
-    if ("rồng ender dragon stellarity crystal bàn thờ".split(" ").some((k) => q.includes(k) || k.includes(q))) {
-      res.push({ type: "Boss The End", title: DATA.stellarityDragon.name, sub: "Đặt 4 End Crystal ở ±4 + /function stellarity:_cmd/fix_dragon_altar", jump: "bosses:stellarity-dragon", icon: "" });
-    }
-    DATA.items.forEach((it) => {
-      if (it.name.toLowerCase().includes(q) || it.id.toLowerCase().includes(q) || it.lore.some((l) => l.toLowerCase().includes(q))) {
-        res.push({ type: it.category, title: it.name, sub: `${it.id}${it.weaponSkill ? " • Có kỹ năng Mana" : ""}`, jump: `items:${it.id}`, icon: it.icon });
-      }
-    });
-    DATA.origins.forEach((o) => {
-      if (o.name.toLowerCase().includes(q) || o.activeName.toLowerCase().includes(q) || o.powers.some((p) => p.toLowerCase().includes(q))) {
-        res.push({ type: "Chủng Tộc", title: `${o.emoji} ${o.name}`, sub: `Shift+F: ${o.activeName}`, jump: `origins:${o.id}`, icon: "" });
-      }
-    });
-    DATA.chapters.forEach((ch) => {
-      ch.quests.forEach((qu) => {
-        if (qu.title.toLowerCase().includes(q) || ch.title.toLowerCase().includes(q)) {
-          res.push({ type: "Nhiệm Vụ", title: qu.title, sub: ch.title, jump: `quests:${qu.id}`, icon: "" });
-        }
-      });
-    });
-    DATA.world.structures.forEach((st) => {
-      if (st.name.toLowerCase().includes(q) || st.command.toLowerCase().includes(q)) {
-        res.push({ type: "Công Trình", title: st.name, sub: `${st.world} • ${st.command}`, jump: "world", icon: "" });
-      }
-    });
-    [...DATA.commands.player, ...DATA.commands.admin].forEach((c) => {
-      if (c.cmd.toLowerCase().includes(q) || c.desc.toLowerCase().includes(q)) {
-        res.push({ type: "Lệnh", title: c.cmd, sub: c.desc, jump: "commands", icon: "" });
-      }
-    });
-
-    return res.slice(0, 32);
-  }
-
-  function openSearch() {
-    const modal = document.getElementById("searchModal");
-    modal.classList.add("open");
-    const inp = document.getElementById("globalSearchInput");
-    inp.value = "";
-    renderSearchResults("");
-    setTimeout(() => inp.focus(), 40);
-  }
-
-  function closeSearch() {
-    document.getElementById("searchModal").classList.remove("open");
-  }
-
-  function renderSearchResults(q) {
-    const box = document.getElementById("globalSearchResults");
-    const list = buildSearchResults(q);
-    if (!list.length) {
-      box.innerHTML = '<div style="padding:18px;text-align:center;color:var(--text-muted)">Không tìm thấy kết quả phù hợp.</div>';
-      return;
-    }
-    box.innerHTML = list
-      .map(
-        (r) => `
-      <div class="search-result" data-search-jump="${esc(r.jump)}">
-        ${itemSlot(r.icon, r.title, "sm")}
-        <div style="flex:1;min-width:0">
-          <div style="font-weight:700;color:#fff">${esc(r.title)}</div>
-          <div style="font-size:0.8rem;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(r.sub)}</div>
-        </div>
-        <span class="badge gold">${esc(r.type)}</span>
-      </div>`
-      )
-      .join("");
-  }
-
-  // --- Mobile Sidebar Helpers ---
   function closeSidebarMobile() {
     document.getElementById("sidebar").classList.remove("open");
     document.getElementById("sidebarScrim").classList.remove("open");
   }
 
-  // --- Global Delegated Listeners ---
+  function closeAllModals() {
+    document.getElementById("searchModal").classList.remove("open");
+    document.getElementById("detailModal").classList.remove("open");
+    document.getElementById("lightboxModal").classList.remove("open");
+  }
+
+  function openSearch() {
+    document.getElementById("searchModal").classList.add("open");
+    const inp = document.getElementById("globalSearchInput");
+    inp.value = "";
+    renderSearch("");
+    setTimeout(() => inp.focus(), 30);
+  }
+
+  function renderSearch(q) {
+    const list = searchAll(q);
+    document.getElementById("globalSearchResults").innerHTML = list.length
+      ? list
+          .map(
+            (r) => `
+          <div class="search-result" ${r.openItem ? `data-open-item="${esc(r.openItem)}"` : r.openBoss ? `data-open-boss="${esc(r.openBoss)}"` : `data-nav="${esc(r.nav)}"`}>
+            ${itemSlot(r.icon, r.title, "sm")}
+            <div style="flex:1;min-width:0"><div style="font-weight:700">${esc(r.title)}</div><div class="sub-id" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(r.sub)}</div></div>
+            <span class="badge burgundy">${esc(r.type)}</span>
+          </div>`
+          )
+          .join("")
+      : '<div style="padding:16px;text-align:center;color:var(--text-muted)">Không tìm thấy kết quả phù hợp.</div>';
+  }
+
   document.addEventListener("click", (e) => {
-    const copyBtn = e.target.closest("[data-copy]");
-    if (copyBtn) {
-      e.stopPropagation();
-      copyText(copyBtn.dataset.copy);
+    const lb = e.target.closest("[data-lightbox-src]");
+    if (lb) {
+      openLightbox(lb.dataset.lightboxSrc, lb.dataset.lightboxCaption);
       return;
     }
-    const navBtn = e.target.closest("[data-nav]");
-    if (navBtn) {
-      navigate(navBtn.dataset.nav);
+    const oi = e.target.closest("[data-open-item]");
+    if (oi) {
+      document.getElementById("searchModal").classList.remove("open");
+      openItemModal(oi.dataset.openItem);
       return;
     }
-    const jumpEl = e.target.closest("[data-jump]");
-    if (jumpEl) {
-      const [sec, hi] = jumpEl.dataset.jump.split(":");
-      navigate(sec, hi || null);
+    const ob = e.target.closest("[data-open-boss]");
+    if (ob) {
+      document.getElementById("searchModal").classList.remove("open");
+      openBossModal(ob.dataset.openBoss);
       return;
     }
-    const sRes = e.target.closest("[data-search-jump]");
-    if (sRes) {
-      const [sec, hi] = sRes.dataset.searchJump.split(":");
-      closeSearch();
-      navigate(sec, hi || null);
+    const nv = e.target.closest("[data-nav]");
+    if (nv) {
+      e.preventDefault();
+      document.getElementById("searchModal").classList.remove("open");
+      navigate(nv.dataset.nav);
     }
   });
 
@@ -1397,29 +1348,41 @@
   });
   document.getElementById("sidebarScrim").addEventListener("click", closeSidebarMobile);
   document.getElementById("searchTrigger").addEventListener("click", openSearch);
-  document.getElementById("closeSearchBtn").addEventListener("click", closeSearch);
-  document.getElementById("searchModal").addEventListener("click", (e) => {
-    if (e.target.id === "searchModal") closeSearch();
+  document.getElementById("closeSearchBtn").addEventListener("click", () => document.getElementById("searchModal").classList.remove("open"));
+  document.getElementById("closeDetailBtn").addEventListener("click", () => document.getElementById("detailModal").classList.remove("open"));
+  document.getElementById("closeLightboxBtn").addEventListener("click", () => document.getElementById("lightboxModal").classList.remove("open"));
+  document.getElementById("searchModal").addEventListener("click", (e) => { if (e.target.id === "searchModal") e.target.classList.remove("open"); });
+  document.getElementById("detailModal").addEventListener("click", (e) => { if (e.target.id === "detailModal") e.target.classList.remove("open"); });
+  document.getElementById("lightboxModal").addEventListener("click", (e) => { if (e.target.id === "lightboxModal") e.target.classList.remove("open"); });
+  document.getElementById("globalSearchInput").addEventListener("input", (e) => renderSearch(e.target.value));
+
+  document.getElementById("themeToggle").addEventListener("click", () => {
+    const isLight = document.documentElement.getAttribute("data-theme") === "light";
+    const next = isLight ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", next);
+    try { localStorage.setItem("et_wiki_theme", next); } catch (_) {}
   });
-  document.getElementById("globalSearchInput").addEventListener("input", (e) => renderSearchResults(e.target.value));
 
   document.addEventListener("keydown", (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
       e.preventDefault();
       openSearch();
     } else if (e.key === "Escape") {
-      closeSearch();
+      closeAllModals();
     }
   });
 
   window.addEventListener("hashchange", () => {
-    parseHash();
-    renderNav();
-    renderMain();
+    const h = (window.location.hash || "").replace(/^#/, "");
+    if (ALL_SECTIONS.some((s) => s.id === h)) {
+      state.section = h;
+      renderNav();
+      renderMain();
+    }
   });
 
-  // --- Boot ---
-  parseHash();
+  const h0 = (window.location.hash || "").replace(/^#/, "");
+  if (ALL_SECTIONS.some((s) => s.id === h0)) state.section = h0;
   renderNav();
   renderMain();
 })();

@@ -1,10 +1,11 @@
-// Auto-generated from live EndlessTraveler v2.2.0 config, Java sources & assets
+// Auto-generated from EndlessTraveler v2.2.0 + Official Datapack Wikis & Assets
 window.ET_WIKI_DATA = {
   "meta": {
-    "name": "EndlessTraveler — Vô Tận Lữ Khách",
+    "name": "EndlessTraveler — Bách Khoa Vô Tận Lữ Khách",
     "version": "2.2.0",
     "serverVersion": "Paper 26.3 (Java 25)",
-    "clientRequirement": "100% Minecraft Vanilla & Offline-Mode (Không cần cài mod)",
+    "clientRequirement": "100% Minecraft Vanilla & Offline-Mode",
+    "backdrop": "assets/media/backdrop.jpg",
     "stellarityRpUrl": "https://cdn.modrinth.com/data/NfszI0rL/versions/MoI9vgc3/Stellarity-6.0.1-RP.zip",
     "stellarityRpSha1": "1090b211bb353257d0a1d555939df88e1e069828",
     "soulboundItems": [
@@ -45,47 +46,11 @@ window.ET_WIKI_DATA = {
       }
     ],
     "startingCoins": 5,
-    "mana": {
-      "max-mana": 100.0,
-      "regen-per-second": 4.5,
-      "bar-segments": 8,
-      "hud-update-ticks": 10,
-      "elixir-item-id": "et_mana_elixir",
-      "elixir-restore-amount": 60.0
-    },
-    "survival": {
-      "herb-drop-chance": 0.08,
-      "fish-star-chance": 0.22,
-      "fish-carp-chance": 0.15,
-      "fish-chest-chance": 0.08
-    },
-    "worldBoss": {
-      "enabled": true,
-      "interval-minutes": 120,
-      "min-players": 1,
-      "boss-pool": [
-        "ET_ForestGuardian",
-        "ET_TwilightNaga",
-        "ET_HoneyQueen",
-        "ET_CellWarden",
-        "ET_FrostDragon",
-        "ET_FireDragon",
-        "ET_StarlightGolem",
-        "ET_KingSlime",
-        "ET_Wroughtnaut",
-        "ET_PumpkinLord"
-      ]
-    },
-    "dungeonBoss": {
-      "enabled": true,
-      "respawn-minutes": 30
-    },
-    "companion": {
-      "respawn-cooldown-seconds": 120
-    },
+    "dungeonRespawnMin": 30,
     "counts": {
       "bosses": 18,
       "items": 85,
+      "recipes": 21,
       "chapters": 16,
       "quests": 39,
       "shop": 52,
@@ -93,8 +58,7 @@ window.ET_WIKI_DATA = {
       "elements": 5,
       "spells": 29,
       "datapacks": 10,
-      "pets": 4,
-      "recipes": 5
+      "stellarityItems": 31
     }
   },
   "origins": [
@@ -430,82 +394,71 @@ window.ET_WIKI_DATA = {
       ]
     },
     "rebirthRecipe": {
-      "resultId": "et_orb_rebirth",
-      "resultName": "Ngọc Luân Hồi Tộc & Hệ",
-      "resultIcon": "assets/icons/et_orb_rebirth.png",
-      "pattern": [
-        "A",
-        "D",
-        "A",
-        "B",
-        "E",
-        "B",
-        "A",
-        "D",
-        "A"
-      ],
-      "legend": {
-        "A": {
-          "name": "Mảnh Thạch Anh (Amethyst Shard)",
+      "itemId": "et_orb_rebirth",
+      "outputAmount": 1,
+      "grid": [
+        {
+          "material": "AMETHYST_SHARD",
+          "name": "Mảnh Thạch Anh",
           "short": "Thạch Anh",
           "color": "#c084fc"
         },
-        "D": {
-          "name": "Kim Cương (Diamond)",
+        {
+          "material": "DIAMOND",
+          "name": "Kim Cương",
           "short": "Kim Cương",
           "color": "#22d3ee"
         },
-        "B": {
-          "name": "Bột Quỷ Lửa (Blaze Powder)",
+        {
+          "material": "AMETHYST_SHARD",
+          "name": "Mảnh Thạch Anh",
+          "short": "Thạch Anh",
+          "color": "#c084fc"
+        },
+        {
+          "material": "BLAZE_POWDER",
+          "name": "Bột Quỷ Lửa",
           "short": "Bột Lửa",
           "color": "#fb923c"
         },
-        "E": {
-          "name": "Mắt Ender (Eye of Ender)",
+        {
+          "material": "ENDER_EYE",
+          "name": "Mắt Ender",
           "short": "Mắt Ender",
           "color": "#34d399"
+        },
+        {
+          "material": "BLAZE_POWDER",
+          "name": "Bột Quỷ Lửa",
+          "short": "Bột Lửa",
+          "color": "#fb923c"
+        },
+        {
+          "material": "AMETHYST_SHARD",
+          "name": "Mảnh Thạch Anh",
+          "short": "Thạch Anh",
+          "color": "#c084fc"
+        },
+        {
+          "material": "DIAMOND",
+          "name": "Kim Cương",
+          "short": "Kim Cương",
+          "color": "#22d3ee"
+        },
+        {
+          "material": "AMETHYST_SHARD",
+          "name": "Mảnh Thạch Anh",
+          "short": "Thạch Anh",
+          "color": "#c084fc"
         }
-      }
+      ],
+      "summary": [
+        "4× Mảnh Thạch Anh",
+        "2× Kim Cương",
+        "2× Bột Quỷ Lửa",
+        "1× Mắt Ender"
+      ]
     }
-  },
-  "stellarityDragon": {
-    "name": "Ender Dragon (Stellarity Overhaul)",
-    "hpConfigDefault": 500,
-    "armor": 8,
-    "element": "DARKNESS",
-    "altarCenter": "(0, 61, 0)",
-    "lootChest": "(7, 60, 0) — Có sẵn 4 End Crystal + Loot Table stellarity:dragons_den",
-    "crystalSpots": [
-      {
-        "dir": "Đông (+X)",
-        "crystalPos": "(4, 62, 0)",
-        "blockBelow": "Bedrock (4, 61, 0)"
-      },
-      {
-        "dir": "Tây (-X)",
-        "crystalPos": "(-4, 62, 0)",
-        "blockBelow": "Bedrock (-4, 61, 0)"
-      },
-      {
-        "dir": "Nam (+Z)",
-        "crystalPos": "(0, 62, 4)",
-        "blockBelow": "Bedrock (0, 61, 4)"
-      },
-      {
-        "dir": "Bắc (-Z)",
-        "crystalPos": "(0, 62, -4)",
-        "blockBelow": "Bedrock (0, 61, -4)"
-      }
-    ],
-    "ritualSeconds": 31,
-    "fixCommand": "/function stellarity:_cmd/fix_dragon_altar",
-    "bugFixedNote": "Đã vá triệt để lỗi cú pháp dấu cách sau \\ trong conditions.mcfunction (Stellarity 6.0.1 gốc) khiến server không thể nạp hàm kiểm tra 4 Crystal + chuyển generate.mcfunction sang /place template dọn sạch cổng cũ chồng lấn.",
-    "mechanics": [
-      "Lần đầu đặt chân vào The End, Stellarity tự động xóa Rồng vanilla và dựng Bàn Thờ 13×13 mới tại (0, 61, 0) kèm rương 4 End Crystal ở (7, 60, 0).",
-      "Khác với Vanilla (±3 block), bàn thờ Stellarity yêu cầu đặt 4 End Crystal trên 4 trụ Bedrock phát sáng cách tâm đúng ±4 block.",
-      "Rồng bất tử khi trên 10 trụ Hắc Diện Thạch vẫn còn End Crystal (cần phá hết 10 trụ, gồm 4 trụ có lồng sắt).",
-      "Khi Rồng hạ gục lần đầu sẽ tạo Dragon Egg + mở End Portal về Overworld và kích hoạt dần tối đa 20 End Gateway."
-    ]
   },
   "bosses": [
     {
@@ -518,6 +471,7 @@ window.ET_WIKI_DATA = {
       "scale": 1.4,
       "element": "EARTH",
       "summonItemId": "et_summon_guardian",
+      "summonName": "Đá Triệu Hồi: Hộ Vệ Rừng Sâu",
       "summonIcon": "assets/icons/et_summon_guardian.png",
       "helmetId": "et_crown_twilight",
       "helmetName": "Vương Miện Mộ Quang",
@@ -584,6 +538,7 @@ window.ET_WIKI_DATA = {
       "scale": 1.45,
       "element": "EARTH",
       "summonItemId": "et_summon_naga",
+      "summonName": "Đá Triệu Hồi: Xà Vương Mộ Quang",
       "summonIcon": "assets/icons/et_summon_naga.png",
       "helmetId": "et_crown_twilight",
       "helmetName": "Vương Miện Mộ Quang",
@@ -650,6 +605,7 @@ window.ET_WIKI_DATA = {
       "scale": 1.35,
       "element": "DARKNESS",
       "summonItemId": "et_summon_lich",
+      "summonName": "Đá Triệu Hồi: Pháp Sư Bất Tử",
       "summonIcon": "assets/icons/et_summon_lich.png",
       "helmetId": "et_crown_lich",
       "helmetName": "Vương Miện Pháp Sư Bất Tử",
@@ -725,6 +681,7 @@ window.ET_WIKI_DATA = {
       "scale": 1.45,
       "element": "WATER",
       "summonItemId": "et_summon_snowqueen",
+      "summonName": "Đá Triệu Hồi: Nữ Hoàng Băng Tuyết",
       "summonIcon": "assets/icons/et_summon_snowqueen.png",
       "helmetId": "et_crown_frost",
       "helmetName": "Vương Miện Băng Tuyết",
@@ -791,6 +748,7 @@ window.ET_WIKI_DATA = {
       "scale": 1.55,
       "element": "EARTH",
       "summonItemId": "et_summon_forgotten",
+      "summonName": "Đá Triệu Hồi: Kẻ Quên Lãng",
       "summonIcon": "assets/icons/et_summon_forgotten.png",
       "helmetId": "et_mask_echo",
       "helmetName": "Mặt Nạ Tử Thần Viễn Cổ",
@@ -841,6 +799,7 @@ window.ET_WIKI_DATA = {
       "scale": 1.25,
       "element": "DARKNESS",
       "summonItemId": "et_summon_echo",
+      "summonName": "Đá Triệu Hồi: Tiếng Vọng Viễn Cổ",
       "summonIcon": "assets/icons/et_summon_echo.png",
       "helmetId": "et_mask_echo",
       "helmetName": "Mặt Nạ Tử Thần Viễn Cổ",
@@ -907,6 +866,7 @@ window.ET_WIKI_DATA = {
       "scale": 1.5,
       "element": "WIND",
       "summonItemId": "et_summon_valkyrie",
+      "summonName": "Đá Triệu Hồi: Nữ Thần Valkyrie",
       "summonIcon": "assets/icons/et_summon_valkyrie.png",
       "helmetId": "et_halo_valkyrie",
       "helmetName": "Vầng Hào Quang Valkyrie",
@@ -957,6 +917,7 @@ window.ET_WIKI_DATA = {
       "scale": 1.55,
       "element": "FIRE",
       "summonItemId": "et_summon_sunspirit",
+      "summonName": "Đá Triệu Hồi: Thái Dương Thần",
       "summonIcon": "assets/icons/et_summon_sunspirit.png",
       "helmetId": "et_halo_valkyrie",
       "helmetName": "Vầng Hào Quang Valkyrie",
@@ -1023,6 +984,7 @@ window.ET_WIKI_DATA = {
       "scale": 1.6,
       "element": "FIRE",
       "summonItemId": "et_summon_frostfire",
+      "summonName": "Đá Triệu Hồi: Hỏa Băng Song Đế",
       "summonIcon": "assets/icons/et_summon_frostfire.png",
       "helmetId": "et_crown_frost",
       "helmetName": "Vương Miện Băng Tuyết",
@@ -1073,6 +1035,7 @@ window.ET_WIKI_DATA = {
       "scale": 1.85,
       "element": "DARKNESS",
       "summonItemId": "et_summon_overlord",
+      "summonName": "Ấn Ký Triệu Hồi: Chúa Tể Vô Tận",
       "summonIcon": "assets/icons/et_summon_overlord.png",
       "helmetId": "et_crown_overlord",
       "helmetName": "Vương Miện Chúa Tể Vô Tận",
@@ -1082,7 +1045,7 @@ window.ET_WIKI_DATA = {
       "weaponIcon": "assets/icons/et_greatsword_endless.png",
       "isWorldBoss": false,
       "dungeonStructures": [
-        "Chỉ triệu hồi qua Ấn Ký Chương V hoặc lệnh Admin"
+        "Triệu hồi bằng Ấn Ký Chúa Tể Vô Tận (mua tại Lữ Quán hoặc thưởng Chương V)"
       ],
       "skills": [
         "Sóng Âm Viễn Cổ (Xuyên giáp + Mù Tối)",
@@ -1156,6 +1119,7 @@ window.ET_WIKI_DATA = {
       "scale": 2.6,
       "element": "FIRE",
       "summonItemId": "et_summon_honeyqueen",
+      "summonName": "Đá Triệu Hồi: Ong Chúa Mật Ngọt",
       "summonIcon": "assets/icons/et_summon_honeyqueen.png",
       "helmetId": "et_crown_honey",
       "helmetName": "Vương Miện Ong Chúa",
@@ -1222,6 +1186,7 @@ window.ET_WIKI_DATA = {
       "scale": 1.45,
       "element": "DARKNESS",
       "summonItemId": "et_summon_cellwarden",
+      "summonName": "Đá Triệu Hồi: Cai Ngục Tế Bào",
       "summonIcon": "assets/icons/et_summon_cellwarden.png",
       "helmetId": "et_mask_echo",
       "helmetName": "Mặt Nạ Tử Thần Viễn Cổ",
@@ -1296,6 +1261,7 @@ window.ET_WIKI_DATA = {
       "scale": 1.65,
       "element": "WIND",
       "summonItemId": "et_summon_starlight",
+      "summonName": "Đá Triệu Hồi: Vệ Binh Tinh Tú",
       "summonIcon": "assets/icons/et_summon_starlight.png",
       "helmetId": "et_crown_starlight",
       "helmetName": "Vương Miện Tinh Tú",
@@ -1370,6 +1336,7 @@ window.ET_WIKI_DATA = {
       "scale": 2.0,
       "element": "WATER",
       "summonItemId": "et_summon_frostdragon",
+      "summonName": "Đá Triệu Hồi: Băng Long Viễn Cổ",
       "summonIcon": "assets/icons/et_summon_frostdragon.png",
       "helmetId": "et_crown_frost",
       "helmetName": "Vương Miện Băng Tuyết",
@@ -1436,6 +1403,7 @@ window.ET_WIKI_DATA = {
       "scale": 1.75,
       "element": "FIRE",
       "summonItemId": "et_summon_firedragon",
+      "summonName": "Đá Triệu Hồi: Hỏa Long Luyện Ngục",
       "summonIcon": "assets/icons/et_summon_firedragon.png",
       "helmetId": "et_crown_overlord",
       "helmetName": "Vương Miện Chúa Tể Vô Tận",
@@ -1502,6 +1470,7 @@ window.ET_WIKI_DATA = {
       "scale": 1.25,
       "element": "WATER",
       "summonItemId": "et_summon_kingslime",
+      "summonName": "Đá Triệu Hồi: Vua Slime Hội Lưu",
       "summonIcon": "assets/icons/et_summon_kingslime.png",
       "helmetId": "et_crown_slime",
       "helmetName": "Vương Miện Vua Slime",
@@ -1568,6 +1537,7 @@ window.ET_WIKI_DATA = {
       "scale": 1.6,
       "element": "EARTH",
       "summonItemId": "et_summon_wroughtnaut",
+      "summonName": "Đá Triệu Hồi: Thiết Giáp Cổ Đại",
       "summonIcon": "assets/icons/et_summon_wroughtnaut.png",
       "helmetId": "et_mask_echo",
       "helmetName": "Mặt Nạ Tử Thần Viễn Cổ",
@@ -1580,7 +1550,7 @@ window.ET_WIKI_DATA = {
         "Underground Dungeon / Lone Citadel / Đền Cổ / Monument"
       ],
       "skills": [
-        "ET_Skill_WroughtnautSlam"
+        ""
       ],
       "expDrop": 780,
       "drops": [
@@ -1626,6 +1596,7 @@ window.ET_WIKI_DATA = {
       "scale": 1.5,
       "element": "DARKNESS",
       "summonItemId": "et_summon_pumpkinlord",
+      "summonName": "Đá Triệu Hồi: Lãnh Chúa Bí Ngô",
       "summonIcon": "assets/icons/et_summon_pumpkinlord.png",
       "helmetId": "et_hat_demon_horns",
       "helmetName": "Sừng Ác Quỷ Vô Tận",
@@ -1638,7 +1609,7 @@ window.ET_WIKI_DATA = {
         "Nether Sanctum / Lâu đài Mansion & Manor"
       ],
       "skills": [
-        "ET_Skill_PumpkinBarrage"
+        ""
       ],
       "expDrop": 700,
       "drops": [
@@ -1680,7 +1651,6 @@ window.ET_WIKI_DATA = {
       "id": "et_blade_origin",
       "name": "Kiếm Khởi Nguyên Lữ Khách",
       "category": "Vũ Khí & Khiên 3D",
-      "sourceFile": "endlesstraveler_weapons.yml",
       "material": "IRON_SWORD",
       "lore": [
         "Thánh kiếm cổ Sekhmet dành cho người bước vào Vô Tận Giới.",
@@ -1699,6 +1669,51 @@ window.ET_WIKI_DATA = {
       ],
       "weaponSkill": null,
       "accessory": null,
+      "recipe": {
+        "itemId": "et_blade_origin",
+        "outputAmount": 1,
+        "grid": [
+          null,
+          {
+            "material": "IRON_INGOT",
+            "name": "Phôi Sắt",
+            "short": "Sắt",
+            "color": "#e2e8f0"
+          },
+          null,
+          {
+            "material": "AMETHYST_SHARD",
+            "name": "Mảnh Thạch Anh",
+            "short": "Thạch Anh",
+            "color": "#c084fc"
+          },
+          {
+            "material": "IRON_INGOT",
+            "name": "Phôi Sắt",
+            "short": "Sắt",
+            "color": "#e2e8f0"
+          },
+          {
+            "material": "AMETHYST_SHARD",
+            "name": "Mảnh Thạch Anh",
+            "short": "Thạch Anh",
+            "color": "#c084fc"
+          },
+          null,
+          {
+            "material": "STICK",
+            "name": "Que Gỗ",
+            "short": "Que Gỗ",
+            "color": "#a16207"
+          },
+          null
+        ],
+        "summary": [
+          "2× Phôi Sắt",
+          "2× Mảnh Thạch Anh",
+          "1× Que Gỗ"
+        ]
+      },
       "soulbound": false,
       "droppedBy": [],
       "questRewards": [
@@ -1715,7 +1730,6 @@ window.ET_WIKI_DATA = {
       "id": "et_blade_twilight",
       "name": "Kiếm Huyết Nguyệt Mộ Quang",
       "category": "Vũ Khí & Khiên 3D",
-      "sourceFile": "endlesstraveler_weapons.yml",
       "material": "DIAMOND_SWORD",
       "lore": [
         "Rèn từ nanh Xà Vương và huyết ngọc rừng hoàng hôn.",
@@ -1740,6 +1754,7 @@ window.ET_WIKI_DATA = {
         "effect": "Phóng 10 đợt sóng kiếm bóng tối tầm 9 block, gây 9.0 ST phép + Chậm II (3s)."
       },
       "accessory": null,
+      "recipe": null,
       "soulbound": false,
       "droppedBy": [],
       "questRewards": [
@@ -1761,7 +1776,6 @@ window.ET_WIKI_DATA = {
       "id": "et_staff_lich",
       "name": "Quyền Trượng Bất Tử",
       "category": "Vũ Khí & Khiên 3D",
-      "sourceFile": "endlesstraveler_weapons.yml",
       "material": "BLAZE_ROD",
       "lore": [
         "Cây trượng tà thuật của Pháp Sư Bất Tử.",
@@ -1780,6 +1794,7 @@ window.ET_WIKI_DATA = {
         "effect": "Bắn Hỏa Cầu Tử Linh tầm xa gây nổ nhẹ (không phá block)."
       },
       "accessory": null,
+      "recipe": null,
       "soulbound": false,
       "droppedBy": [],
       "questRewards": [
@@ -1801,7 +1816,6 @@ window.ET_WIKI_DATA = {
       "id": "et_staff_frost",
       "name": "Trượng Băng Tuyết Nữ Hoàng",
       "category": "Vũ Khí & Khiên 3D",
-      "sourceFile": "endlesstraveler_weapons.yml",
       "material": "DIAMOND_HOE",
       "lore": [
         "Ngưng tụ giá rét vĩnh cửu của Cung Điện Băng.",
@@ -1820,6 +1834,7 @@ window.ET_WIKI_DATA = {
         "effect": "Bùng nổ vòng băng bán kính 6 block, gây 11.0 ST phép + Chậm III (5s)."
       },
       "accessory": null,
+      "recipe": null,
       "soulbound": false,
       "droppedBy": [
         {
@@ -1841,7 +1856,6 @@ window.ET_WIKI_DATA = {
       "id": "et_blade_echo",
       "name": "Đại Kiếm Vực Thẳm Viễn Cổ",
       "category": "Vũ Khí & Khiên 3D",
-      "sourceFile": "endlesstraveler_weapons.yml",
       "material": "NETHERITE_SWORD",
       "lore": [
         "Rung động bởi tiếng vọng từ Vườn Địa Hạ.",
@@ -1866,6 +1880,7 @@ window.ET_WIKI_DATA = {
         "effect": "Phóng sóng âm Sculk xuyên thẳng 14 block, gây 13.5 ST phép + Yếu I (4s)."
       },
       "accessory": null,
+      "recipe": null,
       "soulbound": false,
       "droppedBy": [],
       "questRewards": [
@@ -1887,7 +1902,6 @@ window.ET_WIKI_DATA = {
       "id": "et_spear_valkyrie",
       "name": "Thương Thần Valkyrie",
       "category": "Vũ Khí & Khiên 3D",
-      "sourceFile": "endlesstraveler_weapons.yml",
       "material": "TRIDENT",
       "lore": [
         "Ngọn thương thánh giáng sét từ đỉnh Thiên Cảnh.",
@@ -1912,6 +1926,7 @@ window.ET_WIKI_DATA = {
         "effect": "Giáng Thiên Lôi tại điểm nhìn (tầm 28 block), gây 16.0 ST phép AOE 4.5 block."
       },
       "accessory": null,
+      "recipe": null,
       "soulbound": false,
       "droppedBy": [],
       "questRewards": [
@@ -1933,7 +1948,6 @@ window.ET_WIKI_DATA = {
       "id": "et_greatsword_endless",
       "name": "Đại Kiếm Vô Tận Lữ Khách",
       "category": "Vũ Khí & Khiên 3D",
-      "sourceFile": "endlesstraveler_weapons.yml",
       "material": "NETHERITE_SWORD",
       "lore": [
         "Thánh kiếm tối thượng kết tinh từ 5 Dị Giới.",
@@ -1958,6 +1972,7 @@ window.ET_WIKI_DATA = {
         "effect": "Bùng nổ tinh vân bán kính 7.5 block gây 22.0 ST phép + Héo Mòn II (4s) + tự Hồi Phục II (5s)."
       },
       "accessory": null,
+      "recipe": null,
       "soulbound": false,
       "droppedBy": [],
       "questRewards": [
@@ -1974,7 +1989,6 @@ window.ET_WIKI_DATA = {
       "id": "et_shield_aether",
       "name": "Khiên Thánh Thiên Cảnh",
       "category": "Vũ Khí & Khiên 3D",
-      "sourceFile": "endlesstraveler_weapons.yml",
       "material": "SHIELD",
       "lore": [
         "Bảo vật phòng ngự của Chiến Binh Thiên Giới.",
@@ -1986,6 +2000,7 @@ window.ET_WIKI_DATA = {
       "attributes": [],
       "weaponSkill": null,
       "accessory": null,
+      "recipe": null,
       "soulbound": false,
       "droppedBy": [],
       "questRewards": [
@@ -2002,7 +2017,6 @@ window.ET_WIKI_DATA = {
       "id": "et_scythe_reaper",
       "name": "Lưỡi Hái Tử Thần Hel",
       "category": "Vũ Khí & Khiên 3D",
-      "sourceFile": "endlesstraveler_weapons.yml",
       "material": "NETHERITE_HOE",
       "lore": [
         "Vũ khí gặt linh hồn từ Hầm Ngục Tế Bào.",
@@ -2026,6 +2040,7 @@ window.ET_WIKI_DATA = {
         "effect": "Chém xoáy tử thần bán kính 5 block gây 14.0 ST phép + Héo Mòn II (4s) + hồi +4.0 HP."
       },
       "accessory": null,
+      "recipe": null,
       "soulbound": false,
       "droppedBy": [
         {
@@ -2053,7 +2068,6 @@ window.ET_WIKI_DATA = {
       "id": "et_greatsword_surtr",
       "name": "Hỏa Kiếm Surtr Luyện Ngục",
       "category": "Vũ Khí & Khiên 3D",
-      "sourceFile": "endlesstraveler_weapons.yml",
       "material": "NETHERITE_SWORD",
       "lore": [
         "Đại kiếm rực lửa của Hỏa Long Luyện Ngục.",
@@ -2077,6 +2091,7 @@ window.ET_WIKI_DATA = {
         "effect": "Phóng cột lửa 11 đợt gây 14.5 ST phép + thiêu đốt mục tiêu 4s."
       },
       "accessory": null,
+      "recipe": null,
       "soulbound": false,
       "droppedBy": [
         {
@@ -2098,7 +2113,6 @@ window.ET_WIKI_DATA = {
       "id": "et_trident_aegir",
       "name": "Đinh Ba Hải Thần Aegir",
       "category": "Vũ Khí & Khiên 3D",
-      "sourceFile": "endlesstraveler_weapons.yml",
       "material": "TRIDENT",
       "lore": [
         "Thần khí băng giá của Băng Long Viễn Cổ.",
@@ -2122,6 +2136,7 @@ window.ET_WIKI_DATA = {
         "effect": "Tạo xoáy nước bán kính 6.5 block hút quái lại tâm, gây 13.5 ST phép + Chậm III (5s)."
       },
       "accessory": null,
+      "recipe": null,
       "soulbound": false,
       "droppedBy": [
         {
@@ -2143,7 +2158,6 @@ window.ET_WIKI_DATA = {
       "id": "et_hammer_mjolnir",
       "name": "Thần Chùy Mjolnir",
       "category": "Vũ Khí & Khiên 3D",
-      "sourceFile": "endlesstraveler_weapons.yml",
       "material": "MACE",
       "lore": [
         "Cây búa sấm sét của Vệ Binh Tinh Tú.",
@@ -2167,6 +2181,7 @@ window.ET_WIKI_DATA = {
         "effect": "Đánh sét liên hoàn mọi kẻ địch trong bán kính 7.5 block, gây 16.0 ST phép + hất văng."
       },
       "accessory": null,
+      "recipe": null,
       "soulbound": false,
       "droppedBy": [
         {
@@ -2188,7 +2203,6 @@ window.ET_WIKI_DATA = {
       "id": "et_dagger_shadow",
       "name": "Đoản Đao Hắc Ám",
       "category": "Vũ Khí & Khiên 3D",
-      "sourceFile": "endlesstraveler_weapons.yml",
       "material": "DIAMOND_SWORD",
       "lore": [
         "Lưỡi dao của thích khách bóng đêm.",
@@ -2212,6 +2226,7 @@ window.ET_WIKI_DATA = {
         "effect": "Lướt tốc độ cao về trước, tàng hình 2s và chém 12.0 ST phép xung quanh."
       },
       "accessory": null,
+      "recipe": null,
       "soulbound": false,
       "droppedBy": [
         {
@@ -2239,7 +2254,6 @@ window.ET_WIKI_DATA = {
       "id": "et_staff_snake",
       "name": "Trượng Hắc Xà Jormungandr",
       "category": "Vũ Khí & Khiên 3D",
-      "sourceFile": "endlesstraveler_weapons.yml",
       "material": "BLAZE_ROD",
       "lore": [
         "Trượng độc xà chạm khắc từ Xà Vương Mộ Quang.",
@@ -2257,6 +2271,7 @@ window.ET_WIKI_DATA = {
         "effect": "Phóng luồng độc 11 đợt gây 10.5 ST phép + Trúng Độc II (5s)."
       },
       "accessory": null,
+      "recipe": null,
       "soulbound": false,
       "droppedBy": [
         {
@@ -2278,7 +2293,6 @@ window.ET_WIKI_DATA = {
       "id": "et_gauntlet_titan",
       "name": "Thiết Quyền Titan",
       "category": "Vũ Khí & Khiên 3D",
-      "sourceFile": "endlesstraveler_weapons.yml",
       "material": "NETHERITE_AXE",
       "lore": [
         "Găng tay khổng lồ của Thiết Giáp Cổ Đại.",
@@ -2302,6 +2316,7 @@ window.ET_WIKI_DATA = {
         "effect": "Giậm đất bán kính 6 block gây 14.5 ST phép + hất tung quái lên trời."
       },
       "accessory": null,
+      "recipe": null,
       "soulbound": false,
       "droppedBy": [
         {
@@ -2336,7 +2351,6 @@ window.ET_WIKI_DATA = {
       "id": "et_staff_anubis",
       "name": "Quyền Trượng Thần Anubis",
       "category": "Vũ Khí & Khiên 3D",
-      "sourceFile": "endlesstraveler_weapons.yml",
       "material": "BLAZE_ROD",
       "lore": [
         "Thánh trượng sa mạc của Thái Dương Thần.",
@@ -2354,6 +2368,7 @@ window.ET_WIKI_DATA = {
         "effect": "Chiếu tia ánh sáng 13 block gây 13.5 ST phép + Héo Mòn I + tự buff Hấp Thụ I (8s)."
       },
       "accessory": null,
+      "recipe": null,
       "soulbound": false,
       "droppedBy": [
         {
@@ -2375,7 +2390,6 @@ window.ET_WIKI_DATA = {
       "id": "et_shield_medusa",
       "name": "Khiên Hóa Đá Medusa",
       "category": "Vũ Khí & Khiên 3D",
-      "sourceFile": "endlesstraveler_weapons.yml",
       "material": "SHIELD",
       "lore": [
         "Chiếc khiên mang ánh nhìn hóa đá kẻ tấn công.",
@@ -2387,6 +2401,72 @@ window.ET_WIKI_DATA = {
       "attributes": [],
       "weaponSkill": null,
       "accessory": null,
+      "recipe": {
+        "itemId": "et_shield_medusa",
+        "outputAmount": 1,
+        "grid": [
+          {
+            "material": "EMERALD",
+            "name": "Ngọc Lục Bảo",
+            "short": "Lục Bảo",
+            "color": "#10b981"
+          },
+          {
+            "material": "OBSIDIAN",
+            "name": "Hắc Diện Thạch",
+            "short": "Obsidian",
+            "color": "#6b21a8"
+          },
+          {
+            "material": "EMERALD",
+            "name": "Ngọc Lục Bảo",
+            "short": "Lục Bảo",
+            "color": "#10b981"
+          },
+          {
+            "material": "FERMENTED_SPIDER_EYE",
+            "name": "Mắt Nhện Lên Men",
+            "short": "Mắt Nhện",
+            "color": "#fb7185"
+          },
+          {
+            "material": "SHIELD",
+            "name": "Khiên Sắt Thường",
+            "short": "Khiên",
+            "color": "#94a3b8"
+          },
+          {
+            "material": "FERMENTED_SPIDER_EYE",
+            "name": "Mắt Nhện Lên Men",
+            "short": "Mắt Nhện",
+            "color": "#fb7185"
+          },
+          {
+            "material": "EMERALD",
+            "name": "Ngọc Lục Bảo",
+            "short": "Lục Bảo",
+            "color": "#10b981"
+          },
+          {
+            "material": "OBSIDIAN",
+            "name": "Hắc Diện Thạch",
+            "short": "Obsidian",
+            "color": "#6b21a8"
+          },
+          {
+            "material": "EMERALD",
+            "name": "Ngọc Lục Bảo",
+            "short": "Lục Bảo",
+            "color": "#10b981"
+          }
+        ],
+        "summary": [
+          "4× Ngọc Lục Bảo",
+          "2× Hắc Diện Thạch",
+          "2× Mắt Nhện Lên Men",
+          "1× Khiên Sắt Thường"
+        ]
+      },
       "soulbound": false,
       "droppedBy": [
         {
@@ -2408,7 +2488,6 @@ window.ET_WIKI_DATA = {
       "id": "et_spellbook_fire",
       "name": "Sách Phép: Hỏa Ngục",
       "category": "Sách Phép Cổ Đại",
-      "sourceFile": "endlesstraveler_spellbooks.yml",
       "material": "ENCHANTED_BOOK",
       "lore": [
         "Tập hợp 3 bí thuật hệ Hỏa cổ xưa.",
@@ -2421,6 +2500,73 @@ window.ET_WIKI_DATA = {
       "attributes": [],
       "weaponSkill": null,
       "accessory": null,
+      "recipe": {
+        "itemId": "et_spellbook_fire",
+        "outputAmount": 1,
+        "grid": [
+          {
+            "material": "BLAZE_POWDER",
+            "name": "Bột Quỷ Lửa",
+            "short": "Bột Lửa",
+            "color": "#fb923c"
+          },
+          {
+            "material": "FIRE_CHARGE",
+            "name": "Cầu Lửa",
+            "short": "Cầu Lửa",
+            "color": "#f97316"
+          },
+          {
+            "material": "BLAZE_POWDER",
+            "name": "Bột Quỷ Lửa",
+            "short": "Bột Lửa",
+            "color": "#fb923c"
+          },
+          {
+            "material": "BLAZE_POWDER",
+            "name": "Bột Quỷ Lửa",
+            "short": "Bột Lửa",
+            "color": "#fb923c"
+          },
+          {
+            "material": "BOOK",
+            "name": "Sách Thường",
+            "short": "Sách",
+            "color": "#b45309"
+          },
+          {
+            "material": "BLAZE_POWDER",
+            "name": "Bột Quỷ Lửa",
+            "short": "Bột Lửa",
+            "color": "#fb923c"
+          },
+          {
+            "material": "DIAMOND",
+            "name": "Kim Cương",
+            "short": "Kim Cương",
+            "color": "#22d3ee"
+          },
+          {
+            "material": "MAGMA_CREAM",
+            "name": "Kem Magma",
+            "short": "Kem Magma",
+            "color": "#fb7185"
+          },
+          {
+            "material": "DIAMOND",
+            "name": "Kim Cương",
+            "short": "Kim Cương",
+            "color": "#22d3ee"
+          }
+        ],
+        "summary": [
+          "4× Bột Quỷ Lửa",
+          "1× Cầu Lửa",
+          "1× Sách Thường",
+          "2× Kim Cương",
+          "1× Kem Magma"
+        ]
+      },
       "soulbound": false,
       "droppedBy": [
         {
@@ -2472,7 +2618,6 @@ window.ET_WIKI_DATA = {
       "id": "et_spellbook_frost",
       "name": "Sách Phép: Băng Hàn",
       "category": "Sách Phép Cổ Đại",
-      "sourceFile": "endlesstraveler_spellbooks.yml",
       "material": "ENCHANTED_BOOK",
       "lore": [
         "Tập hợp 3 bí thuật đóng băng của Nữ Hoàng Tuyết.",
@@ -2485,6 +2630,73 @@ window.ET_WIKI_DATA = {
       "attributes": [],
       "weaponSkill": null,
       "accessory": null,
+      "recipe": {
+        "itemId": "et_spellbook_frost",
+        "outputAmount": 1,
+        "grid": [
+          {
+            "material": "PACKED_ICE",
+            "name": "Băng Nén",
+            "short": "Băng Nén",
+            "color": "#7dd3fc"
+          },
+          {
+            "material": "BLUE_ICE",
+            "name": "Băng Xanh",
+            "short": "Băng Xanh",
+            "color": "#38bdf8"
+          },
+          {
+            "material": "PACKED_ICE",
+            "name": "Băng Nén",
+            "short": "Băng Nén",
+            "color": "#7dd3fc"
+          },
+          {
+            "material": "PRISMARINE_CRYSTALS",
+            "name": "Tinh Thể Hải Lân",
+            "short": "Hải Lân",
+            "color": "#5eead4"
+          },
+          {
+            "material": "BOOK",
+            "name": "Sách Thường",
+            "short": "Sách",
+            "color": "#b45309"
+          },
+          {
+            "material": "PRISMARINE_CRYSTALS",
+            "name": "Tinh Thể Hải Lân",
+            "short": "Hải Lân",
+            "color": "#5eead4"
+          },
+          {
+            "material": "DIAMOND",
+            "name": "Kim Cương",
+            "short": "Kim Cương",
+            "color": "#22d3ee"
+          },
+          {
+            "material": "PACKED_ICE",
+            "name": "Băng Nén",
+            "short": "Băng Nén",
+            "color": "#7dd3fc"
+          },
+          {
+            "material": "DIAMOND",
+            "name": "Kim Cương",
+            "short": "Kim Cương",
+            "color": "#22d3ee"
+          }
+        ],
+        "summary": [
+          "3× Băng Nén",
+          "1× Băng Xanh",
+          "2× Tinh Thể Hải Lân",
+          "1× Sách Thường",
+          "2× Kim Cương"
+        ]
+      },
       "soulbound": false,
       "droppedBy": [
         {
@@ -2536,7 +2748,6 @@ window.ET_WIKI_DATA = {
       "id": "et_spellbook_lightning",
       "name": "Sách Phép: Thiên Lôi",
       "category": "Sách Phép Cổ Đại",
-      "sourceFile": "endlesstraveler_spellbooks.yml",
       "material": "ENCHANTED_BOOK",
       "lore": [
         "Tập hợp 3 bí thuật sấm sét của Chiến Thần.",
@@ -2549,6 +2760,73 @@ window.ET_WIKI_DATA = {
       "attributes": [],
       "weaponSkill": null,
       "accessory": null,
+      "recipe": {
+        "itemId": "et_spellbook_lightning",
+        "outputAmount": 1,
+        "grid": [
+          {
+            "material": "COPPER_INGOT",
+            "name": "Phôi Đồng",
+            "short": "Đồng",
+            "color": "#ea580c"
+          },
+          {
+            "material": "LIGHTNING_ROD",
+            "name": "Cột Thu Lôi",
+            "short": "Thu Lôi",
+            "color": "#f97316"
+          },
+          {
+            "material": "COPPER_INGOT",
+            "name": "Phôi Đồng",
+            "short": "Đồng",
+            "color": "#ea580c"
+          },
+          {
+            "material": "AMETHYST_SHARD",
+            "name": "Mảnh Thạch Anh",
+            "short": "Thạch Anh",
+            "color": "#c084fc"
+          },
+          {
+            "material": "BOOK",
+            "name": "Sách Thường",
+            "short": "Sách",
+            "color": "#b45309"
+          },
+          {
+            "material": "AMETHYST_SHARD",
+            "name": "Mảnh Thạch Anh",
+            "short": "Thạch Anh",
+            "color": "#c084fc"
+          },
+          {
+            "material": "DIAMOND",
+            "name": "Kim Cương",
+            "short": "Kim Cương",
+            "color": "#22d3ee"
+          },
+          {
+            "material": "COPPER_INGOT",
+            "name": "Phôi Đồng",
+            "short": "Đồng",
+            "color": "#ea580c"
+          },
+          {
+            "material": "DIAMOND",
+            "name": "Kim Cương",
+            "short": "Kim Cương",
+            "color": "#22d3ee"
+          }
+        ],
+        "summary": [
+          "3× Phôi Đồng",
+          "1× Cột Thu Lôi",
+          "2× Mảnh Thạch Anh",
+          "1× Sách Thường",
+          "2× Kim Cương"
+        ]
+      },
       "soulbound": false,
       "droppedBy": [],
       "questRewards": [
@@ -2593,7 +2871,6 @@ window.ET_WIKI_DATA = {
       "id": "et_spellbook_void",
       "name": "Sách Phép: Hư Không",
       "category": "Sách Phép Cổ Đại",
-      "sourceFile": "endlesstraveler_spellbooks.yml",
       "material": "ENCHANTED_BOOK",
       "lore": [
         "Tập hợp 3 bí thuật bóng tối từ Vực Thẳm.",
@@ -2606,6 +2883,74 @@ window.ET_WIKI_DATA = {
       "attributes": [],
       "weaponSkill": null,
       "accessory": null,
+      "recipe": {
+        "itemId": "et_spellbook_void",
+        "outputAmount": 1,
+        "grid": [
+          {
+            "material": "OBSIDIAN",
+            "name": "Hắc Diện Thạch",
+            "short": "Obsidian",
+            "color": "#6b21a8"
+          },
+          {
+            "material": "CRYING_OBSIDIAN",
+            "name": "Hắc Diện Thạch Khóc",
+            "short": "Cry. Obs.",
+            "color": "#a855f7"
+          },
+          {
+            "material": "OBSIDIAN",
+            "name": "Hắc Diện Thạch",
+            "short": "Obsidian",
+            "color": "#6b21a8"
+          },
+          {
+            "material": "ENDER_EYE",
+            "name": "Mắt Ender",
+            "short": "Mắt Ender",
+            "color": "#34d399"
+          },
+          {
+            "material": "BOOK",
+            "name": "Sách Thường",
+            "short": "Sách",
+            "color": "#b45309"
+          },
+          {
+            "material": "ENDER_EYE",
+            "name": "Mắt Ender",
+            "short": "Mắt Ender",
+            "color": "#34d399"
+          },
+          {
+            "material": "DIAMOND",
+            "name": "Kim Cương",
+            "short": "Kim Cương",
+            "color": "#22d3ee"
+          },
+          {
+            "material": "ECHO_SHARD",
+            "name": "Mảnh Tiếng Vọng",
+            "short": "Echo Shard",
+            "color": "#0891b2"
+          },
+          {
+            "material": "DIAMOND",
+            "name": "Kim Cương",
+            "short": "Kim Cương",
+            "color": "#22d3ee"
+          }
+        ],
+        "summary": [
+          "2× Hắc Diện Thạch",
+          "1× Hắc Diện Thạch Khóc",
+          "2× Mắt Ender",
+          "1× Sách Thường",
+          "2× Kim Cương",
+          "1× Mảnh Tiếng Vọng"
+        ]
+      },
       "soulbound": false,
       "droppedBy": [
         {
@@ -2657,7 +3002,6 @@ window.ET_WIKI_DATA = {
       "id": "et_spellbook_holy",
       "name": "Sách Phép: Thánh Quang",
       "category": "Sách Phép Cổ Đại",
-      "sourceFile": "endlesstraveler_spellbooks.yml",
       "material": "ENCHANTED_BOOK",
       "lore": [
         "Tập hợp 3 bí thuật chữa lành và thanh tẩy.",
@@ -2670,6 +3014,73 @@ window.ET_WIKI_DATA = {
       "attributes": [],
       "weaponSkill": null,
       "accessory": null,
+      "recipe": {
+        "itemId": "et_spellbook_holy",
+        "outputAmount": 1,
+        "grid": [
+          {
+            "material": "GOLD_INGOT",
+            "name": "Phôi Vàng",
+            "short": "Vàng",
+            "color": "#facc15"
+          },
+          {
+            "material": "GOLDEN_APPLE",
+            "name": "Táo Vàng",
+            "short": "Táo Vàng",
+            "color": "#fde047"
+          },
+          {
+            "material": "GOLD_INGOT",
+            "name": "Phôi Vàng",
+            "short": "Vàng",
+            "color": "#facc15"
+          },
+          {
+            "material": "GLOWSTONE_DUST",
+            "name": "Bụi Đá Phát Sáng",
+            "short": "Đá Sáng",
+            "color": "#fde047"
+          },
+          {
+            "material": "BOOK",
+            "name": "Sách Thường",
+            "short": "Sách",
+            "color": "#b45309"
+          },
+          {
+            "material": "GLOWSTONE_DUST",
+            "name": "Bụi Đá Phát Sáng",
+            "short": "Đá Sáng",
+            "color": "#fde047"
+          },
+          {
+            "material": "DIAMOND",
+            "name": "Kim Cương",
+            "short": "Kim Cương",
+            "color": "#22d3ee"
+          },
+          {
+            "material": "GOLD_INGOT",
+            "name": "Phôi Vàng",
+            "short": "Vàng",
+            "color": "#facc15"
+          },
+          {
+            "material": "DIAMOND",
+            "name": "Kim Cương",
+            "short": "Kim Cương",
+            "color": "#22d3ee"
+          }
+        ],
+        "summary": [
+          "3× Phôi Vàng",
+          "1× Táo Vàng",
+          "2× Bụi Đá Phát Sáng",
+          "1× Sách Thường",
+          "2× Kim Cương"
+        ]
+      },
       "soulbound": false,
       "droppedBy": [
         {
@@ -2721,7 +3132,6 @@ window.ET_WIKI_DATA = {
       "id": "et_ring_mana",
       "name": "Nhẫn Ma Lực",
       "category": "Phụ Kiện Curios",
-      "sourceFile": "endlesstraveler_accessories.yml",
       "material": "PAPER",
       "lore": [
         "Phụ kiện ô [Nhẫn] — Trang bị qua /et acc.",
@@ -2744,6 +3154,66 @@ window.ET_WIKI_DATA = {
         "dynamicLight": false,
         "vampiric": false
       },
+      "recipe": {
+        "itemId": "et_ring_mana",
+        "outputAmount": 1,
+        "grid": [
+          {
+            "material": "GOLD_INGOT",
+            "name": "Phôi Vàng",
+            "short": "Vàng",
+            "color": "#facc15"
+          },
+          {
+            "material": "AMETHYST_SHARD",
+            "name": "Mảnh Thạch Anh",
+            "short": "Thạch Anh",
+            "color": "#c084fc"
+          },
+          {
+            "material": "GOLD_INGOT",
+            "name": "Phôi Vàng",
+            "short": "Vàng",
+            "color": "#facc15"
+          },
+          {
+            "material": "GOLD_INGOT",
+            "name": "Phôi Vàng",
+            "short": "Vàng",
+            "color": "#facc15"
+          },
+          null,
+          {
+            "material": "GOLD_INGOT",
+            "name": "Phôi Vàng",
+            "short": "Vàng",
+            "color": "#facc15"
+          },
+          {
+            "material": "GOLD_INGOT",
+            "name": "Phôi Vàng",
+            "short": "Vàng",
+            "color": "#facc15"
+          },
+          {
+            "material": "LAPIS_BLOCK",
+            "name": "Khối Lưu Ly",
+            "short": "Khối Lapis",
+            "color": "#2563eb"
+          },
+          {
+            "material": "GOLD_INGOT",
+            "name": "Phôi Vàng",
+            "short": "Vàng",
+            "color": "#facc15"
+          }
+        ],
+        "summary": [
+          "6× Phôi Vàng",
+          "1× Mảnh Thạch Anh",
+          "1× Khối Lưu Ly"
+        ]
+      },
       "soulbound": false,
       "droppedBy": [],
       "questRewards": [
@@ -2765,7 +3235,6 @@ window.ET_WIKI_DATA = {
       "id": "et_ring_power",
       "name": "Nhẫn Sức Mạnh",
       "category": "Phụ Kiện Curios",
-      "sourceFile": "endlesstraveler_accessories.yml",
       "material": "PAPER",
       "lore": [
         "Phụ kiện ô [Nhẫn] — Trang bị qua /et acc.",
@@ -2788,6 +3257,66 @@ window.ET_WIKI_DATA = {
         "dynamicLight": false,
         "vampiric": false
       },
+      "recipe": {
+        "itemId": "et_ring_power",
+        "outputAmount": 1,
+        "grid": [
+          {
+            "material": "GOLD_INGOT",
+            "name": "Phôi Vàng",
+            "short": "Vàng",
+            "color": "#facc15"
+          },
+          {
+            "material": "BLAZE_POWDER",
+            "name": "Bột Quỷ Lửa",
+            "short": "Bột Lửa",
+            "color": "#fb923c"
+          },
+          {
+            "material": "GOLD_INGOT",
+            "name": "Phôi Vàng",
+            "short": "Vàng",
+            "color": "#facc15"
+          },
+          {
+            "material": "GOLD_INGOT",
+            "name": "Phôi Vàng",
+            "short": "Vàng",
+            "color": "#facc15"
+          },
+          null,
+          {
+            "material": "GOLD_INGOT",
+            "name": "Phôi Vàng",
+            "short": "Vàng",
+            "color": "#facc15"
+          },
+          {
+            "material": "GOLD_INGOT",
+            "name": "Phôi Vàng",
+            "short": "Vàng",
+            "color": "#facc15"
+          },
+          {
+            "material": "DIAMOND",
+            "name": "Kim Cương",
+            "short": "Kim Cương",
+            "color": "#22d3ee"
+          },
+          {
+            "material": "GOLD_INGOT",
+            "name": "Phôi Vàng",
+            "short": "Vàng",
+            "color": "#facc15"
+          }
+        ],
+        "summary": [
+          "6× Phôi Vàng",
+          "1× Bột Quỷ Lửa",
+          "1× Kim Cương"
+        ]
+      },
       "soulbound": false,
       "droppedBy": [],
       "questRewards": [
@@ -2809,7 +3338,6 @@ window.ET_WIKI_DATA = {
       "id": "et_ring_vampiric",
       "name": "Nhẫn Huyết Nguyệt",
       "category": "Phụ Kiện Curios",
-      "sourceFile": "endlesstraveler_accessories.yml",
       "material": "PAPER",
       "lore": [
         "Phụ kiện ô [Nhẫn] — Trang bị qua /et acc.",
@@ -2831,6 +3359,66 @@ window.ET_WIKI_DATA = {
         "xpBonusPct": 0,
         "dynamicLight": false,
         "vampiric": true
+      },
+      "recipe": {
+        "itemId": "et_ring_vampiric",
+        "outputAmount": 1,
+        "grid": [
+          {
+            "material": "GOLD_INGOT",
+            "name": "Phôi Vàng",
+            "short": "Vàng",
+            "color": "#facc15"
+          },
+          {
+            "material": "REDSTONE_BLOCK",
+            "name": "Khối Redstone",
+            "short": "Khối Đá Đỏ",
+            "color": "#ef4444"
+          },
+          {
+            "material": "GOLD_INGOT",
+            "name": "Phôi Vàng",
+            "short": "Vàng",
+            "color": "#facc15"
+          },
+          {
+            "material": "GOLD_INGOT",
+            "name": "Phôi Vàng",
+            "short": "Vàng",
+            "color": "#facc15"
+          },
+          null,
+          {
+            "material": "GOLD_INGOT",
+            "name": "Phôi Vàng",
+            "short": "Vàng",
+            "color": "#facc15"
+          },
+          {
+            "material": "GOLD_INGOT",
+            "name": "Phôi Vàng",
+            "short": "Vàng",
+            "color": "#facc15"
+          },
+          {
+            "material": "NETHERITE_SCRAP",
+            "name": "Mảnh Netherite",
+            "short": "Mảnh Neth.",
+            "color": "#a8a29e"
+          },
+          {
+            "material": "GOLD_INGOT",
+            "name": "Phôi Vàng",
+            "short": "Vàng",
+            "color": "#facc15"
+          }
+        ],
+        "summary": [
+          "6× Phôi Vàng",
+          "1× Khối Redstone",
+          "1× Mảnh Netherite"
+        ]
       },
       "soulbound": false,
       "droppedBy": [
@@ -2860,7 +3448,6 @@ window.ET_WIKI_DATA = {
       "id": "et_amulet_vitality",
       "name": "Dây Chuyền Sinh Lực",
       "category": "Phụ Kiện Curios",
-      "sourceFile": "endlesstraveler_accessories.yml",
       "material": "PAPER",
       "lore": [
         "Phụ kiện ô [Dây Chuyền] — Trang bị qua /et acc.",
@@ -2881,6 +3468,56 @@ window.ET_WIKI_DATA = {
         "xpBonusPct": 0,
         "dynamicLight": false,
         "vampiric": false
+      },
+      "recipe": {
+        "itemId": "et_amulet_vitality",
+        "outputAmount": 1,
+        "grid": [
+          null,
+          {
+            "material": "STRING",
+            "name": "Sợi Chỉ",
+            "short": "Chỉ",
+            "color": "#e2e8f0"
+          },
+          null,
+          {
+            "material": "STRING",
+            "name": "Sợi Chỉ",
+            "short": "Chỉ",
+            "color": "#e2e8f0"
+          },
+          null,
+          {
+            "material": "STRING",
+            "name": "Sợi Chỉ",
+            "short": "Chỉ",
+            "color": "#e2e8f0"
+          },
+          {
+            "material": "GOLD_INGOT",
+            "name": "Phôi Vàng",
+            "short": "Vàng",
+            "color": "#facc15"
+          },
+          {
+            "material": "GOLDEN_APPLE",
+            "name": "Táo Vàng",
+            "short": "Táo Vàng",
+            "color": "#fde047"
+          },
+          {
+            "material": "GOLD_INGOT",
+            "name": "Phôi Vàng",
+            "short": "Vàng",
+            "color": "#facc15"
+          }
+        ],
+        "summary": [
+          "3× Sợi Chỉ",
+          "2× Phôi Vàng",
+          "1× Táo Vàng"
+        ]
       },
       "soulbound": false,
       "droppedBy": [
@@ -2910,7 +3547,6 @@ window.ET_WIKI_DATA = {
       "id": "et_amulet_wind",
       "name": "Dây Chuyền Phong Thần",
       "category": "Phụ Kiện Curios",
-      "sourceFile": "endlesstraveler_accessories.yml",
       "material": "PAPER",
       "lore": [
         "Phụ kiện ô [Dây Chuyền] — Trang bị qua /et acc.",
@@ -2933,6 +3569,56 @@ window.ET_WIKI_DATA = {
         "dynamicLight": false,
         "vampiric": false
       },
+      "recipe": {
+        "itemId": "et_amulet_wind",
+        "outputAmount": 1,
+        "grid": [
+          null,
+          {
+            "material": "STRING",
+            "name": "Sợi Chỉ",
+            "short": "Chỉ",
+            "color": "#e2e8f0"
+          },
+          null,
+          {
+            "material": "STRING",
+            "name": "Sợi Chỉ",
+            "short": "Chỉ",
+            "color": "#e2e8f0"
+          },
+          null,
+          {
+            "material": "STRING",
+            "name": "Sợi Chỉ",
+            "short": "Chỉ",
+            "color": "#e2e8f0"
+          },
+          {
+            "material": "FEATHER",
+            "name": "Lông Vũ",
+            "short": "Lông Vũ",
+            "color": "#f1f5f9"
+          },
+          {
+            "material": "PHANTOM_MEMBRANE",
+            "name": "Màng Phantom",
+            "short": "Màng Ma",
+            "color": "#cbd5e1"
+          },
+          {
+            "material": "FEATHER",
+            "name": "Lông Vũ",
+            "short": "Lông Vũ",
+            "color": "#f1f5f9"
+          }
+        ],
+        "summary": [
+          "3× Sợi Chỉ",
+          "2× Lông Vũ",
+          "1× Màng Phantom"
+        ]
+      },
       "soulbound": false,
       "droppedBy": [],
       "questRewards": [
@@ -2954,7 +3640,6 @@ window.ET_WIKI_DATA = {
       "id": "et_belt_lantern",
       "name": "Đai Đèn Thắt Lưng",
       "category": "Phụ Kiện Curios",
-      "sourceFile": "endlesstraveler_accessories.yml",
       "material": "LANTERN",
       "lore": [
         "Phụ kiện ô [Đai Đèn] — Trang bị qua /et acc.",
@@ -2977,6 +3662,71 @@ window.ET_WIKI_DATA = {
         "dynamicLight": true,
         "vampiric": false
       },
+      "recipe": {
+        "itemId": "et_belt_lantern",
+        "outputAmount": 1,
+        "grid": [
+          {
+            "material": "LEATHER",
+            "name": "Da Bò",
+            "short": "Da",
+            "color": "#b45309"
+          },
+          {
+            "material": "IRON_INGOT",
+            "name": "Phôi Sắt",
+            "short": "Sắt",
+            "color": "#e2e8f0"
+          },
+          {
+            "material": "LEATHER",
+            "name": "Da Bò",
+            "short": "Da",
+            "color": "#b45309"
+          },
+          {
+            "material": "IRON_INGOT",
+            "name": "Phôi Sắt",
+            "short": "Sắt",
+            "color": "#e2e8f0"
+          },
+          {
+            "material": "LANTERN",
+            "name": "Đèn Lồng",
+            "short": "Đèn Lồng",
+            "color": "#f59e0b"
+          },
+          {
+            "material": "IRON_INGOT",
+            "name": "Phôi Sắt",
+            "short": "Sắt",
+            "color": "#e2e8f0"
+          },
+          {
+            "material": "LEATHER",
+            "name": "Da Bò",
+            "short": "Da",
+            "color": "#b45309"
+          },
+          {
+            "material": "IRON_INGOT",
+            "name": "Phôi Sắt",
+            "short": "Sắt",
+            "color": "#e2e8f0"
+          },
+          {
+            "material": "LEATHER",
+            "name": "Da Bò",
+            "short": "Da",
+            "color": "#b45309"
+          }
+        ],
+        "summary": [
+          "4× Da Bò",
+          "4× Phôi Sắt",
+          "1× Đèn Lồng"
+        ]
+      },
       "soulbound": false,
       "droppedBy": [],
       "questRewards": [
@@ -2998,7 +3748,6 @@ window.ET_WIKI_DATA = {
       "id": "et_emblem_scholar",
       "name": "Huy Hiệu Học Giả",
       "category": "Phụ Kiện Curios",
-      "sourceFile": "endlesstraveler_accessories.yml",
       "material": "PAPER",
       "lore": [
         "Phụ kiện ô [Huy Hiệu] — Trang bị qua /et acc.",
@@ -3021,6 +3770,72 @@ window.ET_WIKI_DATA = {
         "dynamicLight": false,
         "vampiric": false
       },
+      "recipe": {
+        "itemId": "et_emblem_scholar",
+        "outputAmount": 1,
+        "grid": [
+          {
+            "material": "GOLD_INGOT",
+            "name": "Phôi Vàng",
+            "short": "Vàng",
+            "color": "#facc15"
+          },
+          {
+            "material": "EMERALD",
+            "name": "Ngọc Lục Bảo",
+            "short": "Lục Bảo",
+            "color": "#10b981"
+          },
+          {
+            "material": "GOLD_INGOT",
+            "name": "Phôi Vàng",
+            "short": "Vàng",
+            "color": "#facc15"
+          },
+          {
+            "material": "BOOK",
+            "name": "Sách Thường",
+            "short": "Sách",
+            "color": "#b45309"
+          },
+          {
+            "material": "DIAMOND",
+            "name": "Kim Cương",
+            "short": "Kim Cương",
+            "color": "#22d3ee"
+          },
+          {
+            "material": "BOOK",
+            "name": "Sách Thường",
+            "short": "Sách",
+            "color": "#b45309"
+          },
+          {
+            "material": "GOLD_INGOT",
+            "name": "Phôi Vàng",
+            "short": "Vàng",
+            "color": "#facc15"
+          },
+          {
+            "material": "EMERALD",
+            "name": "Ngọc Lục Bảo",
+            "short": "Lục Bảo",
+            "color": "#10b981"
+          },
+          {
+            "material": "GOLD_INGOT",
+            "name": "Phôi Vàng",
+            "short": "Vàng",
+            "color": "#facc15"
+          }
+        ],
+        "summary": [
+          "4× Phôi Vàng",
+          "2× Ngọc Lục Bảo",
+          "2× Sách Thường",
+          "1× Kim Cương"
+        ]
+      },
       "soulbound": false,
       "droppedBy": [],
       "questRewards": [
@@ -3042,7 +3857,6 @@ window.ET_WIKI_DATA = {
       "id": "et_emblem_endless",
       "name": "Huy Hiệu Vô Tận",
       "category": "Phụ Kiện Curios",
-      "sourceFile": "endlesstraveler_accessories.yml",
       "material": "PAPER",
       "lore": [
         "Phụ kiện ô [Huy Hiệu] — Thánh vật tối thượng.",
@@ -3065,6 +3879,7 @@ window.ET_WIKI_DATA = {
         "dynamicLight": false,
         "vampiric": false
       },
+      "recipe": null,
       "soulbound": false,
       "droppedBy": [
         {
@@ -3088,7 +3903,6 @@ window.ET_WIKI_DATA = {
       "id": "et_crown_twilight",
       "name": "Vương Miện Mộ Quang",
       "category": "Vương Miện & Mũ 3D",
-      "sourceFile": "endlesstraveler_boss_gear.yml",
       "material": "PAPER",
       "lore": [
         "Model 3D dành riêng cho Boss & Lữ Khách.",
@@ -3099,6 +3913,7 @@ window.ET_WIKI_DATA = {
       "attributes": [],
       "weaponSkill": null,
       "accessory": null,
+      "recipe": null,
       "soulbound": false,
       "droppedBy": [],
       "questRewards": [],
@@ -3108,7 +3923,6 @@ window.ET_WIKI_DATA = {
       "id": "et_crown_lich",
       "name": "Vương Miện Pháp Sư Bất Tử",
       "category": "Vương Miện & Mũ 3D",
-      "sourceFile": "endlesstraveler_boss_gear.yml",
       "material": "PAPER",
       "lore": [
         "Model 3D Vương Miện Tử Linh phát sáng."
@@ -3118,6 +3932,7 @@ window.ET_WIKI_DATA = {
       "attributes": [],
       "weaponSkill": null,
       "accessory": null,
+      "recipe": null,
       "soulbound": false,
       "droppedBy": [],
       "questRewards": [],
@@ -3127,7 +3942,6 @@ window.ET_WIKI_DATA = {
       "id": "et_crown_frost",
       "name": "Vương Miện Băng Tuyết",
       "category": "Vương Miện & Mũ 3D",
-      "sourceFile": "endlesstraveler_boss_gear.yml",
       "material": "PAPER",
       "lore": [
         "Model 3D Vương Miện Pha Lê Băng."
@@ -3137,6 +3951,7 @@ window.ET_WIKI_DATA = {
       "attributes": [],
       "weaponSkill": null,
       "accessory": null,
+      "recipe": null,
       "soulbound": false,
       "droppedBy": [],
       "questRewards": [],
@@ -3146,7 +3961,6 @@ window.ET_WIKI_DATA = {
       "id": "et_mask_echo",
       "name": "Mặt Nạ Tử Thần Viễn Cổ",
       "category": "Vương Miện & Mũ 3D",
-      "sourceFile": "endlesstraveler_boss_gear.yml",
       "material": "PAPER",
       "lore": [
         "Model 3D Mũ Giáp Tử Thần từ Vườn Địa Hạ."
@@ -3156,6 +3970,7 @@ window.ET_WIKI_DATA = {
       "attributes": [],
       "weaponSkill": null,
       "accessory": null,
+      "recipe": null,
       "soulbound": false,
       "droppedBy": [],
       "questRewards": [],
@@ -3165,7 +3980,6 @@ window.ET_WIKI_DATA = {
       "id": "et_halo_valkyrie",
       "name": "Vầng Hào Quang Valkyrie",
       "category": "Vương Miện & Mũ 3D",
-      "sourceFile": "endlesstraveler_boss_gear.yml",
       "material": "PAPER",
       "lore": [
         "Model 3D Vòng Thiên Thần Chiến Tranh."
@@ -3175,6 +3989,7 @@ window.ET_WIKI_DATA = {
       "attributes": [],
       "weaponSkill": null,
       "accessory": null,
+      "recipe": null,
       "soulbound": false,
       "droppedBy": [],
       "questRewards": [],
@@ -3184,7 +3999,6 @@ window.ET_WIKI_DATA = {
       "id": "et_crown_overlord",
       "name": "Vương Miện Chúa Tể Vô Tận",
       "category": "Vương Miện & Mũ 3D",
-      "sourceFile": "endlesstraveler_boss_gear.yml",
       "material": "PAPER",
       "lore": [
         "Model 3D Vương Miện Tối Thượng của Boss Cuối."
@@ -3194,6 +4008,7 @@ window.ET_WIKI_DATA = {
       "attributes": [],
       "weaponSkill": null,
       "accessory": null,
+      "recipe": null,
       "soulbound": false,
       "droppedBy": [],
       "questRewards": [
@@ -3210,7 +4025,6 @@ window.ET_WIKI_DATA = {
       "id": "et_crown_honey",
       "name": "Vương Miện Ong Chúa",
       "category": "Vương Miện & Mũ 3D",
-      "sourceFile": "endlesstraveler_boss_gear.yml",
       "material": "PAPER",
       "lore": [
         "Model 3D Vương Miện Vàng của Thế Giới Mật Ngọt."
@@ -3220,6 +4034,7 @@ window.ET_WIKI_DATA = {
       "attributes": [],
       "weaponSkill": null,
       "accessory": null,
+      "recipe": null,
       "soulbound": false,
       "droppedBy": [],
       "questRewards": [
@@ -3236,7 +4051,6 @@ window.ET_WIKI_DATA = {
       "id": "et_crown_starlight",
       "name": "Vương Miện Tinh Tú",
       "category": "Vương Miện & Mũ 3D",
-      "sourceFile": "endlesstraveler_boss_gear.yml",
       "material": "PAPER",
       "lore": [
         "Model 3D Vương Miện Ánh Sao của Vệ Binh Tinh Tú."
@@ -3246,6 +4060,7 @@ window.ET_WIKI_DATA = {
       "attributes": [],
       "weaponSkill": null,
       "accessory": null,
+      "recipe": null,
       "soulbound": false,
       "droppedBy": [],
       "questRewards": [
@@ -3262,7 +4077,6 @@ window.ET_WIKI_DATA = {
       "id": "et_crown_slime",
       "name": "Vương Miện Vua Slime",
       "category": "Vương Miện & Mũ 3D",
-      "sourceFile": "endlesstraveler_boss_gear.yml",
       "material": "PAPER",
       "lore": [
         "Model 3D Vương Miện Hoàng Kim của Vua Slime Hội Lưu."
@@ -3272,6 +4086,7 @@ window.ET_WIKI_DATA = {
       "attributes": [],
       "weaponSkill": null,
       "accessory": null,
+      "recipe": null,
       "soulbound": false,
       "droppedBy": [
         {
@@ -3295,7 +4110,6 @@ window.ET_WIKI_DATA = {
       "id": "et_hat_demon_horns",
       "name": "Sừng Ác Quỷ Vô Tận",
       "category": "Vương Miện & Mũ 3D",
-      "sourceFile": "endlesstraveler_boss_gear.yml",
       "material": "PAPER",
       "lore": [
         "Model 3D cặp sừng Quỷ Vương rớt từ Chúa Tể Vô Tận."
@@ -3305,6 +4119,7 @@ window.ET_WIKI_DATA = {
       "attributes": [],
       "weaponSkill": null,
       "accessory": null,
+      "recipe": null,
       "soulbound": false,
       "droppedBy": [
         {
@@ -3321,7 +4136,6 @@ window.ET_WIKI_DATA = {
       "id": "et_hat_witch",
       "name": "Mũ Phù Thủy Hắc Ám",
       "category": "Vương Miện & Mũ 3D",
-      "sourceFile": "endlesstraveler_boss_gear.yml",
       "material": "PAPER",
       "lore": [
         "Model 3D Mũ Phù Thủy cổ điển."
@@ -3331,6 +4145,7 @@ window.ET_WIKI_DATA = {
       "attributes": [],
       "weaponSkill": null,
       "accessory": null,
+      "recipe": null,
       "soulbound": false,
       "droppedBy": [
         {
@@ -3347,7 +4162,6 @@ window.ET_WIKI_DATA = {
       "id": "et_hat_chef",
       "name": "Mũ Đầu Bếp Hoàng Gia",
       "category": "Vương Miện & Mũ 3D",
-      "sourceFile": "endlesstraveler_boss_gear.yml",
       "material": "PAPER",
       "lore": [
         "Model 3D Mũ Đầu Bếp dành cho bậc thầy ẩm thực."
@@ -3357,6 +4171,7 @@ window.ET_WIKI_DATA = {
       "attributes": [],
       "weaponSkill": null,
       "accessory": null,
+      "recipe": null,
       "soulbound": false,
       "droppedBy": [],
       "questRewards": [
@@ -3373,7 +4188,6 @@ window.ET_WIKI_DATA = {
       "id": "et_handbook",
       "name": "Sổ Tay Vô Tận Lữ Khách",
       "category": "Đá Triệu Hồi & Thánh Vật",
-      "sourceFile": "endlesstraveler_keys_relics.yml",
       "material": "BOOK",
       "lore": [
         "Cuốn sổ ghi chép hành trình qua các Dị Giới.",
@@ -3385,6 +4199,7 @@ window.ET_WIKI_DATA = {
       "attributes": [],
       "weaponSkill": null,
       "accessory": null,
+      "recipe": null,
       "soulbound": true,
       "droppedBy": [],
       "questRewards": [],
@@ -3399,7 +4214,6 @@ window.ET_WIKI_DATA = {
       "id": "et_coin",
       "name": "Xu Lữ Khách",
       "category": "Đá Triệu Hồi & Thánh Vật",
-      "sourceFile": "endlesstraveler_keys_relics.yml",
       "material": "GOLD_NUGGET",
       "lore": [
         "Tiền tệ cổ xưa lưu hành trong Vô Tận Lữ Quán.",
@@ -3410,6 +4224,7 @@ window.ET_WIKI_DATA = {
       "attributes": [],
       "weaponSkill": null,
       "accessory": null,
+      "recipe": null,
       "soulbound": false,
       "droppedBy": [
         {
@@ -3432,7 +4247,6 @@ window.ET_WIKI_DATA = {
       "id": "et_key_twilight",
       "name": "Ấn Ký Rừng Mộ Quang",
       "category": "Đá Triệu Hồi & Thánh Vật",
-      "sourceFile": "endlesstraveler_keys_relics.yml",
       "material": "TRIPWIRE_HOOK",
       "lore": [
         "Kỷ vật chứng nhận hoàn thành Chương I cốt truyện.",
@@ -3443,6 +4257,7 @@ window.ET_WIKI_DATA = {
       "attributes": [],
       "weaponSkill": null,
       "accessory": null,
+      "recipe": null,
       "soulbound": true,
       "droppedBy": [
         {
@@ -3466,7 +4281,6 @@ window.ET_WIKI_DATA = {
       "id": "et_key_undergarden",
       "name": "Ấn Ký Vườn Địa Hạ",
       "category": "Đá Triệu Hồi & Thánh Vật",
-      "sourceFile": "endlesstraveler_keys_relics.yml",
       "material": "TRIPWIRE_HOOK",
       "lore": [
         "Kỷ vật chứng nhận hoàn thành Chương II cốt truyện.",
@@ -3477,6 +4291,7 @@ window.ET_WIKI_DATA = {
       "attributes": [],
       "weaponSkill": null,
       "accessory": null,
+      "recipe": null,
       "soulbound": true,
       "droppedBy": [
         {
@@ -3500,7 +4315,6 @@ window.ET_WIKI_DATA = {
       "id": "et_key_aether",
       "name": "Ấn Ký Không Vực Thiên Cảnh",
       "category": "Đá Triệu Hồi & Thánh Vật",
-      "sourceFile": "endlesstraveler_keys_relics.yml",
       "material": "TRIPWIRE_HOOK",
       "lore": [
         "Kỷ vật chứng nhận hoàn thành Chương III cốt truyện.",
@@ -3511,6 +4325,7 @@ window.ET_WIKI_DATA = {
       "attributes": [],
       "weaponSkill": null,
       "accessory": null,
+      "recipe": null,
       "soulbound": true,
       "droppedBy": [
         {
@@ -3534,7 +4349,6 @@ window.ET_WIKI_DATA = {
       "id": "et_key_cataclysm",
       "name": "Ấn Ký Hư Vô Chi Địa",
       "category": "Đá Triệu Hồi & Thánh Vật",
-      "sourceFile": "endlesstraveler_keys_relics.yml",
       "material": "TRIPWIRE_HOOK",
       "lore": [
         "Kỷ vật chứng nhận hoàn thành Chương IV cốt truyện.",
@@ -3545,6 +4359,7 @@ window.ET_WIKI_DATA = {
       "attributes": [],
       "weaponSkill": null,
       "accessory": null,
+      "recipe": null,
       "soulbound": true,
       "droppedBy": [
         {
@@ -3568,7 +4383,6 @@ window.ET_WIKI_DATA = {
       "id": "et_summon_guardian",
       "name": "Đá Triệu Hồi: Hộ Vệ Rừng Sâu",
       "category": "Đá Triệu Hồi & Thánh Vật",
-      "sourceFile": "endlesstraveler_keys_relics.yml",
       "material": "EMERALD",
       "lore": [
         "Chuột phải xuống đất thoáng để triệu hồi Boss Chương I."
@@ -3578,6 +4392,7 @@ window.ET_WIKI_DATA = {
       "attributes": [],
       "weaponSkill": null,
       "accessory": null,
+      "recipe": null,
       "soulbound": false,
       "droppedBy": [],
       "questRewards": [
@@ -3599,7 +4414,6 @@ window.ET_WIKI_DATA = {
       "id": "et_summon_naga",
       "name": "Đá Triệu Hồi: Xà Vương Mộ Quang",
       "category": "Đá Triệu Hồi & Thánh Vật",
-      "sourceFile": "endlesstraveler_keys_relics.yml",
       "material": "EMERALD",
       "lore": [
         "Chuột phải để triệu hồi Boss Xà Vương Mộ Quang."
@@ -3609,6 +4423,7 @@ window.ET_WIKI_DATA = {
       "attributes": [],
       "weaponSkill": null,
       "accessory": null,
+      "recipe": null,
       "soulbound": false,
       "droppedBy": [],
       "questRewards": [
@@ -3630,7 +4445,6 @@ window.ET_WIKI_DATA = {
       "id": "et_summon_lich",
       "name": "Đá Triệu Hồi: Pháp Sư Bất Tử",
       "category": "Đá Triệu Hồi & Thánh Vật",
-      "sourceFile": "endlesstraveler_keys_relics.yml",
       "material": "AMETHYST_SHARD",
       "lore": [
         "Chuột phải để triệu hồi Boss Pháp Sư Bất Tử."
@@ -3640,6 +4454,7 @@ window.ET_WIKI_DATA = {
       "attributes": [],
       "weaponSkill": null,
       "accessory": null,
+      "recipe": null,
       "soulbound": false,
       "droppedBy": [],
       "questRewards": [
@@ -3661,7 +4476,6 @@ window.ET_WIKI_DATA = {
       "id": "et_summon_snowqueen",
       "name": "Đá Triệu Hồi: Nữ Hoàng Băng Tuyết",
       "category": "Đá Triệu Hồi & Thánh Vật",
-      "sourceFile": "endlesstraveler_keys_relics.yml",
       "material": "PRISMARINE_CRYSTALS",
       "lore": [
         "Chuột phải để triệu hồi Boss Nữ Hoàng Băng Tuyết."
@@ -3671,6 +4485,7 @@ window.ET_WIKI_DATA = {
       "attributes": [],
       "weaponSkill": null,
       "accessory": null,
+      "recipe": null,
       "soulbound": false,
       "droppedBy": [],
       "questRewards": [
@@ -3692,7 +4507,6 @@ window.ET_WIKI_DATA = {
       "id": "et_summon_forgotten",
       "name": "Đá Triệu Hồi: Kẻ Quên Lãng",
       "category": "Đá Triệu Hồi & Thánh Vật",
-      "sourceFile": "endlesstraveler_keys_relics.yml",
       "material": "ECHO_SHARD",
       "lore": [
         "Chuột phải để triệu hồi Boss Kẻ Quên Lãng."
@@ -3702,6 +4516,7 @@ window.ET_WIKI_DATA = {
       "attributes": [],
       "weaponSkill": null,
       "accessory": null,
+      "recipe": null,
       "soulbound": false,
       "droppedBy": [],
       "questRewards": [
@@ -3723,7 +4538,6 @@ window.ET_WIKI_DATA = {
       "id": "et_summon_echo",
       "name": "Đá Triệu Hồi: Tiếng Vọng Viễn Cổ",
       "category": "Đá Triệu Hồi & Thánh Vật",
-      "sourceFile": "endlesstraveler_keys_relics.yml",
       "material": "ECHO_SHARD",
       "lore": [
         "Chuột phải để triệu hồi Boss Tiếng Vọng Viễn Cổ."
@@ -3733,6 +4547,7 @@ window.ET_WIKI_DATA = {
       "attributes": [],
       "weaponSkill": null,
       "accessory": null,
+      "recipe": null,
       "soulbound": false,
       "droppedBy": [],
       "questRewards": [
@@ -3754,7 +4569,6 @@ window.ET_WIKI_DATA = {
       "id": "et_summon_valkyrie",
       "name": "Đá Triệu Hồi: Nữ Thần Valkyrie",
       "category": "Đá Triệu Hồi & Thánh Vật",
-      "sourceFile": "endlesstraveler_keys_relics.yml",
       "material": "NETHER_STAR",
       "lore": [
         "Chuột phải để triệu hồi Boss Nữ Thần Valkyrie."
@@ -3764,6 +4578,7 @@ window.ET_WIKI_DATA = {
       "attributes": [],
       "weaponSkill": null,
       "accessory": null,
+      "recipe": null,
       "soulbound": false,
       "droppedBy": [],
       "questRewards": [
@@ -3785,7 +4600,6 @@ window.ET_WIKI_DATA = {
       "id": "et_summon_sunspirit",
       "name": "Đá Triệu Hồi: Thái Dương Thần",
       "category": "Đá Triệu Hồi & Thánh Vật",
-      "sourceFile": "endlesstraveler_keys_relics.yml",
       "material": "FIRE_CHARGE",
       "lore": [
         "Chuột phải để triệu hồi Boss Thái Dương Thần."
@@ -3795,6 +4609,7 @@ window.ET_WIKI_DATA = {
       "attributes": [],
       "weaponSkill": null,
       "accessory": null,
+      "recipe": null,
       "soulbound": false,
       "droppedBy": [],
       "questRewards": [
@@ -3816,7 +4631,6 @@ window.ET_WIKI_DATA = {
       "id": "et_summon_frostfire",
       "name": "Đá Triệu Hồi: Hỏa Băng Song Đế",
       "category": "Đá Triệu Hồi & Thánh Vật",
-      "sourceFile": "endlesstraveler_keys_relics.yml",
       "material": "NETHER_STAR",
       "lore": [
         "Chuột phải để triệu hồi Boss Hỏa Băng Song Đế."
@@ -3826,6 +4640,7 @@ window.ET_WIKI_DATA = {
       "attributes": [],
       "weaponSkill": null,
       "accessory": null,
+      "recipe": null,
       "soulbound": false,
       "droppedBy": [],
       "questRewards": [
@@ -3847,7 +4662,6 @@ window.ET_WIKI_DATA = {
       "id": "et_summon_overlord",
       "name": "Ấn Ký Triệu Hồi: Chúa Tể Vô Tận",
       "category": "Đá Triệu Hồi & Thánh Vật",
-      "sourceFile": "endlesstraveler_keys_relics.yml",
       "material": "NETHER_STAR",
       "lore": [
         "CẢNH BÁO: Triệu hồi Trùm Cuối 3 Giai Đoạn!",
@@ -3858,6 +4672,7 @@ window.ET_WIKI_DATA = {
       "attributes": [],
       "weaponSkill": null,
       "accessory": null,
+      "recipe": null,
       "soulbound": false,
       "droppedBy": [],
       "questRewards": [
@@ -3879,7 +4694,6 @@ window.ET_WIKI_DATA = {
       "id": "et_mana_elixir",
       "name": "Linh Dịch Mana",
       "category": "Đá Triệu Hồi & Thánh Vật",
-      "sourceFile": "endlesstraveler_keys_relics.yml",
       "material": "GLASS_BOTTLE",
       "lore": [
         "Chuột phải để hồi phục ngay 60 Mana."
@@ -3889,6 +4703,51 @@ window.ET_WIKI_DATA = {
       "attributes": [],
       "weaponSkill": null,
       "accessory": null,
+      "recipe": {
+        "itemId": "et_mana_elixir",
+        "outputAmount": 2,
+        "grid": [
+          null,
+          {
+            "material": "AMETHYST_SHARD",
+            "name": "Mảnh Thạch Anh",
+            "short": "Thạch Anh",
+            "color": "#c084fc"
+          },
+          null,
+          {
+            "material": "LAPIS_LAZULI",
+            "name": "Ngọc Lưu Ly (Lapis)",
+            "short": "Lapis",
+            "color": "#3b82f6"
+          },
+          {
+            "material": "GLASS_BOTTLE",
+            "name": "Chai Thủy Tinh",
+            "short": "Chai Kính",
+            "color": "#cbd5e1"
+          },
+          {
+            "material": "LAPIS_LAZULI",
+            "name": "Ngọc Lưu Ly (Lapis)",
+            "short": "Lapis",
+            "color": "#3b82f6"
+          },
+          null,
+          {
+            "material": "LAPIS_LAZULI",
+            "name": "Ngọc Lưu Ly (Lapis)",
+            "short": "Lapis",
+            "color": "#3b82f6"
+          },
+          null
+        ],
+        "summary": [
+          "1× Mảnh Thạch Anh",
+          "3× Ngọc Lưu Ly (Lapis)",
+          "1× Chai Thủy Tinh"
+        ]
+      },
       "soulbound": false,
       "droppedBy": [
         {
@@ -3929,7 +4788,6 @@ window.ET_WIKI_DATA = {
       "id": "et_upgrade_stone",
       "name": "Đá Tinh Luyện Dị Giới",
       "category": "Đá Triệu Hồi & Thánh Vật",
-      "sourceFile": "endlesstraveler_keys_relics.yml",
       "material": "QUARTZ",
       "lore": [
         "Nguyên liệu hiếm rơi ra từ các Boss Dị Giới.",
@@ -3940,6 +4798,71 @@ window.ET_WIKI_DATA = {
       "attributes": [],
       "weaponSkill": null,
       "accessory": null,
+      "recipe": {
+        "itemId": "et_upgrade_stone",
+        "outputAmount": 1,
+        "grid": [
+          {
+            "material": "QUARTZ",
+            "name": "Thạch Anh Nether",
+            "short": "Quartz",
+            "color": "#f1f5f9"
+          },
+          {
+            "material": "AMETHYST_SHARD",
+            "name": "Mảnh Thạch Anh",
+            "short": "Thạch Anh",
+            "color": "#c084fc"
+          },
+          {
+            "material": "QUARTZ",
+            "name": "Thạch Anh Nether",
+            "short": "Quartz",
+            "color": "#f1f5f9"
+          },
+          {
+            "material": "AMETHYST_SHARD",
+            "name": "Mảnh Thạch Anh",
+            "short": "Thạch Anh",
+            "color": "#c084fc"
+          },
+          {
+            "material": "DIAMOND",
+            "name": "Kim Cương",
+            "short": "Kim Cương",
+            "color": "#22d3ee"
+          },
+          {
+            "material": "AMETHYST_SHARD",
+            "name": "Mảnh Thạch Anh",
+            "short": "Thạch Anh",
+            "color": "#c084fc"
+          },
+          {
+            "material": "QUARTZ",
+            "name": "Thạch Anh Nether",
+            "short": "Quartz",
+            "color": "#f1f5f9"
+          },
+          {
+            "material": "AMETHYST_SHARD",
+            "name": "Mảnh Thạch Anh",
+            "short": "Thạch Anh",
+            "color": "#c084fc"
+          },
+          {
+            "material": "QUARTZ",
+            "name": "Thạch Anh Nether",
+            "short": "Quartz",
+            "color": "#f1f5f9"
+          }
+        ],
+        "summary": [
+          "4× Thạch Anh Nether",
+          "4× Mảnh Thạch Anh",
+          "1× Kim Cương"
+        ]
+      },
       "soulbound": false,
       "droppedBy": [
         {
@@ -4094,7 +5017,6 @@ window.ET_WIKI_DATA = {
       "id": "et_summon_honeyqueen",
       "name": "Đá Triệu Hồi: Ong Chúa Mật Ngọt",
       "category": "Đá Triệu Hồi & Thánh Vật",
-      "sourceFile": "endlesstraveler_keys_relics.yml",
       "material": "HONEYCOMB",
       "lore": [
         "Chuột phải xuống đất thoáng để triệu hồi Boss Thế Giới Mật Ngọt."
@@ -4104,6 +5026,7 @@ window.ET_WIKI_DATA = {
       "attributes": [],
       "weaponSkill": null,
       "accessory": null,
+      "recipe": null,
       "soulbound": false,
       "droppedBy": [],
       "questRewards": [
@@ -4125,7 +5048,6 @@ window.ET_WIKI_DATA = {
       "id": "et_summon_cellwarden",
       "name": "Đá Triệu Hồi: Cai Ngục Tế Bào",
       "category": "Đá Triệu Hồi & Thánh Vật",
-      "sourceFile": "endlesstraveler_keys_relics.yml",
       "material": "IRON_NUGGET",
       "lore": [
         "Chuột phải để triệu hồi Boss Hầm Ngục Tế Bào."
@@ -4135,6 +5057,7 @@ window.ET_WIKI_DATA = {
       "attributes": [],
       "weaponSkill": null,
       "accessory": null,
+      "recipe": null,
       "soulbound": false,
       "droppedBy": [],
       "questRewards": [
@@ -4156,7 +5079,6 @@ window.ET_WIKI_DATA = {
       "id": "et_summon_starlight",
       "name": "Đá Triệu Hồi: Vệ Binh Tinh Tú",
       "category": "Đá Triệu Hồi & Thánh Vật",
-      "sourceFile": "endlesstraveler_keys_relics.yml",
       "material": "AMETHYST_SHARD",
       "lore": [
         "Chuột phải để triệu hồi Boss Tháp Ánh Sao."
@@ -4166,6 +5088,7 @@ window.ET_WIKI_DATA = {
       "attributes": [],
       "weaponSkill": null,
       "accessory": null,
+      "recipe": null,
       "soulbound": false,
       "droppedBy": [],
       "questRewards": [
@@ -4187,7 +5110,6 @@ window.ET_WIKI_DATA = {
       "id": "et_summon_frostdragon",
       "name": "Đá Triệu Hồi: Băng Long Viễn Cổ",
       "category": "Đá Triệu Hồi & Thánh Vật",
-      "sourceFile": "endlesstraveler_keys_relics.yml",
       "material": "BLUE_ICE",
       "lore": [
         "Chuột phải để triệu hồi Boss Băng Long trong Khúc Ca Băng Hỏa."
@@ -4197,6 +5119,7 @@ window.ET_WIKI_DATA = {
       "attributes": [],
       "weaponSkill": null,
       "accessory": null,
+      "recipe": null,
       "soulbound": false,
       "droppedBy": [],
       "questRewards": [],
@@ -4211,7 +5134,6 @@ window.ET_WIKI_DATA = {
       "id": "et_summon_firedragon",
       "name": "Đá Triệu Hồi: Hỏa Long Luyện Ngục",
       "category": "Đá Triệu Hồi & Thánh Vật",
-      "sourceFile": "endlesstraveler_keys_relics.yml",
       "material": "BLAZE_POWDER",
       "lore": [
         "Chuột phải để triệu hồi Boss Hỏa Long trong Khúc Ca Băng Hỏa."
@@ -4221,6 +5143,7 @@ window.ET_WIKI_DATA = {
       "attributes": [],
       "weaponSkill": null,
       "accessory": null,
+      "recipe": null,
       "soulbound": false,
       "droppedBy": [],
       "questRewards": [],
@@ -4235,7 +5158,6 @@ window.ET_WIKI_DATA = {
       "id": "et_summon_kingslime",
       "name": "Đá Triệu Hồi: Vua Slime Hội Lưu",
       "category": "Đá Triệu Hồi & Thánh Vật",
-      "sourceFile": "endlesstraveler_keys_relics.yml",
       "material": "SLIME_BALL",
       "lore": [
         "Chuột phải để triệu hồi Boss Vua Slime Hội Lưu."
@@ -4245,6 +5167,7 @@ window.ET_WIKI_DATA = {
       "attributes": [],
       "weaponSkill": null,
       "accessory": null,
+      "recipe": null,
       "soulbound": false,
       "droppedBy": [],
       "questRewards": [],
@@ -4259,7 +5182,6 @@ window.ET_WIKI_DATA = {
       "id": "et_summon_wroughtnaut",
       "name": "Đá Triệu Hồi: Thiết Giáp Cổ Đại",
       "category": "Đá Triệu Hồi & Thánh Vật",
-      "sourceFile": "endlesstraveler_keys_relics.yml",
       "material": "IRON_INGOT",
       "lore": [
         "Chuột phải để triệu hồi Boss Thiết Giáp Cổ Đại."
@@ -4269,6 +5191,7 @@ window.ET_WIKI_DATA = {
       "attributes": [],
       "weaponSkill": null,
       "accessory": null,
+      "recipe": null,
       "soulbound": false,
       "droppedBy": [],
       "questRewards": [],
@@ -4283,7 +5206,6 @@ window.ET_WIKI_DATA = {
       "id": "et_summon_pumpkinlord",
       "name": "Đá Triệu Hồi: Lãnh Chúa Bí Ngô",
       "category": "Đá Triệu Hồi & Thánh Vật",
-      "sourceFile": "endlesstraveler_keys_relics.yml",
       "material": "CARVED_PUMPKIN",
       "lore": [
         "Chuột phải để triệu hồi Boss Lãnh Chúa Bí Ngô."
@@ -4293,6 +5215,7 @@ window.ET_WIKI_DATA = {
       "attributes": [],
       "weaponSkill": null,
       "accessory": null,
+      "recipe": null,
       "soulbound": false,
       "droppedBy": [],
       "questRewards": [],
@@ -4307,7 +5230,6 @@ window.ET_WIKI_DATA = {
       "id": "et_backpack",
       "name": "Ba Lô Vô Tận Lữ Khách",
       "category": "Đá Triệu Hồi & Thánh Vật",
-      "sourceFile": "endlesstraveler_keys_relics.yml",
       "material": "CHEST",
       "lore": [
         "Kho chứa di động 27 ô (lưu an toàn trong SQLite).",
@@ -4319,6 +5241,71 @@ window.ET_WIKI_DATA = {
       "attributes": [],
       "weaponSkill": null,
       "accessory": null,
+      "recipe": {
+        "itemId": "et_backpack",
+        "outputAmount": 1,
+        "grid": [
+          {
+            "material": "LEATHER",
+            "name": "Da Bò",
+            "short": "Da",
+            "color": "#b45309"
+          },
+          {
+            "material": "LEATHER",
+            "name": "Da Bò",
+            "short": "Da",
+            "color": "#b45309"
+          },
+          {
+            "material": "LEATHER",
+            "name": "Da Bò",
+            "short": "Da",
+            "color": "#b45309"
+          },
+          {
+            "material": "LEATHER",
+            "name": "Da Bò",
+            "short": "Da",
+            "color": "#b45309"
+          },
+          {
+            "material": "CHEST",
+            "name": "Rương Gỗ",
+            "short": "Rương",
+            "color": "#d97706"
+          },
+          {
+            "material": "LEATHER",
+            "name": "Da Bò",
+            "short": "Da",
+            "color": "#b45309"
+          },
+          {
+            "material": "LEATHER",
+            "name": "Da Bò",
+            "short": "Da",
+            "color": "#b45309"
+          },
+          {
+            "material": "IRON_INGOT",
+            "name": "Phôi Sắt",
+            "short": "Sắt",
+            "color": "#e2e8f0"
+          },
+          {
+            "material": "LEATHER",
+            "name": "Da Bò",
+            "short": "Da",
+            "color": "#b45309"
+          }
+        ],
+        "summary": [
+          "7× Da Bò",
+          "1× Rương Gỗ",
+          "1× Phôi Sắt"
+        ]
+      },
       "soulbound": true,
       "droppedBy": [
         {
@@ -4347,7 +5334,6 @@ window.ET_WIKI_DATA = {
       "id": "et_waystone_scroll",
       "name": "Cuộn Đá Dịch Chuyển (Waystone)",
       "category": "Đá Triệu Hồi & Thánh Vật",
-      "sourceFile": "endlesstraveler_keys_relics.yml",
       "material": "PAPER",
       "lore": [
         "Lưu tối đa 6 tọa độ cá nhân và dịch chuyển nhanh.",
@@ -4358,6 +5344,51 @@ window.ET_WIKI_DATA = {
       "attributes": [],
       "weaponSkill": null,
       "accessory": null,
+      "recipe": {
+        "itemId": "et_waystone_scroll",
+        "outputAmount": 1,
+        "grid": [
+          null,
+          {
+            "material": "PAPER",
+            "name": "Giấy",
+            "short": "Giấy",
+            "color": "#f8fafc"
+          },
+          null,
+          {
+            "material": "PAPER",
+            "name": "Giấy",
+            "short": "Giấy",
+            "color": "#f8fafc"
+          },
+          {
+            "material": "ENDER_PEARL",
+            "name": "Ngọc Ender",
+            "short": "Ender Pearl",
+            "color": "#2dd4bf"
+          },
+          {
+            "material": "PAPER",
+            "name": "Giấy",
+            "short": "Giấy",
+            "color": "#f8fafc"
+          },
+          null,
+          {
+            "material": "LAPIS_LAZULI",
+            "name": "Ngọc Lưu Ly (Lapis)",
+            "short": "Lapis",
+            "color": "#3b82f6"
+          },
+          null
+        ],
+        "summary": [
+          "3× Giấy",
+          "1× Ngọc Ender",
+          "1× Ngọc Lưu Ly (Lapis)"
+        ]
+      },
       "soulbound": false,
       "droppedBy": [],
       "questRewards": [
@@ -4379,7 +5410,6 @@ window.ET_WIKI_DATA = {
       "id": "et_orb_rebirth",
       "name": "Ngọc Luân Hồi Tộc & Hệ",
       "category": "Đá Triệu Hồi & Thánh Vật",
-      "sourceFile": "endlesstraveler_keys_relics.yml",
       "material": "AMETHYST_SHARD",
       "lore": [
         "Viên ngọc cổ chứa năng lượng tái sinh huyết thống và ngũ hành.",
@@ -4391,6 +5421,72 @@ window.ET_WIKI_DATA = {
       "attributes": [],
       "weaponSkill": null,
       "accessory": null,
+      "recipe": {
+        "itemId": "et_orb_rebirth",
+        "outputAmount": 1,
+        "grid": [
+          {
+            "material": "AMETHYST_SHARD",
+            "name": "Mảnh Thạch Anh",
+            "short": "Thạch Anh",
+            "color": "#c084fc"
+          },
+          {
+            "material": "DIAMOND",
+            "name": "Kim Cương",
+            "short": "Kim Cương",
+            "color": "#22d3ee"
+          },
+          {
+            "material": "AMETHYST_SHARD",
+            "name": "Mảnh Thạch Anh",
+            "short": "Thạch Anh",
+            "color": "#c084fc"
+          },
+          {
+            "material": "BLAZE_POWDER",
+            "name": "Bột Quỷ Lửa",
+            "short": "Bột Lửa",
+            "color": "#fb923c"
+          },
+          {
+            "material": "ENDER_EYE",
+            "name": "Mắt Ender",
+            "short": "Mắt Ender",
+            "color": "#34d399"
+          },
+          {
+            "material": "BLAZE_POWDER",
+            "name": "Bột Quỷ Lửa",
+            "short": "Bột Lửa",
+            "color": "#fb923c"
+          },
+          {
+            "material": "AMETHYST_SHARD",
+            "name": "Mảnh Thạch Anh",
+            "short": "Thạch Anh",
+            "color": "#c084fc"
+          },
+          {
+            "material": "DIAMOND",
+            "name": "Kim Cương",
+            "short": "Kim Cương",
+            "color": "#22d3ee"
+          },
+          {
+            "material": "AMETHYST_SHARD",
+            "name": "Mảnh Thạch Anh",
+            "short": "Thạch Anh",
+            "color": "#c084fc"
+          }
+        ],
+        "summary": [
+          "4× Mảnh Thạch Anh",
+          "2× Kim Cương",
+          "2× Bột Quỷ Lửa",
+          "1× Mắt Ender"
+        ]
+      },
       "soulbound": false,
       "droppedBy": [],
       "questRewards": [],
@@ -4400,7 +5496,6 @@ window.ET_WIKI_DATA = {
       "id": "et_herb_vital",
       "name": "Thảo Dược Sinh Mệnh",
       "category": "Ẩm Thực, Cá & Huân Chương",
-      "sourceFile": "endlesstraveler_food_misc.yml",
       "material": "DRIED_KELP",
       "lore": [
         "Nhánh Sinh Tồn: Thảo dược quý thu thập khi phiêu lưu."
@@ -4410,6 +5505,7 @@ window.ET_WIKI_DATA = {
       "attributes": [],
       "weaponSkill": null,
       "accessory": null,
+      "recipe": null,
       "soulbound": false,
       "droppedBy": [],
       "questRewards": [
@@ -4431,7 +5527,6 @@ window.ET_WIKI_DATA = {
       "id": "et_stew_traveler",
       "name": "Món Hầm Lữ Khách",
       "category": "Ẩm Thực, Cá & Huân Chương",
-      "sourceFile": "endlesstraveler_food_misc.yml",
       "material": "RABBIT_STEW",
       "lore": [
         "Nhánh Sinh Tồn: Bữa ăn ấm áp phục hồi thể lực."
@@ -4441,6 +5536,52 @@ window.ET_WIKI_DATA = {
       "attributes": [],
       "weaponSkill": null,
       "accessory": null,
+      "recipe": {
+        "itemId": "et_stew_traveler",
+        "outputAmount": 1,
+        "grid": [
+          null,
+          {
+            "material": "CARROT",
+            "name": "Cà Rốt",
+            "short": "Cà Rốt",
+            "color": "#fb923c"
+          },
+          null,
+          {
+            "material": "POTATO",
+            "name": "Khoai Tây",
+            "short": "Khoai Tây",
+            "color": "#fde047"
+          },
+          {
+            "material": "COOKED_BEEF",
+            "name": "Thịt Bò Nướng",
+            "short": "Bò Nướng",
+            "color": "#f87171"
+          },
+          {
+            "material": "POTATO",
+            "name": "Khoai Tây",
+            "short": "Khoai Tây",
+            "color": "#fde047"
+          },
+          null,
+          {
+            "material": "BOWL",
+            "name": "Bát Gỗ",
+            "short": "Bát Gỗ",
+            "color": "#a16207"
+          },
+          null
+        ],
+        "summary": [
+          "1× Cà Rốt",
+          "2× Khoai Tây",
+          "1× Thịt Bò Nướng",
+          "1× Bát Gỗ"
+        ]
+      },
       "soulbound": false,
       "droppedBy": [],
       "questRewards": [
@@ -4468,7 +5609,6 @@ window.ET_WIKI_DATA = {
       "id": "et_honey_cake",
       "name": "Bánh Mật Ngọt",
       "category": "Ẩm Thực, Cá & Huân Chương",
-      "sourceFile": "endlesstraveler_food_misc.yml",
       "material": "PUMPKIN_PIE",
       "lore": [
         "Nhánh Sinh Tồn: Đặc sản Thế Giới Mật Ngọt."
@@ -4478,6 +5618,62 @@ window.ET_WIKI_DATA = {
       "attributes": [],
       "weaponSkill": null,
       "accessory": null,
+      "recipe": {
+        "itemId": "et_honey_cake",
+        "outputAmount": 1,
+        "grid": [
+          {
+            "material": "SUGAR",
+            "name": "Đường",
+            "short": "Đường",
+            "color": "#f8fafc"
+          },
+          {
+            "material": "HONEY_BOTTLE",
+            "name": "Chai Mật Ong",
+            "short": "Mật Ong",
+            "color": "#facc15"
+          },
+          {
+            "material": "SUGAR",
+            "name": "Đường",
+            "short": "Đường",
+            "color": "#f8fafc"
+          },
+          {
+            "material": "WHEAT",
+            "name": "Lúa Mì",
+            "short": "Lúa Mì",
+            "color": "#eab308"
+          },
+          {
+            "material": "WHEAT",
+            "name": "Lúa Mì",
+            "short": "Lúa Mì",
+            "color": "#eab308"
+          },
+          {
+            "material": "WHEAT",
+            "name": "Lúa Mì",
+            "short": "Lúa Mì",
+            "color": "#eab308"
+          },
+          null,
+          {
+            "material": "EGG",
+            "name": "Trứng Gà",
+            "short": "Trứng",
+            "color": "#fef08a"
+          },
+          null
+        ],
+        "summary": [
+          "2× Đường",
+          "1× Chai Mật Ong",
+          "3× Lúa Mì",
+          "1× Trứng Gà"
+        ]
+      },
       "soulbound": false,
       "droppedBy": [
         {
@@ -4512,7 +5708,6 @@ window.ET_WIKI_DATA = {
       "id": "et_star_fish",
       "name": "Cá Ánh Sao",
       "category": "Ẩm Thực, Cá & Huân Chương",
-      "sourceFile": "endlesstraveler_food_misc.yml",
       "material": "TROPICAL_FISH",
       "lore": [
         "Nhánh Sinh Tồn: Loài cá hiếm từ Thời Gian Câu Cá."
@@ -4522,6 +5717,7 @@ window.ET_WIKI_DATA = {
       "attributes": [],
       "weaponSkill": null,
       "accessory": null,
+      "recipe": null,
       "soulbound": false,
       "droppedBy": [],
       "questRewards": [
@@ -4538,7 +5734,6 @@ window.ET_WIKI_DATA = {
       "id": "et_trophy_twilight",
       "name": "Huân Chương: Chinh Phục Mộ Quang",
       "category": "Ẩm Thực, Cá & Huân Chương",
-      "sourceFile": "endlesstraveler_food_misc.yml",
       "material": "PAPER",
       "lore": [
         "Chứng nhận đã đánh bại các Boss Rừng Mộ Quang."
@@ -4548,6 +5743,7 @@ window.ET_WIKI_DATA = {
       "attributes": [],
       "weaponSkill": null,
       "accessory": null,
+      "recipe": null,
       "soulbound": false,
       "droppedBy": [],
       "questRewards": [
@@ -4564,7 +5760,6 @@ window.ET_WIKI_DATA = {
       "id": "et_trophy_abyss",
       "name": "Huân Chương: Tiếng Vọng Địa Hạ",
       "category": "Ẩm Thực, Cá & Huân Chương",
-      "sourceFile": "endlesstraveler_food_misc.yml",
       "material": "PAPER",
       "lore": [
         "Chứng nhận đã vượt qua Vườn Địa Hạ."
@@ -4574,6 +5769,7 @@ window.ET_WIKI_DATA = {
       "attributes": [],
       "weaponSkill": null,
       "accessory": null,
+      "recipe": null,
       "soulbound": false,
       "droppedBy": [],
       "questRewards": [
@@ -4590,7 +5786,6 @@ window.ET_WIKI_DATA = {
       "id": "et_trophy_aether",
       "name": "Huân Chương: Đỉnh Cao Thiên Cảnh",
       "category": "Ẩm Thực, Cá & Huân Chương",
-      "sourceFile": "endlesstraveler_food_misc.yml",
       "material": "PAPER",
       "lore": [
         "Chứng nhận đã chinh phục Không Vực Thiên Cảnh."
@@ -4600,6 +5795,7 @@ window.ET_WIKI_DATA = {
       "attributes": [],
       "weaponSkill": null,
       "accessory": null,
+      "recipe": null,
       "soulbound": false,
       "droppedBy": [],
       "questRewards": [
@@ -4616,7 +5812,6 @@ window.ET_WIKI_DATA = {
       "id": "et_trophy_endless",
       "name": "Huân Chương: Vô Tận Lữ Khách",
       "category": "Ẩm Thực, Cá & Huân Chương",
-      "sourceFile": "endlesstraveler_food_misc.yml",
       "material": "PAPER",
       "lore": [
         "Vinh quang tối cao dành cho người hạ Chúa Tể Vô Tận."
@@ -4626,6 +5821,7 @@ window.ET_WIKI_DATA = {
       "attributes": [],
       "weaponSkill": null,
       "accessory": null,
+      "recipe": null,
       "soulbound": false,
       "droppedBy": [],
       "questRewards": [
@@ -4642,7 +5838,6 @@ window.ET_WIKI_DATA = {
       "id": "et_twilight_carp",
       "name": "Cá Chép Mộ Quang",
       "category": "Ẩm Thực, Cá & Huân Chương",
-      "sourceFile": "endlesstraveler_food_misc.yml",
       "material": "COD",
       "lore": [
         "Loài cá quý chỉ cắn câu vào ban đêm hoặc vùng rừng sâu."
@@ -4652,6 +5847,7 @@ window.ET_WIKI_DATA = {
       "attributes": [],
       "weaponSkill": null,
       "accessory": null,
+      "recipe": null,
       "soulbound": false,
       "droppedBy": [],
       "questRewards": [],
@@ -4661,7 +5857,6 @@ window.ET_WIKI_DATA = {
       "id": "et_abyss_chest",
       "name": "Rương Kho Báu Vực Sâu",
       "category": "Ẩm Thực, Cá & Huân Chương",
-      "sourceFile": "endlesstraveler_food_misc.yml",
       "material": "CHEST",
       "lore": [
         "Rương cổ vớt lên từ đáy biển hoặc vùng dị giới.",
@@ -4672,6 +5867,7 @@ window.ET_WIKI_DATA = {
       "attributes": [],
       "weaponSkill": null,
       "accessory": null,
+      "recipe": null,
       "soulbound": false,
       "droppedBy": [],
       "questRewards": [
@@ -4688,7 +5884,6 @@ window.ET_WIKI_DATA = {
       "id": "et_dish_herb_soup",
       "name": "Canh Thảo Dược Sinh Mệnh",
       "category": "Ẩm Thực, Cá & Huân Chương",
-      "sourceFile": "endlesstraveler_food_misc.yml",
       "material": "MUSHROOM_STEW",
       "lore": [
         "Món ăn dưỡng sinh nấu từ Thảo Dược Sinh Mệnh.",
@@ -4699,6 +5894,7 @@ window.ET_WIKI_DATA = {
       "attributes": [],
       "weaponSkill": null,
       "accessory": null,
+      "recipe": null,
       "soulbound": false,
       "droppedBy": [],
       "questRewards": [],
@@ -4708,7 +5904,6 @@ window.ET_WIKI_DATA = {
       "id": "et_dish_star_feast",
       "name": "Yến Tiệc Cá Ánh Sao",
       "category": "Ẩm Thực, Cá & Huân Chương",
-      "sourceFile": "endlesstraveler_food_misc.yml",
       "material": "COOKED_SALMON",
       "lore": [
         "Mỹ thực thượng hạng chế biến từ Cá Ánh Sao.",
@@ -4719,6 +5914,7 @@ window.ET_WIKI_DATA = {
       "attributes": [],
       "weaponSkill": null,
       "accessory": null,
+      "recipe": null,
       "soulbound": false,
       "droppedBy": [],
       "questRewards": [],
@@ -4728,7 +5924,6 @@ window.ET_WIKI_DATA = {
       "id": "et_dish_dragon_steak",
       "name": "Bít Tết Long Hỏa",
       "category": "Ẩm Thực, Cá & Huân Chương",
-      "sourceFile": "endlesstraveler_food_misc.yml",
       "material": "COOKED_BEEF",
       "lore": [
         "Món ăn chiến đấu giúp bộc phát sức mạnh.",
@@ -4739,6 +5934,7 @@ window.ET_WIKI_DATA = {
       "attributes": [],
       "weaponSkill": null,
       "accessory": null,
+      "recipe": null,
       "soulbound": false,
       "droppedBy": [],
       "questRewards": [],
@@ -4748,11 +5944,10 @@ window.ET_WIKI_DATA = {
       "id": "et_guide_book",
       "name": "Cẩm Nang Hướng Dẫn Chơi (10 Trang)",
       "category": "Đá Triệu Hồi & Thánh Vật",
-      "sourceFile": "GuideBookGui.java",
       "material": "WRITTEN_BOOK",
       "lore": [
         "Sách 10 trang hướng dẫn đầy đủ cách chơi từ A–Z trực tiếp trong game.",
-        "Tự động trao khi vào server lần đầu hoặc gõ /et guide give.",
+        "Tự động trao khi vào thế giới lần đầu.",
         "✦ Linh Hồn Gắn Kết: Không bị rơi khi chết"
       ],
       "icon": "assets/icons/et_guide_book.png",
@@ -4760,10 +5955,1259 @@ window.ET_WIKI_DATA = {
       "attributes": [],
       "weaponSkill": null,
       "accessory": null,
+      "recipe": null,
       "soulbound": true,
       "droppedBy": [],
       "questRewards": [],
       "shop": null
+    }
+  ],
+  "craftingRecipes": [
+    {
+      "itemId": "et_orb_rebirth",
+      "outputAmount": 1,
+      "grid": [
+        {
+          "material": "AMETHYST_SHARD",
+          "name": "Mảnh Thạch Anh",
+          "short": "Thạch Anh",
+          "color": "#c084fc"
+        },
+        {
+          "material": "DIAMOND",
+          "name": "Kim Cương",
+          "short": "Kim Cương",
+          "color": "#22d3ee"
+        },
+        {
+          "material": "AMETHYST_SHARD",
+          "name": "Mảnh Thạch Anh",
+          "short": "Thạch Anh",
+          "color": "#c084fc"
+        },
+        {
+          "material": "BLAZE_POWDER",
+          "name": "Bột Quỷ Lửa",
+          "short": "Bột Lửa",
+          "color": "#fb923c"
+        },
+        {
+          "material": "ENDER_EYE",
+          "name": "Mắt Ender",
+          "short": "Mắt Ender",
+          "color": "#34d399"
+        },
+        {
+          "material": "BLAZE_POWDER",
+          "name": "Bột Quỷ Lửa",
+          "short": "Bột Lửa",
+          "color": "#fb923c"
+        },
+        {
+          "material": "AMETHYST_SHARD",
+          "name": "Mảnh Thạch Anh",
+          "short": "Thạch Anh",
+          "color": "#c084fc"
+        },
+        {
+          "material": "DIAMOND",
+          "name": "Kim Cương",
+          "short": "Kim Cương",
+          "color": "#22d3ee"
+        },
+        {
+          "material": "AMETHYST_SHARD",
+          "name": "Mảnh Thạch Anh",
+          "short": "Thạch Anh",
+          "color": "#c084fc"
+        }
+      ],
+      "summary": [
+        "4× Mảnh Thạch Anh",
+        "2× Kim Cương",
+        "2× Bột Quỷ Lửa",
+        "1× Mắt Ender"
+      ]
+    },
+    {
+      "itemId": "et_mana_elixir",
+      "outputAmount": 2,
+      "grid": [
+        null,
+        {
+          "material": "AMETHYST_SHARD",
+          "name": "Mảnh Thạch Anh",
+          "short": "Thạch Anh",
+          "color": "#c084fc"
+        },
+        null,
+        {
+          "material": "LAPIS_LAZULI",
+          "name": "Ngọc Lưu Ly (Lapis)",
+          "short": "Lapis",
+          "color": "#3b82f6"
+        },
+        {
+          "material": "GLASS_BOTTLE",
+          "name": "Chai Thủy Tinh",
+          "short": "Chai Kính",
+          "color": "#cbd5e1"
+        },
+        {
+          "material": "LAPIS_LAZULI",
+          "name": "Ngọc Lưu Ly (Lapis)",
+          "short": "Lapis",
+          "color": "#3b82f6"
+        },
+        null,
+        {
+          "material": "LAPIS_LAZULI",
+          "name": "Ngọc Lưu Ly (Lapis)",
+          "short": "Lapis",
+          "color": "#3b82f6"
+        },
+        null
+      ],
+      "summary": [
+        "1× Mảnh Thạch Anh",
+        "3× Ngọc Lưu Ly (Lapis)",
+        "1× Chai Thủy Tinh"
+      ]
+    },
+    {
+      "itemId": "et_upgrade_stone",
+      "outputAmount": 1,
+      "grid": [
+        {
+          "material": "QUARTZ",
+          "name": "Thạch Anh Nether",
+          "short": "Quartz",
+          "color": "#f1f5f9"
+        },
+        {
+          "material": "AMETHYST_SHARD",
+          "name": "Mảnh Thạch Anh",
+          "short": "Thạch Anh",
+          "color": "#c084fc"
+        },
+        {
+          "material": "QUARTZ",
+          "name": "Thạch Anh Nether",
+          "short": "Quartz",
+          "color": "#f1f5f9"
+        },
+        {
+          "material": "AMETHYST_SHARD",
+          "name": "Mảnh Thạch Anh",
+          "short": "Thạch Anh",
+          "color": "#c084fc"
+        },
+        {
+          "material": "DIAMOND",
+          "name": "Kim Cương",
+          "short": "Kim Cương",
+          "color": "#22d3ee"
+        },
+        {
+          "material": "AMETHYST_SHARD",
+          "name": "Mảnh Thạch Anh",
+          "short": "Thạch Anh",
+          "color": "#c084fc"
+        },
+        {
+          "material": "QUARTZ",
+          "name": "Thạch Anh Nether",
+          "short": "Quartz",
+          "color": "#f1f5f9"
+        },
+        {
+          "material": "AMETHYST_SHARD",
+          "name": "Mảnh Thạch Anh",
+          "short": "Thạch Anh",
+          "color": "#c084fc"
+        },
+        {
+          "material": "QUARTZ",
+          "name": "Thạch Anh Nether",
+          "short": "Quartz",
+          "color": "#f1f5f9"
+        }
+      ],
+      "summary": [
+        "4× Thạch Anh Nether",
+        "4× Mảnh Thạch Anh",
+        "1× Kim Cương"
+      ]
+    },
+    {
+      "itemId": "et_backpack",
+      "outputAmount": 1,
+      "grid": [
+        {
+          "material": "LEATHER",
+          "name": "Da Bò",
+          "short": "Da",
+          "color": "#b45309"
+        },
+        {
+          "material": "LEATHER",
+          "name": "Da Bò",
+          "short": "Da",
+          "color": "#b45309"
+        },
+        {
+          "material": "LEATHER",
+          "name": "Da Bò",
+          "short": "Da",
+          "color": "#b45309"
+        },
+        {
+          "material": "LEATHER",
+          "name": "Da Bò",
+          "short": "Da",
+          "color": "#b45309"
+        },
+        {
+          "material": "CHEST",
+          "name": "Rương Gỗ",
+          "short": "Rương",
+          "color": "#d97706"
+        },
+        {
+          "material": "LEATHER",
+          "name": "Da Bò",
+          "short": "Da",
+          "color": "#b45309"
+        },
+        {
+          "material": "LEATHER",
+          "name": "Da Bò",
+          "short": "Da",
+          "color": "#b45309"
+        },
+        {
+          "material": "IRON_INGOT",
+          "name": "Phôi Sắt",
+          "short": "Sắt",
+          "color": "#e2e8f0"
+        },
+        {
+          "material": "LEATHER",
+          "name": "Da Bò",
+          "short": "Da",
+          "color": "#b45309"
+        }
+      ],
+      "summary": [
+        "7× Da Bò",
+        "1× Rương Gỗ",
+        "1× Phôi Sắt"
+      ]
+    },
+    {
+      "itemId": "et_waystone_scroll",
+      "outputAmount": 1,
+      "grid": [
+        null,
+        {
+          "material": "PAPER",
+          "name": "Giấy",
+          "short": "Giấy",
+          "color": "#f8fafc"
+        },
+        null,
+        {
+          "material": "PAPER",
+          "name": "Giấy",
+          "short": "Giấy",
+          "color": "#f8fafc"
+        },
+        {
+          "material": "ENDER_PEARL",
+          "name": "Ngọc Ender",
+          "short": "Ender Pearl",
+          "color": "#2dd4bf"
+        },
+        {
+          "material": "PAPER",
+          "name": "Giấy",
+          "short": "Giấy",
+          "color": "#f8fafc"
+        },
+        null,
+        {
+          "material": "LAPIS_LAZULI",
+          "name": "Ngọc Lưu Ly (Lapis)",
+          "short": "Lapis",
+          "color": "#3b82f6"
+        },
+        null
+      ],
+      "summary": [
+        "3× Giấy",
+        "1× Ngọc Ender",
+        "1× Ngọc Lưu Ly (Lapis)"
+      ]
+    },
+    {
+      "itemId": "et_stew_traveler",
+      "outputAmount": 1,
+      "grid": [
+        null,
+        {
+          "material": "CARROT",
+          "name": "Cà Rốt",
+          "short": "Cà Rốt",
+          "color": "#fb923c"
+        },
+        null,
+        {
+          "material": "POTATO",
+          "name": "Khoai Tây",
+          "short": "Khoai Tây",
+          "color": "#fde047"
+        },
+        {
+          "material": "COOKED_BEEF",
+          "name": "Thịt Bò Nướng",
+          "short": "Bò Nướng",
+          "color": "#f87171"
+        },
+        {
+          "material": "POTATO",
+          "name": "Khoai Tây",
+          "short": "Khoai Tây",
+          "color": "#fde047"
+        },
+        null,
+        {
+          "material": "BOWL",
+          "name": "Bát Gỗ",
+          "short": "Bát Gỗ",
+          "color": "#a16207"
+        },
+        null
+      ],
+      "summary": [
+        "1× Cà Rốt",
+        "2× Khoai Tây",
+        "1× Thịt Bò Nướng",
+        "1× Bát Gỗ"
+      ]
+    },
+    {
+      "itemId": "et_honey_cake",
+      "outputAmount": 1,
+      "grid": [
+        {
+          "material": "SUGAR",
+          "name": "Đường",
+          "short": "Đường",
+          "color": "#f8fafc"
+        },
+        {
+          "material": "HONEY_BOTTLE",
+          "name": "Chai Mật Ong",
+          "short": "Mật Ong",
+          "color": "#facc15"
+        },
+        {
+          "material": "SUGAR",
+          "name": "Đường",
+          "short": "Đường",
+          "color": "#f8fafc"
+        },
+        {
+          "material": "WHEAT",
+          "name": "Lúa Mì",
+          "short": "Lúa Mì",
+          "color": "#eab308"
+        },
+        {
+          "material": "WHEAT",
+          "name": "Lúa Mì",
+          "short": "Lúa Mì",
+          "color": "#eab308"
+        },
+        {
+          "material": "WHEAT",
+          "name": "Lúa Mì",
+          "short": "Lúa Mì",
+          "color": "#eab308"
+        },
+        null,
+        {
+          "material": "EGG",
+          "name": "Trứng Gà",
+          "short": "Trứng",
+          "color": "#fef08a"
+        },
+        null
+      ],
+      "summary": [
+        "2× Đường",
+        "1× Chai Mật Ong",
+        "3× Lúa Mì",
+        "1× Trứng Gà"
+      ]
+    },
+    {
+      "itemId": "et_belt_lantern",
+      "outputAmount": 1,
+      "grid": [
+        {
+          "material": "LEATHER",
+          "name": "Da Bò",
+          "short": "Da",
+          "color": "#b45309"
+        },
+        {
+          "material": "IRON_INGOT",
+          "name": "Phôi Sắt",
+          "short": "Sắt",
+          "color": "#e2e8f0"
+        },
+        {
+          "material": "LEATHER",
+          "name": "Da Bò",
+          "short": "Da",
+          "color": "#b45309"
+        },
+        {
+          "material": "IRON_INGOT",
+          "name": "Phôi Sắt",
+          "short": "Sắt",
+          "color": "#e2e8f0"
+        },
+        {
+          "material": "LANTERN",
+          "name": "Đèn Lồng",
+          "short": "Đèn Lồng",
+          "color": "#f59e0b"
+        },
+        {
+          "material": "IRON_INGOT",
+          "name": "Phôi Sắt",
+          "short": "Sắt",
+          "color": "#e2e8f0"
+        },
+        {
+          "material": "LEATHER",
+          "name": "Da Bò",
+          "short": "Da",
+          "color": "#b45309"
+        },
+        {
+          "material": "IRON_INGOT",
+          "name": "Phôi Sắt",
+          "short": "Sắt",
+          "color": "#e2e8f0"
+        },
+        {
+          "material": "LEATHER",
+          "name": "Da Bò",
+          "short": "Da",
+          "color": "#b45309"
+        }
+      ],
+      "summary": [
+        "4× Da Bò",
+        "4× Phôi Sắt",
+        "1× Đèn Lồng"
+      ]
+    },
+    {
+      "itemId": "et_ring_mana",
+      "outputAmount": 1,
+      "grid": [
+        {
+          "material": "GOLD_INGOT",
+          "name": "Phôi Vàng",
+          "short": "Vàng",
+          "color": "#facc15"
+        },
+        {
+          "material": "AMETHYST_SHARD",
+          "name": "Mảnh Thạch Anh",
+          "short": "Thạch Anh",
+          "color": "#c084fc"
+        },
+        {
+          "material": "GOLD_INGOT",
+          "name": "Phôi Vàng",
+          "short": "Vàng",
+          "color": "#facc15"
+        },
+        {
+          "material": "GOLD_INGOT",
+          "name": "Phôi Vàng",
+          "short": "Vàng",
+          "color": "#facc15"
+        },
+        null,
+        {
+          "material": "GOLD_INGOT",
+          "name": "Phôi Vàng",
+          "short": "Vàng",
+          "color": "#facc15"
+        },
+        {
+          "material": "GOLD_INGOT",
+          "name": "Phôi Vàng",
+          "short": "Vàng",
+          "color": "#facc15"
+        },
+        {
+          "material": "LAPIS_BLOCK",
+          "name": "Khối Lưu Ly",
+          "short": "Khối Lapis",
+          "color": "#2563eb"
+        },
+        {
+          "material": "GOLD_INGOT",
+          "name": "Phôi Vàng",
+          "short": "Vàng",
+          "color": "#facc15"
+        }
+      ],
+      "summary": [
+        "6× Phôi Vàng",
+        "1× Mảnh Thạch Anh",
+        "1× Khối Lưu Ly"
+      ]
+    },
+    {
+      "itemId": "et_ring_power",
+      "outputAmount": 1,
+      "grid": [
+        {
+          "material": "GOLD_INGOT",
+          "name": "Phôi Vàng",
+          "short": "Vàng",
+          "color": "#facc15"
+        },
+        {
+          "material": "BLAZE_POWDER",
+          "name": "Bột Quỷ Lửa",
+          "short": "Bột Lửa",
+          "color": "#fb923c"
+        },
+        {
+          "material": "GOLD_INGOT",
+          "name": "Phôi Vàng",
+          "short": "Vàng",
+          "color": "#facc15"
+        },
+        {
+          "material": "GOLD_INGOT",
+          "name": "Phôi Vàng",
+          "short": "Vàng",
+          "color": "#facc15"
+        },
+        null,
+        {
+          "material": "GOLD_INGOT",
+          "name": "Phôi Vàng",
+          "short": "Vàng",
+          "color": "#facc15"
+        },
+        {
+          "material": "GOLD_INGOT",
+          "name": "Phôi Vàng",
+          "short": "Vàng",
+          "color": "#facc15"
+        },
+        {
+          "material": "DIAMOND",
+          "name": "Kim Cương",
+          "short": "Kim Cương",
+          "color": "#22d3ee"
+        },
+        {
+          "material": "GOLD_INGOT",
+          "name": "Phôi Vàng",
+          "short": "Vàng",
+          "color": "#facc15"
+        }
+      ],
+      "summary": [
+        "6× Phôi Vàng",
+        "1× Bột Quỷ Lửa",
+        "1× Kim Cương"
+      ]
+    },
+    {
+      "itemId": "et_ring_vampiric",
+      "outputAmount": 1,
+      "grid": [
+        {
+          "material": "GOLD_INGOT",
+          "name": "Phôi Vàng",
+          "short": "Vàng",
+          "color": "#facc15"
+        },
+        {
+          "material": "REDSTONE_BLOCK",
+          "name": "Khối Redstone",
+          "short": "Khối Đá Đỏ",
+          "color": "#ef4444"
+        },
+        {
+          "material": "GOLD_INGOT",
+          "name": "Phôi Vàng",
+          "short": "Vàng",
+          "color": "#facc15"
+        },
+        {
+          "material": "GOLD_INGOT",
+          "name": "Phôi Vàng",
+          "short": "Vàng",
+          "color": "#facc15"
+        },
+        null,
+        {
+          "material": "GOLD_INGOT",
+          "name": "Phôi Vàng",
+          "short": "Vàng",
+          "color": "#facc15"
+        },
+        {
+          "material": "GOLD_INGOT",
+          "name": "Phôi Vàng",
+          "short": "Vàng",
+          "color": "#facc15"
+        },
+        {
+          "material": "NETHERITE_SCRAP",
+          "name": "Mảnh Netherite",
+          "short": "Mảnh Neth.",
+          "color": "#a8a29e"
+        },
+        {
+          "material": "GOLD_INGOT",
+          "name": "Phôi Vàng",
+          "short": "Vàng",
+          "color": "#facc15"
+        }
+      ],
+      "summary": [
+        "6× Phôi Vàng",
+        "1× Khối Redstone",
+        "1× Mảnh Netherite"
+      ]
+    },
+    {
+      "itemId": "et_amulet_vitality",
+      "outputAmount": 1,
+      "grid": [
+        null,
+        {
+          "material": "STRING",
+          "name": "Sợi Chỉ",
+          "short": "Chỉ",
+          "color": "#e2e8f0"
+        },
+        null,
+        {
+          "material": "STRING",
+          "name": "Sợi Chỉ",
+          "short": "Chỉ",
+          "color": "#e2e8f0"
+        },
+        null,
+        {
+          "material": "STRING",
+          "name": "Sợi Chỉ",
+          "short": "Chỉ",
+          "color": "#e2e8f0"
+        },
+        {
+          "material": "GOLD_INGOT",
+          "name": "Phôi Vàng",
+          "short": "Vàng",
+          "color": "#facc15"
+        },
+        {
+          "material": "GOLDEN_APPLE",
+          "name": "Táo Vàng",
+          "short": "Táo Vàng",
+          "color": "#fde047"
+        },
+        {
+          "material": "GOLD_INGOT",
+          "name": "Phôi Vàng",
+          "short": "Vàng",
+          "color": "#facc15"
+        }
+      ],
+      "summary": [
+        "3× Sợi Chỉ",
+        "2× Phôi Vàng",
+        "1× Táo Vàng"
+      ]
+    },
+    {
+      "itemId": "et_amulet_wind",
+      "outputAmount": 1,
+      "grid": [
+        null,
+        {
+          "material": "STRING",
+          "name": "Sợi Chỉ",
+          "short": "Chỉ",
+          "color": "#e2e8f0"
+        },
+        null,
+        {
+          "material": "STRING",
+          "name": "Sợi Chỉ",
+          "short": "Chỉ",
+          "color": "#e2e8f0"
+        },
+        null,
+        {
+          "material": "STRING",
+          "name": "Sợi Chỉ",
+          "short": "Chỉ",
+          "color": "#e2e8f0"
+        },
+        {
+          "material": "FEATHER",
+          "name": "Lông Vũ",
+          "short": "Lông Vũ",
+          "color": "#f1f5f9"
+        },
+        {
+          "material": "PHANTOM_MEMBRANE",
+          "name": "Màng Phantom",
+          "short": "Màng Ma",
+          "color": "#cbd5e1"
+        },
+        {
+          "material": "FEATHER",
+          "name": "Lông Vũ",
+          "short": "Lông Vũ",
+          "color": "#f1f5f9"
+        }
+      ],
+      "summary": [
+        "3× Sợi Chỉ",
+        "2× Lông Vũ",
+        "1× Màng Phantom"
+      ]
+    },
+    {
+      "itemId": "et_emblem_scholar",
+      "outputAmount": 1,
+      "grid": [
+        {
+          "material": "GOLD_INGOT",
+          "name": "Phôi Vàng",
+          "short": "Vàng",
+          "color": "#facc15"
+        },
+        {
+          "material": "EMERALD",
+          "name": "Ngọc Lục Bảo",
+          "short": "Lục Bảo",
+          "color": "#10b981"
+        },
+        {
+          "material": "GOLD_INGOT",
+          "name": "Phôi Vàng",
+          "short": "Vàng",
+          "color": "#facc15"
+        },
+        {
+          "material": "BOOK",
+          "name": "Sách Thường",
+          "short": "Sách",
+          "color": "#b45309"
+        },
+        {
+          "material": "DIAMOND",
+          "name": "Kim Cương",
+          "short": "Kim Cương",
+          "color": "#22d3ee"
+        },
+        {
+          "material": "BOOK",
+          "name": "Sách Thường",
+          "short": "Sách",
+          "color": "#b45309"
+        },
+        {
+          "material": "GOLD_INGOT",
+          "name": "Phôi Vàng",
+          "short": "Vàng",
+          "color": "#facc15"
+        },
+        {
+          "material": "EMERALD",
+          "name": "Ngọc Lục Bảo",
+          "short": "Lục Bảo",
+          "color": "#10b981"
+        },
+        {
+          "material": "GOLD_INGOT",
+          "name": "Phôi Vàng",
+          "short": "Vàng",
+          "color": "#facc15"
+        }
+      ],
+      "summary": [
+        "4× Phôi Vàng",
+        "2× Ngọc Lục Bảo",
+        "2× Sách Thường",
+        "1× Kim Cương"
+      ]
+    },
+    {
+      "itemId": "et_spellbook_fire",
+      "outputAmount": 1,
+      "grid": [
+        {
+          "material": "BLAZE_POWDER",
+          "name": "Bột Quỷ Lửa",
+          "short": "Bột Lửa",
+          "color": "#fb923c"
+        },
+        {
+          "material": "FIRE_CHARGE",
+          "name": "Cầu Lửa",
+          "short": "Cầu Lửa",
+          "color": "#f97316"
+        },
+        {
+          "material": "BLAZE_POWDER",
+          "name": "Bột Quỷ Lửa",
+          "short": "Bột Lửa",
+          "color": "#fb923c"
+        },
+        {
+          "material": "BLAZE_POWDER",
+          "name": "Bột Quỷ Lửa",
+          "short": "Bột Lửa",
+          "color": "#fb923c"
+        },
+        {
+          "material": "BOOK",
+          "name": "Sách Thường",
+          "short": "Sách",
+          "color": "#b45309"
+        },
+        {
+          "material": "BLAZE_POWDER",
+          "name": "Bột Quỷ Lửa",
+          "short": "Bột Lửa",
+          "color": "#fb923c"
+        },
+        {
+          "material": "DIAMOND",
+          "name": "Kim Cương",
+          "short": "Kim Cương",
+          "color": "#22d3ee"
+        },
+        {
+          "material": "MAGMA_CREAM",
+          "name": "Kem Magma",
+          "short": "Kem Magma",
+          "color": "#fb7185"
+        },
+        {
+          "material": "DIAMOND",
+          "name": "Kim Cương",
+          "short": "Kim Cương",
+          "color": "#22d3ee"
+        }
+      ],
+      "summary": [
+        "4× Bột Quỷ Lửa",
+        "1× Cầu Lửa",
+        "1× Sách Thường",
+        "2× Kim Cương",
+        "1× Kem Magma"
+      ]
+    },
+    {
+      "itemId": "et_spellbook_frost",
+      "outputAmount": 1,
+      "grid": [
+        {
+          "material": "PACKED_ICE",
+          "name": "Băng Nén",
+          "short": "Băng Nén",
+          "color": "#7dd3fc"
+        },
+        {
+          "material": "BLUE_ICE",
+          "name": "Băng Xanh",
+          "short": "Băng Xanh",
+          "color": "#38bdf8"
+        },
+        {
+          "material": "PACKED_ICE",
+          "name": "Băng Nén",
+          "short": "Băng Nén",
+          "color": "#7dd3fc"
+        },
+        {
+          "material": "PRISMARINE_CRYSTALS",
+          "name": "Tinh Thể Hải Lân",
+          "short": "Hải Lân",
+          "color": "#5eead4"
+        },
+        {
+          "material": "BOOK",
+          "name": "Sách Thường",
+          "short": "Sách",
+          "color": "#b45309"
+        },
+        {
+          "material": "PRISMARINE_CRYSTALS",
+          "name": "Tinh Thể Hải Lân",
+          "short": "Hải Lân",
+          "color": "#5eead4"
+        },
+        {
+          "material": "DIAMOND",
+          "name": "Kim Cương",
+          "short": "Kim Cương",
+          "color": "#22d3ee"
+        },
+        {
+          "material": "PACKED_ICE",
+          "name": "Băng Nén",
+          "short": "Băng Nén",
+          "color": "#7dd3fc"
+        },
+        {
+          "material": "DIAMOND",
+          "name": "Kim Cương",
+          "short": "Kim Cương",
+          "color": "#22d3ee"
+        }
+      ],
+      "summary": [
+        "3× Băng Nén",
+        "1× Băng Xanh",
+        "2× Tinh Thể Hải Lân",
+        "1× Sách Thường",
+        "2× Kim Cương"
+      ]
+    },
+    {
+      "itemId": "et_spellbook_lightning",
+      "outputAmount": 1,
+      "grid": [
+        {
+          "material": "COPPER_INGOT",
+          "name": "Phôi Đồng",
+          "short": "Đồng",
+          "color": "#ea580c"
+        },
+        {
+          "material": "LIGHTNING_ROD",
+          "name": "Cột Thu Lôi",
+          "short": "Thu Lôi",
+          "color": "#f97316"
+        },
+        {
+          "material": "COPPER_INGOT",
+          "name": "Phôi Đồng",
+          "short": "Đồng",
+          "color": "#ea580c"
+        },
+        {
+          "material": "AMETHYST_SHARD",
+          "name": "Mảnh Thạch Anh",
+          "short": "Thạch Anh",
+          "color": "#c084fc"
+        },
+        {
+          "material": "BOOK",
+          "name": "Sách Thường",
+          "short": "Sách",
+          "color": "#b45309"
+        },
+        {
+          "material": "AMETHYST_SHARD",
+          "name": "Mảnh Thạch Anh",
+          "short": "Thạch Anh",
+          "color": "#c084fc"
+        },
+        {
+          "material": "DIAMOND",
+          "name": "Kim Cương",
+          "short": "Kim Cương",
+          "color": "#22d3ee"
+        },
+        {
+          "material": "COPPER_INGOT",
+          "name": "Phôi Đồng",
+          "short": "Đồng",
+          "color": "#ea580c"
+        },
+        {
+          "material": "DIAMOND",
+          "name": "Kim Cương",
+          "short": "Kim Cương",
+          "color": "#22d3ee"
+        }
+      ],
+      "summary": [
+        "3× Phôi Đồng",
+        "1× Cột Thu Lôi",
+        "2× Mảnh Thạch Anh",
+        "1× Sách Thường",
+        "2× Kim Cương"
+      ]
+    },
+    {
+      "itemId": "et_spellbook_void",
+      "outputAmount": 1,
+      "grid": [
+        {
+          "material": "OBSIDIAN",
+          "name": "Hắc Diện Thạch",
+          "short": "Obsidian",
+          "color": "#6b21a8"
+        },
+        {
+          "material": "CRYING_OBSIDIAN",
+          "name": "Hắc Diện Thạch Khóc",
+          "short": "Cry. Obs.",
+          "color": "#a855f7"
+        },
+        {
+          "material": "OBSIDIAN",
+          "name": "Hắc Diện Thạch",
+          "short": "Obsidian",
+          "color": "#6b21a8"
+        },
+        {
+          "material": "ENDER_EYE",
+          "name": "Mắt Ender",
+          "short": "Mắt Ender",
+          "color": "#34d399"
+        },
+        {
+          "material": "BOOK",
+          "name": "Sách Thường",
+          "short": "Sách",
+          "color": "#b45309"
+        },
+        {
+          "material": "ENDER_EYE",
+          "name": "Mắt Ender",
+          "short": "Mắt Ender",
+          "color": "#34d399"
+        },
+        {
+          "material": "DIAMOND",
+          "name": "Kim Cương",
+          "short": "Kim Cương",
+          "color": "#22d3ee"
+        },
+        {
+          "material": "ECHO_SHARD",
+          "name": "Mảnh Tiếng Vọng",
+          "short": "Echo Shard",
+          "color": "#0891b2"
+        },
+        {
+          "material": "DIAMOND",
+          "name": "Kim Cương",
+          "short": "Kim Cương",
+          "color": "#22d3ee"
+        }
+      ],
+      "summary": [
+        "2× Hắc Diện Thạch",
+        "1× Hắc Diện Thạch Khóc",
+        "2× Mắt Ender",
+        "1× Sách Thường",
+        "2× Kim Cương",
+        "1× Mảnh Tiếng Vọng"
+      ]
+    },
+    {
+      "itemId": "et_spellbook_holy",
+      "outputAmount": 1,
+      "grid": [
+        {
+          "material": "GOLD_INGOT",
+          "name": "Phôi Vàng",
+          "short": "Vàng",
+          "color": "#facc15"
+        },
+        {
+          "material": "GOLDEN_APPLE",
+          "name": "Táo Vàng",
+          "short": "Táo Vàng",
+          "color": "#fde047"
+        },
+        {
+          "material": "GOLD_INGOT",
+          "name": "Phôi Vàng",
+          "short": "Vàng",
+          "color": "#facc15"
+        },
+        {
+          "material": "GLOWSTONE_DUST",
+          "name": "Bụi Đá Phát Sáng",
+          "short": "Đá Sáng",
+          "color": "#fde047"
+        },
+        {
+          "material": "BOOK",
+          "name": "Sách Thường",
+          "short": "Sách",
+          "color": "#b45309"
+        },
+        {
+          "material": "GLOWSTONE_DUST",
+          "name": "Bụi Đá Phát Sáng",
+          "short": "Đá Sáng",
+          "color": "#fde047"
+        },
+        {
+          "material": "DIAMOND",
+          "name": "Kim Cương",
+          "short": "Kim Cương",
+          "color": "#22d3ee"
+        },
+        {
+          "material": "GOLD_INGOT",
+          "name": "Phôi Vàng",
+          "short": "Vàng",
+          "color": "#facc15"
+        },
+        {
+          "material": "DIAMOND",
+          "name": "Kim Cương",
+          "short": "Kim Cương",
+          "color": "#22d3ee"
+        }
+      ],
+      "summary": [
+        "3× Phôi Vàng",
+        "1× Táo Vàng",
+        "2× Bụi Đá Phát Sáng",
+        "1× Sách Thường",
+        "2× Kim Cương"
+      ]
+    },
+    {
+      "itemId": "et_blade_origin",
+      "outputAmount": 1,
+      "grid": [
+        null,
+        {
+          "material": "IRON_INGOT",
+          "name": "Phôi Sắt",
+          "short": "Sắt",
+          "color": "#e2e8f0"
+        },
+        null,
+        {
+          "material": "AMETHYST_SHARD",
+          "name": "Mảnh Thạch Anh",
+          "short": "Thạch Anh",
+          "color": "#c084fc"
+        },
+        {
+          "material": "IRON_INGOT",
+          "name": "Phôi Sắt",
+          "short": "Sắt",
+          "color": "#e2e8f0"
+        },
+        {
+          "material": "AMETHYST_SHARD",
+          "name": "Mảnh Thạch Anh",
+          "short": "Thạch Anh",
+          "color": "#c084fc"
+        },
+        null,
+        {
+          "material": "STICK",
+          "name": "Que Gỗ",
+          "short": "Que Gỗ",
+          "color": "#a16207"
+        },
+        null
+      ],
+      "summary": [
+        "2× Phôi Sắt",
+        "2× Mảnh Thạch Anh",
+        "1× Que Gỗ"
+      ]
+    },
+    {
+      "itemId": "et_shield_medusa",
+      "outputAmount": 1,
+      "grid": [
+        {
+          "material": "EMERALD",
+          "name": "Ngọc Lục Bảo",
+          "short": "Lục Bảo",
+          "color": "#10b981"
+        },
+        {
+          "material": "OBSIDIAN",
+          "name": "Hắc Diện Thạch",
+          "short": "Obsidian",
+          "color": "#6b21a8"
+        },
+        {
+          "material": "EMERALD",
+          "name": "Ngọc Lục Bảo",
+          "short": "Lục Bảo",
+          "color": "#10b981"
+        },
+        {
+          "material": "FERMENTED_SPIDER_EYE",
+          "name": "Mắt Nhện Lên Men",
+          "short": "Mắt Nhện",
+          "color": "#fb7185"
+        },
+        {
+          "material": "SHIELD",
+          "name": "Khiên Sắt Thường",
+          "short": "Khiên",
+          "color": "#94a3b8"
+        },
+        {
+          "material": "FERMENTED_SPIDER_EYE",
+          "name": "Mắt Nhện Lên Men",
+          "short": "Mắt Nhện",
+          "color": "#fb7185"
+        },
+        {
+          "material": "EMERALD",
+          "name": "Ngọc Lục Bảo",
+          "short": "Lục Bảo",
+          "color": "#10b981"
+        },
+        {
+          "material": "OBSIDIAN",
+          "name": "Hắc Diện Thạch",
+          "short": "Obsidian",
+          "color": "#6b21a8"
+        },
+        {
+          "material": "EMERALD",
+          "name": "Ngọc Lục Bảo",
+          "short": "Lục Bảo",
+          "color": "#10b981"
+        }
+      ],
+      "summary": [
+        "4× Ngọc Lục Bảo",
+        "2× Hắc Diện Thạch",
+        "2× Mắt Nhện Lên Men",
+        "1× Khiên Sắt Thường"
+      ]
     }
   ],
   "spellbooks": [
@@ -4911,10 +7355,6 @@ window.ET_WIKI_DATA = {
       ],
       "unlockedByDefault": true,
       "prerequisiteChapter": "",
-      "nextChapters": [
-        "ch2_twilight",
-        "ch2b_bumblezone"
-      ],
       "quests": [
         {
           "id": "q1_wood",
@@ -4926,7 +7366,6 @@ window.ET_WIKI_DATA = {
           "type": "COLLECT_ITEM",
           "target": "OAK_LOG",
           "amount": 16,
-          "consumeItems": true,
           "prerequisites": [],
           "rewards": {
             "vault": 150.0,
@@ -4958,7 +7397,6 @@ window.ET_WIKI_DATA = {
           "type": "COLLECT_ITEM",
           "target": "IRON_INGOT",
           "amount": 8,
-          "consumeItems": true,
           "prerequisites": [
             "q1_wood"
           ],
@@ -4998,7 +7436,6 @@ window.ET_WIKI_DATA = {
           "type": "REACH_LEVEL",
           "target": "LEVEL",
           "amount": 5,
-          "consumeItems": false,
           "prerequisites": [
             "q1_wood"
           ],
@@ -5026,7 +7463,6 @@ window.ET_WIKI_DATA = {
           "type": "KILL_MYTHIC_BOSS",
           "target": "ET_ForestGuardian",
           "amount": 1,
-          "consumeItems": false,
           "prerequisites": [
             "q1_iron",
             "q1_level"
@@ -5072,10 +7508,6 @@ window.ET_WIKI_DATA = {
       ],
       "unlockedByDefault": false,
       "prerequisiteChapter": "ch1_origin",
-      "nextChapters": [
-        "ch3_undergarden",
-        "ch2c_minecells"
-      ],
       "quests": [
         {
           "id": "q2_visit",
@@ -5086,7 +7518,6 @@ window.ET_WIKI_DATA = {
           "type": "DISCOVER_BIOME",
           "target": "ANY",
           "amount": 3,
-          "consumeItems": false,
           "prerequisites": [],
           "rewards": {
             "vault": 300.0,
@@ -5105,7 +7536,6 @@ window.ET_WIKI_DATA = {
           "type": "KILL_MYTHIC_BOSS",
           "target": "ET_TwilightNaga",
           "amount": 1,
-          "consumeItems": false,
           "prerequisites": [
             "q2_visit"
           ],
@@ -5139,7 +7569,6 @@ window.ET_WIKI_DATA = {
           "type": "KILL_MYTHIC_BOSS",
           "target": "ET_TwilightLich",
           "amount": 1,
-          "consumeItems": false,
           "prerequisites": [
             "q2_naga"
           ],
@@ -5179,7 +7608,6 @@ window.ET_WIKI_DATA = {
           "type": "KILL_MYTHIC_BOSS",
           "target": "ET_SnowQueen",
           "amount": 1,
-          "consumeItems": false,
           "prerequisites": [
             "q2_lich"
           ],
@@ -5230,7 +7658,6 @@ window.ET_WIKI_DATA = {
       ],
       "unlockedByDefault": false,
       "prerequisiteChapter": "ch1_origin",
-      "nextChapters": [],
       "quests": [
         {
           "id": "q2b_honey",
@@ -5241,7 +7668,6 @@ window.ET_WIKI_DATA = {
           "type": "COLLECT_ITEM",
           "target": "HONEYCOMB",
           "amount": 12,
-          "consumeItems": true,
           "prerequisites": [],
           "rewards": {
             "vault": 400.0,
@@ -5267,7 +7693,6 @@ window.ET_WIKI_DATA = {
           "type": "KILL_MYTHIC_BOSS",
           "target": "ET_HoneyQueen",
           "amount": 1,
-          "consumeItems": false,
           "prerequisites": [
             "q2b_honey"
           ],
@@ -5306,7 +7731,6 @@ window.ET_WIKI_DATA = {
       ],
       "unlockedByDefault": false,
       "prerequisiteChapter": "ch2_twilight",
-      "nextChapters": [],
       "quests": [
         {
           "id": "q2c_forge",
@@ -5317,7 +7741,6 @@ window.ET_WIKI_DATA = {
           "type": "ENHANCE_ITEM",
           "target": "ANY",
           "amount": 2,
-          "consumeItems": false,
           "prerequisites": [],
           "rewards": {
             "vault": 600.0,
@@ -5343,7 +7766,6 @@ window.ET_WIKI_DATA = {
           "type": "KILL_MYTHIC_BOSS",
           "target": "ET_CellWarden",
           "amount": 1,
-          "consumeItems": false,
           "prerequisites": [
             "q2c_forge"
           ],
@@ -5382,9 +7804,6 @@ window.ET_WIKI_DATA = {
       ],
       "unlockedByDefault": false,
       "prerequisiteChapter": "ch2_twilight",
-      "nextChapters": [
-        "ch4_aether"
-      ],
       "quests": [
         {
           "id": "q3_visit",
@@ -5395,7 +7814,6 @@ window.ET_WIKI_DATA = {
           "type": "COLLECT_ITEM",
           "target": "OBSIDIAN",
           "amount": 10,
-          "consumeItems": false,
           "prerequisites": [],
           "rewards": {
             "vault": 500.0,
@@ -5414,7 +7832,6 @@ window.ET_WIKI_DATA = {
           "type": "KILL_MYTHIC_BOSS",
           "target": "ET_ForgottenGuardian",
           "amount": 1,
-          "consumeItems": false,
           "prerequisites": [
             "q3_visit"
           ],
@@ -5448,7 +7865,6 @@ window.ET_WIKI_DATA = {
           "type": "KILL_MYTHIC_BOSS",
           "target": "ET_AncientEcho",
           "amount": 1,
-          "consumeItems": false,
           "prerequisites": [
             "q3_forgotten"
           ],
@@ -5499,10 +7915,6 @@ window.ET_WIKI_DATA = {
       ],
       "unlockedByDefault": false,
       "prerequisiteChapter": "ch3_undergarden",
-      "nextChapters": [
-        "ch5_cataclysm",
-        "ch4b_starlight"
-      ],
       "quests": [
         {
           "id": "q4_visit",
@@ -5513,7 +7925,6 @@ window.ET_WIKI_DATA = {
           "type": "REACH_LEVEL",
           "target": "LEVEL",
           "amount": 25,
-          "consumeItems": false,
           "prerequisites": [],
           "rewards": {
             "vault": 800.0,
@@ -5532,7 +7943,6 @@ window.ET_WIKI_DATA = {
           "type": "KILL_MYTHIC_BOSS",
           "target": "ET_ValkyrieQueen",
           "amount": 1,
-          "consumeItems": false,
           "prerequisites": [
             "q4_visit"
           ],
@@ -5572,7 +7982,6 @@ window.ET_WIKI_DATA = {
           "type": "KILL_MYTHIC_BOSS",
           "target": "ET_SunSpirit",
           "amount": 1,
-          "consumeItems": false,
           "prerequisites": [
             "q4_valkyrie"
           ],
@@ -5629,7 +8038,6 @@ window.ET_WIKI_DATA = {
       ],
       "unlockedByDefault": false,
       "prerequisiteChapter": "ch4_aether",
-      "nextChapters": [],
       "quests": [
         {
           "id": "q4b_explore",
@@ -5640,7 +8048,6 @@ window.ET_WIKI_DATA = {
           "type": "DISCOVER_BIOME",
           "target": "ANY",
           "amount": 12,
-          "consumeItems": false,
           "prerequisites": [],
           "rewards": {
             "vault": 1200.0,
@@ -5666,7 +8073,6 @@ window.ET_WIKI_DATA = {
           "type": "KILL_MYTHIC_BOSS",
           "target": "ET_StarlightGolem",
           "amount": 1,
-          "consumeItems": false,
           "prerequisites": [
             "q4b_explore"
           ],
@@ -5705,7 +8111,6 @@ window.ET_WIKI_DATA = {
       ],
       "unlockedByDefault": false,
       "prerequisiteChapter": "ch4_aether",
-      "nextChapters": [],
       "quests": [
         {
           "id": "q5_visit",
@@ -5716,7 +8121,6 @@ window.ET_WIKI_DATA = {
           "type": "COLLECT_ITEM",
           "target": "ENDER_EYE",
           "amount": 12,
-          "consumeItems": false,
           "prerequisites": [],
           "rewards": {
             "vault": 1200.0,
@@ -5742,7 +8146,6 @@ window.ET_WIKI_DATA = {
           "type": "KILL_MYTHIC_BOSS",
           "target": "ET_FrostfireLord",
           "amount": 1,
-          "consumeItems": false,
           "prerequisites": [
             "q5_visit"
           ],
@@ -5770,7 +8173,6 @@ window.ET_WIKI_DATA = {
           "type": "KILL_MYTHIC_BOSS",
           "target": "ET_EndlessOverlord",
           "amount": 1,
-          "consumeItems": false,
           "prerequisites": [
             "q5_frostfire"
           ],
@@ -5820,7 +8222,6 @@ window.ET_WIKI_DATA = {
       ],
       "unlockedByDefault": true,
       "prerequisiteChapter": "",
-      "nextChapters": [],
       "quests": [
         {
           "id": "qc_undead",
@@ -5831,7 +8232,6 @@ window.ET_WIKI_DATA = {
           "type": "KILL_MOB",
           "target": "ZOMBIE",
           "amount": 25,
-          "consumeItems": false,
           "prerequisites": [],
           "rewards": {
             "vault": 400.0,
@@ -5857,7 +8257,6 @@ window.ET_WIKI_DATA = {
           "type": "KILL_MOB",
           "target": "SKELETON",
           "amount": 25,
-          "consumeItems": false,
           "prerequisites": [],
           "rewards": {
             "vault": 450.0,
@@ -5883,7 +8282,6 @@ window.ET_WIKI_DATA = {
           "type": "KILL_MOB",
           "target": "ENDERMAN",
           "amount": 12,
-          "consumeItems": false,
           "prerequisites": [],
           "rewards": {
             "vault": 800.0,
@@ -5906,7 +8304,6 @@ window.ET_WIKI_DATA = {
       ],
       "unlockedByDefault": true,
       "prerequisiteChapter": "",
-      "nextChapters": [],
       "quests": [
         {
           "id": "qci_frost",
@@ -5917,7 +8314,6 @@ window.ET_WIKI_DATA = {
           "type": "KILL_MYTHIC_BOSS",
           "target": "ET_FrostDragon",
           "amount": 1,
-          "consumeItems": false,
           "prerequisites": [],
           "rewards": {
             "vault": 2800.0,
@@ -5943,7 +8339,6 @@ window.ET_WIKI_DATA = {
           "type": "KILL_MYTHIC_BOSS",
           "target": "ET_FireDragon",
           "amount": 1,
-          "consumeItems": false,
           "prerequisites": [],
           "rewards": {
             "vault": 3000.0,
@@ -5973,7 +8368,6 @@ window.ET_WIKI_DATA = {
       ],
       "unlockedByDefault": true,
       "prerequisiteChapter": "",
-      "nextChapters": [],
       "quests": [
         {
           "id": "qcs_worldboss",
@@ -5984,7 +8378,6 @@ window.ET_WIKI_DATA = {
           "type": "KILL_WORLD_BOSS",
           "target": "ANY",
           "amount": 1,
-          "consumeItems": false,
           "prerequisites": [],
           "rewards": {
             "vault": 2500.0,
@@ -6014,7 +8407,6 @@ window.ET_WIKI_DATA = {
       ],
       "unlockedByDefault": true,
       "prerequisiteChapter": "",
-      "nextChapters": [],
       "quests": [
         {
           "id": "qcf_slime",
@@ -6025,7 +8417,6 @@ window.ET_WIKI_DATA = {
           "type": "KILL_MYTHIC_BOSS",
           "target": "ET_KingSlime",
           "amount": 1,
-          "consumeItems": false,
           "prerequisites": [],
           "rewards": {
             "vault": 1800.0,
@@ -6057,7 +8448,6 @@ window.ET_WIKI_DATA = {
           "type": "KILL_MYTHIC_BOSS",
           "target": "ET_Wroughtnaut",
           "amount": 1,
-          "consumeItems": false,
           "prerequisites": [],
           "rewards": {
             "vault": 3000.0,
@@ -6083,7 +8473,6 @@ window.ET_WIKI_DATA = {
           "type": "KILL_MYTHIC_BOSS",
           "target": "ET_PumpkinLord",
           "amount": 1,
-          "consumeItems": false,
           "prerequisites": [],
           "rewards": {
             "vault": 2800.0,
@@ -6113,7 +8502,6 @@ window.ET_WIKI_DATA = {
       ],
       "unlockedByDefault": true,
       "prerequisiteChapter": "",
-      "nextChapters": [],
       "quests": [
         {
           "id": "ql_craft_bread",
@@ -6124,7 +8512,6 @@ window.ET_WIKI_DATA = {
           "type": "CRAFT_ITEM",
           "target": "BREAD",
           "amount": 12,
-          "consumeItems": false,
           "prerequisites": [],
           "rewards": {
             "vault": 250.0,
@@ -6156,7 +8543,6 @@ window.ET_WIKI_DATA = {
           "type": "CONSUME_ITEM",
           "target": "ANY",
           "amount": 10,
-          "consumeItems": false,
           "prerequisites": [],
           "rewards": {
             "vault": 300.0,
@@ -6186,7 +8572,6 @@ window.ET_WIKI_DATA = {
       ],
       "unlockedByDefault": true,
       "prerequisiteChapter": "",
-      "nextChapters": [],
       "quests": [
         {
           "id": "ql_fish",
@@ -6197,7 +8582,6 @@ window.ET_WIKI_DATA = {
           "type": "FISH_COUNT",
           "target": "ANY",
           "amount": 10,
-          "consumeItems": false,
           "prerequisites": [],
           "rewards": {
             "vault": 350.0,
@@ -6223,7 +8607,6 @@ window.ET_WIKI_DATA = {
           "type": "FISH_COUNT",
           "target": "ANY",
           "amount": 30,
-          "consumeItems": false,
           "prerequisites": [
             "ql_fish"
           ],
@@ -6255,7 +8638,6 @@ window.ET_WIKI_DATA = {
       ],
       "unlockedByDefault": true,
       "prerequisiteChapter": "",
-      "nextChapters": [],
       "quests": [
         {
           "id": "ql_cook_soup",
@@ -6266,7 +8648,6 @@ window.ET_WIKI_DATA = {
           "type": "COOK_DISH",
           "target": "et_dish_herb_soup",
           "amount": 2,
-          "consumeItems": false,
           "prerequisites": [],
           "rewards": {
             "vault": 500.0,
@@ -6292,7 +8673,6 @@ window.ET_WIKI_DATA = {
           "type": "COOK_DISH",
           "target": "et_dish_star_feast",
           "amount": 1,
-          "consumeItems": false,
           "prerequisites": [
             "ql_cook_soup"
           ],
@@ -6324,7 +8704,6 @@ window.ET_WIKI_DATA = {
       ],
       "unlockedByDefault": true,
       "prerequisiteChapter": "",
-      "nextChapters": [],
       "quests": [
         {
           "id": "ql_upgrade_pet",
@@ -6335,7 +8714,6 @@ window.ET_WIKI_DATA = {
           "type": "UPGRADE_PET",
           "target": "ANY",
           "amount": 1,
-          "consumeItems": false,
           "prerequisites": [],
           "rewards": {
             "vault": 600.0,
@@ -6935,7 +9313,7 @@ window.ET_WIKI_DATA = {
         {
           "step": "Đòn 1",
           "multiplier": "100%",
-          "desc": "Chém thường kèm hiệu ứng quét kiếm (khi thanh hồi chiêu >= 75%, trong cửa sổ 2.6 giây)."
+          "desc": "Chém thường kèm hiệu ứng quét kiếm (khi thanh hồi chiêu ≥ 75%, trong cửa sổ 2.6 giây)."
         },
         {
           "step": "Đòn 2",
@@ -6945,7 +9323,7 @@ window.ET_WIKI_DATA = {
         {
           "step": "Đòn 3 (Kết liễu)",
           "multiplier": "135% + 60% AOE",
-          "desc": "Bùng nổ AOE bán kính 3.2 block quét 60% sát thương sang mọi quái xung quanh (không đánh trúng Pet/người chơi)."
+          "desc": "Bùng nổ AOE bán kính 3.2 block quét 60% sát thương sang mọi quái xung quanh (không đánh trúng Pet/đồng đội)."
         }
       ],
       "parry": {
@@ -6959,12 +9337,12 @@ window.ET_WIKI_DATA = {
             "bonus": "Hất văng kẻ địch lùi lại"
           },
           {
-            "name": "Khiên Hóa Đá Medusa (et_shield_medusa)",
+            "name": "Khiên Hóa Đá Medusa",
             "reflect": "8.0 ST",
             "bonus": "Hóa đá: Chậm IV + Yếu II trong 4 giây"
           },
           {
-            "name": "Khiên Thánh Thiên Cảnh (et_shield_aether)",
+            "name": "Khiên Thánh Thiên Cảnh",
             "reflect": "10.0 ST",
             "bonus": "Phản sát thương cao nhất + hất văng mạnh"
           }
@@ -7075,13 +9453,13 @@ window.ET_WIKI_DATA = {
         "ingredients": [
           {
             "itemId": "CARROT",
-            "name": "Carrot",
+            "name": "Cà Rốt",
             "icon": "",
             "amount": 2
           },
           {
             "itemId": "POTATO",
-            "name": "Potato",
+            "name": "Khoai Tây",
             "icon": "",
             "amount": 2
           }
@@ -7098,13 +9476,13 @@ window.ET_WIKI_DATA = {
         "ingredients": [
           {
             "itemId": "WHEAT",
-            "name": "Wheat",
+            "name": "Lúa Mì",
             "icon": "",
             "amount": 3
           },
           {
             "itemId": "SUGAR",
-            "name": "Sugar",
+            "name": "Đường",
             "icon": "",
             "amount": 2
           }
@@ -7167,13 +9545,13 @@ window.ET_WIKI_DATA = {
         "ingredients": [
           {
             "itemId": "COOKED_BEEF",
-            "name": "Cooked Beef",
+            "name": "Thịt Bò Nướng",
             "icon": "",
             "amount": 2
           },
           {
             "itemId": "BLAZE_POWDER",
-            "name": "Blaze Powder",
+            "name": "Bột Quỷ Lửa",
             "icon": "",
             "amount": 1
           }
@@ -7190,8 +9568,6 @@ window.ET_WIKI_DATA = {
           "abilityDetail": "Nhặt vật phẩm rơi trong bán kính (4 + Lv) block & hồi (0.35 × Lv) HP/giây cho chủ.",
           "buyVault": 1500.0,
           "buyCoins": 5,
-          "baseHp": 30,
-          "hpPerLevel": 8,
           "hpByLevel": [
             30,
             38,
@@ -7208,8 +9584,6 @@ window.ET_WIKI_DATA = {
           "abilityDetail": "Buff Tốc Độ I vĩnh viễn + cắn quái bán kính 8 block gây (3.0 + 1.8 × Lv) sát thương/giây.",
           "buyVault": 2800.0,
           "buyCoins": 8,
-          "baseHp": 45,
-          "hpPerLevel": 12,
           "hpByLevel": [
             45,
             57,
@@ -7226,8 +9600,6 @@ window.ET_WIKI_DATA = {
           "abilityDetail": "Hồi thêm +(0.6 × Lv) Mana/giây (+0.6 đến +3.0 Mana/giây) cho chủ nhân.",
           "buyVault": 2000.0,
           "buyCoins": 6,
-          "baseHp": 32,
-          "hpPerLevel": 8,
           "hpByLevel": [
             32,
             40,
@@ -7244,8 +9616,6 @@ window.ET_WIKI_DATA = {
           "abilityDetail": "Bắn luồng gió bán kính 10 block gây (4.0 + 2.0 × Lv) sát thương & đẩy lùi kẻ địch.",
           "buyVault": 3500.0,
           "buyCoins": 10,
-          "baseHp": 40,
-          "hpPerLevel": 10,
           "hpByLevel": [
             40,
             50,
@@ -7260,7 +9630,7 @@ window.ET_WIKI_DATA = {
       "upgradeFormula": "Cần (Cấp hiện tại + 1) Bánh Mật Ngọt + (Cấp hiện tại × 2) Xu Lữ Khách",
       "rules": [
         "Phải mua vĩnh viễn từng Pet bằng Tiền Vault + Xu Lữ Khách mới có thể triệu hồi.",
-        "Mỗi Pet sở hữu thanh Máu riêng (❤ hiện trên đầu) tăng mạnh theo cấp Lv.1–Lv.5.",
+        "Mỗi Pet sở hữu thanh Máu thực (❤ hiện trên đầu) tăng dần từ Lv.1 đến Lv.5.",
         "Chủ nhân miễn nhiễm đánh nhầm Pet (Friendly-fire chặn 100%), Pet tự hồi nhẹ 0.5 HP/s khi ngoài giao tranh 6s.",
         "Nếu Pet bị Boss/Quái đánh hết máu, phải chờ 120 giây hồi sinh mới gọi lại được."
       ]
@@ -7303,7 +9673,7 @@ window.ET_WIKI_DATA = {
         "name": "Ba Lô Vô Tận (27 Ô)",
         "cmd": "/et bp",
         "icon": "assets/icons/et_backpack.png",
-        "desc": "Kho đồ di động lưu vĩnh viễn trong SQLite, Linh Hồn Gắn Kết (không mất khi chết)."
+        "desc": "Kho đồ di động lưu an toàn trong SQLite, Linh Hồn Gắn Kết (không mất khi chết)."
       },
       {
         "name": "Đá Dịch Chuyển Waystones",
@@ -7315,7 +9685,7 @@ window.ET_WIKI_DATA = {
         "name": "Thanh Mana Gọn Đẹp",
         "cmd": "/et hud",
         "icon": "assets/icons/et_mana_elixir.png",
-        "desc": "100 Mana gốc (tối đa lên tới 210+ với Phụ Kiện), hồi 4.5 Mana/giây mặc định, thanh ActionBar 8 vạch nhỏ gọn."
+        "desc": "100 Mana gốc (lên tới 210+ với Phụ Kiện), hồi 4.5 Mana/giây mặc định, thanh ActionBar 8 vạch nhỏ gọn."
       },
       {
         "name": "Thông Báo Vùng Biome",
@@ -7325,326 +9695,1196 @@ window.ET_WIKI_DATA = {
       }
     ]
   },
-  "world": {
-    "datapacks": [
+  "datapackWikis": {
+    "stellarity": {
+      "id": "stellarity",
+      "name": "Stellarity (v6.0.1)",
+      "subtitle": "Đại Tu Toàn Bộ Chiều Không Gian The End — Phong Cách Huyền Ảo",
+      "sourceName": "Prismatic Shards Wiki (wiki.gg)",
+      "sourceUrl": "https://prismaticshards.wiki.gg/wiki/Stellarity",
+      "media": {
+        "logo": "assets/media/logo_stellarity.png",
+        "hero": "assets/media/stellarity_central.jpg",
+        "gallery": [
+          {
+            "src": "assets/media/stellarity_central.jpg",
+            "caption": "Đảo Trung Tâm The End (Central Island)"
+          },
+          {
+            "src": "assets/media/stellarity_dragon.jpg",
+            "caption": "Rồng Ender Rework (Dragon's Den)"
+          },
+          {
+            "src": "assets/media/stellarity_altar.jpg",
+            "caption": "Bàn Thờ Nguyền Rủa (Altar of the Accursed)"
+          },
+          {
+            "src": "assets/media/stellarity_structures.jpg",
+            "caption": "Công Trình & Đền Tháp The End Mới"
+          }
+        ]
+      },
+      "infobox": {
+        "Phiên bản trong Server": "6.0.1 (đã vá lỗi triệu hồi Rồng)",
+        "Chiều không gian": "The End",
+        "Số Biome tùy chỉnh": "24 quần xã (chia 4 nhóm)",
+        "Công trình chính": "7 loại công trình & điểm khám phá",
+        "Boss chính": "Ender Dragon (Rework), Empress of Light, Shulking",
+        "Cơ chế đặc trưng": "Altar of the Accursed, Void Fishing, Cauldron Crafting",
+        "Phù phép mới": "8 Enchantment",
+        "Gói hình ảnh": "Stellarity-6.0.1-RP.zip (bắt buộc khi vào The End)"
+      },
+      "overview": "Stellarity biến The End từ vùng đất trống trải vanilla thành một thế giới huyền ảo đa tầng rực rỡ sắc màu với hơn 24 quần xã sinh học, nhiều lớp đảo bay, Bàn Thờ chế tạo không GUI, câu cá giữa Hư Vô và những trận đấu Boss kịch tính lấy cảm hứng từ Terraria.",
+      "biomeGroups": {
+        "Frozen (Vùng Băng Giá)": [
+          {
+            "id": "stellarity:flesh_tundra",
+            "name": "Flesh Tundra"
+          },
+          {
+            "id": "stellarity:frosted_hills",
+            "name": "Frosted Hills"
+          },
+          {
+            "id": "stellarity:frosted_valley",
+            "name": "Frosted Valley"
+          },
+          {
+            "id": "stellarity:frozen_marsh",
+            "name": "Frozen Marsh"
+          },
+          {
+            "id": "stellarity:frozen_shrubland",
+            "name": "Frozen Shrubland"
+          },
+          {
+            "id": "stellarity:frozen_spikes",
+            "name": "Frozen Spikes"
+          },
+          {
+            "id": "stellarity:hallowed_tundra",
+            "name": "Hallowed Tundra"
+          }
+        ],
+        "Forests (Rừng Dị Giới)": [
+          {
+            "id": "stellarity:amethyst_forest",
+            "name": "Amethyst Forest"
+          },
+          {
+            "id": "stellarity:prismarine_forest",
+            "name": "Prismarine Forest"
+          },
+          {
+            "id": "stellarity:sculk_growth",
+            "name": "Sculk Growth"
+          },
+          {
+            "id": "stellarity:the_hallow",
+            "name": "The Hallow"
+          },
+          {
+            "id": "stellarity:warped_marsh",
+            "name": "Warped Marsh"
+          }
+        ],
+        "Fields & Dunes (Đồng Bằng & Cồn Cát)": [
+          {
+            "id": "stellarity:blazing_dunes",
+            "name": "Blazing Dunes"
+          },
+          {
+            "id": "stellarity:end_shrubland",
+            "name": "End Shrubland"
+          },
+          {
+            "id": "stellarity:end_wilds",
+            "name": "End Wilds"
+          },
+          {
+            "id": "stellarity:endless_dunes",
+            "name": "Endless Dunes"
+          },
+          {
+            "id": "stellarity:fiery_hills",
+            "name": "Fiery Hills"
+          },
+          {
+            "id": "stellarity:prismatic_dunes",
+            "name": "Prismatic Dunes"
+          }
+        ],
+        "Barrens & Special (Vùng Hoang & Đấu Trường)": [
+          {
+            "id": "stellarity:ashfall_deltas",
+            "name": "Ashfall Deltas"
+          },
+          {
+            "id": "stellarity:crystal_crags",
+            "name": "Crystal Crags"
+          },
+          {
+            "id": "stellarity:dragons_den",
+            "name": "Dragons Den"
+          },
+          {
+            "id": "stellarity:ender_wastes",
+            "name": "Ender Wastes"
+          },
+          {
+            "id": "stellarity:the_nest",
+            "name": "The Nest"
+          },
+          {
+            "id": "stellarity:the_void",
+            "name": "The Void"
+          }
+        ]
+      },
+      "bosses": [
+        {
+          "name": "Ender Dragon (Dragon's Den Rework)",
+          "location": "Đảo trung tâm The End — Dragon's Den (0, 61, 0)",
+          "desc": "Phiên bản Rồng Ender đại tu: mặc định 500 HP, có giáp tự nhiên (8 Armor), bất tử khi 10 trụ Hắc Diện Thạch vẫn còn End Crystal, và tung nhiều chiêu thức mới (Shulker Bullet, Ball of Blight, Chainfire).",
+          "howToSummon": "Trên Bàn Thờ 13×13 tại tâm (0, 61, 0), lấy 4 End Crystal từ rương ở (7, 60, 0) và đặt lên 4 trụ Bedrock phát sáng cách tâm đúng ±4 block: Đông (4,62,0), Tây (-4,62,0), Nam (0,62,4), Bắc (0,62,-4).",
+          "drops": [
+            "Dragon Egg (lần đầu)",
+            "Dragon's Eye (nguyên liệu Altar)",
+            "Kích hoạt Altar of the Accursed & tối đa 20 End Gateway"
+          ]
+        },
+        {
+          "name": "Empress of Light (Nữ Hoàng Ánh Sáng)",
+          "location": "Chapel of Light (Thánh Đường Ánh Sáng)",
+          "desc": "Boss lấy cảm hứng từ Terraria với 3 dạng chiến đấu theo thời gian: Ban Đêm (Nighttime), Ban Ngày (Daytime — cực khó & sát thương chí mạng) và Radiant.",
+          "howToSummon": "Tìm cấu trúc Chapel of Light ngoài các đảo End xa để khai chiến qua nghi thức Prismatic.",
+          "drops": [
+            "Ban ngày: Kaleidoscope, Fluffy Hammer of Justice, Radiant Jewel, Empress Wings",
+            "Ban đêm: Prismember, Prismatic Punch, Starstruck Shield, Prismatic Pearl, Soaring Insignia"
+          ]
+        },
+        {
+          "name": "Shulking & Sinh Vật Voided",
+          "location": "End City & các quần xã The End",
+          "desc": "Các biến thể quái 'Voided' mạnh hơn cùng cơ chế Shulker & End City được cân bằng lại, bảo vệ kho báu Enderite và sách phép.",
+          "howToSummon": "Xuất hiện tự nhiên tại các khu vực nguy hiểm & End City.",
+          "drops": [
+            "Vật liệu Enderite, Shulker Shells, vũ khí & sách phép End"
+          ]
+        }
+      ],
+      "mechanics": [
+        {
+          "name": "Altar of the Accursed (Bàn Thờ Nguyên Rủa)",
+          "desc": "Thức tỉnh trên đảo trung tâm ngay sau khi đánh bại Ender Dragon lần đầu. Không có GUI — bạn chế tạo bằng cách ném trực tiếp đúng tổ hợp nguyên liệu lên mặt bàn thờ! Tra cứu công thức bằng sách Endonomicon."
+        },
+        {
+          "name": "Void Fishing (Câu Cá Giữa Hư Vô)",
+          "desc": "Chế tạo cần Fisher of Voids (hoặc cần câu phù phép), ném phao xuống khoảng không vô tận tại bất kỳ biome nào của The End (trừ Dragon's Den) để câu các loài cá đặc hữu theo từng vùng và kho báu."
+        },
+        {
+          "name": "Cauldron Crafting (Chế Tạo Vạc)",
+          "desc": "Một số nguyên liệu như Dragon's Breath pha loãng hoặc thuốc đặc biệt được chế bằng cách tương tác trực tiếp với Vạc (Cauldron)."
+        }
+      ],
+      "enchantments": [
+        {
+          "id": "stellarity:ambush",
+          "name": "Ambush",
+          "enDesc": "Deals extra damage to mobs that aren't actively targetting you",
+          "viDesc": "Gây thêm sát thương lên mục tiêu chưa nhắm vào bạn."
+        },
+        {
+          "id": "stellarity:critical_strike",
+          "name": "Critical Strike",
+          "enDesc": "Chance to deal double damage",
+          "viDesc": "Có tỷ lệ gây gấp đôi sát thương khi đánh trúng."
+        },
+        {
+          "id": "stellarity:dune_speed",
+          "name": "Dune Speed",
+          "enDesc": "Increases movement speed on Sand",
+          "viDesc": "Tăng mạnh tốc độ di chuyển trên Cát (Sand)."
+        },
+        {
+          "id": "stellarity:levitation_shot",
+          "name": "Levitation Shot",
+          "enDesc": "Chance to shoot Levitation Arrows",
+          "viDesc": "Mũi tên có tỷ lệ làm kẻ địch bay lơ lửng (Levitation)."
+        },
+        {
+          "id": "stellarity:plated",
+          "name": "Plated",
+          "enDesc": "Increases defense, but slows down flight speed",
+          "viDesc": "Tăng giáp khi mặc Elytra nhưng giảm nhẹ tốc độ bay."
+        },
+        {
+          "id": "stellarity:soaring",
+          "name": "Soaring",
+          "enDesc": "Increases flight distance",
+          "viDesc": "Tăng quãng đường lướt khi bay bằng Elytra."
+        },
+        {
+          "id": "stellarity:void_shot",
+          "name": "Void Shot",
+          "enDesc": "Shots temporarily reduce enemy max HP",
+          "viDesc": "Mũi tên tạm thời làm giảm Máu tối đa của mục tiêu."
+        },
+        {
+          "id": "stellarity:void_strike",
+          "name": "Void Strike",
+          "enDesc": "Attacks temporarily reduce enemy max HP",
+          "viDesc": "Đòn đánh cận chiến tạm thời làm giảm Máu tối đa của mục tiêu."
+        }
+      ],
+      "structures": [
+        {
+          "name": "Dragon's Den (Đấu Trường Rồng)",
+          "desc": "Hòn đảo trung tâm được đại tu với các trụ đá cao, obsidian & Bàn Thờ 13×13 ở (0, 61, 0)."
+        },
+        {
+          "name": "Altar of the Accursed (Bàn Thờ Nguyên Rủa)",
+          "desc": "Mở khóa ngay cạnh cổng sau khi hạ Ender Dragon — ném nguyên liệu lên bàn thờ để chế tạo đồ cuối."
+        },
+        {
+          "name": "Chapel of Light (Thánh Đường Ánh Sáng)",
+          "desc": "Công trình rực rỡ nơi triệu hồi & chiến đấu với Boss Empress of Light."
+        },
+        {
+          "name": "Stronghold Overhaul",
+          "desc": "Thành trì tìm End Portal được làm lại quy mô lớn với nhiều Illager và phòng Sculk Lab."
+        },
+        {
+          "name": "End City & End Village",
+          "desc": "Thành phố End mở rộng và Làng dân cư The End với rương kho báu & dân làng đặc biệt."
+        },
+        {
+          "name": "Floating Treasure & Return Gateway",
+          "desc": "Kho báu bay trên bầu trời End và các cổng Return Gateway quay về an toàn."
+        },
+        {
+          "name": "Fishing Hut, Campsite, Fossil & Shipwreck",
+          "desc": "Các điểm dừng chân câu cá Hư Vô, trại thám hiểm và tàu đắm vùng End."
+        }
+      ],
+      "featuredItems": [
+        {
+          "id": "kaleidoscope",
+          "name": "Kaleidoscope",
+          "category": "Vũ Khí Boss",
+          "icon": "assets/stellarity/kaleidoscope.png",
+          "desc": "Roi ánh sáng đa sắc rơi từ Empress of Light (Ban ngày), tầm đánh xa và tỏa hạt cầu vồng."
+        },
+        {
+          "id": "fluffy_hammer",
+          "name": "Fluffy Hammer Of Justice",
+          "category": "Vũ Khí Boss",
+          "icon": "assets/stellarity/fluffy_hammer.png",
+          "desc": "Búa Thánh Phán Quyết rơi từ Empress of Light (Ban ngày), giáng đòn AOE cực mạnh."
+        },
+        {
+          "id": "prismember",
+          "name": "Prismember",
+          "category": "Vũ Khí Boss",
+          "icon": "assets/stellarity/prismember.png",
+          "desc": "Kiếm ánh sáng lăng kính từ Empress of Light (Ban đêm)."
+        },
+        {
+          "id": "prismatic_punch",
+          "name": "Prismatic Punch",
+          "category": "Vũ Khí Boss",
+          "icon": "assets/stellarity/prismatic_punch.png",
+          "desc": "Vũ khí đấm ánh sáng từ Empress of Light."
+        },
+        {
+          "id": "dragonblade",
+          "name": "Dragonblade",
+          "category": "Kiếm Hắc Long",
+          "icon": "assets/stellarity/dragonblade.png",
+          "desc": "Thánh kiếm rồng rèn qua Altar of the Accursed, tích năng lượng Dragonblade."
+        },
+        {
+          "id": "call_of_the_void",
+          "name": "Call of The Void",
+          "category": "Cung Hư Vô",
+          "icon": "assets/stellarity/call_of_the_void.png",
+          "desc": "Cung bắn mảnh đạn Hư Vô xuyên phá mạnh mẽ."
+        },
+        {
+          "id": "clockwork_crossbow",
+          "name": "Clockwork Crossbow",
+          "category": "Nỏ Cơ Khí",
+          "icon": "assets/stellarity/clockwork_crossbow.png",
+          "desc": "Nỏ bắn liên hoàn tốc độ cao tìm thấy tại các công trình End."
+        },
+        {
+          "id": "chorus_dagger",
+          "name": "Chorus Dagger",
+          "category": "Đoản Đao",
+          "icon": "assets/stellarity/chorus_dagger.png",
+          "desc": "Đoản đao Chorus tấn công chớp nhoáng."
+        },
+        {
+          "id": "tamaris",
+          "name": "Tamaris",
+          "category": "Vũ Khí End",
+          "icon": "assets/stellarity/tamaris.png",
+          "desc": "Vũ khí kết liễu mục tiêu thấp máu trong Stellarity."
+        },
+        {
+          "id": "hallowed_repeater",
+          "name": "Hallowed Repeater",
+          "category": "Nỏ Thánh",
+          "icon": "assets/stellarity/hallowed_repeater.png",
+          "desc": "Nỏ bắn tên & pháo hoa của bộ trang bị Hallowed."
+        },
+        {
+          "id": "book_of_light",
+          "name": "Book of Light",
+          "category": "Sách Phép",
+          "icon": "assets/stellarity/book_of_light.png",
+          "desc": "Tạo vòng hào quang Thánh Quang buff đồng minh trong phạm vi 7 block."
+        },
+        {
+          "id": "book_of_conveyance",
+          "name": "Book of Conveyance",
+          "category": "Sách Phép",
+          "icon": "assets/stellarity/book_of_conveyance.png",
+          "desc": "Sách dịch chuyển & điều hướng không gian End."
+        },
+        {
+          "id": "book_of_jinx",
+          "name": "Book of Jinx",
+          "category": "Sách Phép",
+          "icon": "assets/stellarity/book_of_jinx.png",
+          "desc": "Gieo lời nguyền Jinx làm suy yếu kẻ địch."
+        },
+        {
+          "id": "book_of_obstruct",
+          "name": "Book of Obstruct",
+          "category": "Sách Phép",
+          "icon": "assets/stellarity/book_of_obstruct.png",
+          "desc": "Dựng chướng ngại vật ngăn chặn đòn tấn công."
+        },
+        {
+          "id": "book_of_return",
+          "name": "Book of Return",
+          "category": "Sách Phép",
+          "icon": "assets/stellarity/book_of_return.png",
+          "desc": "Dịch chuyển tức thời về điểm hồi sinh cá nhân."
+        },
+        {
+          "id": "book_of_updraft",
+          "name": "Book of Updraft",
+          "category": "Sách Phép",
+          "icon": "assets/stellarity/book_of_updraft.png",
+          "desc": "Tạo luồng gió đẩy bản thân vút lên bầu trời."
+        },
+        {
+          "id": "empress_wings",
+          "name": "Empress Wings",
+          "category": "Đôi Cánh Elytra",
+          "icon": "assets/stellarity/empress_wings.png",
+          "desc": "Cánh Empress of Light rực rỡ ánh sáng."
+        },
+        {
+          "id": "dragon_wings",
+          "name": "Dragon Wings",
+          "category": "Đôi Cánh Elytra",
+          "icon": "assets/stellarity/dragon_wings.png",
+          "desc": "Cánh Rồng Ender cho phép bay lượn bền bỉ."
+        },
+        {
+          "id": "phantom_wings",
+          "name": "Phantom Wings",
+          "category": "Đôi Cánh Elytra",
+          "icon": "assets/stellarity/phantom_wings.png",
+          "desc": "Cánh Bóng Ma nhẹ nhàng xuyên màn đêm."
+        },
+        {
+          "id": "champion_chestplate",
+          "name": "Champion Chestplate",
+          "category": "Giáp Champion",
+          "icon": "assets/stellarity/champion_chestplate.png",
+          "desc": "Bộ giáp chiến binh đỉnh cao rèn tại Altar of the Accursed."
+        },
+        {
+          "id": "hallowed_chestplate",
+          "name": "Hallowed Chestplate",
+          "category": "Giáp Hallowed",
+          "icon": "assets/stellarity/hallowed_chestplate.png",
+          "desc": "Bộ giáp Thánh Quang (Hallowed) chế tạo từ Hallowed Ingot."
+        },
+        {
+          "id": "floral_chestplate",
+          "name": "Floral Chestplate",
+          "category": "Giáp Floral",
+          "icon": "assets/stellarity/floral_chestplate.png",
+          "desc": "Bộ giáp hoa cỏ End mang sức mạnh tự nhiên."
+        },
+        {
+          "id": "endonomicon",
+          "name": "Endonomicon",
+          "category": "Sách Công Thức",
+          "icon": "assets/stellarity/endonomicon.png",
+          "desc": "Cẩm nang ghi chép toàn bộ công thức Altar of the Accursed."
+        },
+        {
+          "id": "fisher_of_voids",
+          "name": "Fisher of Voids",
+          "category": "Cần Câu Hư Vô",
+          "icon": "assets/stellarity/fisher_of_voids.png",
+          "desc": "Cần câu chuyên dụng cho tính năng Void Fishing trên khoảng không The End."
+        },
+        {
+          "id": "prismatic_pearl",
+          "name": "Prismatic Pearl",
+          "category": "Ngọc Lăng Kính",
+          "icon": "assets/stellarity/prismatic_pearl.png",
+          "desc": "Ngọc dịch chuyển tái sử dụng rơi từ Empress of Light."
+        },
+        {
+          "id": "dragons_eye",
+          "name": "Dragons Eye",
+          "category": "Nguyên Liệu Boss",
+          "icon": "assets/stellarity/dragons_eye.png",
+          "desc": "Mắt Rồng rơi từ Ender Dragon dùng mở khóa công thức Altar."
+        },
+        {
+          "id": "enderite_shard",
+          "name": "Enderite Shard",
+          "category": "Khoáng Sản End",
+          "icon": "assets/stellarity/enderite_shard.png",
+          "desc": "Mảnh Enderite quý hiếm nâng cấp trang bị cấp tối thượng."
+        },
+        {
+          "id": "amethyst_budfish",
+          "name": "Amethyst Budfish",
+          "category": "Cá Hư Vô",
+          "icon": "assets/stellarity/amethyst_budfish.png",
+          "desc": "Câu được bằng Void Fishing tại Amethyst Forest."
+        },
+        {
+          "id": "crystal_heartfish",
+          "name": "Crystal Heartfish",
+          "category": "Cá Hư Vô",
+          "icon": "assets/stellarity/crystal_heartfish.png",
+          "desc": "Loài cá pha lê hồi phục đặc biệt khi câu ở The End."
+        },
+        {
+          "id": "flarefin_koi",
+          "name": "Flarefin Koi",
+          "category": "Cá Hư Vô",
+          "icon": "assets/stellarity/flarefin_koi.png",
+          "desc": "Cá Koi lửa sinh sống tại vùng Blazing Dunes / Ashfall."
+        },
+        {
+          "id": "prismatic_sushi",
+          "name": "Prismatic Sushi",
+          "category": "Ẩm Thực End",
+          "icon": "assets/stellarity/prismatic_sushi.png",
+          "desc": "Món ăn cao cấp chế biến từ cá Void Fishing."
+        }
+      ]
+    },
+    "incendium": {
+      "id": "incendium",
+      "name": "Incendium (Legacy v5.5.4)",
+      "subtitle": "Đại Tu Toàn Bộ Chiều Không Gian Địa Ngục (The Nether)",
+      "sourceName": "Stardust Labs Official Wiki (Miraheze)",
+      "sourceUrl": "https://stardustlabs.miraheze.org/wiki/Incendium",
+      "media": {
+        "logo": "assets/media/logo_incendium.png",
+        "hero": "assets/media/incendium_1.jpg",
+        "gallery": [
+          {
+            "src": "assets/media/incendium_1.jpg",
+            "caption": "Siêu Pháo Đài Forbidden Castle (Ash Barrens)"
+          },
+          {
+            "src": "assets/media/incendium_2.jpg",
+            "caption": "Địa Hình & Quần Xã 3D Tại The Nether"
+          },
+          {
+            "src": "assets/media/incendium_3.jpg",
+            "caption": "Cảnh Quan Địa Ngục Mở Rộng (Incendium)"
+          }
+        ]
+      },
+      "infobox": {
+        "Nhà phát triển": "Stardust Labs",
+        "Chiều không gian": "The Nether (trần cao tới 192 block)",
+        "Quần xã mới": "8 Biome 3D đặc thù",
+        "Công trình chính": "9 Cấu trúc đại tu & pháo đài",
+        "Trùm Cuối": "Hovering Inferno (triệu hồi tại Infernal Altar)",
+        "Phù phép mới": "Poison Protection (Chống Độc)"
+      },
+      "overview": "Incendium nâng trần Nether lên 192 block, bổ sung 8 hệ sinh thái 3D hùng vĩ cùng 9 công trình khổng lồ chứa đầy cạm bẫy, trang bị huyền thoại và Trùm Cuối Hovering Inferno.",
+      "biomes": [
+        {
+          "id": "incendium:ash_barrens",
+          "name": "Ash Barrens",
+          "desc": "Vùng tro tàn xám xịt — nơi tọa lạc siêu pháo đài Forbidden Castle."
+        },
+        {
+          "id": "incendium:infernal_dunes",
+          "name": "Infernal Dunes",
+          "desc": "Đồi cát địa ngục dốc đứng — nơi tìm Infernal Altar để gọi Trùm Cuối Hovering Inferno."
+        },
+        {
+          "id": "incendium:inverted_forest",
+          "name": "Inverted Forest",
+          "desc": "Khu rừng kỳ dị với những thân cây mọc ngược độc đáo."
+        },
+        {
+          "id": "incendium:quartz_flats",
+          "name": "Quartz Flats",
+          "desc": "Vùng thạch anh trắng chói lòa — nơi ẩn giấu thánh đường Sanctum."
+        },
+        {
+          "id": "incendium:toxic_heap",
+          "name": "Toxic Heap",
+          "desc": "Bãi chất độc xanh rờn chứa đầy quái biến dị Slime độc & phóng xạ."
+        },
+        {
+          "id": "incendium:volcanic_deltas",
+          "name": "Volcanic Deltas",
+          "desc": "Đồng bằng núi lửa phun trào dung nham và cột đá bazan khổng lồ."
+        },
+        {
+          "id": "incendium:weeping_valley",
+          "name": "Weeping Valley",
+          "desc": "Thung lũng rễ khóc ma mị giăng kín bầu trời Nether."
+        },
+        {
+          "id": "incendium:withered_forest",
+          "name": "Withered Forest",
+          "desc": "Khu rừng héo tàn với những vòm xương cá voi khổng lồ đầy Wither Skeleton."
+        }
+      ],
+      "structures": [
+        {
+          "name": "Forbidden Castle",
+          "biome": "Ash Barrens",
+          "desc": "Một trong những pháo đài lớn và phức tạp nhất Minecraft — canh giữ bởi Piglin tinh nhuệ với phòng kho báu, phòng luyện thuốc & vũ khí huyền thoại."
+        },
+        {
+          "name": "Sanctum",
+          "biome": "Quartz Flats",
+          "desc": "Nhà thờ đổ nát xây trên tàn tích Bastion, canh giữ bởi Illager & Illusioner. Có lời nguyền Mining Fatigue ngăn đập block buộc bạn phải chiến đấu trực diện!"
+        },
+        {
+          "name": "Infernal Altar",
+          "biome": "Infernal Dunes",
+          "desc": "Bàn thờ triệu hồi Boss Hovering Inferno — ném 1 Nether Star lên bục Lectern ở tâm bàn thờ để khai chiến."
+        },
+        {
+          "name": "Nether Reactor & Ruined Lab",
+          "biome": "Nether / Toxic Heap",
+          "desc": "Lò phản ứng cổ đại và phòng thí nghiệm hoang tàn chứa bộ giáp Hazmat Suit chống độc/bức xạ."
+        },
+        {
+          "name": "Piglin Village, Pipeline, Quartz Kitchen & Abandoned Tower",
+          "biome": "Đa quần xã",
+          "desc": "Làng Piglin, đường ống magma, bếp thạch anh (nơi có Ghastling) và tháp canh bỏ hoang."
+        }
+      ],
+      "boss": {
+        "name": "The Hovering Inferno",
+        "location": "Infernal Altar trong quần xã Infernal Dunes",
+        "howToSummon": "Ném 1 Ngôi Sao Nether (Nether Star) lên bục đọc sách (Lectern) đặt giữa bàn thờ Infernal Altar.",
+        "desc": "Trận đấu theo phong cách 'bullet-hell' với hàng loạt cơn mưa đạn lửa và giai đoạn 2 kịch tính.",
+        "drops": [
+          "Trailblazer (Cung bắn lửa huyền thoại) & chiến lợi phẩm hiếm"
+        ]
+      },
+      "artifacts": [
+        {
+          "name": "Trailblazer",
+          "source": "Rơi từ Boss Hovering Inferno",
+          "desc": "Cây cung huyền thoại bắn ra luồng lửa địa ngục thiêu đốt diện rộng."
+        },
+        {
+          "name": "Greatsword of Sacrifice",
+          "source": "Forbidden Castle",
+          "desc": "Đại kiếm sát thương cực đại đánh đổi bằng máu người sử dụng."
+        },
+        {
+          "name": "Scarlet Dagger",
+          "source": "Forbidden Castle",
+          "desc": "Đoản đao tốc độ đánh siêu nhanh kèm khả năng hút huyết."
+        },
+        {
+          "name": "Voltaic Trident & Blazing Hatchet",
+          "source": "Forbidden Castle / Kho báu",
+          "desc": "Đinh ba phóng sét điện từ và Rìu Lửa công phá mạnh mẽ."
+        },
+        {
+          "name": "Daybreaker",
+          "source": "Sanctum",
+          "desc": "Thánh kiếm Netherite rực sáng giáng ánh sáng thiêu đốt kẻ thù."
+        },
+        {
+          "name": "Firestorm, Ragnarok, Sentry's Wrath, Multiplex Crossbow",
+          "source": "Rương Kho Báu Cấp Cao",
+          "desc": "Bộ cung/nỏ đặc biệt với các cơ chế bắn liên hoàn & mưa tên."
+        },
+        {
+          "name": "Hefty Pickaxe & Torch of Lunacy",
+          "source": "Công cụ đặc biệt",
+          "desc": "Cuốc Netherite siêu nặng đào cực nhanh và đuốc linh hồn tạo hiệu ứng kỳ bí."
+        },
+        {
+          "name": "Hazmat Suit (4 món) & Necrotic/Prismatic/Radiation Shield",
+          "source": "Ruined Lab / Nether Reactor",
+          "desc": "Bộ đồ bảo hộ chống độc/hiệu ứng xấu cùng 3 loại khiên đặc biệt."
+        }
+      ]
+    },
+    "terralith": {
+      "id": "terralith",
+      "name": "Terralith (v2.6.5)",
+      "subtitle": "Hơn 95 Quần Xã Mặt Đất & Hang Động Cho Overworld",
+      "sourceName": "Stardust Labs Official Wiki (Miraheze)",
+      "sourceUrl": "https://stardustlabs.miraheze.org/wiki/Terralith",
+      "media": {
+        "logo": "assets/media/logo_terralith.png",
+        "hero": "assets/media/terralith_yellowstone.jpg",
+        "gallery": [
+          {
+            "src": "assets/media/terralith_yellowstone.jpg",
+            "caption": "Quần Xã Suối Khoáng Nóng Yellowstone"
+          },
+          {
+            "src": "assets/media/terralith_volcano.jpg",
+            "caption": "Đỉnh Núi Lửa Hùng Vĩ (Volcano)"
+          },
+          {
+            "src": "assets/media/terralith_oasis.jpg",
+            "caption": "Ốc Đảo Sa Mạc (Desert Oasis)"
+          }
+        ]
+      },
+      "infobox": {
+        "Nhà phát triển": "Stardust Labs",
+        "Chiều không gian": "Overworld",
+        "Số Biome": "95 Biome (mặt đất & hang động)",
+        "Cấu trúc": "29 cấu trúc hòa hợp vanilla",
+        "Phong cách": "100% Block Vanilla — 0 xung đột với EndlessTraveler"
+      },
+      "overview": "Terralith tái tạo địa hình Overworld theo hướng chân thực lẫn kỳ ảo nhẹ (hẻm núi, vịnh hẹp, đảo bay Skylands, núi lửa, hang tinh thể, rừng anh đào/phong rực rỡ) nhưng vẫn chung sống hài hòa cùng các biome Vanilla.",
+      "biomeGroups": {
+        "Hẻm Núi & Đồi Đá (Canyons & Peaks)": [
+          "Alpine Highlands",
+          "Amethyst Canyon",
+          "Arid Highlands",
+          "Basalt Cliffs",
+          "Bryce Canyon",
+          "Caldera",
+          "Desert Canyon",
+          "Emerald Peaks",
+          "Forested Highlands",
+          "Frozen Cliffs",
+          "Granite Cliffs",
+          "Highlands",
+          "Stony Spires",
+          "Temperate Highlands",
+          "Volcanic Crater",
+          "Volcanic Peaks",
+          "White Cliffs",
+          "Yosemite Cliffs"
+        ],
+        "Rừng & Thung Lũng (Forests & Valleys)": [
+          "Birch Taiga",
+          "Cloud Forest",
+          "Deep Warm Ocean",
+          "Gravel Beach",
+          "Haze Mountain",
+          "Jungle Mountains",
+          "Lavender Forest",
+          "Lavender Valley",
+          "Lush Valley",
+          "Orchid Swamp",
+          "Painted Mountains",
+          "Red Oasis",
+          "Rocky Jungle",
+          "Rocky Mountains",
+          "Sakura Grove",
+          "Sakura Valley",
+          "Scarlet Mountains",
+          "Shield",
+          "Shield Clearing",
+          "Steppe",
+          "Tropical Jungle",
+          "Valley Clearing",
+          "Warm River",
+          "Windswept Spires",
+          "Yellowstone",
+          "Yosemite Lowlands"
+        ],
+        "Băng Tuyết & Lạnh (Frozen & Alpine)": [
+          "Alpine Grove",
+          "Glacial Chasm",
+          "Ice Marsh",
+          "Siberian Grove",
+          "Siberian Taiga",
+          "Snowy Badlands",
+          "Snowy Cherry Grove",
+          "Snowy Maple Forest",
+          "Snowy Shield",
+          "Wintry Forest",
+          "Wintry Lowlands"
+        ],
+        "Sa Mạc & Thảo Nguyên (Arid & Savanna)": [
+          "Ancient Sands",
+          "Ashen Savanna",
+          "Brushland",
+          "Cold Shrubland",
+          "Desert Oasis",
+          "Desert Spires",
+          "Fractured Savanna",
+          "Gravel Desert",
+          "Hot Shrubland",
+          "Lush Desert",
+          "Rocky Shrubland",
+          "Sandstone Valley",
+          "Savanna Badlands",
+          "Savanna Slopes",
+          "Shrubland",
+          "Warped Mesa",
+          "White Mesa"
+        ],
+        "Đảo & Kỳ Ảo (Islands & Sky)": [
+          "Alpha Islands",
+          "Alpha Islands Winter",
+          "Amethyst Rainforest",
+          "Blooming Plateau",
+          "Blooming Valley",
+          "Mirage Isles",
+          "Moonlight Grove",
+          "Moonlight Valley",
+          "Skylands Autumn",
+          "Skylands Spring",
+          "Skylands Summer",
+          "Skylands Winter"
+        ],
+        "Hang Động Ngầm (Caves)": [
+          "Cave — Andesite Caves",
+          "Cave — Deep Caves",
+          "Cave — Diorite Caves",
+          "Cave — Frostfire Caves",
+          "Cave — Fungal Caves",
+          "Cave — Granite Caves",
+          "Cave — Infested Caves",
+          "Cave — Mantle Caves",
+          "Cave — Thermal Caves",
+          "Cave — Tuff Caves",
+          "Cave — Underground Jungle"
+        ]
+      },
+      "structures": [
+        {
+          "name": "Fortified Village & Fortified Desert Village",
+          "desc": "Làng có tường thành kiên cố, kho vũ khí và nhiều dân làng hơn."
+        },
+        {
+          "name": "Mage Tower (4 Mùa) & Mage Complex",
+          "desc": "Tháp Pháp Sư 4 mùa (Xuân/Hạ/Thu/Đông) và Khu Phức Hợp Pháp Sư chứa rương ma thuật."
+        },
+        {
+          "name": "The Spire (Tháp Băng)",
+          "desc": "Tháp băng khổng lồ chứa sách phù phép cao cấp (Mending...) nhưng được canh gác nghiêm ngặt."
+        },
+        {
+          "name": "Underground Dungeon, Glacial Hut & Desert Outpost",
+          "desc": "Hầm ngục dưới lòng đất, chòi tuyết và tiền đồn sa mạc."
+        }
+      ]
+    },
+    "dnt": {
+      "id": "dnt",
+      "name": "Dungeons and Taverns + 5 Overhauls",
+      "subtitle": "Hơn 100 Hầm Ngục, Quán Rượu Thương Nhân & 5 Đại Công Trình Vanilla Làm Lại",
+      "sourceName": "NovaWostra (Modrinth / Wiki)",
+      "sourceUrl": "https://modrinth.com/datapack/dungeons-and-taverns",
+      "media": {
+        "logo": "assets/media/logo_dnt.png",
+        "hero": "assets/media/dnt_taverns.jpg",
+        "gallery": [
+          {
+            "src": "assets/media/dnt_taverns.jpg",
+            "caption": "Quán Rượu Lữ Khách (Taverns — 12 Biến Thể Biome)"
+          },
+          {
+            "src": "assets/media/dnt_firewatch.jpg",
+            "caption": "Tháp Canh Rừng Rậm (Firewatch Towers)"
+          },
+          {
+            "src": "assets/media/dnt_hideout.jpg",
+            "caption": "Sào Huyệt Ngầm Illager (Illager Hideout)"
+          },
+          {
+            "src": "assets/media/dnt_crypts.jpg",
+            "caption": "Hầm Mộ Xác Sống (Undead Crypts)"
+          }
+        ]
+      },
+      "infobox": {
+        "Tác giả": "NovaWostra",
+        "Phạm vi": "Overworld, The Nether & The End",
+        "Quán Rượu (Taverns)": "12 biến thể theo từng Biome",
+        "Phù phép độc quyền": "14 Enchantments đặc biệt",
+        "5 Gói Overhaul kèm theo": "Mansion, Monument, Nether Fortress, Pillager Outpost, Desert Temple"
+      },
+      "overview": "Dungeons and Taverns bổ sung hơn 100 hầm ngục và điểm nghỉ chân giữ nguyên chất liệu Minecraft Vanilla. Điểm nhấn là chuỗi Quán Rượu (Taverns) nơi Dân Làng Vẽ Bản Đồ (Cartographer) bán bản đồ chỉ đường tới các siêu hầm ngục chứa trang bị phù phép độc quyền.",
+      "structures": [
+        {
+          "name": "Taverns (12 biến thể Biome)",
+          "dim": "Overworld",
+          "desc": "Quán rượu an toàn trong 12 vùng khí hậu — Cartographer bán Chart dẫn tới Toxic Lair, Lone Citadel, Creeping Crypt..."
+        },
+        {
+          "name": "Lone Citadel & Toxic Lair",
+          "dim": "Overworld",
+          "desc": "Pháo đài băng tuyết khổng lồ (Stray/Breeze/Freeze) và hang độc đầm lầy của Spider Queen."
+        },
+        {
+          "name": "Creeping Crypt, Illager Hideout & Badlands Miner Outpost",
+          "dim": "Overworld",
+          "desc": "Hầm mộ Creeper, căn cứ ngầm Illager và mỏ khoáng sản vùng Badlands."
+        },
+        {
+          "name": "Nether Keeps & Piglin Donjons",
+          "dim": "The Nether",
+          "desc": "Pháo đài con của Piglin & sinh vật địa ngục tại Crimson/Soul Sand/Basalt."
+        },
+        {
+          "name": "End Castles, End Lighthouses & Lone Endships",
+          "dim": "The End",
+          "desc": "Ngọn hải đăng End bán bản đồ kho báu, Lâu đài End kết hợp Stronghold và Thuyền End chứa Elytra Vault."
+        }
+      ],
+      "overhauls": [
+        {
+          "name": "Woodland Mansion Overhaul (v2.2.1)",
+          "desc": "Mở rộng Dinh Thự Rừng Rậm thành siêu kiến trúc với hơn 184 phòng khác nhau, 8 loại phòng đặc biệt và tầng hầm bí mật."
+        },
+        {
+          "name": "Ocean Monument Overhaul (v2.3)",
+          "desc": "Làm lại hoàn toàn Đền Thờ Đáy Biển bằng thuật toán Jigsaw với phòng ốc và kho báu ngẫu nhiên."
+        },
+        {
+          "name": "Nether Fortress Overhaul (v3.2.1)",
+          "desc": "Đại tu Pháo Đài Nether hoành tráng và thử thách hơn với nhiều hành lang ẩn."
+        },
+        {
+          "name": "Pillager Outpost Overhaul (v3.4.2)",
+          "desc": "Biến Tiền Đồn Kẻ Cướp thành căn cứ chiến thuật đa dạng biến thể."
+        },
+        {
+          "name": "Desert Temple Overhaul (v2.2)",
+          "desc": "Mở rộng Kim Tự Tháp Sa Mạc với bẫy cổ đại và hầm mộ nhiều tầng."
+        }
+      ],
+      "enchantments": [
+        {
+          "id": "aerials_bane",
+          "name": "Aerial's Bane",
+          "maxLevel": 5,
+          "supported": "combat_tools",
+          "viDesc": "Tăng sát thương lên mục tiêu đang trên không (Breeze, Vex, Wither hoặc kẻ địch đang nhảy/bị hất tung). Xung khắc Sharpness/Power."
+        },
+        {
+          "id": "antidote",
+          "name": "Antidote",
+          "maxLevel": 1,
+          "supported": "chest_armor",
+          "viDesc": "Triệt tiêu toàn bộ sát thương Độc & Héo Mòn (chuyển thành độ bền giáp ngực). Xung khắc Protection."
+        },
+        {
+          "id": "conductivity_curse",
+          "name": "Curse of Conductivity",
+          "maxLevel": 1,
+          "supported": "metal",
+          "viDesc": "Nguyền rủa: tăng nguy cơ bị sét đánh khi mang trang bị kim loại."
+        },
+        {
+          "id": "ghasted",
+          "name": "Ghasted",
+          "maxLevel": 3,
+          "supported": "crossbow",
+          "viDesc": "Tăng sức mạnh cầu lửa / hiệu ứng cho nỏ."
+        },
+        {
+          "id": "gravity",
+          "name": "Gravity",
+          "maxLevel": 3,
+          "supported": "crossbow",
+          "viDesc": "Phù phép Nỏ: kéo kẻ địch và vật thể lại gần điểm mũi tên rơi trúng."
+        },
+        {
+          "id": "hydro_veil",
+          "name": "Hydro Veil",
+          "maxLevel": 4,
+          "supported": "#minecraft:harnesses",
+          "viDesc": "Tăng khả năng di chuyển & bảo vệ khi lướt dưới nước."
+        },
+        {
+          "id": "illagers_bane",
+          "name": "Illagers Bane",
+          "maxLevel": 5,
+          "supported": "combat_weapons",
+          "viDesc": "Tăng mạnh sát thương lên Illager (Pillager, Vindicator, Evoker), Witch, Ravager & Vex."
+        },
+        {
+          "id": "outreach",
+          "name": "Outreach",
+          "maxLevel": 4,
+          "supported": "chest_armor",
+          "viDesc": "Phù phép Áo Giáp: tăng tầm với đặt/đập block."
+        },
+        {
+          "id": "photosynthesis",
+          "name": "Photosynthesis",
+          "maxLevel": 1,
+          "supported": "durability",
+          "viDesc": "Tự động sửa chữa độ bền trang bị khi đứng dưới ánh nắng mặt trời (xung khắc Mending)."
+        },
+        {
+          "id": "spiteful",
+          "name": "Spiteful",
+          "maxLevel": 3,
+          "supported": "combat_weapons",
+          "viDesc": "Gây thêm sát thương bạo kích phản công."
+        },
+        {
+          "id": "swift_soar",
+          "name": "Swift Soar",
+          "maxLevel": 3,
+          "supported": "#minecraft:harnesses",
+          "viDesc": "Tăng tốc độ lướt trên không."
+        },
+        {
+          "id": "traveler",
+          "name": "Traveler",
+          "maxLevel": 3,
+          "supported": "foot_armor",
+          "viDesc": "Phù phép Giày: chạy nhanh hơn và tự động bước lên block cao 1 ô."
+        },
+        {
+          "id": "wax_wings",
+          "name": "Wax Wings",
+          "maxLevel": 1,
+          "supported": "minecraft:elytra",
+          "viDesc": "Phù phép Elytra: không tốn độ bền khi lướt chậm (lướt nhanh hao hơn 50%, xung khắc Unbreaking)."
+        },
+        {
+          "id": "wither_coated",
+          "name": "Wither Coated",
+          "maxLevel": 3,
+          "supported": "wither_coated",
+          "viDesc": "Truyền hiệu ứng Héo Mòn (Wither) lên mục tiêu khi chém trúng (tốn gấp đôi độ bền, xung khắc Fire Aspect)."
+        }
+      ]
+    },
+    "structory_towers": {
+      "id": "structory_towers",
+      "name": "Structory: Towers (v1.0.19)",
+      "subtitle": "21 Ngọn Tháp Thám Hiểm Theo Từng Quần Xã Sinh Học",
+      "sourceName": "Stardust Labs Official Wiki (Miraheze)",
+      "sourceUrl": "https://stardustlabs.miraheze.org/wiki/Structory:_Towers",
+      "media": {
+        "logo": "assets/media/logo_structory.png",
+        "hero": "assets/media/structory_mirage.jpg",
+        "gallery": [
+          {
+            "src": "assets/media/structory_mirage.jpg",
+            "caption": "Tiền Đồn Ảo Ảnh (Mirage Outpost)"
+          },
+          {
+            "src": "assets/media/structory_temple.jpg",
+            "caption": "Đền Thánh Tích (Sacred Relic Temple)"
+          },
+          {
+            "src": "assets/media/structory_lighthouse.jpg",
+            "caption": "Hải Đăng Cổ (Lighthouse)"
+          },
+          {
+            "src": "assets/media/structory_warped.jpg",
+            "caption": "Tiền Đồn Rừng Dị Biến (Warped Outpost)"
+          }
+        ]
+      },
+      "infobox": {
+        "Nhà phát triển": "Stardust Labs",
+        "Phạm vi": "Overworld, The Nether & The End",
+        "Số mẫu Tháp": "21 ngọn tháp đặc trưng",
+        "Kiến trúc": "Tháp 5×5 gọn gàng hòa hợp với Terralith"
+      },
+      "overview": "Gói mở rộng của Structory rải khắp thế giới những ngọn tháp cổ, hải đăng, đài quan sát và đền thờ tháp cao theo đúng chất liệu của từng Biome.",
+      "towers": [
+        {
+          "id": "ancient_temple",
+          "name": "Ancient Temple",
+          "dim": "Overworld"
+        },
+        {
+          "id": "end/end_tower",
+          "name": "End — End Tower",
+          "dim": "The End"
+        },
+        {
+          "id": "engineer_tower",
+          "name": "Engineer Tower",
+          "dim": "Overworld"
+        },
+        {
+          "id": "farmer_outpost",
+          "name": "Farmer Outpost",
+          "dim": "Overworld"
+        },
+        {
+          "id": "foraging_outpost",
+          "name": "Foraging Outpost",
+          "dim": "Overworld"
+        },
+        {
+          "id": "great_toadstool",
+          "name": "Great Toadstool",
+          "dim": "Overworld"
+        },
+        {
+          "id": "lighthouse",
+          "name": "Lighthouse",
+          "dim": "Overworld"
+        },
+        {
+          "id": "mirage_outpost",
+          "name": "Mirage Outpost",
+          "dim": "Overworld"
+        },
+        {
+          "id": "nether/fortress_tower",
+          "name": "Nether — Fortress Tower",
+          "dim": "The Nether"
+        },
+        {
+          "id": "nether/strange_outpost",
+          "name": "Nether — Strange Outpost",
+          "dim": "The Nether"
+        },
+        {
+          "id": "nether/warped_outpost",
+          "name": "Nether — Warped Outpost",
+          "dim": "The Nether"
+        },
+        {
+          "id": "nomad_outpost",
+          "name": "Nomad Outpost",
+          "dim": "Overworld"
+        },
+        {
+          "id": "ocean_pillar",
+          "name": "Ocean Pillar",
+          "dim": "Overworld"
+        },
+        {
+          "id": "overgrown_mangrove",
+          "name": "Overgrown Mangrove",
+          "dim": "Overworld"
+        },
+        {
+          "id": "pillager_lookout",
+          "name": "Pillager Lookout",
+          "dim": "Overworld"
+        },
+        {
+          "id": "quarter_outpost",
+          "name": "Quarter Outpost",
+          "dim": "Overworld"
+        },
+        {
+          "id": "sacred_relic_temple",
+          "name": "Sacred Relic Temple",
+          "dim": "Overworld"
+        },
+        {
+          "id": "small_firetower",
+          "name": "Small Firetower",
+          "dim": "Overworld"
+        },
+        {
+          "id": "taiga_outpost",
+          "name": "Taiga Outpost",
+          "dim": "Overworld"
+        },
+        {
+          "id": "warped_greatsword",
+          "name": "Warped Greatsword",
+          "dim": "Overworld"
+        },
+        {
+          "id": "wizard_tower",
+          "name": "Wizard Tower",
+          "dim": "Overworld"
+        }
+      ]
+    }
+  },
+  "gameplayGuide": {
+    "controls": [
       {
-        "filename": "DnT Desert Temple Overhaul v2.2.zip",
-        "id": "DnT Desert Temple Overhaul v2.2",
-        "dimension": "Overworld",
-        "sizeKB": 213.7,
-        "description": "Structure datapack overhauling the Desert Temple"
+        "action": "Chuột phải vào Sổ Tay Lữ Khách",
+        "desc": "Mở Menu trung tâm để xem Nhiệm Vụ, Cửa Hàng, Phụ Kiện, Lò Rèn, Nồi Nấu, Pet, Ba Lô và Waystones."
       },
       {
-        "filename": "DnT Nether Fortress Overhaul 3.2.1.zip",
-        "id": "DnT Nether Fortress Overhaul 3.2.1",
-        "dimension": "The Nether",
-        "sizeKB": 348.2,
-        "description": "Structure datapack overhauling the Nether Fortress"
+        "action": "Phím Shift + F (Đổi tay)",
+        "desc": "Kích hoạt Kỹ Năng Chủ Động của Chủng Tộc Origins đang chọn."
       },
       {
-        "filename": "DnT Ocean Monument Overhaul v2.3.zip",
-        "id": "DnT Ocean Monument Overhaul v2.3",
-        "dimension": "Overworld",
-        "sizeKB": 950.7,
-        "description": "Structure datapack overhauling the Ocean Monument"
+        "action": "Chuột phải với Vũ Khí 3D / Sách Phép",
+        "desc": "Thi triển kỹ năng phép thuật (với Sách Phép, bấm Shift + Chuột phải để đổi qua lại giữa 3 chiêu)."
       },
       {
-        "filename": "DnT Pillager Outpost Overhaul 3.4.2.zip",
-        "id": "DnT Pillager Outpost Overhaul 3.4.2",
-        "dimension": "Overworld",
-        "sizeKB": 172.1,
-        "description": "Structure datapack overhauling the Pillager Outpost"
+        "action": "Giơ Khiên đỡ đòn trong ≤ 1 giây đầu",
+        "desc": "Thực hiện Phản Đòn (Parry): giảm 85% sát thương, phản sát thương, hất văng kẻ địch & hồi +15 Mana."
       },
       {
-        "filename": "DnT Woodland Mansion Overhaul 2.2.1.zip",
-        "id": "DnT Woodland Mansion Overhaul 2.2.1",
-        "dimension": "Overworld",
-        "sizeKB": 3074.7,
-        "description": "Structure datapack overhauling the Woodland Mansion"
+        "action": "Mở Bàn Chế Tạo (Crafting Table)",
+        "desc": "Mở Sách Công Thức (nút xanh lá bên trái) để xem ngay toàn bộ 21 công thức vật phẩm EndlessTraveler đã được tự động mở khóa sẵn khi vào game!"
       },
       {
-        "filename": "Dungeons and Taverns v6.2.0.zip",
-        "id": "Dungeons and Taverns v6.2.0",
-        "dimension": "Overworld / Nether / End",
-        "sizeKB": 21409.2,
-        "description": "Structure datapack adding unique new structures in the vanilla style"
-      },
-      {
-        "filename": "Incendium_Legacy_v5.5.4+26.3.zip",
-        "id": "incendium",
-        "dimension": "The Nether",
-        "sizeKB": 3988.4,
-        "description": "Incendium - Legacy Edition - Nether Expansion - Created by Stardust Labs"
-      },
-      {
-        "filename": "Stellarity-6.0.1.zip",
-        "id": "Stellarity-6.0.1",
-        "dimension": "The End",
-        "sizeKB": 5533.5,
-        "description": "This ender expansion is kinda beyond hardcore :drum:"
-      },
-      {
-        "filename": "Structory_Towers_v1.0.19+26.3.zip",
-        "id": "structory_towers",
-        "dimension": "Overworld",
-        "sizeKB": 469.4,
-        "description": "Structory: Towers - Created by Stardust Labs"
-      },
-      {
-        "filename": "Terralith_v2.6.5+26.3.zip",
-        "id": "terralith",
-        "dimension": "Overworld",
-        "sizeKB": 2915.8,
-        "description": "Terralith - Overworld Evolved - Created by Stardust Labs"
+        "action": "Chuột phải Ngọc Luân Hồi / Đá Triệu Hồi / Rương Vực Sâu / Xu",
+        "desc": "Mở giao diện Đổi Tộc & Hệ / Triệu hồi Boss sau 3s / Mở kho báu Vực Sâu / Nạp Xu vào ví."
       }
     ],
-    "structures": [
-      {
-        "world": "Overworld",
-        "name": "Lâu Đài Hắc Ám (Mansion Overhaul)",
-        "command": "/locate structure minecraft:mansion",
-        "bosses": [
-          "ET_CellWarden",
-          "ET_TwilightLich",
-          "ET_PumpkinLord"
-        ]
-      },
-      {
-        "world": "Overworld",
-        "name": "Pháo Đài Hắc Ám (Lone Citadel)",
-        "command": "/locate structure nova_structures:lone_citadel",
-        "bosses": [
-          "ET_CellWarden",
-          "ET_Wroughtnaut"
-        ]
-      },
-      {
-        "world": "Overworld",
-        "name": "Dinh Thự Illager Manor",
-        "command": "/locate structure nova_structures:illager_manor",
-        "bosses": [
-          "ET_CellWarden",
-          "ET_TwilightLich"
-        ]
-      },
-      {
-        "world": "Overworld",
-        "name": "Hầm Ngục Ngầm (Terralith)",
-        "command": "/locate structure terralith:underground_dungeon",
-        "bosses": [
-          "ET_AncientEcho",
-          "ET_ForgottenGuardian",
-          "ET_Wroughtnaut"
-        ]
-      },
-      {
-        "world": "Overworld",
-        "name": "Khu Phức Hợp Pháp Sư (Terralith)",
-        "command": "/locate structure terralith:mage_complex",
-        "bosses": [
-          "ET_TwilightLich",
-          "ET_KingSlime"
-        ]
-      },
-      {
-        "world": "Overworld",
-        "name": "Đền Cổ Tháp Cao (Structory Towers)",
-        "command": "/locate structure structory_towers:sacred_relic_temple",
-        "bosses": [
-          "ET_SunSpirit",
-          "ET_Wroughtnaut"
-        ]
-      },
-      {
-        "world": "Overworld",
-        "name": "Đền Thờ Đáy Biển Overhaul",
-        "command": "/locate structure minecraft:monument",
-        "bosses": [
-          "ET_TwilightNaga",
-          "ET_Wroughtnaut"
-        ]
-      },
-      {
-        "world": "The Nether",
-        "name": "Thành Trì Lửa (Forbidden Castle)",
-        "command": "/locate structure incendium:forbidden_castle",
-        "bosses": [
-          "ET_FireDragon",
-          "ET_FrostfireLord"
-        ]
-      },
-      {
-        "world": "The Nether",
-        "name": "Thánh Điện Địa Ngục (Sanctum)",
-        "command": "/locate structure incendium:sanctum",
-        "bosses": [
-          "ET_FireDragon",
-          "ET_PumpkinLord"
-        ]
-      },
-      {
-        "world": "The Nether",
-        "name": "Pháo Đài Nether Overhaul",
-        "command": "/locate structure minecraft:fortress",
-        "bosses": [
-          "ET_FireDragon",
-          "ET_FrostfireLord"
-        ]
-      },
-      {
-        "world": "The End",
-        "name": "Lâu Đài End (End Castle)",
-        "command": "/locate structure nova_structures:end_castle",
-        "bosses": [
-          "ET_StarlightGolem",
-          "ET_ValkyrieQueen"
-        ]
-      },
-      {
-        "world": "The End",
-        "name": "Tháp End (Structory Towers)",
-        "command": "/locate structure structory_towers:end/end_tower",
-        "bosses": [
-          "ET_StarlightGolem",
-          "ET_ValkyrieQueen"
-        ]
-      }
+    "tips": [
+      "Thanh Mana ActionBar sẽ tự hiện nhỏ gọn phía trên thanh máu/đói; bạn có thể bật/tắt gọn bằng /et hud nếu muốn.",
+      "Thông báo tên vùng Biome mới chỉ hiển thị 1 lần duy nhất (chữ nhỏ gọn) khi bạn đặt chân tới quần xã đó lần đầu.",
+      "Cả 7 vật phẩm Linh Hồn Gắn Kết (Sổ Tay, Cẩm Nang 10 Trang, Ba Lô, 4 Ấn Ký Chương I–IV) tuyệt đối không bị rơi khi tử vong.",
+      "Lệnh tiện ích tùy chọn cho người chơi: /et (Sổ Tay), /et guide (Cẩm Nang), /et progress (Tiến Trình), /et hud (Ẩn/hiện Mana)."
     ]
   },
-  "commands": {
-    "keybinds": [
-      {
-        "key": "Chuột Phải (Sổ Tay / Vũ Khí 3D)",
-        "action": "Mở Sổ Tay Vô Tận Lữ Khách hoặc tung kỹ năng riêng của vũ khí Boss."
-      },
-      {
-        "key": "Shift + F (Swap Offhand)",
-        "action": "Kích hoạt Kỹ Năng Chủ Động của Chủng Tộc (Origins)."
-      },
-      {
-        "key": "Shift + Chuột Phải (Sách Phép)",
-        "action": "Đổi qua lại giữa 3 chiêu thức trong Sách Phép đang cầm."
-      },
-      {
-        "key": "Chuột Phải (Khiên trong ≤1s đầu)",
-        "action": "Phản Đòn (Parry): Giảm 85% ST, phản đòn, hất văng & hồi +15 Mana."
-      },
-      {
-        "key": "Chuột Phải (Ngọc Luân Hồi / Đá Triệu Hồi / Xu)",
-        "action": "Mở GUI Đổi Tộc & Hệ / Mở trận pháp gọi Boss (3s) / Nạp Xu vào tài khoản."
-      }
-    ],
-    "player": [
-      {
-        "cmd": "/et",
-        "desc": "Mở Sổ Tay Vô Tận Lữ Khách (Menu trung tâm 1 chạm)."
-      },
-      {
-        "cmd": "/et guide",
-        "desc": "Mở Cẩm Nang Hướng Dẫn 10 trang (thêm give để nhận lại sách vật lý)."
-      },
-      {
-        "cmd": "/et quests",
-        "desc": "Mở bảng 15 Chương & 39 Nhiệm Vụ theo cây phụ thuộc."
-      },
-      {
-        "cmd": "/et origin",
-        "desc": "Xem hồ sơ Chủng Tộc (Origins) & Hệ Ngũ Hành MU đang sở hữu."
-      },
-      {
-        "cmd": "/et power",
-        "desc": "Kích hoạt kỹ năng Chủng Tộc (tương đương Shift + F)."
-      },
-      {
-        "cmd": "/et rebirth",
-        "desc": "Mở giao diện Luân Hồi bằng Ngọc Luân Hồi (et_orb_rebirth)."
-      },
-      {
-        "cmd": "/et acc",
-        "desc": "Mở Khoang Phụ Kiện 4 ô Curios (Nhẫn, Dây Chuyền, Đai Đèn, Huy Hiệu)."
-      },
-      {
-        "cmd": "/et forge",
-        "desc": "Mở Lò Rèn Cường Hóa (+1 đến +10)."
-      },
-      {
-        "cmd": "/et cook",
-        "desc": "Mở Nồi Nấu Lữ Khách (5 món buff đặc biệt)."
-      },
-      {
-        "cmd": "/et pet",
-        "desc": "Mua, triệu hồi và nâng cấp Bạn Đồng Hành (Lv.1–Lv.5)."
-      },
-      {
-        "cmd": "/et bp",
-        "desc": "Mở Ba Lô Lữ Khách 27 ô an toàn (Soulbound)."
-      },
-      {
-        "cmd": "/et ws",
-        "desc": "Mở Cuộn Đá Dịch Chuyển Waystones (tối đa 6 tọa độ cá nhân)."
-      },
-      {
-        "cmd": "/et shop",
-        "desc": "Mở Vô Tận Lữ Quán (51 mặt hàng mua/bán Vault & Xu)."
-      },
-      {
-        "cmd": "/et top",
-        "desc": "Xem Bảng Xếp Hạng (Boss / Nhiệm Vụ / Xu)."
-      },
-      {
-        "cmd": "/et progress",
-        "desc": "Xem % Tiến Trình, bộ sưu tập 18 Boss & Thánh Vật."
-      },
-      {
-        "cmd": "/et titles",
-        "desc": "Xem & trang bị Danh Hiệu Thành Tựu."
-      },
-      {
-        "cmd": "/et hud",
-        "desc": "Bật / Tắt thanh Mana ngoài màn hình (ActionBar)."
-      },
-      {
-        "cmd": "/et regiontitle",
-        "desc": "Bật / Tắt thông báo tên quần xã Biome."
-      }
-    ],
-    "admin": [
-      {
-        "cmd": "/function stellarity:_cmd/fix_dragon_altar",
-        "desc": "Sửa ngay Bàn Thờ Rồng Ender bị cổng vanilla đè hoặc kẹt trong world_the_end cũ."
-      },
-      {
-        "cmd": "/et admin reload",
-        "desc": "Tải lại toàn bộ cấu hình plugin."
-      },
-      {
-        "cmd": "/et admin give <player> <itemId> [amount]",
-        "desc": "Trao vật phẩm Oraxen hoặc et_guide_book cho người chơi."
-      },
-      {
-        "cmd": "/et admin summon <bossId>",
-        "desc": "Triệu hồi trực tiếp 1 trong 18 Boss 3D tại chỗ đứng."
-      },
-      {
-        "cmd": "/et admin worldboss [bossId]",
-        "desc": "Phát động sự kiện World Boss toàn server."
-      },
-      {
-        "cmd": "/et admin unlock <player> <chapterId>",
-        "desc": "Mở khóa ngay 1 Chương nhiệm vụ cho người chơi."
-      },
-      {
-        "cmd": "/et admin coins <player> <add|set> <amount>",
-        "desc": "Cộng hoặc đặt lại số Xu Lữ Khách."
-      },
-      {
-        "cmd": "/et admin setorigin <player> <ORIGIN|reset>",
-        "desc": "Đặt Chủng Tộc hoặc reset để người chơi chọn lại từ đầu."
-      },
-      {
-        "cmd": "/et admin setelement <player> <FIRE|WATER|EARTH|WIND|DARKNESS|random>",
-        "desc": "Đặt hoặc quay lại Hệ Ngũ Hành MU cho người chơi."
-      }
-    ]
-  }
+  "sources": [
+    {
+      "name": "Stellarity Official Wiki — Prismatic Shards Wiki",
+      "url": "https://prismaticshards.wiki.gg/wiki/Stellarity",
+      "scope": "Toàn bộ hệ thống The End: 24 Biomes, Ender Dragon Rework, Empress of Light, Altar of the Accursed, Void Fishing, Enchantments & Items."
+    },
+    {
+      "name": "Stardust Labs Official Wiki (Terralith, Incendium, Structory: Towers)",
+      "url": "https://stardustlabs.miraheze.org/wiki/Main_Page",
+      "scope": "Dữ liệu chính thức về ~95 Biome Terralith, 8 Biome + 9 Công trình + Hovering Inferno của Incendium và 21 Tháp Structory: Towers."
+    },
+    {
+      "name": "NovaWostra — Dungeons and Taverns & Vanilla Overhauls",
+      "url": "https://modrinth.com/datapack/dungeons-and-taverns",
+      "scope": "Danh sách Hầm ngục, Quán rượu 12 vùng, 5 gói Vanilla Overhaul và 14 Phù phép đặc biệt."
+    },
+    {
+      "name": "Minecraft Assets & Models (EndlessTraveler v2.2.0)",
+      "url": "https://www.minecraft.net/",
+      "scope": "RoyalCrown (MIT), Royalty Crowns, Item Addon Pack (CC-BY-NC-SA-4.0), Allexio/Pixel-RPG-icons (CC0-1.0) & Stellarity-6.0.1-RP."
+    }
+  ]
 };

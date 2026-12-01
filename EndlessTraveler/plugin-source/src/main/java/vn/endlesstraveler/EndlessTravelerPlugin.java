@@ -39,6 +39,7 @@ public class EndlessTravelerPlugin extends JavaPlugin {
     private WaystoneManager waystoneManager;
     private ElementManager elementManager;
     private OriginManager originManager;
+    private RecipeManager recipeManager;
     private ShopManager shopManager;
 
     @Override
@@ -67,7 +68,11 @@ public class EndlessTravelerPlugin extends JavaPlugin {
         this.waystoneManager = new WaystoneManager(this);
         this.elementManager = new ElementManager(this);
         this.originManager = new OriginManager(this);
-        this.originManager.registerRebirthRecipe();
+        this.recipeManager = new RecipeManager(this);
+        this.recipeManager.registerAll();
+        if (this.recipeManager.getRegisteredKeys().isEmpty()) {
+            Bukkit.getScheduler().runTaskLater(this, () -> this.recipeManager.registerAll(), 40L);
+        }
         this.shopManager = new ShopManager(this);
 
         var pm = getServer().getPluginManager();
@@ -108,6 +113,7 @@ public class EndlessTravelerPlugin extends JavaPlugin {
         if (worldBossManager != null) worldBossManager.shutdown();
         if (dungeonBossManager != null) dungeonBossManager.shutdown();
         if (originManager != null) originManager.shutdown();
+        if (recipeManager != null) recipeManager.clearRegistered();
         if (databaseManager != null) {
             databaseManager.close();
         }
@@ -123,7 +129,7 @@ public class EndlessTravelerPlugin extends JavaPlugin {
         spellManager.restartTask();
         worldBossManager.restartTimer();
         dungeonBossManager.restartTask();
-        originManager.registerRebirthRecipe();
+        recipeManager.registerAll();
         vaultHook.setup();
     }
 
@@ -149,5 +155,6 @@ public class EndlessTravelerPlugin extends JavaPlugin {
     public WaystoneManager getWaystoneManager() { return waystoneManager; }
     public ElementManager getElementManager() { return elementManager; }
     public OriginManager getOriginManager() { return originManager; }
+    public RecipeManager getRecipeManager() { return recipeManager; }
     public ShopManager getShopManager() { return shopManager; }
 }
