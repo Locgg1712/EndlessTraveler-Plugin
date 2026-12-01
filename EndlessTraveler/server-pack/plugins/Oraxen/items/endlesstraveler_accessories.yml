@@ -1,0 +1,102 @@
+et_ring_mana:
+  displayname: "<gradient:#00F5D4:#00BBF9><bold>Nhẫn Ma Lực</bold></gradient>"
+  material: PAPER
+  lore:
+    - "<gray>Phụ kiện ô <aqua>[Nhẫn]</aqua> — Trang bị qua <yellow>/et acc</yellow>."
+    - "<aqua>• +35 Mana Tối Đa"
+    - "<aqua>• +2.0 Hồi Mana/giây"
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/accessories/ring_mana.png
+
+et_ring_power:
+  displayname: "<gradient:#FF512F:#F09819><bold>Nhẫn Sức Mạnh</bold></gradient>"
+  material: PAPER
+  lore:
+    - "<gray>Phụ kiện ô <aqua>[Nhẫn]</aqua> — Trang bị qua <yellow>/et acc</yellow>."
+    - "<red>• +3.0 Sát Thương Cận Chiến"
+    - "<light_purple>• +10% Sát Thương Phép Thuật"
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/accessories/ring_power.png
+
+et_ring_vampiric:
+  displayname: "<gradient:#D90429:#8D99AE><bold>Nhẫn Huyết Nguyệt</bold></gradient>"
+  material: PAPER
+  lore:
+    - "<gray>Phụ kiện ô <aqua>[Nhẫn]</aqua> — Trang bị qua <yellow>/et acc</yellow>."
+    - "<red>• Hút 8% máu khi tấn công kẻ địch"
+    - "<red>• +1.5 Sát Thương Cận Chiến"
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/accessories/ring_vampiric.png
+
+et_amulet_vitality:
+  displayname: "<gradient:#55FF55:#00AA00><bold>Dây Chuyền Sinh Lực</bold></gradient>"
+  material: PAPER
+  lore:
+    - "<gray>Phụ kiện ô <green>[Dây Chuyền]</green> — Trang bị qua <yellow>/et acc</yellow>."
+    - "<green>• +6.0 Máu Tối Đa (3 Tim)"
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/accessories/amulet_vitality.png
+
+et_amulet_wind:
+  displayname: "<gradient:#80FFDB:#48BFE3><bold>Dây Chuyền Phong Thần</bold></gradient>"
+  material: PAPER
+  lore:
+    - "<gray>Phụ kiện ô <green>[Dây Chuyền]</green> — Trang bị qua <yellow>/et acc</yellow>."
+    - "<aqua>• +15% Tốc Độ Di Chuyển"
+    - "<aqua>• +1.0 Hồi Mana/giây"
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/accessories/amulet_wind.png
+
+et_belt_lantern:
+  displayname: "<gradient:#FFD166:#F77F00><bold>Đai Đèn Thắt Lưng</bold></gradient>"
+  material: LANTERN
+  lore:
+    - "<gray>Phụ kiện ô <gold>[Đai Đèn]</gold> — Trang bị qua <yellow>/et acc</yellow>."
+    - "<yellow>• Tự động phát sáng xung quanh trong bóng tối"
+    - "<aqua>• +10 Mana Tối Đa"
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/accessories/belt_lantern.png
+
+et_emblem_scholar:
+  displayname: "<gradient:#4EA8DE:#5E60CE><bold>Huy Hiệu Học Giả</bold></gradient>"
+  material: PAPER
+  lore:
+    - "<gray>Phụ kiện ô <light_purple>[Huy Hiệu]</light_purple> — Trang bị qua <yellow>/et acc</yellow>."
+    - "<green>• +25% Kinh Nghiệm nhận được"
+    - "<aqua>• +25 Mana Tối Đa & +1.5 Hồi Mana/giây"
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/accessories/emblem_scholar.png
+
+et_emblem_endless:
+  displayname: "<gradient:#FF0054:#FFD700><bold>Huy Hiệu Vô Tận</bold></gradient>"
+  material: PAPER
+  lore:
+    - "<gray>Phụ kiện ô <light_purple>[Huy Hiệu]</light_purple> — Thánh vật tối thượng."
+    - "<green>• +8.0 Máu Tối Đa & +4.0 Sát Thương"
+    - "<aqua>• +50 Mana Tối Đa & +25% Sát Thương Phép"
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/accessories/emblem_endless.png

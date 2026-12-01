@@ -1,0 +1,86 @@
+{
+  "credit": "EndlessTraveler - CC0 Procedural 3D Valkyrie Halo",
+  "textures": {
+    "0": "endlesstraveler/crowns/halo_valkyrie",
+    "1": "endlesstraveler/relics/summon_valkyrie",
+    "particle": "endlesstraveler/crowns/halo_valkyrie"
+  },
+  "elements": [
+    {
+      "name": "halo_front",
+      "from": [3, 6, 3],
+      "to": [13, 7.2, 4.2],
+      "faces": {
+        "north": {"uv": [2, 3, 14, 6], "texture": "#0"},
+        "south": {"uv": [2, 3, 14, 6], "texture": "#0"},
+        "up": {"uv": [2, 3, 14, 5], "texture": "#0"},
+        "down": {"uv": [2, 3, 14, 5], "texture": "#0"}
+      }
+    },
+    {
+      "name": "halo_back",
+      "from": [3, 6, 11.8],
+      "to": [13, 7.2, 13],
+      "faces": {
+        "north": {"uv": [2, 3, 14, 6], "texture": "#0"},
+        "south": {"uv": [2, 3, 14, 6], "texture": "#0"},
+        "up": {"uv": [2, 3, 14, 5], "texture": "#0"},
+        "down": {"uv": [2, 3, 14, 5], "texture": "#0"}
+      }
+    },
+    {
+      "name": "halo_left",
+      "from": [3, 6, 4.2],
+      "to": [4.2, 7.2, 11.8],
+      "faces": {
+        "east": {"uv": [2, 3, 14, 6], "texture": "#0"},
+        "west": {"uv": [2, 3, 14, 6], "texture": "#0"},
+        "up": {"uv": [2, 3, 4, 14], "texture": "#0"},
+        "down": {"uv": [2, 3, 4, 14], "texture": "#0"}
+      }
+    },
+    {
+      "name": "halo_right",
+      "from": [11.8, 6, 4.2],
+      "to": [13, 7.2, 11.8],
+      "faces": {
+        "east": {"uv": [2, 3, 14, 6], "texture": "#0"},
+        "west": {"uv": [2, 3, 14, 6], "texture": "#0"},
+        "up": {"uv": [2, 3, 4, 14], "texture": "#0"},
+        "down": {"uv": [2, 3, 4, 14], "texture": "#0"}
+      }
+    },
+    {
+      "name": "wing_crest_left",
+      "from": [0.5, 1, 6],
+      "to": [2.2, 7.5, 10],
+      "rotation": {"angle": 22.5, "axis": "z", "origin": [1.5, 2, 8]},
+      "faces": {
+        "north": {"uv": [2, 2, 6, 12], "texture": "#1"},
+        "east": {"uv": [2, 2, 12, 12], "texture": "#1"},
+        "south": {"uv": [2, 2, 6, 12], "texture": "#1"},
+        "west": {"uv": [2, 2, 12, 12], "texture": "#1"},
+        "up": {"uv": [2, 2, 6, 6], "texture": "#1"}
+      }
+    },
+    {
+      "name": "wing_crest_right",
+      "from": [13.8, 1, 6],
+      "to": [15.5, 7.5, 10],
+      "rotation": {"angle": -22.5, "axis": "z", "origin": [14.5, 2, 8]},
+      "faces": {
+        "north": {"uv": [2, 2, 6, 12], "texture": "#1"},
+        "east": {"uv": [2, 2, 12, 12], "texture": "#1"},
+        "south": {"uv": [2, 2, 6, 12], "texture": "#1"},
+        "west": {"uv": [2, 2, 12, 12], "texture": "#1"},
+        "up": {"uv": [2, 2, 6, 6], "texture": "#1"}
+      }
+    }
+  ],
+  "display": {
+    "thirdperson_righthand": {"rotation": [45, 45, 0], "translation": [0, 2, 0], "scale": [0.45, 0.45, 0.45]},
+    "gui": {"rotation": [25, 45, 0], "translation": [0, -1, 0], "scale": [0.8, 0.8, 0.8]},
+    "head": {"translation": [0, 11.5, 0], "scale": [1.6, 1.6, 1.6]},
+    "ground": {"translation": [0, 2, 0], "scale": [0.5, 0.5, 0.5]}
+  }
+}

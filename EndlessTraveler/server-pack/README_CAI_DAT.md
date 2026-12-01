@@ -1,0 +1,80 @@
+# Hướng Dẫn Cài Đặt Server Pack — EndlessTraveler (Vô Tận Lữ Khách) cho Paper 26.3
+
+Gói server này được xây dựng riêng cho **PaperMC 26.3 (Java 25)**, kết hợp **Oraxen**, **MythicMobs Free**, **EssentialsX + VaultUnlocked**, **Multiverse-Core**, **Chunky**, **SkinsRestorer**, cùng bộ **Datapack địa hình & hầm ngục 26.3**.
+
+---
+
+## 1. Yêu cầu hệ thống
+- **Java 25 (JDK/JRE 25 LTS):** Paper 26.3 bắt buộc chạy trên Java 25.
+- **Paper 26.3:** Tải file `paper-26.3-*.jar` mới nhất từ [papermc.io/downloads](https://papermc.io/downloads).
+
+---
+
+## 2. Danh sách Plugin & Datapack đã tải sẵn
+
+### Trong `server-pack/plugins/`:
+1. `EndlessTraveler-2.1.0.jar` — Plugin cốt truyện chính (Sổ Tay Lữ Khách Soulbound, Bảng Tiến Trình `/et progress`, Ba Lô 27 ô `/et bp`, Waystones `/et ws`, 16 Chương cây phụ thuộc, Thanh Mana HUD, 5 Sách Phép đa kỹ năng, Combo 3 đòn & Phản đòn Medusa/Aether, Khoang Phụ Kiện 4 ô + Đai Đèn phát sáng, Lò Rèn +1~+10, Nồi Nấu, Bạn Đồng Hành Pet, Tên Vùng Đất, Tự Động Gọi Boss Hầm Ngục, World Boss, Bảng Xếp Hạng, SQLite, PlaceholderAPI).
+2. `MythicMobs-5.14.0.jar` — Bản Free (18 Boss cốt truyện + 6 quái tinh nhuệ + BossBar + Skill).
+3. `VaultUnlocked-2.20.3.jar` — API Kinh tế tương thích Vault cho Paper 26.3.
+4. `EssentialsX-2.22.0.jar` — Cung cấp hệ thống tiền tệ cho Vault & các lệnh cơ bản (`/bal`, `/pay`, `/spawn`, `/home`...).
+5. `PlaceholderAPI-2.12.3.jar` — Hỗ trợ placeholder `%et_chapter%`, `%et_title%`, `%et_coins%`, `%et_mana%`, `%et_bosses_slain%`...
+6. `Multiverse-Core-5.8.2.jar` — Tạo và quản lý các thế giới Dị Giới riêng biệt.
+7. `Chunky-Paper-1.5.66.jar` — Pre-gen map trước để chống tụt TPS.
+8. `SkinsRestorer.jar` — Khôi phục skin người chơi khi server chạy chế độ `online-mode=false`.
+9. **[Chỉ giữ 1 file Oraxen]** Dùng duy nhất **`oraxen-1.221.0.jar`** (tương thích Paper 26.3). **Xóa bỏ `Oraxen.jar` (bản `1.217.0` cũ) nếu có trên server** để tránh trùng lặp plugin và lỗi shader SPIR-V. Bộ cấu hình chống xung đột pack khác (`settings.yml`, `font.yml`, `sounds.yml`, `hud.yml`) đã được chuẩn bị sẵn trong `plugins/Oraxen/`.
+
+### Trong `server-pack/datapacks/` (15 gói tương thích MC 26.3):
+1. `Terralith_v2.6.5+26.3.zip`, `Incendium_Legacy_v5.5.4+26.3.zip`, `Nullscape_v2.0.1+26.3.zip` — Địa hình Overworld, Nether, The End.
+2. `Dungeons and Taverns v6.2.0.zip` + 6 gói Overhaul (`Mansion`, `Stronghold`, `Pillager Outpost`, `Nether Fortress`, `Ocean Monument`, `Desert Temple`).
+3. `Epic Dungeons v1.2.7 (26.3).zip`, `Grim kingdoms (1.21+26+).zip`, `Decubed Dungeons V1.13.1 [26.3].zip`, `Structory_Towers_v1.0.19+26.3.zip` — Hệ thống Lâu Đài, Thành Cổ, Tháp Phép & Hầm Ngục Boss khổng lồ.
+4. `EndlessTraveler_StructureBoost_26.3.zip` — Tăng tần suất xuất hiện các công trình lớn & lâu đài.
+
+---
+
+## 3. Khắc phục lỗi mất Skin Boss trên Server `online-mode=false` (Crack / Offline)
+Vì dùng **MythicMobs Free** và server tắt xác thực Mojang (`online-mode=false`), nếu dùng `Type: PLAYER` hoặc `PlayerHead` thì người chơi thường bị lỗi skin Steve/Alex.
+Gói này xử lý triệt để bằng 2 lớp:
+1. **100% Boss dùng Mob Vanilla đặc trưng + Scale (`1.25x – 1.85x`) + Giáp màu + Aura Particle** (tuyệt đối không dùng `Type: PLAYER`).
+2. **Model 3D Vương Miện / Mặt Nạ / Hào Quang & Vũ Khí qua Oraxen Resource Pack:** `BossVisualManager` trong `EndlessTraveler` tự động đội Model 3D Vương Miện & Vũ Khí Oraxen lên Boss ngay khi Boss xuất hiện. Resource Pack gửi trực tiếp từ server nên **cả người chơi bản quyền lẫn không bản quyền đều thấy ngoại hình Boss đầy đủ**!
+3. **SkinsRestorer** lo phần skin của người chơi khi `online-mode=false`.
+
+---
+
+## 4. Các bước cài đặt nhanh
+1. Tạo thư mục server mới, đặt file `paper-26.3.jar` vào cùng file khởi động `start.bat` chạy bằng **Java 25**.
+2. Copy toàn bộ nội dung trong `server-pack/plugins/` vào thư mục `plugins/` của server (**chỉ giữ `oraxen-1.221.0.jar`, không copy đè thêm `Oraxen.jar` bản cũ**, và trong `plugins/Oraxen/items/` chỉ giữ lại các file `endlesstraveler_*.yml`, xóa các file item mẫu nếu trước đó đã tự sinh).
+3. Khởi động server lần 1 cho tạo thế giới `world`, sau đó dừng server (`/stop`).
+4. Copy toàn bộ các file `.zip` trong `server-pack/datapacks/` vào `world/datapacks/` (nên cài trước khi người chơi đi khám phá xa).
+5. Mở `server.properties`:
+   - Đặt `online-mode=false` (nếu chạy server crack/offline).
+   - Đặt `require-resource-pack=false` (khuyên dùng để người chơi tự chọn bật/tắt pack hoặc dùng chung với các Resource Pack khác ở Client mà không bị xung đột).
+   - Lưu ý: `plugins/Oraxen/settings.yml` đã cấu hình sẵn `layer: "endlesstraveler"`, `predicates: false`, `font.yml`/`sounds.yml` tắt ghi đè và loại trừ shader (`vsh`/`fsh`/`glsl`) để **không xóa hay đè lên các Resource Pack khác**.
+6. Mở lại server và chạy các lệnh sau (từ Console hoặc OP):
+   ```
+   /oraxen reload all
+   /mm reload
+   /et admin reload
+   ```
+7. *(Khuyên dùng)* Tạo thêm các thế giới Dị Giới bằng Multiverse-Core:
+   ```
+   /mv create world_twilight normal
+   /mv create world_undergarden nether
+   /mv create world_aether normal
+   /mv create world_cataclysm the_end
+   ```
+   *(Nếu chưa tạo, `EndlessTraveler` vẫn tự động fallback về `world` / `world_nether` / `world_the_end` để không bị lỗi khi người chơi dịch chuyển!)*
+   Sau khi xây điểm đáp đẹp ở mỗi thế giới, đứng tại đó gõ `/et admin setrealm <twilight|undergarden|aether|cataclysm>`.
+
+---
+
+## 5. Lệnh trong game
+- `/et` (hoặc `/lukhach`, `/quest`, `/sotay`): Mở **Sổ Tay Vô Tận Lữ Khách**.
+- `/et quests` | `/et realms` | `/et shop` | `/et titles` | `/et accessories` (`/et acc`) | `/et forge` | `/et cook` | `/et pet` | `/et progress` (`/et tientrinh`) | `/et backpack` (`/et bp`) | `/et waystone` (`/et ws`) | `/et top` | `/et hud` | `/et regiontitle` | `/et handbook`
+- **Admin:**
+  - `/et admin reload` — Tải lại config plugin.
+  - `/et admin give <player> <itemId> [số lượng]` — Trao vật phẩm (ví dụ `et_blade_twilight`, `et_spellbook_fire`, `et_ring_mana`, `et_crown_overlord`).
+  - `/et admin summon <bossId>` — Triệu hồi nhanh Boss (`ET_ForestGuardian`, `ET_HoneyQueen`, `ET_EndlessOverlord`...).
+  - `/et admin worldboss [bossId]` — Kích hoạt sự kiện World Boss toàn server.
+  - `/et admin unlock <player> <chapterId>` — Mở khóa chương cho người chơi.
+  - `/et admin setrealm <realmId>` — Lưu tọa độ cổng dịch chuyển Dị Giới.
+  - `/et admin coins <player> <add|set> <số>` — Chỉnh Xu Lữ Khách.

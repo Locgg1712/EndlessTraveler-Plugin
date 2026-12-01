@@ -1,0 +1,64 @@
+# ==============================================================================
+# EndlessTraveler - MythicMobs Free Armor & Fallback Gear (100% Offline-Safe)
+# Khi EndlessTraveler + Oraxen hoat dong, BossVisualManager se tu dong thay
+# mu bang Model 3D Vuong Mien/Mat Na Oraxen va vu khi Oraxen khi Boss spawn.
+# ==============================================================================
+
+ET_Gear_TwilightChest:
+  Id: LEATHER_CHESTPLATE
+  Display: '&2Giáp Vỏ Cây Mộ Quang'
+  Options:
+    Color: 26,94,42
+    Unbreakable: true
+  Enchantments:
+  - PROTECTION:3
+
+ET_Gear_TwilightBoots:
+  Id: LEATHER_BOOTS
+  Display: '&2Ủng Rừng Sâu'
+  Options:
+    Color: 20,65,30
+    Unbreakable: true
+
+ET_Gear_LichChest:
+  Id: LEATHER_CHESTPLATE
+  Display: '&5Áo Choàng Pháp Sư Bất Tử'
+  Options:
+    Color: 92,25,138
+    Unbreakable: true
+  Enchantments:
+  - PROTECTION:4
+
+ET_Gear_FrostChest:
+  Id: LEATHER_CHESTPLATE
+  Display: '&bGiáp Băng Vĩnh Cửu'
+  Options:
+    Color: 90,220,255
+    Unbreakable: true
+  Enchantments:
+  - PROTECTION:4
+
+ET_Gear_EchoChest:
+  Id: NETHERITE_CHESTPLATE
+  Display: '&3Giáp Sculk Viễn Cổ'
+  Options:
+    Unbreakable: true
+  Enchantments:
+  - PROTECTION:4
+
+ET_Gear_ValkyrieChest:
+  Id: GOLDEN_CHESTPLATE
+  Display: '&eGiáp Thiên Thần Valkyrie'
+  Options:
+    Unbreakable: true
+  Enchantments:
+  - PROTECTION:5
+
+ET_Gear_OverlordChest:
+  Id: NETHERITE_CHESTPLATE
+  Display: '&4&lChiến Giáp Chúa Tể Vô Tận'
+  Options:
+    Unbreakable: true
+  Enchantments:
+  - PROTECTION:5
+  - THORNS:3

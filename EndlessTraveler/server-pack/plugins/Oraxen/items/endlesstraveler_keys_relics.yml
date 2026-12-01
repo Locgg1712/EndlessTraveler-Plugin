@@ -1,0 +1,330 @@
+et_handbook:
+  displayname: "<gradient:#FFD700:#55FFFF><bold>Sổ Tay Vô Tận Lữ Khách</bold></gradient>"
+  material: BOOK
+  lore:
+    - "<gray>Cuốn sổ ghi chép hành trình qua các Dị Giới."
+    - "<yellow>▸ Chuột phải để mở Giao Diện Nhiệm Vụ!"
+    - "<aqua>✦ Linh Hồn Gắn Kết: <gray>Không bị rơi khi chết"
+  Pack:
+    generate_model: false
+    model: endlesstraveler/weapons_3d/books
+
+et_coin:
+  displayname: "<gold><bold>Xu Lữ Khách</bold></gold>"
+  material: GOLD_NUGGET
+  lore:
+    - "<gray>Tiền tệ cổ xưa lưu hành trong Vô Tận Lữ Quán."
+    - "<yellow>Dùng để trao đổi vật phẩm hiếm tại Cửa Hàng."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/keys/coin.png
+
+et_key_twilight:
+  displayname: "<light_purple><bold>Ấn Ký Rừng Mộ Quang</bold></light_purple>"
+  material: TRIPWIRE_HOOK
+  lore:
+    - "<gray>Kỷ vật chứng nhận hoàn thành Chương I cốt truyện."
+    - "<aqua>✦ Linh Hồn Gắn Kết: <gray>Không bị rơi khi chết"
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/keys/key_twilight.png
+
+et_key_undergarden:
+  displayname: "<dark_aqua><bold>Ấn Ký Vườn Địa Hạ</bold></dark_aqua>"
+  material: TRIPWIRE_HOOK
+  lore:
+    - "<gray>Kỷ vật chứng nhận hoàn thành Chương II cốt truyện."
+    - "<aqua>✦ Linh Hồn Gắn Kết: <gray>Không bị rơi khi chết"
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/keys/key_undergarden.png
+
+et_key_aether:
+  displayname: "<aqua><bold>Ấn Ký Không Vực Thiên Cảnh</bold></aqua>"
+  material: TRIPWIRE_HOOK
+  lore:
+    - "<gray>Kỷ vật chứng nhận hoàn thành Chương III cốt truyện."
+    - "<aqua>✦ Linh Hồn Gắn Kết: <gray>Không bị rơi khi chết"
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/keys/key_aether.png
+
+et_key_cataclysm:
+  displayname: "<red><bold>Ấn Ký Hư Vô Chi Địa</bold></red>"
+  material: TRIPWIRE_HOOK
+  lore:
+    - "<gray>Kỷ vật chứng nhận hoàn thành Chương IV cốt truyện."
+    - "<aqua>✦ Linh Hồn Gắn Kết: <gray>Không bị rơi khi chết"
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/keys/key_cataclysm.png
+
+et_summon_guardian:
+  displayname: "<green><bold>Đá Triệu Hồi: Hộ Vệ Rừng Sâu</bold></green>"
+  material: EMERALD
+  lore:
+    - "<gray>Chuột phải xuống đất thoáng để triệu hồi Boss Chương I."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/relics/summon_guardian.png
+
+et_summon_naga:
+  displayname: "<dark_green><bold>Đá Triệu Hồi: Xà Vương Mộ Quang</bold></dark_green>"
+  material: EMERALD
+  lore:
+    - "<gray>Chuột phải để triệu hồi Boss Xà Vương Mộ Quang."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/relics/summon_naga.png
+
+et_summon_lich:
+  displayname: "<light_purple><bold>Đá Triệu Hồi: Pháp Sư Bất Tử</bold></light_purple>"
+  material: AMETHYST_SHARD
+  lore:
+    - "<gray>Chuột phải để triệu hồi Boss Pháp Sư Bất Tử."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/relics/summon_lich.png
+
+et_summon_snowqueen:
+  displayname: "<aqua><bold>Đá Triệu Hồi: Nữ Hoàng Băng Tuyết</bold></aqua>"
+  material: PRISMARINE_CRYSTALS
+  lore:
+    - "<gray>Chuột phải để triệu hồi Boss Nữ Hoàng Băng Tuyết."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/relics/summon_snowqueen.png
+
+et_summon_forgotten:
+  displayname: "<dark_aqua><bold>Đá Triệu Hồi: Kẻ Quên Lãng</bold></dark_aqua>"
+  material: ECHO_SHARD
+  lore:
+    - "<gray>Chuột phải để triệu hồi Boss Kẻ Quên Lãng."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/relics/summon_forgotten.png
+
+et_summon_echo:
+  displayname: "<blue><bold>Đá Triệu Hồi: Tiếng Vọng Viễn Cổ</bold></blue>"
+  material: ECHO_SHARD
+  lore:
+    - "<gray>Chuột phải để triệu hồi Boss Tiếng Vọng Viễn Cổ."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/relics/summon_echo.png
+
+et_summon_valkyrie:
+  displayname: "<yellow><bold>Đá Triệu Hồi: Nữ Thần Valkyrie</bold></yellow>"
+  material: NETHER_STAR
+  lore:
+    - "<gray>Chuột phải để triệu hồi Boss Nữ Thần Valkyrie."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/relics/summon_valkyrie.png
+
+et_summon_sunspirit:
+  displayname: "<gold><bold>Đá Triệu Hồi: Thái Dương Thần</bold></gold>"
+  material: FIRE_CHARGE
+  lore:
+    - "<gray>Chuột phải để triệu hồi Boss Thái Dương Thần."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/relics/summon_sunspirit.png
+
+et_summon_frostfire:
+  displayname: "<red><bold>Đá Triệu Hồi: Hỏa Băng Song Đế</bold></red>"
+  material: NETHER_STAR
+  lore:
+    - "<gray>Chuột phải để triệu hồi Boss Hỏa Băng Song Đế."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/relics/summon_frostfire.png
+
+et_summon_overlord:
+  displayname: "<gradient:#FF0054:#FFD700><bold>Ấn Ký Triệu Hồi: Chúa Tể Vô Tận</bold></gradient>"
+  material: NETHER_STAR
+  lore:
+    - "<red>CẢNH BÁO: Triệu hồi Trùm Cuối 3 Giai Đoạn!"
+    - "<gray>Chuột phải tại đấu trường rộng rãi."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/relics/summon_overlord.png
+
+et_mana_elixir:
+  displayname: "<aqua><bold>Linh Dịch Mana</bold></aqua>"
+  material: GLASS_BOTTLE
+  lore:
+    - "<gray>Chuột phải để hồi phục ngay <aqua>60 Mana</aqua>."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/relics/mana_elixir.png
+
+et_upgrade_stone:
+  displayname: "<light_purple><bold>Đá Tinh Luyện Dị Giới</bold></light_purple>"
+  material: QUARTZ
+  lore:
+    - "<gray>Nguyên liệu hiếm rơi ra từ các Boss Dị Giới."
+    - "<yellow>Dùng tại Lò Rèn (/et forge) để cường hóa vũ khí +1 đến +10."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/relics/upgrade_stone.png
+
+et_summon_honeyqueen:
+  displayname: "<gold><bold>Đá Triệu Hồi: Ong Chúa Mật Ngọt</bold></gold>"
+  material: HONEYCOMB
+  lore:
+    - "<gray>Chuột phải xuống đất thoáng để triệu hồi Boss Thế Giới Mật Ngọt."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/relics/summon_honeyqueen.png
+
+et_summon_cellwarden:
+  displayname: "<red><bold>Đá Triệu Hồi: Cai Ngục Tế Bào</bold></red>"
+  material: IRON_NUGGET
+  lore:
+    - "<gray>Chuột phải để triệu hồi Boss Hầm Ngục Tế Bào."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/relics/summon_cellwarden.png
+
+et_summon_starlight:
+  displayname: "<light_purple><bold>Đá Triệu Hồi: Vệ Binh Tinh Tú</bold></light_purple>"
+  material: AMETHYST_SHARD
+  lore:
+    - "<gray>Chuột phải để triệu hồi Boss Tháp Ánh Sao."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/relics/summon_starlight.png
+
+et_summon_frostdragon:
+  displayname: "<aqua><bold>Đá Triệu Hồi: Băng Long Viễn Cổ</bold></aqua>"
+  material: BLUE_ICE
+  lore:
+    - "<gray>Chuột phải để triệu hồi Boss Băng Long trong Khúc Ca Băng Hỏa."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/relics/summon_frostdragon.png
+
+et_summon_firedragon:
+  displayname: "<red><bold>Đá Triệu Hồi: Hỏa Long Luyện Ngục</bold></red>"
+  material: BLAZE_POWDER
+  lore:
+    - "<gray>Chuột phải để triệu hồi Boss Hỏa Long trong Khúc Ca Băng Hỏa."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/relics/summon_firedragon.png
+
+et_summon_kingslime:
+  displayname: "<aqua><bold>Đá Triệu Hồi: Vua Slime Hội Lưu</bold></aqua>"
+  material: SLIME_BALL
+  lore:
+    - "<gray>Chuột phải để triệu hồi Boss Vua Slime Hội Lưu."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/relics/summon_kingslime.png
+
+et_summon_wroughtnaut:
+  displayname: "<gray><bold>Đá Triệu Hồi: Thiết Giáp Cổ Đại</bold></gray>"
+  material: IRON_INGOT
+  lore:
+    - "<gray>Chuột phải để triệu hồi Boss Thiết Giáp Cổ Đại."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/relics/summon_wroughtnaut.png
+
+et_summon_pumpkinlord:
+  displayname: "<gold><bold>Đá Triệu Hồi: Lãnh Chúa Bí Ngô</bold></gold>"
+  material: CARVED_PUMPKIN
+  lore:
+    - "<gray>Chuột phải để triệu hồi Boss Lãnh Chúa Bí Ngô."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/relics/summon_pumpkinlord.png
+
+et_backpack:
+  displayname: "<gradient:#F4A261:#E76F51><bold>Ba Lô Vô Tận Lữ Khách</bold></gradient>"
+  material: CHEST
+  lore:
+    - "<gray>Kho chứa di động 27 ô (lưu an toàn trong SQLite)."
+    - "<yellow>▸ Chuột phải hoặc gõ /et bp để mở Ba Lô!"
+    - "<aqua>✦ Linh Hồn Gắn Kết: <gray>Không bị rơi khi chết"
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/keys/backpack.png
+
+et_waystone_scroll:
+  displayname: "<gradient:#00F5D4:#00BBF9><bold>Cuộn Đá Dịch Chuyển (Waystone)</bold></gradient>"
+  material: PAPER
+  lore:
+    - "<gray>Lưu tối đa 6 tọa độ cá nhân và dịch chuyển nhanh."
+    - "<yellow>▸ Chuột phải hoặc gõ /et ws để mở Waystones!"
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/keys/waystone_scroll.png
+
+et_orb_rebirth:
+  displayname: "<gradient:#FF66FF:#55FFFF><bold>Ngọc Luân Hồi Tộc & Hệ</bold></gradient>"
+  material: AMETHYST_SHARD
+  lore:
+    - "<gray>Viên ngọc cổ chứa năng lượng tái sinh huyết thống và ngũ hành."
+    - "<yellow>▸ Chuột phải để mở Giao Diện Đổi Chủng Tộc hoặc Đổi Hệ Nguyên Tố!"
+    - "<aqua>✦ Chế tạo: 4 Mảnh Thạch Anh + 2 Kim Cương + 2 Bột Quỷ Lửa + 1 Mắt Ender"
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/relics/orb_rebirth.png

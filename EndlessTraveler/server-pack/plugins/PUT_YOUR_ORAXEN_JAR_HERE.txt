@@ -1,0 +1,22 @@
+========================================================================
+HƯỚNG DẪN THÊM ORAXEN.JAR VÀO SERVER PACK
+========================================================================
+
+Do Oraxen là plugin trả phí (premium) có bản quyền, bạn hãy tự copy file
+Oraxen-<version>.jar bạn đã mua/tải hợp pháp vào đúng thư mục này:
+
+  EndlessTraveler/server-pack/plugins/Oraxen-<version>.jar
+
+Gói cấu hình, texture CC0-1.0 và model 3D Vương miện/Mặt nạ Boss đã được
+chuẩn bị sẵn bên trong thư mục:
+
+  EndlessTraveler/server-pack/plugins/Oraxen/
+
+Khi copy đủ plugin vào thư mục `plugins/` của server Paper 26.3 và khởi động:
+1. Chạy lệnh: /oraxen reload all
+2. Chạy lệnh: /mm reload
+3. Chạy lệnh: /et admin reload
+
+Nếu chưa kịp cài Oraxen, plugin EndlessTraveler vẫn chạy bình thường
+và tự động dùng vật phẩm Vanilla có custom PDC tag + phát sáng thay thế.
+========================================================================

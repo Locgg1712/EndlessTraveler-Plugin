@@ -1,0 +1,493 @@
+# ==============================================================================
+# EndlessTraveler - MythicMobs Free Bosses & Minions (100% Offline-Safe!)
+# KHONG DUNG Type: PLAYER, Disguise: PLAYER hay PlayerHead ten nguoi choi.
+# Tat ca Boss su dung Mob Vanilla dac trung + Scale + Ao giap mau + Vuong mien
+# 3D tu Oraxen Resource Pack (duoc BossVisualManager gan tu dong khi spawn).
+# ==============================================================================
+
+# --- LINH HO TRO (MINIONS) ---
+ET_TwilightMinion:
+  Type: BOGGED
+  Display: '&2Tinh Linh Rừng Tối'
+  Health: 45
+  Damage: 6
+  Options:
+    MovementSpeed: 0.28
+    PreventOtherDrops: true
+    Despawn: true
+
+ET_FrostWisp:
+  Type: BREEZE
+  Display: '&bLinh Hồn Băng Giá'
+  Health: 55
+  Damage: 7
+  Options:
+    MovementSpeed: 0.30
+    PreventOtherDrops: true
+    Despawn: true
+
+ET_AbyssalShade:
+  Type: WITHER_SKELETON
+  Display: '&5Bóng Ma Hư Vô'
+  Health: 75
+  Damage: 10
+  Options:
+    MovementSpeed: 0.32
+    PreventOtherDrops: true
+    Despawn: true
+
+# --- CHƯƠNG I: KHOI DAU ---
+ET_ForestGuardian:
+  Type: IRON_GOLEM
+  Display: '&a&lHộ Vệ Rừng Sâu'
+  Health: 260
+  Damage: 10
+  Armor: 6
+  BossBar:
+    Enabled: true
+    Title: '&a&lHộ Vệ Rừng Sâu &7[Chương I]'
+    Color: GREEN
+    Style: SEGMENTED_10
+    Range: 32
+  Equipment:
+  - ET_Gear_TwilightChest:3
+  - ET_Gear_TwilightBoots:1
+  Options:
+    MovementSpeed: 0.26
+    KnockbackResistance: 0.65
+    PreventOtherDrops: true
+    FollowRange: 32
+  Skills:
+  - skill{s=ET_Skill_ForestQuake} @Self ~onTimer:180
+  Drops:
+  - ET_Drop_Guardian
+
+# --- CHƯƠNG II: RUNG MO QUANG ---
+ET_TwilightNaga:
+  Type: RAVAGER
+  Display: '&2&lXà Vương Mộ Quang'
+  Health: 420
+  Damage: 13
+  Armor: 8
+  BossBar:
+    Enabled: true
+    Title: '&2&lXà Vương Mộ Quang &7[Chương II]'
+    Color: GREEN
+    Style: SEGMENTED_10
+    Range: 36
+  Options:
+    MovementSpeed: 0.30
+    KnockbackResistance: 0.75
+    PreventOtherDrops: true
+    FollowRange: 36
+  Skills:
+  - skill{s=ET_Skill_NagaDash} @Target ~onTimer:140
+  Drops:
+  - ET_Drop_Naga
+
+ET_TwilightLich:
+  Type: WITHER_SKELETON
+  Display: '&5&lPháp Sư Bất Tử'
+  Health: 520
+  Damage: 14
+  Armor: 8
+  BossBar:
+    Enabled: true
+    Title: '&5&lPháp Sư Bất Tử &7[Chương II]'
+    Color: PURPLE
+    Style: SEGMENTED_12
+    Range: 36
+  Equipment:
+  - ET_Gear_LichChest:3
+  Options:
+    MovementSpeed: 0.28
+    KnockbackResistance: 0.6
+    PreventOtherDrops: true
+    FollowRange: 36
+  Skills:
+  - skill{s=ET_Skill_LichNecroBolt} @Target ~onTimer:90
+  - skill{s=ET_Skill_LichSummon} @Self ~onTimer:240
+  Drops:
+  - ET_Drop_Lich
+
+ET_SnowQueen:
+  Type: STRAY
+  Display: '&b&lNữ Hoàng Băng Tuyết'
+  Health: 620
+  Damage: 15
+  Armor: 10
+  BossBar:
+    Enabled: true
+    Title: '&b&lNữ Hoàng Băng Tuyết &7[Chương II]'
+    Color: BLUE
+    Style: SEGMENTED_12
+    Range: 36
+  Equipment:
+  - ET_Gear_FrostChest:3
+  Options:
+    MovementSpeed: 0.29
+    KnockbackResistance: 0.7
+    PreventOtherDrops: true
+    FollowRange: 36
+  Skills:
+  - skill{s=ET_Skill_SnowBlizzard} @Self ~onTimer:160
+  Drops:
+  - ET_Drop_SnowQueen
+
+# --- CHƯƠNG III: VUON DIA HA & VIEN CO ---
+ET_ForgottenGuardian:
+  Type: IRON_GOLEM
+  Display: '&3&lKẻ Quên Lãng'
+  Health: 780
+  Damage: 17
+  Armor: 12
+  BossBar:
+    Enabled: true
+    Title: '&3&lKẻ Quên Lãng &7[Chương III]'
+    Color: BLUE
+    Style: SEGMENTED_10
+    Range: 36
+  Equipment:
+  - ET_Gear_EchoChest:3
+  Options:
+    MovementSpeed: 0.27
+    KnockbackResistance: 0.8
+    PreventOtherDrops: true
+    FollowRange: 36
+  Skills:
+  - skill{s=ET_Skill_ForgottenSlam} @Self ~onTimer:150
+  Drops:
+  - ET_Drop_Forgotten
+
+ET_AncientEcho:
+  Type: WARDEN
+  Display: '&9&lTiếng Vọng Viễn Cổ'
+  Health: 950
+  Damage: 19
+  Armor: 12
+  BossBar:
+    Enabled: true
+    Title: '&9&lTiếng Vọng Viễn Cổ &7[Chương III]'
+    Color: BLUE
+    Style: SEGMENTED_12
+    Range: 40
+  Options:
+    MovementSpeed: 0.28
+    KnockbackResistance: 0.85
+    PreventOtherDrops: true
+    FollowRange: 40
+  Skills:
+  - skill{s=ET_Skill_EchoPulse} @Self ~onTimer:180
+  Drops:
+  - ET_Drop_AncientEcho
+
+# --- CHƯƠNG IV: KHONG VUC THIEN CANH ---
+ET_ValkyrieQueen:
+  Type: BREEZE
+  Display: '&e&lNữ Thần Chiến Tranh Valkyrie'
+  Health: 1100
+  Damage: 20
+  Armor: 14
+  BossBar:
+    Enabled: true
+    Title: '&e&lNữ Thần Valkyrie &7[Chương IV]'
+    Color: YELLOW
+    Style: SEGMENTED_12
+    Range: 40
+  Equipment:
+  - ET_Gear_ValkyrieChest:3
+  Options:
+    MovementSpeed: 0.32
+    KnockbackResistance: 0.75
+    PreventOtherDrops: true
+    FollowRange: 40
+  Skills:
+  - skill{s=ET_Skill_ValkyrieStorm} @Target ~onTimer:140
+  Drops:
+  - ET_Drop_Valkyrie
+
+ET_SunSpirit:
+  Type: BLAZE
+  Display: '&6&lThái Dương Thần'
+  Health: 1300
+  Damage: 22
+  Armor: 14
+  BossBar:
+    Enabled: true
+    Title: '&6&lThái Dương Thần &7[Chương IV]'
+    Color: YELLOW
+    Style: SEGMENTED_20
+    Range: 42
+  Options:
+    MovementSpeed: 0.30
+    KnockbackResistance: 0.8
+    PreventOtherDrops: true
+    FollowRange: 42
+  Skills:
+  - skill{s=ET_Skill_SunFlare} @Self ~onTimer:150
+  Drops:
+  - ET_Drop_SunSpirit
+
+# --- CHƯƠNG V: HU VO CHI DIA ---
+ET_FrostfireLord:
+  Type: PIGLIN_BRUTE
+  Display: '&c&lHỏa Băng &b&lSong Đế'
+  Health: 1600
+  Damage: 24
+  Armor: 16
+  BossBar:
+    Enabled: true
+    Title: '&c&lHỏa Băng &b&lSong Đế &7[Chương V]'
+    Color: RED
+    Style: SEGMENTED_20
+    Range: 44
+  Equipment:
+  - ET_Gear_FrostChest:3
+  Options:
+    MovementSpeed: 0.31
+    KnockbackResistance: 0.85
+    PreventOtherDrops: true
+    FollowRange: 44
+  Skills:
+  - skill{s=ET_Skill_FrostfireNova} @Self ~onTimer:140
+  Drops:
+  - ET_Drop_Frostfire
+
+ET_EndlessOverlord:
+  Type: WITHER_SKELETON
+  Display: '&4&lChúa Tể Vô Tận'
+  Health: 2400
+  Damage: 28
+  Armor: 18
+  BossBar:
+    Enabled: true
+    Title: '&4&lChúa Tể Vô Tận &7[Trùm Cuối]'
+    Color: RED
+    Style: SEGMENTED_20
+    Range: 48
+  Equipment:
+  - ET_Gear_OverlordChest:3
+  Options:
+    MovementSpeed: 0.33
+    KnockbackResistance: 0.95
+    PreventOtherDrops: true
+    FollowRange: 48
+  Skills:
+  - skill{s=ET_Skill_EchoPulse} @Self ~onTimer:200
+  - skill{s=ET_Skill_OverlordPhase2} @Self ~onDamaged =1
+  - skill{s=ET_Skill_OverlordPhase3} @Self ~onDamaged =1
+  Drops:
+  - ET_Drop_Overlord
+
+# --- LINH HO TRO MOI (v2.0) ---
+ET_HoneyGuard:
+  Type: BEE
+  Display: '&6Ong Hộ Vệ Mật Ngọt'
+  Health: 40
+  Damage: 6
+  Options:
+    MovementSpeed: 0.30
+    PreventOtherDrops: true
+    Despawn: true
+
+ET_CellPrisoner:
+  Type: ZOMBIE
+  Display: '&cTù Nhân Tế Bào'
+  Health: 60
+  Damage: 8
+  Options:
+    MovementSpeed: 0.31
+    PreventOtherDrops: true
+    Despawn: true
+
+# --- BOSS MO RONG (v2.0) ---
+ET_HoneyQueen:
+  Type: BEE
+  Display: '&6&lOng Chúa Mật Ngọt'
+  Health: 480
+  Damage: 12
+  Armor: 6
+  BossBar:
+    Enabled: true
+    Title: '&6&lOng Chúa Mật Ngọt &7[Thế Giới Mật Ngọt]'
+    Color: YELLOW
+    Style: SEGMENTED_10
+    Range: 34
+  Options:
+    MovementSpeed: 0.30
+    KnockbackResistance: 0.55
+    PreventOtherDrops: true
+    FollowRange: 34
+  Skills:
+  - skill{s=ET_Skill_HoneySwarm} @Self ~onTimer:180
+  Drops:
+  - ET_Drop_HoneyQueen
+
+ET_CellWarden:
+  Type: VINDICATOR
+  Display: '&c&lCai Ngục Tế Bào'
+  Health: 680
+  Damage: 16
+  Armor: 10
+  BossBar:
+    Enabled: true
+    Title: '&c&lCai Ngục Tế Bào &7[Hầm Ngục Tế Bào]'
+    Color: RED
+    Style: SEGMENTED_12
+    Range: 36
+  Equipment:
+  - ET_Gear_OverlordChest:3
+  Options:
+    MovementSpeed: 0.32
+    KnockbackResistance: 0.75
+    PreventOtherDrops: true
+    FollowRange: 36
+  Skills:
+  - skill{s=ET_Skill_CellShockwave} @Self ~onTimer:170
+  Drops:
+  - ET_Drop_CellWarden
+
+ET_StarlightGolem:
+  Type: IRON_GOLEM
+  Display: '&d&lVệ Binh Tinh Tú'
+  Health: 1450
+  Damage: 22
+  Armor: 14
+  BossBar:
+    Enabled: true
+    Title: '&d&lVệ Binh Tinh Tú &7[Phồn Tinh Điểm Đăng]'
+    Color: PURPLE
+    Style: SEGMENTED_20
+    Range: 42
+  Options:
+    MovementSpeed: 0.28
+    KnockbackResistance: 0.9
+    PreventOtherDrops: true
+    FollowRange: 42
+  Skills:
+  - skill{s=ET_Skill_StarlightBeam} @Self ~onTimer:160
+  Drops:
+  - ET_Drop_Starlight
+
+ET_FrostDragon:
+  Type: PHANTOM
+  Display: '&b&lBăng Long Viễn Cổ'
+  Health: 1200
+  Damage: 20
+  Armor: 12
+  BossBar:
+    Enabled: true
+    Title: '&b&lBăng Long Viễn Cổ &7[Khúc Ca Băng Hỏa]'
+    Color: BLUE
+    Style: SEGMENTED_12
+    Range: 42
+  Options:
+    MovementSpeed: 0.33
+    KnockbackResistance: 0.75
+    PreventOtherDrops: true
+    FollowRange: 42
+  Skills:
+  - skill{s=ET_Skill_FrostDragonBreath} @Self ~onTimer:150
+  Drops:
+  - ET_Drop_FrostDragon
+
+ET_FireDragon:
+  Type: BLAZE
+  Display: '&c&lHỏa Long Luyện Ngục'
+  Health: 1350
+  Damage: 22
+  Armor: 12
+  BossBar:
+    Enabled: true
+    Title: '&c&lHỏa Long Luyện Ngục &7[Khúc Ca Băng Hỏa]'
+    Color: RED
+    Style: SEGMENTED_12
+    Range: 42
+  Options:
+    MovementSpeed: 0.31
+    KnockbackResistance: 0.8
+    PreventOtherDrops: true
+    FollowRange: 42
+  Skills:
+  - skill{s=ET_Skill_FireDragonNova} @Self ~onTimer:150
+  Drops:
+  - ET_Drop_FireDragon
+
+# --- BOSS DOC QUYEN MO RONG (v2.1) ---
+ET_MiniSlime:
+  Type: SLIME
+  Display: '&bSlime Hộ Vệ'
+  Health: 35
+  Damage: 5
+  Options:
+    Size: 2
+    PreventOtherDrops: true
+    Despawn: true
+
+ET_KingSlime:
+  Type: SLIME
+  Display: '&b&lVua Slime Hội Lưu'
+  Health: 720
+  Damage: 14
+  Armor: 8
+  BossBar:
+    Enabled: true
+    Title: '&b&lVua Slime Hội Lưu &7[Hội Lưu Lai Thế]'
+    Color: BLUE
+    Style: SEGMENTED_12
+    Range: 36
+  Options:
+    Size: 6
+    KnockbackResistance: 0.65
+    PreventOtherDrops: true
+    FollowRange: 36
+  Skills:
+  - skill{s=ET_Skill_SlimeKingJump} @Target ~onTimer:160
+  Drops:
+  - ET_Drop_KingSlime
+
+ET_Wroughtnaut:
+  Type: IRON_GOLEM
+  Display: '&7&lThiết Giáp Cổ Đại'
+  Health: 1150
+  Damage: 20
+  Armor: 16
+  BossBar:
+    Enabled: true
+    Title: '&7&lThiết Giáp Cổ Đại &7[Hầm Ngục Cổ]'
+    Color: WHITE
+    Style: SEGMENTED_12
+    Range: 38
+  Options:
+    MovementSpeed: 0.27
+    KnockbackResistance: 0.90
+    PreventOtherDrops: true
+    FollowRange: 38
+  Skills:
+  - skill{s=ET_Skill_WroughtnautSlam} @Self ~onTimer:160
+  Drops:
+  - ET_Drop_Wroughtnaut
+
+ET_PumpkinLord:
+  Type: WITHER_SKELETON
+  Display: '&6&lLãnh Chúa Bí Ngô'
+  Health: 980
+  Damage: 18
+  Armor: 12
+  BossBar:
+    Enabled: true
+    Title: '&6&lLãnh Chúa Bí Ngô &7[Hỗn Độn]'
+    Color: YELLOW
+    Style: SEGMENTED_12
+    Range: 38
+  Equipment:
+  - ET_Gear_LichChest:3
+  Options:
+    MovementSpeed: 0.32
+    KnockbackResistance: 0.75
+    PreventOtherDrops: true
+    FollowRange: 38
+  Skills:
+  - skill{s=ET_Skill_PumpkinBarrage} @Target ~onTimer:150
+  Drops:
+  - ET_Drop_PumpkinLord

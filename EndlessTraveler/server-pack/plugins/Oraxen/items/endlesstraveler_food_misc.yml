@@ -1,0 +1,146 @@
+et_herb_vital:
+  displayname: "<green><bold>Thảo Dược Sinh Mệnh</bold></green>"
+  material: DRIED_KELP
+  lore:
+    - "<gray>Nhánh Sinh Tồn: Thảo dược quý thu thập khi phiêu lưu."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/food/herb_vital.png
+
+et_stew_traveler:
+  displayname: "<gold><bold>Món Hầm Lữ Khách</bold></gold>"
+  material: RABBIT_STEW
+  lore:
+    - "<gray>Nhánh Sinh Tồn: Bữa ăn ấm áp phục hồi thể lực."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/food/stew_traveler.png
+
+et_honey_cake:
+  displayname: "<yellow><bold>Bánh Mật Ngọt</bold></yellow>"
+  material: PUMPKIN_PIE
+  lore:
+    - "<gray>Nhánh Sinh Tồn: Đặc sản Thế Giới Mật Ngọt."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/food/honey_cake.png
+
+et_star_fish:
+  displayname: "<aqua><bold>Cá Ánh Sao</bold></aqua>"
+  material: TROPICAL_FISH
+  lore:
+    - "<gray>Nhánh Sinh Tồn: Loài cá hiếm từ Thời Gian Câu Cá."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/food/star_fish.png
+
+et_trophy_twilight:
+  displayname: "<light_purple><bold>Huân Chương: Chinh Phục Mộ Quang</bold></light_purple>"
+  material: PAPER
+  lore:
+    - "<gray>Chứng nhận đã đánh bại các Boss Rừng Mộ Quang."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/ui/trophy_twilight.png
+
+et_trophy_abyss:
+  displayname: "<dark_aqua><bold>Huân Chương: Tiếng Vọng Địa Hạ</bold></dark_aqua>"
+  material: PAPER
+  lore:
+    - "<gray>Chứng nhận đã vượt qua Vườn Địa Hạ."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/ui/trophy_abyss.png
+
+et_trophy_aether:
+  displayname: "<aqua><bold>Huân Chương: Đỉnh Cao Thiên Cảnh</bold></aqua>"
+  material: PAPER
+  lore:
+    - "<gray>Chứng nhận đã chinh phục Không Vực Thiên Cảnh."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/ui/trophy_aether.png
+
+et_trophy_endless:
+  displayname: "<gradient:#FF0054:#FFD700><bold>Huân Chương: Vô Tận Lữ Khách</bold></gradient>"
+  material: PAPER
+  lore:
+    - "<gold>Vinh quang tối cao dành cho người hạ Chúa Tể Vô Tận."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/ui/trophy_endless.png
+
+et_twilight_carp:
+  displayname: "<light_purple><bold>Cá Chép Mộ Quang</bold></light_purple>"
+  material: COD
+  lore:
+    - "<gray>Loài cá quý chỉ cắn câu vào ban đêm hoặc vùng rừng sâu."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/food/twilight_carp.png
+
+et_abyss_chest:
+  displayname: "<dark_aqua><bold>Rương Kho Báu Vực Sâu</bold></dark_aqua>"
+  material: CHEST
+  lore:
+    - "<gray>Rương cổ vớt lên từ đáy biển hoặc vùng dị giới."
+    - "<yellow>▸ Chuột phải để mở kho báu!"
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/food/abyss_chest.png
+
+et_dish_herb_soup:
+  displayname: "<green><bold>Canh Thảo Dược Sinh Mệnh</bold></green>"
+  material: MUSHROOM_STEW
+  lore:
+    - "<gray>Món ăn dưỡng sinh nấu từ Thảo Dược Sinh Mệnh."
+    - "<green>• Hồi phục HP + tăng tốc độ hồi Mana trong 8 phút."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/food/dish_herb_soup.png
+
+et_dish_star_feast:
+  displayname: "<aqua><bold>Yến Tiệc Cá Ánh Sao</bold></aqua>"
+  material: COOKED_SALMON
+  lore:
+    - "<gray>Mỹ thực thượng hạng chế biến từ Cá Ánh Sao."
+    - "<aqua>• Buff Tốc Độ + Hấp Thụ + Hồi Mana mạnh trong 10 phút."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/food/dish_star_feast.png
+
+et_dish_dragon_steak:
+  displayname: "<red><bold>Bít Tết Long Hỏa</bold></red>"
+  material: COOKED_BEEF
+  lore:
+    - "<gray>Món ăn chiến đấu giúp bộc phát sức mạnh."
+    - "<red>• Buff Sức Mạnh II + Kháng Lửa + Sinh Lực trong 10 phút."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/food/dish_dragon_steak.png

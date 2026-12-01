@@ -1,0 +1,144 @@
+et_crown_twilight:
+  displayname: "<gradient:#55FF55:#AA00AA><bold>Vương Miện Mộ Quang</bold></gradient>"
+  material: PAPER
+  lore:
+    - "<gray>Model 3D dành riêng cho Boss & Lữ Khách."
+    - "<yellow>Hiển thị trực tiếp qua Resource Pack (không cần Skin)."
+  Pack:
+    generate_model: false
+    model: endlesstraveler/crown_twilight
+  Mechanics:
+    hat:
+      enabled: true
+
+et_crown_lich:
+  displayname: "<gradient:#9D4EDD:#FF006E><bold>Vương Miện Pháp Sư Bất Tử</bold></gradient>"
+  material: PAPER
+  lore:
+    - "<gray>Model 3D Vương Miện Tử Linh phát sáng."
+  Pack:
+    generate_model: false
+    model: endlesstraveler/crown_lich
+  Mechanics:
+    hat:
+      enabled: true
+
+et_crown_frost:
+  displayname: "<gradient:#00F5D4:#FFFFFF><bold>Vương Miện Băng Tuyết</bold></gradient>"
+  material: PAPER
+  lore:
+    - "<gray>Model 3D Vương Miện Pha Lê Băng."
+  Pack:
+    generate_model: false
+    model: endlesstraveler/crown_frost
+  Mechanics:
+    hat:
+      enabled: true
+
+et_mask_echo:
+  displayname: "<gradient:#00B4D8:#03045E><bold>Mặt Nạ Tử Thần Viễn Cổ</bold></gradient>"
+  material: PAPER
+  lore:
+    - "<gray>Model 3D Mũ Giáp Tử Thần từ Vườn Địa Hạ."
+  Pack:
+    generate_model: false
+    model: endlesstraveler/weapons_3d/boss_helmet
+  Mechanics:
+    hat:
+      enabled: true
+
+et_halo_valkyrie:
+  displayname: "<gradient:#FFD166:#FFFFFF><bold>Vầng Hào Quang Valkyrie</bold></gradient>"
+  material: PAPER
+  lore:
+    - "<gray>Model 3D Vòng Thiên Thần Chiến Tranh."
+  Pack:
+    generate_model: false
+    model: endlesstraveler/weapons_3d/halo
+  Mechanics:
+    hat:
+      enabled: true
+
+et_crown_overlord:
+  displayname: "<gradient:#FF0054:#FFD700><bold>Vương Miện Chúa Tể Vô Tận</bold></gradient>"
+  material: PAPER
+  lore:
+    - "<gray>Model 3D Vương Miện Tối Thượng của Boss Cuối."
+  Pack:
+    generate_model: false
+    model: endlesstraveler/crown_overlord
+  Mechanics:
+    hat:
+      enabled: true
+
+et_crown_honey:
+  displayname: "<gradient:#FFD166:#F77F00><bold>Vương Miện Ong Chúa</bold></gradient>"
+  material: PAPER
+  lore:
+    - "<gray>Model 3D Vương Miện Vàng của Thế Giới Mật Ngọt."
+  Pack:
+    generate_model: false
+    model: endlesstraveler/crown_honey
+  Mechanics:
+    hat:
+      enabled: true
+
+et_crown_starlight:
+  displayname: "<gradient:#C77DFF:#55FFFF><bold>Vương Miện Tinh Tú</bold></gradient>"
+  material: PAPER
+  lore:
+    - "<gray>Model 3D Vương Miện Ánh Sao của Vệ Binh Tinh Tú."
+  Pack:
+    generate_model: false
+    model: endlesstraveler/crown_starlight
+  Mechanics:
+    hat:
+      enabled: true
+
+et_crown_slime:
+  displayname: "<gradient:#4CC9F0:#FFD166><bold>Vương Miện Vua Slime</bold></gradient>"
+  material: PAPER
+  lore:
+    - "<gray>Model 3D Vương Miện Hoàng Kim của Vua Slime Hội Lưu."
+  Pack:
+    generate_model: false
+    model: endlesstraveler/crown_slime
+  Mechanics:
+    hat:
+      enabled: true
+
+et_hat_demon_horns:
+  displayname: "<gradient:#D90429:#590D22><bold>Sừng Ác Quỷ Vô Tận</bold></gradient>"
+  material: PAPER
+  lore:
+    - "<gray>Model 3D cặp sừng Quỷ Vương rớt từ Chúa Tể Vô Tận."
+  Pack:
+    generate_model: false
+    model: endlesstraveler/weapons_3d/demon_horn
+  Mechanics:
+    hat:
+      enabled: true
+
+et_hat_witch:
+  displayname: "<gradient:#9D4EDD:#3C096C><bold>Mũ Phù Thủy Hắc Ám</bold></gradient>"
+  material: PAPER
+  lore:
+    - "<gray>Model 3D Mũ Phù Thủy cổ điển."
+  Pack:
+    generate_model: false
+    model: endlesstraveler/weapons_3d/witch_hat
+  Mechanics:
+    hat:
+      enabled: true
+
+et_hat_chef:
+  displayname: "<gradient:#FFFFFF:#FFD166><bold>Mũ Đầu Bếp Hoàng Gia</bold></gradient>"
+  material: PAPER
+  lore:
+    - "<gray>Model 3D Mũ Đầu Bếp dành cho bậc thầy ẩm thực."
+  Pack:
+    generate_model: false
+    model: endlesstraveler/weapons_3d/chef_hat
+  Mechanics:
+    hat:
+      enabled: true

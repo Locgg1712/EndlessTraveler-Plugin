@@ -1,0 +1,278 @@
+et_blade_origin:
+  displayname: "<gradient:#55FF55:#00AA00><bold>Kiếm Khởi Nguyên Lữ Khách</bold></gradient>"
+  material: IRON_SWORD
+  lore:
+    - "<gray>Thánh kiếm cổ Sekhmet dành cho người bước vào Vô Tận Giới."
+    - "<yellow>Chương I: Khởi Đầu Hành Trình"
+    - "<gold>✦ Model 3D Cao Cấp"
+    - ""
+    - "<aqua>▸ Chuột phải: <white>Không có kỹ năng chủ động"
+  Pack:
+    generate_model: false
+    model: endlesstraveler/weapons_3d/sekhmet_sword
+  AttributeModifiers:
+    - attribute: ATTACK_DAMAGE
+      amount: 7.5
+      operation: ADD_NUMBER
+      slot: HAND
+
+et_blade_twilight:
+  displayname: "<gradient:#AA00AA:#FF55FF><bold>Kiếm Huyết Nguyệt Mộ Quang</bold></gradient>"
+  material: DIAMOND_SWORD
+  lore:
+    - "<gray>Rèn từ nanh Xà Vương và huyết ngọc rừng hoàng hôn."
+    - "<light_purple>Chương II: Rừng Mộ Quang"
+    - "<gold>✦ Model 3D Cao Cấp"
+    - ""
+    - "<aqua>▸ Chuột phải: <white>Trảm Mộ Quang <dark_gray>(25 Mana | 4s)"
+    - "<gray>  Phóng sóng kiếm bóng tối gây sát thương & làm chậm."
+  Pack:
+    generate_model: false
+    model: endlesstraveler/weapons_3d/vampire_sword
+  AttributeModifiers:
+    - attribute: ATTACK_DAMAGE
+      amount: 10.0
+      operation: ADD_NUMBER
+      slot: HAND
+
+et_staff_lich:
+  displayname: "<gradient:#9D4EDD:#FF006E><bold>Quyền Trượng Bất Tử</bold></gradient>"
+  material: BLAZE_ROD
+  lore:
+    - "<gray>Cây trượng tà thuật của Pháp Sư Bất Tử."
+    - "<light_purple>Chương II: Rừng Mộ Quang"
+    - "<gold>✦ Model 3D Cao Cấp"
+    - ""
+    - "<aqua>▸ Chuột phải: <white>Hỏa Cầu Tử Linh <dark_gray>(30 Mana | 3s)"
+    - "<gray>  Bắn cầu lửa linh hồn phát nổ khi chạm mục tiêu."
+  Pack:
+    generate_model: false
+    model: endlesstraveler/weapons_3d/loki_staff
+
+et_staff_frost:
+  displayname: "<gradient:#00F5D4:#00BBF9><bold>Trượng Băng Tuyết Nữ Hoàng</bold></gradient>"
+  material: DIAMOND_HOE
+  lore:
+    - "<gray>Ngưng tụ giá rét vĩnh cửu của Cung Điện Băng."
+    - "<aqua>Chương II: Rừng Mộ Quang"
+    - "<gold>✦ Model 3D Phát Sáng"
+    - ""
+    - "<aqua>▸ Chuột phải: <white>Bão Tuyết Đóng Băng <dark_gray>(35 Mana | 5s)"
+    - "<gray>  Đóng băng và gây sát thương mọi kẻ địch xung quanh."
+  Pack:
+    generate_model: false
+    model: endlesstraveler/weapons_3d/magic_staff
+
+et_blade_echo:
+  displayname: "<gradient:#00B4D8:#03045E><bold>Đại Kiếm Vực Thẳm Viễn Cổ</bold></gradient>"
+  material: NETHERITE_SWORD
+  lore:
+    - "<gray>Rung động bởi tiếng vọng từ Vườn Địa Hạ."
+    - "<dark_aqua>Chương III: Vườn Địa Hạ & Viễn Cổ"
+    - "<gold>✦ Model 3D Phát Sáng"
+    - ""
+    - "<aqua>▸ Chuột phải: <white>Sóng Âm Hủy Diệt <dark_gray>(40 Mana | 5s)"
+    - "<gray>  Phóng xung kích sculk xuyên qua mục tiêu."
+  Pack:
+    generate_model: false
+    model: endlesstraveler/weapons_3d/abyss_greatsword
+  AttributeModifiers:
+    - attribute: ATTACK_DAMAGE
+      amount: 12.5
+      operation: ADD_NUMBER
+      slot: HAND
+
+et_spear_valkyrie:
+  displayname: "<gradient:#FFD166:#FFFFFF><bold>Thương Thần Valkyrie</bold></gradient>"
+  material: TRIDENT
+  lore:
+    - "<gray>Ngọn thương thánh giáng sét từ đỉnh Thiên Cảnh."
+    - "<yellow>Chương IV: Không Vực Thiên Cảnh"
+    - "<gold>✦ Model 3D Cao Cấp"
+    - ""
+    - "<aqua>▸ Chuột phải: <white>Thiên Lôi Giáng Thế <dark_gray>(45 Mana | 6s)"
+    - "<gray>  Triệu hồi sét đánh xuống điểm nhìn."
+  Pack:
+    generate_model: false
+    model: endlesstraveler/weapons_3d/doru_spear
+  AttributeModifiers:
+    - attribute: ATTACK_DAMAGE
+      amount: 14.0
+      operation: ADD_NUMBER
+      slot: HAND
+
+et_greatsword_endless:
+  displayname: "<gradient:#FF0054:#FFD700><bold>Đại Kiếm Vô Tận Lữ Khách</bold></gradient>"
+  material: NETHERITE_SWORD
+  lore:
+    - "<gray>Thánh kiếm tối thượng kết tinh từ 5 Dị Giới."
+    - "<gold>Chương V: Hư Vô Chi Địa"
+    - "<gold>✦ Model 3D Cao Cấp"
+    - ""
+    - "<aqua>▸ Chuột phải: <white>Vô Tận Tinh Vân <dark_gray>(60 Mana | 8s)"
+    - "<gray>  Bùng nổ tinh cầu xung quanh, hồi máu & thiêu đốt kẻ thù."
+  Pack:
+    generate_model: false
+    model: endlesstraveler/weapons_3d/artorias_greatsword
+  AttributeModifiers:
+    - attribute: ATTACK_DAMAGE
+      amount: 17.0
+      operation: ADD_NUMBER
+      slot: HAND
+
+et_shield_aether:
+  displayname: "<gradient:#80FFDB:#5390D9><bold>Khiên Thánh Thiên Cảnh</bold></gradient>"
+  material: SHIELD
+  lore:
+    - "<gray>Bảo vật phòng ngự của Chiến Binh Thiên Giới."
+    - "<aqua>Chương IV: Không Vực Thiên Cảnh"
+    - "<gold>✦ Model 3D Cao Cấp"
+  Pack:
+    generate_model: false
+    model: endlesstraveler/weapons_3d/holy_well_shield
+
+# --- KHO VŨ KHÍ 3D MỚI (v2.1.0) ---
+et_scythe_reaper:
+  displayname: "<gradient:#D90429:#2B2D42><bold>Lưỡi Hái Tử Thần Hel</bold></gradient>"
+  material: NETHERITE_HOE
+  lore:
+    - "<gray>Vũ khí gặt linh hồn từ Hầm Ngục Tế Bào."
+    - "<gold>✦ Model 3D Cao Cấp"
+    - ""
+    - "<aqua>▸ Chuột phải: <white>Huyết Trảm Xoáy <dark_gray>(35 Mana | 5s)"
+    - "<gray>  Quét vòng xoáy héo mòn AOE và hồi +4 HP."
+  Pack:
+    generate_model: false
+    model: endlesstraveler/weapons_3d/hel_scythe
+  AttributeModifiers:
+    - attribute: ATTACK_DAMAGE
+      amount: 14.5
+      operation: ADD_NUMBER
+      slot: HAND
+
+et_greatsword_surtr:
+  displayname: "<gradient:#FF4D00:#FFD166><bold>Hỏa Kiếm Surtr Luyện Ngục</bold></gradient>"
+  material: NETHERITE_SWORD
+  lore:
+    - "<gray>Đại kiếm rực lửa của Hỏa Long Luyện Ngục."
+    - "<gold>✦ Model 3D Cao Cấp"
+    - ""
+    - "<aqua>▸ Chuột phải: <white>Liệt Hỏa Phần Thiên <dark_gray>(45 Mana | 6s)"
+    - "<gray>  Phóng sóng lửa nổ tung và thiêu đốt kẻ địch."
+  Pack:
+    generate_model: false
+    model: endlesstraveler/weapons_3d/surtr_greatsword
+  AttributeModifiers:
+    - attribute: ATTACK_DAMAGE
+      amount: 16.0
+      operation: ADD_NUMBER
+      slot: HAND
+
+et_trident_aegir:
+  displayname: "<gradient:#00F5D4:#0077B6><bold>Đinh Ba Hải Thần Aegir</bold></gradient>"
+  material: TRIDENT
+  lore:
+    - "<gray>Thần khí băng giá của Băng Long Viễn Cổ."
+    - "<gold>✦ Model 3D Cao Cấp"
+    - ""
+    - "<aqua>▸ Chuột phải: <white>Băng Hải Cuồng Lưu <dark_gray>(40 Mana | 5s)"
+    - "<gray>  Kéo kẻ thù lại gần và đóng băng nặng."
+  Pack:
+    generate_model: false
+    model: endlesstraveler/weapons_3d/aegir_trident
+  AttributeModifiers:
+    - attribute: ATTACK_DAMAGE
+      amount: 14.5
+      operation: ADD_NUMBER
+      slot: HAND
+
+et_hammer_mjolnir:
+  displayname: "<gradient:#FFE66D:#4CC9F0><bold>Thần Chùy Mjolnir</bold></gradient>"
+  material: MACE
+  lore:
+    - "<gray>Cây búa sấm sét của Vệ Binh Tinh Tú."
+    - "<gold>✦ Model 3D Cao Cấp"
+    - ""
+    - "<aqua>▸ Chuột phải: <white>Lôi Thần Phán Quyết <dark_gray>(45 Mana | 6s)"
+    - "<gray>  Giáng sấm sét liên hoàn AOE và hất văng kẻ địch."
+  Pack:
+    generate_model: false
+    model: endlesstraveler/weapons_3d/mjolnir
+  AttributeModifiers:
+    - attribute: ATTACK_DAMAGE
+      amount: 15.0
+      operation: ADD_NUMBER
+      slot: HAND
+
+et_dagger_shadow:
+  displayname: "<gradient:#7209B7:#3A0CA3><bold>Đoản Đao Hắc Ám</bold></gradient>"
+  material: DIAMOND_SWORD
+  lore:
+    - "<gray>Lưỡi dao của thích khách bóng đêm."
+    - "<gold>✦ Model 3D Cao Cấp"
+    - ""
+    - "<aqua>▸ Chuột phải: <white>Ảnh Bộ Đột Kích <dark_gray>(25 Mana | 4s)"
+    - "<gray>  Lướt tới trước, ẩn thân 2s và chém chí mạng."
+  Pack:
+    generate_model: false
+    model: endlesstraveler/weapons_3d/dark_elf_dagger
+  AttributeModifiers:
+    - attribute: ATTACK_DAMAGE
+      amount: 9.5
+      operation: ADD_NUMBER
+      slot: HAND
+
+et_staff_snake:
+  displayname: "<gradient:#38B000:#007200><bold>Trượng Hắc Xà Jormungandr</bold></gradient>"
+  material: BLAZE_ROD
+  lore:
+    - "<gray>Trượng độc xà chạm khắc từ Xà Vương Mộ Quang."
+    - "<gold>✦ Model 3D Cao Cấp"
+    - ""
+    - "<aqua>▸ Chuột phải: <white>Độc Xà Phun Trào <dark_gray>(30 Mana | 4s)"
+    - "<gray>  Phóng sóng độc gây Trúng Độc II trên đường thẳng."
+  Pack:
+    generate_model: false
+    model: endlesstraveler/weapons_3d/jormungandr_staff
+
+et_gauntlet_titan:
+  displayname: "<gradient:#F77F00:#D62828><bold>Thiết Quyền Titan</bold></gradient>"
+  material: NETHERITE_AXE
+  lore:
+    - "<gray>Găng tay khổng lồ của Thiết Giáp Cổ Đại."
+    - "<gold>✦ Model 3D Cao Cấp"
+    - ""
+    - "<aqua>▸ Chuột phải: <white>Địa Chấn Khổng Lồ <dark_gray>(35 Mana | 5s)"
+    - "<gray>  Giậm đất tung hất mọi kẻ địch xung quanh."
+  Pack:
+    generate_model: false
+    model: endlesstraveler/weapons_3d/titan_gauntlet
+  AttributeModifiers:
+    - attribute: ATTACK_DAMAGE
+      amount: 13.0
+      operation: ADD_NUMBER
+      slot: HAND
+
+et_staff_anubis:
+  displayname: "<gradient:#FFD166:#F77F00><bold>Quyền Trượng Thần Anubis</bold></gradient>"
+  material: BLAZE_ROD
+  lore:
+    - "<gray>Thánh trượng sa mạc của Thái Dương Thần."
+    - "<gold>✦ Model 3D Cao Cấp"
+    - ""
+    - "<aqua>▸ Chuột phải: <white>Ánh Sáng Sa Mạc <dark_gray>(40 Mana | 6s)"
+    - "<gray>  Chiếu tia năng lượng vàng hút sinh lực kẻ thù."
+  Pack:
+    generate_model: false
+    model: endlesstraveler/weapons_3d/anubis_staff
+
+et_shield_medusa:
+  displayname: "<gradient:#2EC4B6:#011627><bold>Khiên Hóa Đá Medusa</bold></gradient>"
+  material: SHIELD
+  lore:
+    - "<gray>Chiếc khiên mang ánh nhìn hóa đá kẻ tấn công."
+    - "<gold>✦ Model 3D Phát Sáng"
+    - "<aqua>▸ Phản đòn khiên: <white>Làm chậm cực nặng kẻ địch 4s!"
+  Pack:
+    generate_model: false
+    model: endlesstraveler/weapons_3d/medusa_shield

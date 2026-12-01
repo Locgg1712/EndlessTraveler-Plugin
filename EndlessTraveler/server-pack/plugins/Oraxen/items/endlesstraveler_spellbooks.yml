@@ -1,0 +1,69 @@
+et_spellbook_fire:
+  displayname: "<gradient:#FF512F:#F09819><bold>Sách Phép: Hỏa Ngục</bold></gradient>"
+  material: ENCHANTED_BOOK
+  lore:
+    - "<gray>Tập hợp 3 bí thuật hệ Hỏa cổ xưa."
+    - "<gold>▸ Shift + Chuột phải: <white>Đổi phép"
+    - "<aqua>▸ Chuột phải: <white>Thi triển phép đang chọn"
+    - "<yellow>▸ Phép đang chọn: <gold>Hỏa Cầu Liên Hoàn"
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/spellbooks/spellbook_fire.png
+
+et_spellbook_frost:
+  displayname: "<gradient:#00F5D4:#00BBF9><bold>Sách Phép: Băng Hàn</bold></gradient>"
+  material: ENCHANTED_BOOK
+  lore:
+    - "<gray>Tập hợp 3 bí thuật đóng băng của Nữ Hoàng Tuyết."
+    - "<gold>▸ Shift + Chuột phải: <white>Đổi phép"
+    - "<aqua>▸ Chuột phải: <white>Thi triển phép đang chọn"
+    - "<yellow>▸ Phép đang chọn: <aqua>Băng Thương"
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/spellbooks/spellbook_frost.png
+
+et_spellbook_lightning:
+  displayname: "<gradient:#FFE66D:#A855F7><bold>Sách Phép: Thiên Lôi</bold></gradient>"
+  material: ENCHANTED_BOOK
+  lore:
+    - "<gray>Tập hợp 3 bí thuật sấm sét của Chiến Thần."
+    - "<gold>▸ Shift + Chuột phải: <white>Đổi phép"
+    - "<aqua>▸ Chuột phải: <white>Thi triển phép đang chọn"
+    - "<yellow>▸ Phép đang chọn: <yellow>Tia Sét Nhanh"
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/spellbooks/spellbook_lightning.png
+
+et_spellbook_void:
+  displayname: "<gradient:#9D4EDD:#03045E><bold>Sách Phép: Hư Không</bold></gradient>"
+  material: ENCHANTED_BOOK
+  lore:
+    - "<gray>Tập hợp 3 bí thuật bóng tối từ Vực Thẳm."
+    - "<gold>▸ Shift + Chuột phải: <white>Đổi phép"
+    - "<aqua>▸ Chuột phải: <white>Thi triển phép đang chọn"
+    - "<yellow>▸ Phép đang chọn: <light_purple>Dịch Chuyển Bóng Tối"
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/spellbooks/spellbook_void.png
+
+et_spellbook_holy:
+  displayname: "<gradient:#FFF3B0:#55FFFF><bold>Sách Phép: Thánh Quang</bold></gradient>"
+  material: ENCHANTED_BOOK
+  lore:
+    - "<gray>Tập hợp 3 bí thuật chữa lành và thanh tẩy."
+    - "<gold>▸ Shift + Chuột phải: <white>Đổi phép"
+    - "<aqua>▸ Chuột phải: <white>Thi triển phép đang chọn"
+    - "<yellow>▸ Phép đang chọn: <green>Thánh Quang Chữa Lành"
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/spellbooks/spellbook_holy.png

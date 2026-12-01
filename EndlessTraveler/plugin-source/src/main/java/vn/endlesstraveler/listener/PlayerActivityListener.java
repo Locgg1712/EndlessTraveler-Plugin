@@ -1,0 +1,285 @@
+package vn.endlesstraveler.listener;
+
+import org.bukkit.Bukkit;
+import org.bukkit.Material;
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.Listener;
+import org.bukkit.event.block.Action;
+import org.bukkit.event.block.BlockBreakEvent;
+import org.bukkit.event.entity.EntityDeathEvent;
+import org.bukkit.event.entity.PlayerDeathEvent;
+import org.bukkit.event.inventory.CraftItemEvent;
+import org.bukkit.event.player.*;
+import org.bukkit.inventory.CraftingInventory;
+import org.bukkit.inventory.EquipmentSlot;
+import org.bukkit.inventory.ItemStack;
+import vn.endlesstraveler.EndlessTravelerPlugin;
+import vn.endlesstraveler.gui.MainMenuGui;
+import vn.endlesstraveler.model.BossVisualSpec;
+import vn.endlesstraveler.model.PlayerProfile;
+import vn.endlesstraveler.model.QuestType;
+
+import java.util.*;
+
+public class PlayerActivityListener implements Listener {
+    private final EndlessTravelerPlugin plugin;
+
+    public PlayerActivityListener(EndlessTravelerPlugin plugin) {
+        this.plugin = plugin;
+    }
+
+    @EventHandler
+    public void onJoin(PlayerJoinEvent event) {
+        Player player = event.getPlayer();
+        PlayerProfile profile = plugin.getDatabaseManager().getOrLoad(player.getUniqueId(), player.getName());
+        plugin.getQuestManager().ensureDefaultUnlocked(profile);
+        plugin.getElementManager().ensureAssigned(player, profile, true);
+        plugin.getElementManager().applyPassiveStats(player, profile);
+        plugin.getOriginManager().applyOriginStats(player, profile);
+        plugin.getAccessoryManager().applyStats(player, profile);
+
+        if (!player.hasPlayedBefore() && plugin.getConfigManager().getConfig().getBoolean("plugin.give-handbook-on-first-join", true)) {
+            String bookId = plugin.getConfigManager().getConfig().getString("plugin.handbook-item-id", "et_handbook");
+            ItemStack book = plugin.getOraxenHook().createItem(bookId, 1);
+            if (book != null) {
+                player.getInventory().addItem(book);
+                plugin.getMessages().send(player, "handbook-received");
+            }
+        }
+        if (!player.hasPlayedBefore() && plugin.getConfigManager().getConfig().getBoolean("plugin.give-guide-on-first-join", true)) {
+            vn.endlesstraveler.gui.GuideBookGui.giveIfNotOwned(plugin, player);
+        }
+        plugin.getQuestManager().handleProgress(player, QuestType.REACH_LEVEL, "LEVEL", player.getLevel());
+
+        Bukkit.getScheduler().runTaskLater(plugin, () -> {
+            if (!player.isOnline()) return;
+            plugin.getCompanionManager().spawnOrRespawn(player, profile);
+            plugin.getSpellManager().sendManaActionBar(player, profile);
+        }, 10L);
+
+        if (profile.getOriginType().isEmpty()) {
+            Bukkit.getScheduler().runTaskLater(plugin, () -> {
+                if (player.isOnline() && profile.getOriginType().isEmpty()) {
+                    vn.endlesstraveler.gui.OriginGui.openPicker(plugin, player, false);
+                }
+            }, 25L);
+        }
+    }
+
+    @EventHandler
+    public void onQuit(PlayerQuitEvent event) {
+        Player player = event.getPlayer();
+        plugin.getAccessoryManager().clearLight(player);
+        plugin.getCompanionManager().dismiss(player, false);
+        plugin.getCombatManager().cleanup(player.getUniqueId());
+        plugin.getOriginManager().cleanup(player.getUniqueId());
+        plugin.getElementManager().cleanup(player.getUniqueId());
+        plugin.getRegionTitleManager().cleanup(player.getUniqueId());
+        plugin.getDatabaseManager().unload(player.getUniqueId());
+    }
+
+    @EventHandler
+    public void onWorldChange(PlayerChangedWorldEvent event) {
+        Player player = event.getPlayer();
+        plugin.getAccessoryManager().clearLight(player);
+        PlayerProfile profile = plugin.getDatabaseManager().getOrLoad(player.getUniqueId(), player.getName());
+        Bukkit.getScheduler().runTaskLater(plugin, () -> {
+            if (player.isOnline()) {
+                plugin.getElementManager().applyPassiveStats(player, profile);
+                plugin.getOriginManager().applyOriginStats(player, profile);
+                plugin.getAccessoryManager().applyStats(player, profile);
+                plugin.getCompanionManager().spawnOrRespawn(player, profile);
+            }
+        }, 5L);
+    }
+
+    @EventHandler(priority = EventPriority.HIGH)
+    public void onPlayerDeath(PlayerDeathEvent event) {
+        if (event.getKeepInventory()) return;
+
+        var cfg = plugin.getConfigManager().getConfig();
+        Set<String> soulbound = new HashSet<>();
+        for (String id : cfg.getStringList("plugin.soulbound-items")) {
+            if (id != null && !id.isBlank()) {
+                soulbound.add(id.trim().toLowerCase(Locale.ROOT));
+            }
+        }
+        if (cfg.getBoolean("plugin.keep-handbook-on-death", true)) {
+            String handbookId = cfg.getString("plugin.handbook-item-id", "et_handbook");
+            if (handbookId != null && !handbookId.isBlank()) {
+                soulbound.add(handbookId.trim().toLowerCase(Locale.ROOT));
+            }
+        }
+        if (soulbound.isEmpty()) return;
+
+        Iterator<ItemStack> it = event.getDrops().iterator();
+        while (it.hasNext()) {
+            ItemStack drop = it.next();
+            if (drop == null || drop.getType() == Material.AIR) continue;
+            String itemId = plugin.getOraxenHook().getItemId(drop);
+            if (itemId != null && soulbound.contains(itemId.toLowerCase(Locale.ROOT))) {
+                it.remove();
+                event.getItemsToKeep().add(drop);
+            }
+        }
+    }
+
+    @EventHandler
+    public void onRespawn(PlayerRespawnEvent event) {
+        Player player = event.getPlayer();
+        PlayerProfile profile = plugin.getDatabaseManager().getOrLoad(player.getUniqueId(), player.getName());
+        Bukkit.getScheduler().runTaskLater(plugin, () -> {
+            if (player.isOnline()) {
+                plugin.getElementManager().applyPassiveStats(player, profile);
+                plugin.getOriginManager().applyOriginStats(player, profile);
+                plugin.getAccessoryManager().applyStats(player, profile);
+                plugin.getCompanionManager().spawnOrRespawn(player, profile);
+            }
+        }, 5L);
+    }
+
+    @EventHandler
+    public void onExpChange(PlayerExpChangeEvent event) {
+        if (event.getAmount() <= 0) return;
+        Player player = event.getPlayer();
+        PlayerProfile profile = plugin.getDatabaseManager().getOrLoad(player.getUniqueId(), player.getName());
+        double mult = plugin.getAccessoryManager().getXpMultiplier(profile)
+                * plugin.getOriginManager().getXpMultiplier(profile);
+        if (mult > 1.001) {
+            event.setAmount((int) Math.round(event.getAmount() * mult));
+        }
+    }
+
+    @EventHandler
+    public void onInteract(PlayerInteractEvent event) {
+        if (event.getHand() != EquipmentSlot.HAND) return;
+        Action action = event.getAction();
+        if (action != Action.RIGHT_CLICK_AIR && action != Action.RIGHT_CLICK_BLOCK) return;
+
+        ItemStack item = event.getItem();
+        if (item == null || item.getType() == Material.AIR) return;
+
+        Player player = event.getPlayer();
+        String itemId = plugin.getOraxenHook().getItemId(item);
+        if (itemId == null) return;
+
+        String handbookId = plugin.getConfigManager().getConfig().getString("plugin.handbook-item-id", "et_handbook");
+        if (itemId.equalsIgnoreCase(handbookId)) {
+            event.setCancelled(true);
+            MainMenuGui.open(plugin, player);
+            return;
+        }
+
+        if (itemId.equalsIgnoreCase("et_backpack")) {
+            event.setCancelled(true);
+            plugin.getBackpackManager().open(player);
+            return;
+        }
+
+        if (itemId.equalsIgnoreCase("et_waystone_scroll")) {
+            event.setCancelled(true);
+            vn.endlesstraveler.gui.WaystoneGui.open(plugin, player);
+            return;
+        }
+
+        if (itemId.equalsIgnoreCase("et_orb_rebirth")) {
+            event.setCancelled(true);
+            vn.endlesstraveler.gui.RebirthGui.open(plugin, player);
+            return;
+        }
+
+        if (itemId.equalsIgnoreCase("et_coin")) {
+            event.setCancelled(true);
+            plugin.getSurvivalManager().redeemCoin(player, item);
+            return;
+        }
+
+        if (itemId.equalsIgnoreCase("et_abyss_chest")) {
+            event.setCancelled(true);
+            if (plugin.getSurvivalManager().openAbyssChest(player)) {
+                item.setAmount(item.getAmount() - 1);
+            }
+            return;
+        }
+
+        String elixirId = plugin.getConfigManager().getConfig().getString("mana.elixir-item-id", "et_mana_elixir");
+        if (itemId.equalsIgnoreCase(elixirId)) {
+            event.setCancelled(true);
+            if (plugin.getSpellManager().tryUseManaElixir(player)) {
+                item.setAmount(item.getAmount() - 1);
+            }
+            return;
+        }
+
+        if (plugin.getSpellManager().isSpellbook(itemId)) {
+            event.setCancelled(true);
+            if (player.isSneaking()) {
+                plugin.getSpellManager().cycleSpellbook(player, item, itemId);
+            } else {
+                plugin.getSpellManager().castSpellbook(player, item, itemId);
+            }
+            return;
+        }
+
+        BossVisualSpec summonBoss = plugin.getBossVisualManager().getBySummonItem(itemId);
+        if (summonBoss != null) {
+            event.setCancelled(true);
+            if (plugin.getSpellManager().trySummonBoss(player, summonBoss)) {
+                item.setAmount(item.getAmount() - 1);
+            }
+            return;
+        }
+
+        plugin.getSpellManager().tryCastWeaponSpell(player, item, itemId);
+    }
+
+    @EventHandler
+    public void onEntityKill(EntityDeathEvent event) {
+        Player killer = event.getEntity().getKiller();
+        if (killer == null) return;
+        plugin.getQuestManager().handleProgress(killer, QuestType.KILL_MOB, event.getEntityType().name(), 1);
+    }
+
+    @EventHandler
+    public void onBlockBreak(BlockBreakEvent event) {
+        plugin.getSurvivalManager().handleBlockBreak(event);
+    }
+
+    @EventHandler
+    public void onCraft(CraftItemEvent event) {
+        if (event.isCancelled()) return;
+        if (!(event.getWhoClicked() instanceof Player player)) return;
+        ItemStack result = event.getRecipe().getResult();
+        String id = plugin.getOraxenHook().getItemId(result);
+        int amount = result.getAmount();
+        if (event.isShiftClick() && event.getInventory() instanceof CraftingInventory craftInv) {
+            int maxCrafts = Integer.MAX_VALUE;
+            for (ItemStack ing : craftInv.getMatrix()) {
+                if (ing != null && ing.getType() != Material.AIR) {
+                    maxCrafts = Math.min(maxCrafts, ing.getAmount());
+                }
+            }
+            if (maxCrafts != Integer.MAX_VALUE && maxCrafts > 0) {
+                amount = result.getAmount() * maxCrafts;
+            }
+        }
+        plugin.getQuestManager().handleProgress(player, QuestType.CRAFT_ITEM, id, amount);
+    }
+
+    @EventHandler
+    public void onFish(PlayerFishEvent event) {
+        plugin.getSurvivalManager().handleFish(event);
+    }
+
+    @EventHandler
+    public void onConsume(PlayerItemConsumeEvent event) {
+        plugin.getSurvivalManager().handleConsume(event);
+    }
+
+    @EventHandler
+    public void onLevelUp(PlayerLevelChangeEvent event) {
+        plugin.getQuestManager().handleProgress(event.getPlayer(), QuestType.REACH_LEVEL, "LEVEL", event.getNewLevel());
+    }
+}

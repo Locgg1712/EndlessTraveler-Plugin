@@ -1,0 +1,336 @@
+package vn.endlesstraveler.command;
+
+import org.bukkit.Bukkit;
+import org.bukkit.command.Command;
+import org.bukkit.command.CommandExecutor;
+import org.bukkit.command.CommandSender;
+import org.bukkit.command.TabCompleter;
+import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+import vn.endlesstraveler.EndlessTravelerPlugin;
+import vn.endlesstraveler.gui.*;
+import vn.endlesstraveler.model.BossVisualSpec;
+import vn.endlesstraveler.model.Chapter;
+import vn.endlesstraveler.model.ElementType;
+import vn.endlesstraveler.model.OriginType;
+import vn.endlesstraveler.model.PlayerProfile;
+
+import java.util.*;
+
+public class EndlessTravelerCommand implements CommandExecutor, TabCompleter {
+    private final EndlessTravelerPlugin plugin;
+
+    public EndlessTravelerCommand(EndlessTravelerPlugin plugin) {
+        this.plugin = plugin;
+    }
+
+    @Override
+    public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
+        if (args.length == 0) {
+            if (!(sender instanceof Player player)) {
+                plugin.getMessages().send(sender, "player-only");
+                return true;
+            }
+            MainMenuGui.open(plugin, player);
+            return true;
+        }
+
+        String sub = args[0].toLowerCase(Locale.ROOT);
+        if (sub.equals("admin")) {
+            return handleAdmin(sender, args);
+        }
+
+        if (!(sender instanceof Player player)) {
+            plugin.getMessages().send(sender, "player-only");
+            return true;
+        }
+
+        switch (sub) {
+            case "quests" -> ChapterListGui.open(plugin, player, "MAIN");
+            case "shop" -> ShopGui.open(plugin, player, 0);
+            case "titles" -> AchievementGui.open(plugin, player);
+            case "accessories", "acc" -> AccessoryGui.open(plugin, player);
+            case "forge" -> ForgeGui.open(plugin, player);
+            case "cook" -> CookingGui.open(plugin, player);
+            case "pet" -> CompanionGui.open(plugin, player);
+            case "top" -> LeaderboardGui.open(plugin, player, "BOSSES");
+            case "progress", "stats", "tientrinh" -> ProgressGui.open(plugin, player, 0);
+            case "backpack", "bp" -> plugin.getBackpackManager().open(player);
+            case "waystone", "ws" -> WaystoneGui.open(plugin, player);
+            case "origin", "toc", "element", "he" -> OriginGui.openProfile(plugin, player);
+            case "power", "skill" -> plugin.getOriginManager().triggerActivePower(player);
+            case "rebirth", "luanhoi" -> RebirthGui.open(plugin, player);
+            case "guide", "huongdan", "help" -> {
+                if (args.length >= 2 && args[1].equalsIgnoreCase("give")) {
+                    GuideBookGui.giveIfNotOwned(plugin, player);
+                } else {
+                    GuideBookGui.open(plugin, player);
+                }
+            }
+            case "hud" -> {
+                PlayerProfile profile = plugin.getDatabaseManager().getOrLoad(player.getUniqueId(), player.getName());
+                profile.setHudEnabled(!profile.isHudEnabled());
+                if (!profile.isHudEnabled()) {
+                    plugin.getSpellManager().clearActionBar(player);
+                } else {
+                    plugin.getSpellManager().sendManaActionBar(player, profile);
+                }
+                plugin.getMessages().send(player, "hud-toggled",
+                        Map.of("state", profile.isHudEnabled() ? "<green>BẬT</green>" : "<red>TẮT</red>"));
+            }
+            case "regiontitle" -> {
+                PlayerProfile profile = plugin.getDatabaseManager().getOrLoad(player.getUniqueId(), player.getName());
+                profile.setRegionTitlesEnabled(!profile.isRegionTitlesEnabled());
+                plugin.getMessages().send(player, "regiontitle-toggled",
+                        Map.of("state", profile.isRegionTitlesEnabled() ? "<green>BẬT</green>" : "<red>TẮT</red>"));
+            }
+            case "handbook" -> {
+                String bookId = plugin.getConfigManager().getConfig().getString("plugin.handbook-item-id", "et_handbook");
+                if (plugin.getQuestManager().countMatchingItems(player, bookId) > 0) {
+                    plugin.getMessages().send(player, "handbook-already-owned");
+                    return true;
+                }
+                ItemStack book = plugin.getOraxenHook().createItem(bookId, 1);
+                if (book != null) {
+                    player.getInventory().addItem(book);
+                    plugin.getMessages().send(player, "handbook-received");
+                }
+            }
+            default -> MainMenuGui.open(plugin, player);
+        }
+        return true;
+    }
+
+    private boolean handleAdmin(CommandSender sender, String[] args) {
+        if (!sender.hasPermission("endlesstraveler.admin")) {
+            plugin.getMessages().send(sender, "no-permission");
+            return true;
+        }
+        if (args.length < 2) {
+            plugin.getMessages().sendRaw(sender, "<yellow>/et admin <reload|give|summon|unlock|coins|worldboss|setorigin|setelement>");
+            return true;
+        }
+
+        String action = args[1].toLowerCase(Locale.ROOT);
+        switch (action) {
+            case "reload" -> {
+                plugin.reloadAllSystems();
+                plugin.getMessages().send(sender, "reloaded");
+            }
+            case "give" -> {
+                if (args.length < 4) {
+                    plugin.getMessages().sendRaw(sender, "<yellow>Dùng: /et admin give <player> <itemId> [amount]");
+                    return true;
+                }
+                Player target = Bukkit.getPlayerExact(args[2]);
+                if (target == null) {
+                    plugin.getMessages().sendRaw(sender, "<red>Không tìm thấy người chơi: " + args[2]);
+                    return true;
+                }
+                int amt = args.length >= 5 ? parseInt(args[4], 1) : 1;
+                ItemStack item = args[3].equalsIgnoreCase(GuideBookGui.GUIDE_BOOK_ID)
+                        ? GuideBookGui.createPhysicalBook(plugin)
+                        : plugin.getOraxenHook().createItem(args[3], amt);
+                if (item != null && args[3].equalsIgnoreCase(GuideBookGui.GUIDE_BOOK_ID)) {
+                    item.setAmount(Math.max(1, amt));
+                }
+                if (item == null) {
+                    plugin.getMessages().sendRaw(sender, "<red>Vật phẩm không hợp lệ: " + args[3]);
+                    return true;
+                }
+                Map<Integer, ItemStack> left = target.getInventory().addItem(item);
+                for (ItemStack drop : left.values()) {
+                    target.getWorld().dropItemNaturally(target.getLocation(), drop);
+                }
+                plugin.getMessages().sendRaw(sender, "<green>Đã gửi " + amt + "x " + args[3] + " cho " + target.getName());
+            }
+            case "summon" -> {
+                if (!(sender instanceof Player player)) {
+                    plugin.getMessages().send(sender, "player-only");
+                    return true;
+                }
+                if (args.length < 3) {
+                    plugin.getMessages().sendRaw(sender, "<yellow>Dùng: /et admin summon <bossId>");
+                    return true;
+                }
+                BossVisualSpec spec = plugin.getBossVisualManager().getByBossId(args[2]);
+                if (spec == null) {
+                    var e = plugin.getMythicMobsHook().spawnMob(args[2], player.getLocation());
+                    if (e != null) {
+                        plugin.getMessages().sendRaw(sender, "<green>Đã triệu hồi " + args[2]);
+                    } else {
+                        plugin.getMessages().sendRaw(sender, "<red>Không thể triệu hồi " + args[2]);
+                    }
+                    return true;
+                }
+                plugin.getSpellManager().trySummonBoss(player, spec);
+            }
+            case "worldboss" -> {
+                Player initiator = sender instanceof Player p ? p : null;
+                String bossId = args.length >= 3 ? args[2] : null;
+                if (!plugin.getWorldBossManager().spawnWorldBoss(initiator, bossId)) {
+                    plugin.getMessages().sendRaw(sender, "<red>Không thể triệu hồi World Boss!");
+                }
+            }
+            case "unlock" -> {
+                if (args.length < 4) {
+                    plugin.getMessages().sendRaw(sender, "<yellow>Dùng: /et admin unlock <player> <chapterId>");
+                    return true;
+                }
+                Player target = Bukkit.getPlayerExact(args[2]);
+                if (target == null) {
+                    plugin.getMessages().sendRaw(sender, "<red>Không tìm thấy người chơi: " + args[2]);
+                    return true;
+                }
+                PlayerProfile profile = plugin.getDatabaseManager().getOrLoad(target.getUniqueId(), target.getName());
+                plugin.getQuestManager().unlockChapter(target, profile, args[3]);
+                plugin.getMessages().sendRaw(sender, "<green>Đã mở khóa chương " + args[3] + " cho " + target.getName());
+            }
+            case "coins" -> {
+                if (args.length < 5) {
+                    plugin.getMessages().sendRaw(sender, "<yellow>Dùng: /et admin coins <player> <add|set> <amount>");
+                    return true;
+                }
+                Player target = Bukkit.getPlayerExact(args[2]);
+                if (target == null) {
+                    plugin.getMessages().sendRaw(sender, "<red>Không tìm thấy người chơi: " + args[2]);
+                    return true;
+                }
+                PlayerProfile profile = plugin.getDatabaseManager().getOrLoad(target.getUniqueId(), target.getName());
+                int amt = parseInt(args[4], 0);
+                if (args[3].equalsIgnoreCase("set")) {
+                    profile.setCoins(amt);
+                } else {
+                    profile.addCoins(amt);
+                }
+                plugin.getMessages().sendRaw(sender, "<green>Xu Lữ Khách của " + target.getName() + " hiện tại: " + profile.getCoins());
+            }
+            case "setorigin" -> {
+                if (args.length < 4) {
+                    plugin.getMessages().sendRaw(sender, "<yellow>Dùng: /et admin setorigin <player> <HUMAN|AVIAN|BLAZEBORN|ENDERIAN|MERLING|FELINE|ARACHNID|SHULK|PHANTOM|reset>");
+                    return true;
+                }
+                Player target = Bukkit.getPlayerExact(args[2]);
+                if (target == null) {
+                    plugin.getMessages().sendRaw(sender, "<red>Không tìm thấy người chơi: " + args[2]);
+                    return true;
+                }
+                PlayerProfile profile = plugin.getDatabaseManager().getOrLoad(target.getUniqueId(), target.getName());
+                if (args[3].equalsIgnoreCase("reset")) {
+                    profile.setOriginType("");
+                    plugin.getOriginManager().applyOriginStats(target, profile);
+                    OriginGui.openPicker(plugin, target, false);
+                    plugin.getMessages().sendRaw(sender, "<green>Đã reset Chủng Tộc cho " + target.getName());
+                } else {
+                    OriginType o = OriginType.fromString(args[3]);
+                    if (o == null) {
+                        plugin.getMessages().sendRaw(sender, "<red>Chủng tộc không hợp lệ: " + args[3]);
+                        return true;
+                    }
+                    plugin.getOriginManager().selectOrigin(target, profile, o, false);
+                    plugin.getMessages().sendRaw(sender, "<green>Đã đặt Chủng Tộc " + o.displayName() + " cho " + target.getName());
+                }
+            }
+            case "setelement" -> {
+                if (args.length < 4) {
+                    plugin.getMessages().sendRaw(sender, "<yellow>Dùng: /et admin setelement <player> <FIRE|WATER|EARTH|WIND|DARKNESS|random>");
+                    return true;
+                }
+                Player target = Bukkit.getPlayerExact(args[2]);
+                if (target == null) {
+                    plugin.getMessages().sendRaw(sender, "<red>Không tìm thấy người chơi: " + args[2]);
+                    return true;
+                }
+                PlayerProfile profile = plugin.getDatabaseManager().getOrLoad(target.getUniqueId(), target.getName());
+                if (args[3].equalsIgnoreCase("random")) {
+                    ElementType next = plugin.getElementManager().rerollRandom(target, profile);
+                    plugin.getMessages().sendRaw(sender, "<green>Đã quay ngẫu nhiên Hệ " + next.plainName() + " cho " + target.getName());
+                } else {
+                    ElementType el = ElementType.fromString(args[3]);
+                    if (!el.isPlayable()) {
+                        plugin.getMessages().sendRaw(sender, "<red>Hệ không hợp lệ: " + args[3]);
+                        return true;
+                    }
+                    plugin.getElementManager().setElement(target, profile, el);
+                    plugin.getMessages().sendRaw(sender, "<green>Đã đặt Hệ " + el.plainName() + " cho " + target.getName());
+                }
+            }
+            default -> plugin.getMessages().sendRaw(sender, "<yellow>/et admin <reload|give|summon|unlock|coins|worldboss|setorigin|setelement>");
+        }
+        return true;
+    }
+
+    @Override
+    public @Nullable List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command, @NotNull String alias, @NotNull String[] args) {
+        if (args.length == 1) {
+            List<String> list = new ArrayList<>(List.of("quests", "shop", "titles",
+                    "accessories", "forge", "cook", "pet", "top", "progress", "backpack", "waystone",
+                    "origin", "element", "power", "rebirth", "guide", "hud", "regiontitle", "handbook"));
+            if (sender.hasPermission("endlesstraveler.admin")) list.add("admin");
+            return filter(list, args[0]);
+        }
+        if (args.length == 2 && args[0].equalsIgnoreCase("admin") && sender.hasPermission("endlesstraveler.admin")) {
+            return filter(List.of("reload", "give", "summon", "worldboss", "unlock", "coins", "setorigin", "setelement"), args[1]);
+        }
+        if (args[0].equalsIgnoreCase("admin") && sender.hasPermission("endlesstraveler.admin")) {
+            String sub = args[1].toLowerCase(Locale.ROOT);
+            if (args.length == 3) {
+                return switch (sub) {
+                    case "give", "unlock", "coins", "setorigin", "setelement" -> filter(Bukkit.getOnlinePlayers().stream().map(Player::getName).toList(), args[2]);
+                    case "summon", "worldboss" -> filter(new ArrayList<>(plugin.getBossVisualManager().getBossIds()), args[2]);
+                    default -> List.of();
+                };
+            }
+            if (args.length == 4) {
+                return switch (sub) {
+                    case "give" -> filter(List.of(
+                            "et_handbook", "et_guide_book", "et_coin", "et_mana_elixir", "et_upgrade_stone", "et_orb_rebirth",
+                            "et_herb_vital", "et_stew_traveler", "et_honey_cake", "et_star_fish",
+                            "et_twilight_carp", "et_abyss_chest", "et_dish_herb_soup", "et_dish_star_feast", "et_dish_dragon_steak",
+                            "et_blade_origin", "et_blade_twilight", "et_staff_lich", "et_staff_frost",
+                            "et_blade_echo", "et_spear_valkyrie", "et_greatsword_endless", "et_shield_aether",
+                            "et_scythe_reaper", "et_greatsword_surtr", "et_trident_aegir", "et_hammer_mjolnir",
+                            "et_dagger_shadow", "et_staff_snake", "et_gauntlet_titan", "et_staff_anubis", "et_shield_medusa",
+                            "et_backpack", "et_waystone_scroll",
+                            "et_spellbook_fire", "et_spellbook_frost", "et_spellbook_lightning", "et_spellbook_void", "et_spellbook_holy",
+                            "et_ring_mana", "et_ring_power", "et_ring_vampiric",
+                            "et_amulet_vitality", "et_amulet_wind", "et_belt_lantern",
+                            "et_emblem_scholar", "et_emblem_endless",
+                            "et_key_twilight", "et_key_undergarden", "et_key_aether", "et_key_cataclysm",
+                            "et_summon_guardian", "et_summon_naga", "et_summon_lich", "et_summon_snowqueen",
+                            "et_summon_forgotten", "et_summon_echo", "et_summon_valkyrie",
+                            "et_summon_sunspirit", "et_summon_frostfire", "et_summon_overlord",
+                            "et_summon_honeyqueen", "et_summon_cellwarden", "et_summon_starlight",
+                            "et_summon_frostdragon", "et_summon_firedragon",
+                            "et_summon_kingslime", "et_summon_wroughtnaut", "et_summon_pumpkinlord",
+                            "et_crown_twilight", "et_crown_lich", "et_crown_frost",
+                            "et_mask_echo", "et_halo_valkyrie", "et_crown_overlord",
+                            "et_crown_honey", "et_crown_starlight", "et_crown_slime",
+                            "et_hat_demon_horns", "et_hat_witch", "et_hat_chef"
+                    ), args[3]);
+                    case "unlock" -> filter(plugin.getQuestManager().getAllChapters().stream().map(Chapter::id).toList(), args[3]);
+                    case "coins" -> filter(List.of("add", "set"), args[3]);
+                    case "setorigin" -> filter(List.of("HUMAN", "AVIAN", "BLAZEBORN", "ENDERIAN", "MERLING", "FELINE", "ARACHNID", "SHULK", "PHANTOM", "reset"), args[3]);
+                    case "setelement" -> filter(List.of("FIRE", "WATER", "EARTH", "WIND", "DARKNESS", "random"), args[3]);
+                    default -> List.of();
+                };
+            }
+        }
+        return List.of();
+    }
+
+    private static List<String> filter(List<String> source, String prefix) {
+        String low = prefix.toLowerCase(Locale.ROOT);
+        return source.stream().filter(s -> s.toLowerCase(Locale.ROOT).startsWith(low)).toList();
+    }
+
+    private static int parseInt(String s, int def) {
+        try {
+            return Integer.parseInt(s);
+        } catch (NumberFormatException e) {
+            return def;
+        }
+    }
+}

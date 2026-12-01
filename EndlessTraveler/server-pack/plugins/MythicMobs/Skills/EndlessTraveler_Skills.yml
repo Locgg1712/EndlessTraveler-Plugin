@@ -1,0 +1,207 @@
+# ==============================================================================
+# EndlessTraveler - MythicMobs Free Skills (Chi dung Mechanics ban Free)
+# ==============================================================================
+
+ET_Skill_ForestQuake:
+  Skills:
+  - message{m="&2[Hộ Vệ Rừng Sâu] &aRễ cây cổ thụ sẽ nghiền nát ngươi!"} @PlayersInRadius{r=24}
+  - effect:particlesphere{p=happy_villager;amount=60;radius=5} @Self
+  - sound{s=entity.iron_golem.attack;v=1.5;p=0.7} @Self
+  - delay 20
+  - effect:particlering{p=crit;radius=6;points=36;amount=3} @Self
+  - damage{amount=10;ignoreArmor=false} @PlayersInRadius{r=6}
+  - throw{velocity=1.1;velocityY=0.7} @PlayersInRadius{r=6}
+
+ET_Skill_NagaDash:
+  Skills:
+  - sound{s=entity.ravager.roar;v=1.5;p=1.1} @Self
+  - leap{velocity=1.4} @Target
+  - delay 12
+  - effect:particlering{p=slime;radius=4.5;points=28;amount=4} @Self
+  - damage{amount=12} @PlayersInRadius{r=4.5}
+  - potion{type=POISON;duration=80;level=1} @PlayersInRadius{r=4.5}
+
+ET_Skill_LichNecroBolt:
+  Skills:
+  - sound{s=entity.evoker.cast_spell;v=1.4;p=0.8} @Self
+  - effect:particlesphere{p=witch;amount=40;radius=2.2} @Self
+  - projectile{onTick=ET_Sub_LichTick;onHit=ET_Sub_LichHit;v=16;i=1;hR=1.2;vR=1.2} @Target
+
+ET_Sub_LichTick:
+  Skills:
+  - effect:particles{p=witch;amount=4;speed=0;hS=0.1;vS=0.1} @Origin
+
+ET_Sub_LichHit:
+  Skills:
+  - effect:particles{p=explosion;amount=3;speed=0.1;hS=0.4;vS=0.4} @Origin
+  - damage{amount=13} @PlayersInRadius{r=2.5}
+  - potion{type=WITHER;duration=60;level=1} @PlayersInRadius{r=2.5}
+
+ET_Skill_LichSummon:
+  Conditions:
+  - health{h=<65%} true
+  Cooldown: 22
+  Skills:
+  - message{m="&5[Pháp Sư Bất Tử] &dHãy trỗi dậy, hỡi những linh hồn lạc lối!"} @PlayersInRadius{r=28}
+  - summon{type=ET_TwilightMinion;amount=2;radius=4} @Self
+  - heal{amount=25} @Self
+
+ET_Skill_SnowBlizzard:
+  Skills:
+  - message{m="&b[Nữ Hoàng Băng Tuyết] &fCơn bão băng vĩnh cửu!"} @PlayersInRadius{r=26}
+  - sound{s=block.glass.break;v=1.5;p=0.6} @Self
+  - effect:particlesphere{p=snowflake;amount=120;radius=7} @Self
+  - damage{amount=11} @PlayersInRadius{r=7}
+  - potion{type=SLOWNESS;duration=100;level=2} @PlayersInRadius{r=7}
+  - summon{type=ET_FrostWisp;amount=1;radius=4} @Self
+
+ET_Skill_ForgottenSlam:
+  Skills:
+  - sound{s=entity.iron_golem.hurt;v=1.5;p=0.5} @Self
+  - pull{velocity=1.0} @PlayersInRadius{r=10}
+  - delay 18
+  - effect:particlering{p=soul_fire_flame;radius=5.5;points=32;amount=4} @Self
+  - damage{amount=16} @PlayersInRadius{r=5.5}
+
+ET_Skill_EchoPulse:
+  Skills:
+  - message{m="&3[Tiếng Vọng Viễn Cổ] &bLắng nghe tiếng gầm của vực sâu..."} @PlayersInRadius{r=28}
+  - sound{s=entity.warden.sonic_charge;v=1.8;p=0.9} @Self
+  - delay 25
+  - sound{s=entity.warden.sonic_boom;v=1.8;p=1.0} @Self
+  - effect:particlesphere{p=sculk_soul;amount=90;radius=8} @Self
+  - damage{amount=18;ignoreArmor=true} @PlayersInRadius{r=8}
+  - potion{type=DARKNESS;duration=80;level=0} @PlayersInRadius{r=8}
+
+ET_Skill_ValkyrieStorm:
+  Skills:
+  - message{m="&e[Nữ Thần Valkyrie] &6Thiên Lôi giáng phạt kẻ phàm trần!"} @PlayersInRadius{r=28}
+  - leap{velocity=1.3} @Target
+  - delay 15
+  - lightning @PlayersInRadius{r=7}
+  - damage{amount=15} @PlayersInRadius{r=5}
+
+ET_Skill_SunFlare:
+  Skills:
+  - message{m="&6[Thái Dương Thần] &eÁnh sáng mặt trời thiêu rụi mọi bóng tối!"} @PlayersInRadius{r=30}
+  - sound{s=entity.blaze.shoot;v=1.8;p=0.7} @Self
+  - effect:particlering{p=flame;radius=7;points=40;amount=6} @Self
+  - ignite{ticks=100} @PlayersInRadius{r=7}
+  - damage{amount=17} @PlayersInRadius{r=7}
+
+ET_Skill_FrostfireNova:
+  Skills:
+  - message{m="&c[Hỏa Băng &bSong Đế] &fLửa địa ngục và băng hàn giao hòa!"} @PlayersInRadius{r=30}
+  - effect:particlesphere{p=flame;amount=80;radius=6} @Self
+  - effect:particlesphere{p=snowflake;amount=80;radius=6} @Self
+  - damage{amount=18} @PlayersInRadius{r=6.5}
+  - potion{type=SLOWNESS;duration=80;level=1} @PlayersInRadius{r=6.5}
+  - ignite{ticks=80} @PlayersInRadius{r=6.5}
+
+ET_Skill_OverlordPhase2:
+  Cooldown: 9999
+  Conditions:
+  - health{h=<65%} true
+  Skills:
+  - message{m="&4&l[Chúa Tể Vô Tận] &cGiai đoạn II: Hư Không Thức Tỉnh!"} @PlayersInRadius{r=36}
+  - sound{s=entity.wither.spawn;v=2.0;p=0.7} @Self
+  - effect:particlesphere{p=dragon_breath;amount=140;radius=8} @Self
+  - summon{type=ET_AbyssalShade;amount=3;radius=5} @Self
+  - throw{velocity=1.4;velocityY=0.9} @PlayersInRadius{r=8}
+
+ET_Skill_OverlordPhase3:
+  Cooldown: 9999
+  Conditions:
+  - health{h=<30%} true
+  Skills:
+  - message{m="&4&l[Chúa Tể Vô Tận] &6Giai đoạn Cuối: Tinh Vân Hủy Diệt!"} @PlayersInRadius{r=40}
+  - sound{s=entity.ender_dragon.growl;v=2.0;p=0.6} @Self
+  - lightning @PlayersInRadius{r=10}
+  - effect:particlering{p=end_rod;radius=9;points=48;amount=6} @Self
+  - damage{amount=22} @PlayersInRadius{r=9}
+  - heal{amount=40} @Self
+
+ET_Skill_HoneySwarm:
+  Cooldown: 12
+  Skills:
+  - message{m="&6[Ong Chúa Mật Ngọt] &eBầy ong hộ vệ, tấn công kẻ xâm nhập!"} @PlayersInRadius{r=26}
+  - sound{s=entity.bee.sting;v=1.5;p=0.8} @Self
+  - effect:particlesphere{p=happy_villager;amount=70;radius=5} @Self
+  - damage{amount=10} @PlayersInRadius{r=5.5}
+  - potion{type=POISON;duration=80;level=1} @PlayersInRadius{r=5.5}
+  - potion{type=SLOWNESS;duration=60;level=0} @PlayersInRadius{r=5.5}
+  - summon{type=ET_HoneyGuard;amount=2;radius=3} @Self
+
+ET_Skill_CellShockwave:
+  Cooldown: 11
+  Skills:
+  - message{m="&c[Cai Ngục Tế Bào] &7Ngươi không thể thoát khỏi ngục tối này!"} @PlayersInRadius{r=28}
+  - sound{s=entity.iron_golem.attack;v=1.5;p=0.6} @Self
+  - pull{velocity=1.1} @PlayersInRadius{r=10}
+  - delay 15
+  - effect:particlering{p=crit;radius=5.5;points=32;amount=4} @Self
+  - effect:particlesphere{p=smoke;amount=60;radius=4.5} @Self
+  - damage{amount=14} @PlayersInRadius{r=5.5}
+  - throw{velocity=1.2;velocityY=0.6} @PlayersInRadius{r=5.5}
+  - summon{type=ET_CellPrisoner;amount=2;radius=4} @Self
+
+ET_Skill_StarlightBeam:
+  Cooldown: 10
+  Skills:
+  - message{m="&d[Vệ Binh Tinh Tú] &bÁnh sao phán xét sẽ nghiền nát ngươi!"} @PlayersInRadius{r=30}
+  - sound{s=entity.enderman.teleport;v=1.6;p=0.8} @Self
+  - pull{velocity=0.9} @PlayersInRadius{r=12}
+  - delay 18
+  - effect:particlesphere{p=end_rod;amount=110;radius=6.5} @Self
+  - lightning @PlayersInRadius{r=6}
+  - damage{amount=18;ignoreArmor=true} @PlayersInRadius{r=6.5}
+
+ET_Skill_FrostDragonBreath:
+  Cooldown: 10
+  Skills:
+  - message{m="&b[Băng Long Viễn Cổ] &fHơi thở băng giá đóng băng linh hồn!"} @PlayersInRadius{r=32}
+  - sound{s=entity.ender_dragon.flap;v=1.8;p=1.2} @Self
+  - effect:particlesphere{p=snowflake;amount=130;radius=7.5} @Self
+  - damage{amount=16} @PlayersInRadius{r=7.5}
+  - potion{type=SLOWNESS;duration=120;level=2} @PlayersInRadius{r=7.5}
+
+ET_Skill_FireDragonNova:
+  Cooldown: 10
+  Skills:
+  - message{m="&c[Hỏa Long Luyện Ngục] &6Ngọn lửa địa ngục thiêu đốt vạn vật!"} @PlayersInRadius{r=32}
+  - sound{s=entity.blaze.shoot;v=1.8;p=0.6} @Self
+  - effect:particlering{p=flame;radius=7.5;points=44;amount=6} @Self
+  - damage{amount=17} @PlayersInRadius{r=7.5}
+  - ignite{ticks=100} @PlayersInRadius{r=7.5}
+
+ET_Skill_SlimeKingJump:
+  Cooldown: 10
+  Skills:
+  - message{m="&b[Vua Slime Hội Lưu] &fHãy nếm thử cú nhảy hoàng kim!"} @PlayersInRadius{r=26}
+  - leap{velocity=1.45} @Target
+  - delay 14
+  - sound{s=entity.slime.squish;v=2.0;p=0.5} @Self
+  - effect:particlering{p=item_slime;radius=5.5;points=32;amount=5} @Self
+  - damage{amount=12} @PlayersInRadius{r=5.5}
+  - summon{type=ET_MiniSlime;amount=2;radius=3} @Self
+
+ET_Skill_WroughtnautSlam:
+  Cooldown: 11
+  Skills:
+  - message{m="&7[Thiết Giáp Cổ Đại] &cBúa chiến nghiền nát đất đá!"} @PlayersInRadius{r=28}
+  - sound{s=entity.iron_golem.attack;v=2.0;p=0.5} @Self
+  - delay 18
+  - effect:particlering{p=crit;radius=6.5;points=40;amount=5} @Self
+  - damage{amount=18} @PlayersInRadius{r=6.5}
+  - throw{velocity=1.35;velocityY=0.8} @PlayersInRadius{r=6.5}
+
+ET_Skill_PumpkinBarrage:
+  Cooldown: 10
+  Skills:
+  - message{m="&6[Lãnh Chúa Bí Ngô] &cNgọn lửa thu hoạch sẽ thiêu rụi ngươi!"} @PlayersInRadius{r=28}
+  - sound{s=entity.ravager.roar;v=1.6;p=1.2} @Self
+  - leap{velocity=1.35} @Target
+  - delay 12
+  - effect:particlering{p=flame;radius=5.5;points=32;amount=5} @Self
+  - damage{amount=15} @PlayersInRadius{r=5.5}
+  - ignite{ticks=80} @PlayersInRadius{r=5.5}

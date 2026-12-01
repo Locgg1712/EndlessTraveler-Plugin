@@ -1,0 +1,251 @@
+# ==============================================================================
+# Oraxen 1.221.0 Settings - Cấu hình tối ưu cho Paper 26.3 & không đè Pack khác
+# ==============================================================================
+
+debug: false
+
+general:
+  language: "english"
+
+  update-checker:
+    enabled: false
+    interval: 24h
+
+  auto-update:
+    settings: false
+    paper-config: true
+
+  introduction:
+    enabled: false
+    console-sent: true
+
+  formatting:
+    inventory-titles: false
+    titles: false
+    subtitles: false
+    action-bar: false
+    anvil: false
+    signs: false
+    chat: false
+    books: false
+
+configuration:
+  defaults:
+    assets: false
+    configs: false
+
+  items:
+    model-data:
+      skipped-numbers: []
+      disable-automatic: false
+    fallback:
+      material: PODZOL
+      exclude-from-inventory: false
+      inject-id: false
+
+glyphs:
+  emoji-list-permission-only: true
+  unicode-completions: true
+  disable-automatic-code: false
+
+custom-armor:
+  type: NONE
+  auto-select-type: false
+  disable-leather-repair: true
+  component:
+    auto-assign-component: false
+  trims:
+    material-replacement: CHAINMAIL
+    auto-assign-settings: false
+
+updater:
+  items:
+    update-items: true
+    update-tile-entity-contents: false
+    update-entity-contents: false
+    override-renamed-items: false
+    override-item-lore: false
+    update-on-reload: true
+  furniture:
+    update-furniture: false
+    update-on-reload: false
+    update-on-load: false
+    experimental-type-update: false
+    experimental-fix-broken: false
+
+pack:
+  generation:
+    generate: true
+    unprotected-location: ""
+    mcmeta: true
+    multi-version-packs: false
+    model-definitions: true
+    model-data:
+      float: false
+      ids: false
+    predicates: false
+    fix-force-unicode-glyphs: false
+    auto-generated-models-follow-texture-path: false
+    atlas:
+      generate: true
+      type: "SPRITE"
+      exclude-malformed-from-atlas: true
+
+  verification: true
+  excluded-file-extensions:
+    - "vsh"
+    - "fsh"
+    - "glsl"
+  compression: BEST_COMPRESSION
+
+  protection:
+    size-spoofing: false
+    obfuscation:
+      type: NONE
+
+  comment: "EndlessTraveler Resource Pack (Oraxen)"
+
+  import:
+    modelengine: true
+    merge:
+      fonts: false
+      shaders: false
+      duplicates: true
+      item-base-models: false
+    exclude:
+      - '**/shaders/**'
+      - '**/assets/minecraft/shaders/**'
+      - '**/assets/minecraft/blockstates/**'
+      - '**/assets/minecraft/font/**'
+      - '**/assets/minecraft/sounds.json'
+      - '**/*.md'
+      - '**/*.psd'
+      - '**/*.bbmodel'
+      - '**/.DS_Store'
+      - '**/*.db'
+      - '**/*.ini'
+      - '**/__MACOSX/**'
+      - '**/*.zip'
+      - '**/*.gz'
+      - '**/*.tar'
+      - '**/*.jar'
+    retain-custom-model-data: true
+
+  upload:
+    enabled: true
+    type: polymath
+    polymath:
+      server: atlas.oraxen.com
+      secret: "oraxen"
+    lobfile:
+      api-key: ""
+      pack-name: EndlessTraveler
+    s3:
+      endpoint: "https://s3.us-east-1.amazonaws.com"
+      access-key: ""
+      secret-key: ""
+      bucket: ""
+      region: "us-east-1"
+      prefix: "oraxen"
+      path-style: true
+      public-url: ""
+      presigned-url-expiry: 86400
+    self-host:
+      host: "0.0.0.0"
+      port: 8080
+      domain: "localhost:8080"
+
+  dispatch:
+    send: true
+    mode: "JOIN"
+    timeout: 30s
+    exclude: []
+    delay: 20
+    mandatory: false
+    disable:
+      movement: false
+      damage: false
+    prompt: "<#FFD700>Chấp nhận Resource Pack <aqua><b>EndlessTraveler</b></aqua> để hiển thị vũ khí, sách phép & vương miện 3D!"
+    layer: "endlesstraveler"
+
+  receive:
+    enabled: true
+    loaded:
+      actions:
+        sound:
+          enabled: false
+          type: oraxen:welcome
+          volume: 1.0
+          pitch: 1.0
+        delay: 5
+        message:
+          enabled: false
+          type: ACTION_BAR
+          content: "<#55ffa4><bold>ResourcePack loaded"
+        commands:
+          console: []
+          player: []
+          opped-player: []
+    accepted:
+      actions:
+        message:
+          enabled: false
+          type: ACTION_BAR
+          content: "<#55ffa4><bold>ResourcePack accepted"
+        commands:
+          console: []
+          player: []
+          opped-player: []
+    denied:
+      actions:
+        message:
+          enabled: false
+          type: CHAT
+          content: "<yellow>Bạn đã từ chối pack EndlessTraveler. Dùng <green>/oraxen pack send</green> nếu muốn bật lại."
+        commands:
+          console: []
+          player: []
+          opped-player: []
+    failed-download:
+      actions:
+        message:
+          enabled: false
+          type: CHAT
+          content: "<red>Tải pack EndlessTraveler thất bại. Dùng <green>/oraxen pack send</green> để thử lại."
+        commands:
+          console: []
+          player: []
+          opped-player: []
+    failed-reload:
+      actions:
+        commands:
+          console: []
+          player: []
+          opped-player: []
+    downloaded:
+      actions:
+        commands:
+          console: []
+          player: []
+          opped-player: []
+    invalid-url:
+      actions:
+        commands:
+          console: []
+          player: []
+          opped-player: []
+    discarded:
+      actions:
+        commands:
+          console: []
+          player: []
+          opped-player: []
+
+utils:
+  hide:
+    scoreboard:
+      numbers: false
+      background: false
+  recipes:
+    reset: false
+    add-to-book: true

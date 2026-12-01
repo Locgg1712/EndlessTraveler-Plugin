@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EndlessTraveler Wiki — Bách Khoa Vô Tận Lữ Khách (v2.2.0)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="sidebar-scrim" id="sidebarScrim"></div>
+
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-crest">⚔</div>
+        <div>
+          <div class="brand-title">EndlessTraveler</div>
+          <div class="brand-sub">Wiki Bách Khoa • v2.2.0</div>
+        </div>
+      </div>
+
+      <nav class="nav-list" id="navList" aria-label="Điều hướng Wiki"></nav>
+
+      <div class="sidebar-footer">
+        <div>Paper 26.3 • Vanilla Client Safe</div>
+        <div>Nhấn <span class="kbd">Ctrl</span> + <span class="kbd">K</span> để tìm nhanh</div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <button class="menu-btn" id="menuToggle" aria-label="Mở menu">☰</button>
+        <button class="search-trigger" id="searchTrigger" type="button">
+          <span>🔍</span>
+          <span class="placeholder">Tìm Boss, Vật Phẩm, Sách Phép, Chủng Tộc, Nhiệm Vụ, Lệnh...</span>
+          <span class="kbd">Ctrl+K</span>
+        </button>
+        <div class="topbar-pills">
+          <span class="pill gold">100% Vanilla Client</span>
+          <span class="pill">Paper 26.3</span>
+        </div>
+      </header>
+
+      <main class="content" id="appContent">
+        <div class="card">Đang tải dữ liệu Bách Khoa Vô Tận Lữ Khách...</div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Global Search Modal -->
+  <div class="modal-backdrop" id="searchModal" role="dialog" aria-modal="true" aria-label="Tìm kiếm toàn Wiki">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <span>🔍</span>
+        <input type="text" id="globalSearchInput" placeholder="Nhập tên Boss, Vật phẩm, Chủng tộc, Hệ MU, Phép thuật, Công trình hoặc Lệnh..." autocomplete="off" />
+        <button class="copy-btn" id="closeSearchBtn" type="button">ESC</button>
+      </div>
+      <div class="modal-body" id="globalSearchResults"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">Đã sao chép vào Clipboard!</div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+{
+  "credit": "EndlessTraveler - CC0 Procedural 3D Ancient Echo Mask",
+  "textures": {
+    "0": "endlesstraveler/crowns/mask_echo",
+    "1": "endlesstraveler/relics/summon_echo",
+    "particle": "endlesstraveler/crowns/mask_echo"
+  },
+  "elements": [
+    {
+      "name": "faceplate",
+      "from": [3.5, 1, 2],
+      "to": [12.5, 9, 3.5],
+      "faces": {
+        "north": {"uv": [2, 2, 14, 14], "texture": "#0"},
+        "east": {"uv": [2, 2, 4, 14], "texture": "#0"},
+        "south": {"uv": [2, 2, 14, 14], "texture": "#0"},
+        "west": {"uv": [2, 2, 4, 14], "texture": "#0"},
+        "up": {"uv": [2, 2, 14, 4], "texture": "#0"},
+        "down": {"uv": [2, 2, 14, 4], "texture": "#0"}
+      }
+    },
+    {
+      "name": "echo_core_eye",
+      "from": [6.5, 4.5, 1.4],
+      "to": [9.5, 7.5, 2.4],
+      "faces": {
+        "north": {"uv": [3, 3, 13, 13], "texture": "#1"},
+        "east": {"uv": [3, 3, 6, 13], "texture": "#1"},
+        "west": {"uv": [3, 3, 6, 13], "texture": "#1"},
+        "up": {"uv": [3, 3, 13, 6], "texture": "#1"},
+        "down": {"uv": [3, 3, 13, 6], "texture": "#1"}
+      }
+    },
+    {
+      "name": "sculk_horn_left",
+      "from": [1.5, 6.5, 4],
+      "to": [3.5, 12.5, 6.5],
+      "rotation": {"angle": 22.5, "axis": "z", "origin": [2.5, 6.5, 5]},
+      "faces": {
+        "north": {"uv": [4, 2, 8, 12], "texture": "#0"},
+        "east": {"uv": [4, 2, 8, 12], "texture": "#0"},
+        "south": {"uv": [4, 2, 8, 12], "texture": "#0"},
+        "west": {"uv": [4, 2, 8, 12], "texture": "#0"},
+        "up": {"uv": [4, 2, 8, 5], "texture": "#0"}
+      }
+    },
+    {
+      "name": "sculk_horn_right",
+      "from": [12.5, 6.5, 4],
+      "to": [14.5, 12.5, 6.5],
+      "rotation": {"angle": -22.5, "axis": "z", "origin": [13.5, 6.5, 5]},
+      "faces": {
+        "north": {"uv": [4, 2, 8, 12], "texture": "#0"},
+        "east": {"uv": [4, 2, 8, 12], "texture": "#0"},
+        "south": {"uv": [4, 2, 8, 12], "texture": "#0"},
+        "west": {"uv": [4, 2, 8, 12], "texture": "#0"},
+        "up": {"uv": [4, 2, 8, 5], "texture": "#0"}
+      }
+    }
+  ],
+  "display": {
+    "thirdperson_righthand": {"rotation": [45, 45, 0], "translation": [0, 2, 0], "scale": [0.45, 0.45, 0.45]},
+    "gui": {"rotation": [20, 45, 0], "translation": [0, -0.5, 0], "scale": [0.75, 0.75, 0.75]},
+    "head": {"translation": [0, 2, -2], "scale": [1.55, 1.55, 1.55]},
+    "ground": {"translation": [0, 2, 0], "scale": [0.5, 0.5, 0.5]}
+  }
+}

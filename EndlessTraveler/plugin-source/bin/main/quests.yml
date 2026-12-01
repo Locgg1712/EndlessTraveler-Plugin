@@ -1,0 +1,944 @@
+# ==============================================================================
+# EndlessTraveler - Hệ Thống Cốt Truyện & Nhiệm Vụ (lấy cảm hứng từ 无际旅人 v1.1.8)
+# 3 Tuyến chính: MAIN (8 Chương), COMBAT (3 Chương), LEISURE (4 Chương)
+# ==============================================================================
+
+chapters:
+  ch1_origin:
+    branch: MAIN
+    order: 1
+    title: "<green><bold>Chương I: 《Bước Chân Khởi Đầu》</bold></green>"
+    subtitle: "<gray>Khám phá thế giới, rèn trang bị và hạ Hộ Vệ Rừng Sâu"
+    story-lore:
+      - "<gray>Bạn tỉnh dậy giữa đại lục Vô Tận Giới rộng lớn."
+      - "<gray>Hãy dựng trại, rèn vũ khí đầu tiên và chứng minh bản thân trước Hộ Vệ Rừng Sâu."
+    icon: "OAK_SAPLING"
+    unlocked-by-default: true
+    prerequisite-chapter: ""
+    next-chapter: "ch2_twilight"
+    next-chapters:
+      - "ch2_twilight"
+      - "ch2b_bumblezone"
+    quests:
+      q1_wood:
+        title: "<green>Thu Thập Gỗ Khởi Đầu</green>"
+        description:
+          - "<gray>Thu thập <white>16x Gỗ Sồi (OAK_LOG)</white> để dựng trại."
+          - "<yellow>Click vào nhiệm vụ khi đủ vật phẩm trong túi để nộp!"
+        icon: "OAK_LOG"
+        type: COLLECT_ITEM
+        target: "OAK_LOG"
+        amount: 16
+        consume-items: true
+        rewards:
+          vault: 150.0
+          coins: 2
+          xp: 50
+          items:
+            - "et_blade_origin:1"
+            - "et_stew_traveler:2"
+
+      q1_iron:
+        title: "<white>Rèn Giũa Tinh Thần</white>"
+        description:
+          - "<gray>Thu thập <white>8x Phôi Sắt (IRON_INGOT)</white>."
+        icon: "IRON_INGOT"
+        prerequisite-quests:
+          - "q1_wood"
+        type: COLLECT_ITEM
+        target: "IRON_INGOT"
+        amount: 8
+        consume-items: true
+        rewards:
+          vault: 250.0
+          coins: 3
+          xp: 80
+          items:
+            - "et_summon_guardian:1"
+            - "et_mana_elixir:2"
+            - "et_belt_lantern:1"
+
+      q1_level:
+        title: "<aqua>Trưởng Thành Qua Thử Thách</aqua>"
+        description:
+          - "<gray>Đạt cấp độ kinh nghiệm <aqua>Level 5</aqua>."
+        icon: "EXPERIENCE_BOTTLE"
+        prerequisite-quests:
+          - "q1_wood"
+        type: REACH_LEVEL
+        target: "LEVEL"
+        amount: 5
+        rewards:
+          vault: 200.0
+          coins: 2
+          xp: 100
+          items:
+            - "et_upgrade_stone:2"
+
+      q1_guardian:
+        title: "<gold>Boss Chương I: Hộ Vệ Rừng Sâu</gold>"
+        description:
+          - "<gray>Dùng <green>Đá Triệu Hồi: Hộ Vệ Rừng Sâu</green> và hạ gục nó!"
+        icon: "IRON_BLOCK"
+        icon-oraxen: "et_summon_guardian"
+        prerequisite-quests:
+          - "q1_iron"
+          - "q1_level"
+        type: KILL_MYTHIC_BOSS
+        target: "ET_ForestGuardian"
+        amount: 1
+        rewards:
+          vault: 600.0
+          coins: 5
+          xp: 250
+          unlock-title: "<green>[Lữ Khách Khởi Nguyên]</green>"
+          items:
+            - "et_key_twilight:1"
+            - "et_summon_naga:1"
+            - "et_summon_honeyqueen:1"
+
+  ch2_twilight:
+    branch: MAIN
+    order: 2
+    title: "<light_purple><bold>Chương II: 《Rừng Mộ Quang》</bold></light_purple>"
+    subtitle: "<gray>Đặt chân vào Rừng Hoàng Hôn và đánh bại 3 Đại Thủ Lĩnh"
+    story-lore:
+      - "<gray>Màn sương tím phủ kín cánh rừng cổ đại không bao giờ thấy mặt trời."
+      - "<gray>Xà Vương, Pháp Sư Bất Tử và Nữ Hoàng Băng Tuyết đang canh giữ bí mật của nơi đây."
+    icon: "ENDER_EYE"
+    unlocked-by-default: false
+    prerequisite-chapter: "ch1_origin"
+    next-chapter: "ch3_undergarden"
+    next-chapters:
+      - "ch3_undergarden"
+      - "ch2c_minecells"
+    quests:
+      q2_visit:
+        title: "<light_purple>Khám Phá Vùng Đất Mới</light_purple>"
+        description:
+          - "<gray>Khám phá <white>3 quần xã sinh thái (Biomes)</white> mới trên đại lục."
+        icon: "COMPASS"
+        type: DISCOVER_BIOME
+        target: "ANY"
+        amount: 3
+        rewards:
+          vault: 300.0
+          coins: 3
+          xp: 120
+
+      q2_naga:
+        title: "<dark_green>Boss: Xà Vương Mộ Quang</dark_green>"
+        description:
+          - "<gray>Hạ gục <dark_green>Xà Vương Mộ Quang (ET_TwilightNaga)</dark_green>."
+        icon: "TURTLE_SCUTE"
+        icon-oraxen: "et_summon_naga"
+        prerequisite-quests:
+          - "q2_visit"
+        type: KILL_MYTHIC_BOSS
+        target: "ET_TwilightNaga"
+        amount: 1
+        rewards:
+          vault: 900.0
+          coins: 6
+          xp: 350
+          items:
+            - "et_blade_twilight:1"
+            - "et_summon_lich:1"
+
+      q2_lich:
+        title: "<light_purple>Boss: Pháp Sư Bất Tử</light_purple>"
+        description:
+          - "<gray>Hạ gục <light_purple>Pháp Sư Bất Tử (ET_TwilightLich)</light_purple>."
+        icon: "SKELETON_SKULL"
+        icon-oraxen: "et_summon_lich"
+        prerequisite-quests:
+          - "q2_naga"
+        type: KILL_MYTHIC_BOSS
+        target: "ET_TwilightLich"
+        amount: 1
+        rewards:
+          vault: 1200.0
+          coins: 8
+          xp: 450
+          items:
+            - "et_staff_lich:1"
+            - "et_summon_snowqueen:1"
+            - "et_spellbook_fire:1"
+
+      q2_snowqueen:
+        title: "<aqua>Boss: Nữ Hoàng Băng Tuyết</aqua>"
+        description:
+          - "<gray>Chinh phục Cung Điện Băng và hạ <aqua>Nữ Hoàng Băng Tuyết</aqua>."
+        icon: "BLUE_ICE"
+        icon-oraxen: "et_summon_snowqueen"
+        prerequisite-quests:
+          - "q2_lich"
+        type: KILL_MYTHIC_BOSS
+        target: "ET_SnowQueen"
+        amount: 1
+        rewards:
+          vault: 1500.0
+          coins: 10
+          xp: 600
+          unlock-title: "<light_purple>[Kẻ Chinh Phục Mộ Quang]</light_purple>"
+          items:
+            - "et_key_undergarden:1"
+            - "et_trophy_twilight:1"
+            - "et_summon_forgotten:1"
+            - "et_summon_cellwarden:1"
+
+  ch2b_bumblezone:
+    branch: MAIN
+    order: 3
+    title: "<gold><bold>Chương II-B: 《Thế Giới Mật Ngọt》</bold></gold>"
+    subtitle: "<gray>Vương quốc mật ong vàng óng và Ong Chúa Mật Ngọt"
+    story-lore:
+      - "<gray>Sau cánh cổng mật ngọt là vương quốc rực rỡ của loài ong khổng lồ."
+      - "<gray>Thu thập mật ong, nướng Bánh Mật Ngọt và khiêu chiến Ong Chúa!"
+    icon: "HONEYCOMB"
+    unlocked-by-default: false
+    prerequisite-chapter: "ch1_origin"
+    next-chapter: ""
+    quests:
+      q2b_honey:
+        title: "<gold>Thu Hoạch Sáp Mật</gold>"
+        description:
+          - "<gray>Thu thập <yellow>12x Sáp Ong (HONEYCOMB)</white>."
+        icon: "HONEYCOMB"
+        type: COLLECT_ITEM
+        target: "HONEYCOMB"
+        amount: 12
+        consume-items: true
+        rewards:
+          vault: 400.0
+          coins: 4
+          xp: 150
+          items:
+            - "et_honey_cake:3"
+
+      q2b_queen:
+        title: "<gold>Boss: Ong Chúa Mật Ngọt</gold>"
+        description:
+          - "<gray>Dùng <gold>Đá Triệu Hồi: Ong Chúa Mật Ngọt</gold> và đánh bại nó."
+        icon: "BEE_NEST"
+        icon-oraxen: "et_summon_honeyqueen"
+        prerequisite-quests:
+          - "q2b_honey"
+        type: KILL_MYTHIC_BOSS
+        target: "ET_HoneyQueen"
+        amount: 1
+        rewards:
+          vault: 1100.0
+          coins: 7
+          xp: 400
+          unlock-title: "<gold>[Vệ Sĩ Mật Ngọt]</gold>"
+          items:
+            - "et_amulet_vitality:1"
+            - "et_crown_honey:1"
+
+  ch2c_minecells:
+    branch: MAIN
+    order: 4
+    title: "<red><bold>Chương II-C: 《Hầm Ngục Tế Bào》</bold></red>"
+    subtitle: "<gray>Đột kích ngục tối tử thần và hạ Cai Ngục Tế Bào"
+    story-lore:
+      - "<gray>Lấy cảm hứng từ hầm ngục Mine Cells: không đường lui, chỉ có chiến đấu."
+      - "<gray>Cường hóa vũ khí tại Lò Rèn và tiêu diệt Cai Ngục Tế Bào!"
+    icon: "IRON_BARS"
+    unlocked-by-default: false
+    prerequisite-chapter: "ch2_twilight"
+    next-chapter: ""
+    quests:
+      q2c_forge:
+        title: "<gold>Rèn Sắc Lưỡi Kiếm</gold>"
+        description:
+          - "<gray>Cường hóa trang bị tại <yellow>Lò Rèn (/et forge)</yellow> thành công <white>2 lần</white>."
+        icon: "ANVIL"
+        type: ENHANCE_ITEM
+        target: "ANY"
+        amount: 2
+        rewards:
+          vault: 600.0
+          coins: 5
+          xp: 220
+          items:
+            - "et_upgrade_stone:3"
+
+      q2c_warden:
+        title: "<red>Boss: Cai Ngục Tế Bào</red>"
+        description:
+          - "<gray>Đánh bại <red>Cai Ngục Tế Bào (ET_CellWarden)</red>."
+        icon: "CRIMSON_HYPHAE"
+        icon-oraxen: "et_summon_cellwarden"
+        prerequisite-quests:
+          - "q2c_forge"
+        type: KILL_MYTHIC_BOSS
+        target: "ET_CellWarden"
+        amount: 1
+        rewards:
+          vault: 1600.0
+          coins: 9
+          xp: 550
+          unlock-title: "<red>[Kẻ Phá Ngục]</red>"
+          items:
+            - "et_ring_vampiric:1"
+            - "et_spellbook_void:1"
+
+  ch3_undergarden:
+    branch: MAIN
+    order: 5
+    title: "<dark_aqua><bold>Chương III: 《Vườn Địa Hạ & Viễn Cổ》</bold></dark_aqua>"
+    subtitle: "<gray>Lặn sâu xuống vực thẳm nơi Tiếng Vọng Viễn Cổ ngủ yên"
+    story-lore:
+      - "<gray>Dưới lòng đất sâu thẳm, những khối Sculk cổ xưa đang thì thầm."
+      - "<gray>Kẻ Quên Lãng và Tiếng Vọng Viễn Cổ đang chờ thử thách bản lĩnh của bạn."
+    icon: "SCULK_CATALYST"
+    unlocked-by-default: false
+    prerequisite-chapter: "ch2_twilight"
+    next-chapter: "ch4_aether"
+    next-chapters:
+      - "ch4_aether"
+    quests:
+      q3_visit:
+        title: "<dark_aqua>Chuẩn Bị Tiến Xuống Địa Ngục</dark_aqua>"
+        description:
+          - "<gray>Thu thập <white>10x Hắc Diện Thạch (OBSIDIAN)</white> để mở cổng Địa Ngục."
+        icon: "OBSIDIAN"
+        type: COLLECT_ITEM
+        target: "OBSIDIAN"
+        amount: 10
+        consume-items: false
+        rewards:
+          vault: 500.0
+          coins: 4
+          xp: 200
+
+      q3_forgotten:
+        title: "<dark_aqua>Boss: Kẻ Quên Lãng</dark_aqua>"
+        description:
+          - "<gray>Hạ gục <dark_aqua>Kẻ Quên Lãng (ET_ForgottenGuardian)</dark_aqua>."
+        icon: "NETHERITE_SCRAP"
+        icon-oraxen: "et_summon_forgotten"
+        prerequisite-quests:
+          - "q3_visit"
+        type: KILL_MYTHIC_BOSS
+        target: "ET_ForgottenGuardian"
+        amount: 1
+        rewards:
+          vault: 1800.0
+          coins: 10
+          xp: 700
+          items:
+            - "et_summon_echo:1"
+            - "et_mana_elixir:3"
+
+      q3_echo:
+        title: "<blue>Boss: Tiếng Vọng Viễn Cổ</blue>"
+        description:
+          - "<gray>Đánh bại <blue>Tiếng Vọng Viễn Cổ (ET_AncientEcho)</blue>."
+        icon: "SCULK_SHRIEKER"
+        icon-oraxen: "et_summon_echo"
+        prerequisite-quests:
+          - "q3_forgotten"
+        type: KILL_MYTHIC_BOSS
+        target: "ET_AncientEcho"
+        amount: 1
+        rewards:
+          vault: 2400.0
+          coins: 12
+          xp: 900
+          unlock-title: "<dark_aqua>[Thủ Hộ Viễn Cổ]</dark_aqua>"
+          items:
+            - "et_blade_echo:1"
+            - "et_key_aether:1"
+            - "et_trophy_abyss:1"
+            - "et_summon_valkyrie:1"
+
+  ch4_aether:
+    branch: MAIN
+    order: 6
+    title: "<aqua><bold>Chương IV: 《Không Vực Thiên Cảnh》</bold></aqua>"
+    subtitle: "<gray>Chạm tới tầng mây và đối đầu các Chiến Thần Ánh Sáng"
+    story-lore:
+      - "<gray>Vượt lên trên những tầng mây là thiên giới rực rỡ ánh vàng."
+      - "<gray>Chỉ những chiến binh vượt qua Nữ Thần Valkyrie và Thái Dương Thần mới chạm được đỉnh cao."
+    icon: "FEATHER"
+    unlocked-by-default: false
+    prerequisite-chapter: "ch3_undergarden"
+    next-chapter: "ch5_cataclysm"
+    next-chapters:
+      - "ch5_cataclysm"
+      - "ch4b_starlight"
+    quests:
+      q4_visit:
+        title: "<aqua>Thử Thách Đẳng Cấp Lữ Khách</aqua>"
+        description:
+          - "<gray>Đạt cấp độ kinh nghiệm <yellow>Level 25</yellow> để sẵn sàng đối đầu Chiến Thần."
+        icon: "EXPERIENCE_BOTTLE"
+        type: REACH_LEVEL
+        target: "LEVEL"
+        amount: 25
+        rewards:
+          vault: 800.0
+          coins: 6
+          xp: 350
+
+      q4_valkyrie:
+        title: "<yellow>Boss: Nữ Thần Valkyrie</yellow>"
+        description:
+          - "<gray>Hạ gục <yellow>Nữ Thần Chiến Tranh Valkyrie (ET_ValkyrieQueen)</yellow>."
+        icon: "TRIDENT"
+        icon-oraxen: "et_summon_valkyrie"
+        prerequisite-quests:
+          - "q4_visit"
+        type: KILL_MYTHIC_BOSS
+        target: "ET_ValkyrieQueen"
+        amount: 1
+        rewards:
+          vault: 3000.0
+          coins: 15
+          xp: 1100
+          items:
+            - "et_spear_valkyrie:1"
+            - "et_summon_sunspirit:1"
+            - "et_spellbook_lightning:1"
+
+      q4_sunspirit:
+        title: "<gold>Boss: Thái Dương Thần</gold>"
+        description:
+          - "<gray>Đánh bại <gold>Thái Dương Thần (ET_SunSpirit)</gold>."
+        icon: "BLAZE_POWDER"
+        icon-oraxen: "et_summon_sunspirit"
+        prerequisite-quests:
+          - "q4_valkyrie"
+        type: KILL_MYTHIC_BOSS
+        target: "ET_SunSpirit"
+        amount: 1
+        rewards:
+          vault: 3800.0
+          coins: 18
+          xp: 1400
+          unlock-title: "<yellow>[Chiến Binh Thiên Giới]</yellow>"
+          items:
+            - "et_shield_aether:1"
+            - "et_key_cataclysm:1"
+            - "et_trophy_aether:1"
+            - "et_summon_frostfire:1"
+            - "et_summon_starlight:1"
+
+  ch4b_starlight:
+    branch: MAIN
+    order: 7
+    title: "<light_purple><bold>Chương IV-B: 《Phồn Tinh Điểm Đăng》</bold></light_purple>"
+    subtitle: "<gray>Thắp sáng tinh tú và đánh bại Vệ Binh Tinh Tú"
+    story-lore:
+      - "<gray>Giữa bầu trời sao bất tận, Tháp Ánh Sao lưu giữ nguồn ma lực cổ xưa."
+      - "<gray>Đánh bại Vệ Binh Tinh Tú để nhận Thánh Vật Ánh Sao và Sách Phép Thánh Quang."
+    icon: "AMETHYST_CLUSTER"
+    unlocked-by-default: false
+    prerequisite-chapter: "ch4_aether"
+    next-chapter: ""
+    quests:
+      q4b_explore:
+        title: "<light_purple>Khám Phá Quần Xã</light_purple>"
+        description:
+          - "<gray>Đặt chân qua <aqua>12 quần xã (Biomes)</aqua> khác nhau."
+        icon: "FILLED_MAP"
+        type: DISCOVER_BIOME
+        target: "ANY"
+        amount: 12
+        rewards:
+          vault: 1200.0
+          coins: 8
+          xp: 500
+          items:
+            - "et_emblem_scholar:1"
+
+      q4b_starlight:
+        title: "<light_purple>Boss: Vệ Binh Tinh Tú</light_purple>"
+        description:
+          - "<gray>Hạ gục <light_purple>Vệ Binh Tinh Tú (ET_StarlightGolem)</light_purple>."
+        icon: "NETHER_STAR"
+        icon-oraxen: "et_summon_starlight"
+        prerequisite-quests:
+          - "q4b_explore"
+        type: KILL_MYTHIC_BOSS
+        target: "ET_StarlightGolem"
+        amount: 1
+        rewards:
+          vault: 4200.0
+          coins: 18
+          xp: 1500
+          unlock-title: "<light_purple>[Người Thắp Sao]</light_purple>"
+          items:
+            - "et_spellbook_holy:1"
+            - "et_crown_starlight:1"
+
+  ch5_cataclysm:
+    branch: MAIN
+    order: 8
+    title: "<gradient:#FF0054:#FFD700><bold>Chương V: 《Hư Vô Chi Địa》</bold></gradient>"
+    subtitle: "<gray>Chương cuối của hành trình Vô Tận Lữ Khách"
+    story-lore:
+      - "<gray>Mọi con đường đều hội tụ tại Hư Vô Chi Địa — nơi tận cùng của không gian và thời gian."
+      - "<gray>Hạ gục Hỏa Băng Song Đế và Chúa Tể Vô Tận để viết nên truyền thuyết!"
+    icon: "NETHER_STAR"
+    unlocked-by-default: false
+    prerequisite-chapter: "ch4_aether"
+    next-chapter: ""
+    quests:
+      q5_visit:
+        title: "<red>Mở Cổng The End (Stellarity)</red>"
+        description:
+          - "<gray>Thu thập <white>12x Mắt Ender (ENDER_EYE)</white> để khai mở Cổng The End."
+        icon: "ENDER_EYE"
+        type: COLLECT_ITEM
+        target: "ENDER_EYE"
+        amount: 12
+        consume-items: false
+        rewards:
+          vault: 1200.0
+          coins: 10
+          xp: 500
+          items:
+            - "et_summon_overlord:1"
+
+      q5_frostfire:
+        title: "<red>Boss: Hỏa Băng Song Đế</red>"
+        description:
+          - "<gray>Hạ gục <red>Hỏa Băng Song Đế (ET_FrostfireLord)</red>."
+        icon: "MAGMA_CREAM"
+        icon-oraxen: "et_summon_frostfire"
+        prerequisite-quests:
+          - "q5_visit"
+        type: KILL_MYTHIC_BOSS
+        target: "ET_FrostfireLord"
+        amount: 1
+        rewards:
+          vault: 4500.0
+          coins: 20
+          xp: 1800
+          items:
+            - "et_upgrade_stone:10"
+
+      q5_overlord:
+        title: "<gradient:#FF0054:#FFD700><bold>Trùm Cuối: Chúa Tể Vô Tận</bold></gradient>"
+        description:
+          - "<gray>Đánh bại <red>Chúa Tể Vô Tận (ET_EndlessOverlord)</red>!"
+        icon: "DRAGON_HEAD"
+        icon-oraxen: "et_summon_overlord"
+        prerequisite-quests:
+          - "q5_frostfire"
+        type: KILL_MYTHIC_BOSS
+        target: "ET_EndlessOverlord"
+        amount: 1
+        rewards:
+          vault: 10000.0
+          coins: 50
+          xp: 3500
+          unlock-title: "<gradient:#FF0054:#FFD700>[Vô Tận Lữ Khách]</gradient>"
+          items:
+            - "et_greatsword_endless:1"
+            - "et_crown_overlord:1"
+            - "et_trophy_endless:1"
+            - "et_emblem_endless:1"
+
+  combat_trials:
+    branch: COMBAT
+    order: 1
+    title: "<red><bold>Chiến Đấu Phiên: Khảo Nghiệm</bold></red>"
+    subtitle: "<gray>Săn quái vật và thử thách bản thân"
+    story-lore:
+      - "<gray>Thanh tẩy lũ quái vật bóng tối đang hoành hành trên đại lục."
+    icon: "DIAMOND_SWORD"
+    unlocked-by-default: true
+    prerequisite-chapter: ""
+    next-chapter: ""
+    quests:
+      qc_undead:
+        title: "<red>Thanh Trừng Bóng Tối</red>"
+        description:
+          - "<gray>Tiêu diệt <white>25x Zombie</white>."
+        icon: "ZOMBIE_HEAD"
+        type: KILL_MOB
+        target: "ZOMBIE"
+        amount: 25
+        rewards:
+          vault: 400.0
+          coins: 4
+          xp: 150
+          items:
+            - "et_mana_elixir:2"
+
+      qc_skeleton:
+        title: "<white>Xạ Thủ Xương Khô</white>"
+        description:
+          - "<gray>Tiêu diệt <white>25x Skeleton</white>."
+        icon: "BOW"
+        type: KILL_MOB
+        target: "SKELETON"
+        amount: 25
+        rewards:
+          vault: 450.0
+          coins: 4
+          xp: 160
+          items:
+            - "et_upgrade_stone:3"
+
+      qc_enderman:
+        title: "<dark_purple>Thợ Săn Enderman</dark_purple>"
+        description:
+          - "<gray>Tiêu diệt <white>12x Enderman</white>."
+        icon: "ENDER_PEARL"
+        type: KILL_MOB
+        target: "ENDERMAN"
+        amount: 12
+        rewards:
+          vault: 800.0
+          coins: 8
+          xp: 300
+          unlock-title: "<red>[Thợ Săn Dị Giới]</red>"
+
+  combat_icefire:
+    branch: COMBAT
+    order: 2
+    title: "<gradient:#00BBF9:#FF512F><bold>Khúc Ca Băng Hỏa</bold></gradient>"
+    subtitle: "<gray>Săn lùng Băng Long và Hỏa Long huyền thoại"
+    story-lore:
+      - "<gray>Hai loài cự long đối lập giữa băng hàn và lửa ngục đang trỗi dậy."
+    icon: "BLAZE_ROD"
+    unlocked-by-default: true
+    prerequisite-chapter: ""
+    next-chapter: ""
+    quests:
+      qci_frost:
+        title: "<aqua>Săn Băng Long Viễn Cổ</aqua>"
+        description:
+          - "<gray>Hạ gục <aqua>Băng Long Viễn Cổ (ET_FrostDragon)</aqua>."
+        icon: "BLUE_ICE"
+        icon-oraxen: "et_summon_frostdragon"
+        type: KILL_MYTHIC_BOSS
+        target: "ET_FrostDragon"
+        amount: 1
+        rewards:
+          vault: 2800.0
+          coins: 12
+          xp: 1000
+          items:
+            - "et_spellbook_frost:1"
+
+      qci_fire:
+        title: "<red>Săn Hỏa Long Luyện Ngục</red>"
+        description:
+          - "<gray>Hạ gục <red>Hỏa Long Luyện Ngục (ET_FireDragon)</red>."
+        icon: "BLAZE_POWDER"
+        icon-oraxen: "et_summon_firedragon"
+        type: KILL_MYTHIC_BOSS
+        target: "ET_FireDragon"
+        amount: 1
+        rewards:
+          vault: 3000.0
+          coins: 14
+          xp: 1100
+          unlock-title: "<gold>[Kỵ Sĩ Diệt Long]</gold>"
+          items:
+            - "et_ring_power:1"
+
+  combat_suppression:
+    branch: COMBAT
+    order: 3
+    title: "<dark_red><bold>Trấn Áp Dị Giới (World Boss)</bold></dark_red>"
+    subtitle: "<gray>Tham gia sự kiện World Boss toàn server"
+    story-lore:
+      - "<gray>Mỗi khi World Boss xuất hiện, các Lữ Khách hãy hợp sức tiêu diệt!"
+    icon: "DRAGON_HEAD"
+    unlocked-by-default: true
+    prerequisite-chapter: ""
+    next-chapter: ""
+    quests:
+      qcs_worldboss:
+        title: "<red>Chiến Công Trấn Áp</red>"
+        description:
+          - "<gray>Hạ gục thành công <yellow>1 World Boss</yellow> bất kỳ."
+        icon: "NETHER_STAR"
+        type: KILL_WORLD_BOSS
+        target: "ANY"
+        amount: 1
+        rewards:
+          vault: 2500.0
+          coins: 15
+          xp: 900
+          unlock-title: "<dark_red>[Thủ Hộ Lục Địa]</dark_red>"
+          items:
+            - "et_upgrade_stone:5"
+
+  combat_confluence:
+    branch: COMBAT
+    order: 4
+    title: "<aqua><bold>Hội Lưu Lai Thế: Tam Vương</bold></aqua>"
+    subtitle: "<gray>Khiêu chiến Vua Slime, Thiết Giáp Cổ Đại & Lãnh Chúa Bí Ngô"
+    story-lore:
+      - "<gray>Ba thủ lĩnh dị giới bước ra từ vết nứt Hội Lưu đang ẩn nấp trong các hầm ngục."
+    icon: "SLIME_BLOCK"
+    unlocked-by-default: true
+    prerequisite-chapter: ""
+    next-chapter: ""
+    quests:
+      qcf_slime:
+        title: "<aqua>Boss: Vua Slime Hội Lưu</aqua>"
+        description:
+          - "<gray>Hạ gục <aqua>Vua Slime Hội Lưu (ET_KingSlime)</aqua>."
+        icon: "SLIME_BALL"
+        icon-oraxen: "et_summon_kingslime"
+        type: KILL_MYTHIC_BOSS
+        target: "ET_KingSlime"
+        amount: 1
+        rewards:
+          vault: 1800.0
+          coins: 8
+          xp: 600
+          items:
+            - "et_backpack:1"
+            - "et_crown_slime:1"
+
+      qcf_wroughtnaut:
+        title: "<gray>Boss: Thiết Giáp Cổ Đại</gray>"
+        description:
+          - "<gray>Hạ gục <gray>Thiết Giáp Cổ Đại (ET_Wroughtnaut)</gray>."
+        icon: "IRON_BLOCK"
+        icon-oraxen: "et_summon_wroughtnaut"
+        type: KILL_MYTHIC_BOSS
+        target: "ET_Wroughtnaut"
+        amount: 1
+        rewards:
+          vault: 3000.0
+          coins: 12
+          xp: 1000
+          items:
+            - "et_gauntlet_titan:1"
+
+      qcf_pumpkin:
+        title: "<gold>Boss: Lãnh Chúa Bí Ngô</gold>"
+        description:
+          - "<gray>Hạ gục <gold>Lãnh Chúa Bí Ngô (ET_PumpkinLord)</gold>."
+        icon: "CARVED_PUMPKIN"
+        icon-oraxen: "et_summon_pumpkinlord"
+        type: KILL_MYTHIC_BOSS
+        target: "ET_PumpkinLord"
+        amount: 1
+        rewards:
+          vault: 2800.0
+          coins: 12
+          xp: 950
+          unlock-title: "<gold>[Kẻ Phá Hội Lưu]</gold>"
+          items:
+            - "et_waystone_scroll:1"
+
+  leisure_life:
+    branch: LEISURE
+    order: 1
+    title: "<aqua><bold>Lưu Thủy Chi Âm: Sinh Tồn</bold></aqua>"
+    subtitle: "<gray>Thảo dược, bánh mì và mỹ thực cơ bản"
+    story-lore:
+      - "<gray>Tạm gác lại binh đao để tận hưởng cuộc sống thanh bình của Lữ Khách."
+    icon: "WHEAT"
+    unlocked-by-default: true
+    prerequisite-chapter: ""
+    next-chapter: ""
+    quests:
+      ql_craft_bread:
+        title: "<gold>Hương Vị Ẩm Thực</gold>"
+        description:
+          - "<gray>Chế tạo <white>12x Bánh Mì (BREAD)</white>."
+        icon: "BREAD"
+        type: CRAFT_ITEM
+        target: "BREAD"
+        amount: 12
+        rewards:
+          vault: 250.0
+          coins: 3
+          xp: 90
+          items:
+            - "et_honey_cake:2"
+            - "et_herb_vital:3"
+
+      ql_eat:
+        title: "<yellow>Thưởng Thức Mỹ Thực</yellow>"
+        description:
+          - "<gray>Ăn <white>10 món ăn</white> bất kỳ để hồi sức."
+        icon: "COOKED_BEEF"
+        type: CONSUME_ITEM
+        target: "ANY"
+        amount: 10
+        rewards:
+          vault: 300.0
+          coins: 3
+          xp: 100
+          unlock-title: "<aqua>[Lữ Khách Thảnh Thơi]</aqua>"
+          items:
+            - "et_stew_traveler:3"
+
+  leisure_fishing:
+    branch: LEISURE
+    order: 2
+    title: "<aqua><bold>Thời Gian Câu Cá</bold></aqua>"
+    subtitle: "<gray>Thả cần bên bờ hồ và săn kho báu đáy biển"
+    story-lore:
+      - "<gray>Những loài cá ánh sao và rương kho báu cổ chỉ lộ diện với người kiên nhẫn."
+    icon: "FISHING_ROD"
+    unlocked-by-default: true
+    prerequisite-chapter: ""
+    next-chapter: ""
+    quests:
+      ql_fish:
+        title: "<aqua>Cần Thủ Lữ Khách</aqua>"
+        description:
+          - "<gray>Câu thành công <white>10 lần</white> bất kỳ."
+        icon: "COD"
+        type: FISH_COUNT
+        target: "ANY"
+        amount: 10
+        rewards:
+          vault: 350.0
+          coins: 4
+          xp: 120
+          items:
+            - "et_star_fish:3"
+
+      ql_fish_master:
+        title: "<dark_aqua>Săn Rương Vực Sâu</dark_aqua>"
+        description:
+          - "<gray>Câu thành công <white>30 lần</white> để săn Cá Chép Mộ Quang & Rương Vực Sâu."
+        icon: "TROPICAL_FISH"
+        icon-oraxen: "et_abyss_chest"
+        prerequisite-quests:
+          - "ql_fish"
+        type: FISH_COUNT
+        target: "ANY"
+        amount: 30
+        rewards:
+          vault: 900.0
+          coins: 8
+          xp: 350
+          unlock-title: "<aqua>[Ngư Phủ Huyền Thoại]</aqua>"
+          items:
+            - "et_abyss_chest:2"
+
+  leisure_cooking:
+    branch: LEISURE
+    order: 3
+    title: "<green><bold>Mỹ Thực & Thần Nông</bold></green>"
+    subtitle: "<gray>Thu thập thảo dược và nấu ăn tại Nồi Nấu (/et cook)"
+    story-lore:
+      - "<gray>Phá cỏ dại hoặc lá cây để hái Thảo Dược Sinh Mệnh, rồi nấu món ăn tăng Mana!"
+    icon: "CAULDRON"
+    unlocked-by-default: true
+    prerequisite-chapter: ""
+    next-chapter: ""
+    quests:
+      ql_cook_soup:
+        title: "<green>Đầu Bếp Thảo Dược</green>"
+        description:
+          - "<gray>Nấu <green>2x Canh Thảo Dược</green> tại Nồi Nấu (/et cook)."
+        icon: "MUSHROOM_STEW"
+        icon-oraxen: "et_dish_herb_soup"
+        type: COOK_DISH
+        target: "et_dish_herb_soup"
+        amount: 2
+        rewards:
+          vault: 500.0
+          coins: 5
+          xp: 200
+          items:
+            - "et_ring_mana:1"
+
+      ql_cook_feast:
+        title: "<aqua>Đệ Nhất Đầu Bếp</aqua>"
+        description:
+          - "<gray>Nấu <aqua>1x Yến Tiệc Cá Ánh Sao</aqua> tại Nồi Nấu (/et cook)."
+        icon: "COOKED_SALMON"
+        icon-oraxen: "et_dish_star_feast"
+        prerequisite-quests:
+          - "ql_cook_soup"
+        type: COOK_DISH
+        target: "et_dish_star_feast"
+        amount: 1
+        rewards:
+          vault: 800.0
+          coins: 7
+          xp: 300
+          unlock-title: "<green>[Thần Nông Mỹ Thực]</green>"
+          items:
+            - "et_hat_chef:1"
+
+  leisure_companions:
+    branch: LEISURE
+    order: 4
+    title: "<light_purple><bold>Bạn Đồng Hành Thân Thiết</bold></light_purple>"
+    subtitle: "<gray>Triệu hồi và nâng cấp Bạn Đồng Hành (/et pet)"
+    story-lore:
+      - "<gray>Một người bạn đồng hành trung thành sẽ giúp bạn nhặt đồ, chiến đấu và hồi Mana."
+    icon: "ALLAY_SPAWN_EGG"
+    unlocked-by-default: true
+    prerequisite-chapter: ""
+    next-chapter: ""
+    quests:
+      ql_upgrade_pet:
+        title: "<aqua>Gắn Kết Đồng Hành</aqua>"
+        description:
+          - "<gray>Nâng cấp Bạn Đồng Hành (/et pet) thành công <white>1 lần</white>."
+        icon: "GOLDEN_APPLE"
+        type: UPGRADE_PET
+        target: "ANY"
+        amount: 1
+        rewards:
+          vault: 600.0
+          coins: 6
+          xp: 250
+          unlock-title: "<light_purple>[Tri Kỷ Lữ Khách]</light_purple>"
+          items:
+            - "et_amulet_wind:1"
+
+achievements:
+  ach_first_boss:
+    title: "<green>Thợ Săn Tập Sự</green>"
+    description: "Hạ gục Boss MythicMobs đầu tiên"
+    unlock-title: "<green>[Thợ Săn Tập Sự]</green>"
+    required-bosses-slain: 1
+    required-quests-done: 0
+  ach_quest_master:
+    title: "<aqua>Học Giả Sổ Tay</aqua>"
+    description: "Hoàn thành ít nhất 10 nhiệm vụ"
+    unlock-title: "<aqua>[Học Giả Sổ Tay]</aqua>"
+    required-bosses-slain: 0
+    required-quests-done: 10
+  ach_twilight_slayer:
+    title: "<light_purple>Ánh Sáng Hoàng Hôn</light_purple>"
+    description: "Hạ ít nhất 4 Boss Dị Giới"
+    unlock-title: "<light_purple>[Ánh Sáng Hoàng Hôn]</light_purple>"
+    required-bosses-slain: 4
+    required-quests-done: 0
+  ach_endless_legend:
+    title: "<gold>Huyền Thoại Vô Tận</gold>"
+    description: "Hạ 10 Boss và hoàn thành 15 nhiệm vụ"
+    unlock-title: "<gold>[Huyền Thoại Vô Tận]</gold>"
+    required-bosses-slain: 10
+    required-quests-done: 15
+  ach_grand_traveler:
+    title: "<aqua>Đại Lữ Khách Đa Vũ Trụ</aqua>"
+    description: "Hoàn thành 22 nhiệm vụ trên khắp các nhánh"
+    unlock-title: "<aqua>[Đại Lữ Khách]</aqua>"
+    required-bosses-slain: 0
+    required-quests-done: 22
+  ach_boss_conqueror:
+    title: "<red>Đồ Long Chí Tôn</red>"
+    description: "Hạ gục tổng cộng 15 Boss"
+    unlock-title: "<red>[Đồ Long Chí Tôn]</red>"
+    required-bosses-slain: 15
+    required-quests-done: 0
+  ach_eternal_hero:
+    title: "<gradient:#FF0054:#FFD700>Ký Ức Vô Tận</gradient>"
+    description: "Hạ 20 Boss và hoàn thành 28 nhiệm vụ"
+    unlock-title: "<gradient:#FF0054:#FFD700>[Ký Ức Vô Tận]</gradient>"
+    required-bosses-slain: 20
+    required-quests-done: 28

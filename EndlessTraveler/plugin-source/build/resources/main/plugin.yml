@@ -1,0 +1,34 @@
+name: EndlessTraveler
+version: '2.2.0'
+main: vn.endlesstraveler.EndlessTravelerPlugin
+api-version: '26.3'
+description: Cốt truyện Vô Tận Lữ Khách (EndlessTraveler) cho Paper 26.3 kết hợp Oraxen & MythicMobs Free
+authors:
+  - EndlessTravelerTeam
+softdepend:
+  - Vault
+  - VaultUnlocked
+  - Oraxen
+  - MythicMobs
+  - PlaceholderAPI
+  - Multiverse-Core
+  - SkinsRestorer
+
+commands:
+  endlesstraveler:
+    description: Mở Sổ Tay Vô Tận Lữ Khách và quản lý nhiệm vụ, dị giới, phụ kiện, lò rèn, bạn đồng hành.
+    aliases:
+      - et
+      - lukhach
+      - quest
+      - sotay
+    permission: endlesstraveler.use
+    usage: /et [quests|shop|titles|accessories|forge|cook|pet|top|progress|backpack|waystone|origin|element|power|rebirth|guide|hud|regiontitle|handbook|admin]
+
+permissions:
+  endlesstraveler.use:
+    description: Cho phép người chơi sử dụng Sổ Tay Lữ Khách và các tính năng cơ bản.
+    default: true
+  endlesstraveler.admin:
+    description: Quyền quản trị viên EndlessTraveler.
+    default: op

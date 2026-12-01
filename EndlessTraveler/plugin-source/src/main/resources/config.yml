@@ -1,0 +1,72 @@
+# ==============================================================================
+# EndlessTraveler - Cấu hình chính (Paper 26.3) v2.0.0
+# ==============================================================================
+
+plugin:
+  give-handbook-on-first-join: true
+  give-guide-on-first-join: true
+  handbook-item-id: "et_handbook"
+  keep-handbook-on-death: true
+  soulbound-items:
+    - "et_handbook"
+    - "et_guide_book"
+    - "et_backpack"
+    - "et_key_twilight"
+    - "et_key_undergarden"
+    - "et_key_aether"
+    - "et_key_cataclysm"
+  starting-coins: 5
+  actionbar-hud-default: true
+
+mana:
+  max-mana: 100.0
+  regen-per-second: 4.5
+  bar-segments: 8
+  hud-update-ticks: 10
+  elixir-item-id: "et_mana_elixir"
+  elixir-restore-amount: 60.0
+
+summon-ritual:
+  warmup-seconds: 3
+  require-clear-sky: false
+  broadcast-spawn: true
+
+survival:
+  herb-drop-chance: 0.08
+  fish-star-chance: 0.22
+  fish-carp-chance: 0.15
+  fish-chest-chance: 0.08
+
+region-titles:
+  enabled: true
+  enabled-by-default: true
+  show-only-once: true
+  cooldown-seconds: 15
+
+world-boss:
+  enabled: true
+  interval-minutes: 120
+  min-players: 1
+  boss-pool:
+    - "ET_ForestGuardian"
+    - "ET_TwilightNaga"
+    - "ET_HoneyQueen"
+    - "ET_CellWarden"
+    - "ET_FrostDragon"
+    - "ET_FireDragon"
+    - "ET_StarlightGolem"
+    - "ET_KingSlime"
+    - "ET_Wroughtnaut"
+    - "ET_PumpkinLord"
+
+dungeon-boss:
+  enabled: true
+  respawn-minutes: 30
+
+companion:
+  respawn-cooldown-seconds: 120
+
+storage:
+  type: sqlite
+  file: "data.db"
+  autosave-interval-seconds: 120

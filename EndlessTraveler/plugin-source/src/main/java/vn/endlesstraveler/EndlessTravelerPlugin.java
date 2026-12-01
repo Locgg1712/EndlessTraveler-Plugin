@@ -1,0 +1,153 @@
+package vn.endlesstraveler;
+
+import org.bukkit.Bukkit;
+import org.bukkit.command.PluginCommand;
+import org.bukkit.plugin.java.JavaPlugin;
+import vn.endlesstraveler.command.EndlessTravelerCommand;
+import vn.endlesstraveler.config.ConfigManager;
+import vn.endlesstraveler.config.MessageManager;
+import vn.endlesstraveler.gui.GuiListener;
+import vn.endlesstraveler.hook.MythicMobsHook;
+import vn.endlesstraveler.hook.OraxenHook;
+import vn.endlesstraveler.hook.PapiExpansion;
+import vn.endlesstraveler.hook.VaultHook;
+import vn.endlesstraveler.listener.MythicMobsListener;
+import vn.endlesstraveler.listener.PlayerActivityListener;
+import vn.endlesstraveler.manager.*;
+import vn.endlesstraveler.storage.DatabaseManager;
+
+public class EndlessTravelerPlugin extends JavaPlugin {
+    private ConfigManager configManager;
+    private MessageManager messageManager;
+    private DatabaseManager databaseManager;
+    private VaultHook vaultHook;
+    private OraxenHook oraxenHook;
+    private MythicMobsHook mythicMobsHook;
+    private QuestManager questManager;
+    private AchievementManager achievementManager;
+    private BossVisualManager bossVisualManager;
+    private AccessoryManager accessoryManager;
+    private ForgeManager forgeManager;
+    private CompanionManager companionManager;
+    private SpellManager spellManager;
+    private CombatManager combatManager;
+    private SurvivalManager survivalManager;
+    private RegionTitleManager regionTitleManager;
+    private WorldBossManager worldBossManager;
+    private DungeonBossManager dungeonBossManager;
+    private BackpackManager backpackManager;
+    private WaystoneManager waystoneManager;
+    private ElementManager elementManager;
+    private OriginManager originManager;
+    private ShopManager shopManager;
+
+    @Override
+    public void onEnable() {
+        this.configManager = new ConfigManager(this);
+        this.messageManager = new MessageManager(configManager);
+        this.databaseManager = new DatabaseManager(this);
+
+        this.vaultHook = new VaultHook(this);
+        this.oraxenHook = new OraxenHook(this);
+        this.mythicMobsHook = new MythicMobsHook(this);
+
+        this.questManager = new QuestManager(this);
+        this.achievementManager = new AchievementManager(this);
+        this.bossVisualManager = new BossVisualManager(this);
+        this.accessoryManager = new AccessoryManager(this);
+        this.forgeManager = new ForgeManager(this);
+        this.companionManager = new CompanionManager(this);
+        this.spellManager = new SpellManager(this);
+        this.combatManager = new CombatManager(this);
+        this.survivalManager = new SurvivalManager(this);
+        this.regionTitleManager = new RegionTitleManager(this);
+        this.worldBossManager = new WorldBossManager(this);
+        this.dungeonBossManager = new DungeonBossManager(this);
+        this.backpackManager = new BackpackManager(this);
+        this.waystoneManager = new WaystoneManager(this);
+        this.elementManager = new ElementManager(this);
+        this.originManager = new OriginManager(this);
+        this.originManager.registerRebirthRecipe();
+        this.shopManager = new ShopManager(this);
+
+        var pm = getServer().getPluginManager();
+        pm.registerEvents(new GuiListener(), this);
+        pm.registerEvents(combatManager, this);
+        pm.registerEvents(companionManager, this);
+        pm.registerEvents(backpackManager, this);
+        pm.registerEvents(elementManager, this);
+        pm.registerEvents(originManager, this);
+        pm.registerEvents(new PlayerActivityListener(this), this);
+        if (mythicMobsHook.isAvailable()) {
+            pm.registerEvents(new MythicMobsListener(this), this);
+        }
+
+        if (pm.isPluginEnabled("PlaceholderAPI")) {
+            new PapiExpansion(this).register();
+            getLogger().info("Đã đăng ký PlaceholderAPI (%et_*%).");
+        }
+
+        EndlessTravelerCommand cmdHandler = new EndlessTravelerCommand(this);
+        PluginCommand cmd = getCommand("endlesstraveler");
+        if (cmd != null) {
+            cmd.setExecutor(cmdHandler);
+            cmd.setTabCompleter(cmdHandler);
+        }
+
+        long autosaveTicks = configManager.getConfig().getLong("storage.autosave-interval-seconds", 120L) * 20L;
+        Bukkit.getScheduler().runTaskTimerAsynchronously(this, () -> databaseManager.saveAllDirty(), autosaveTicks, autosaveTicks);
+
+        getLogger().info("EndlessTraveler v" + getPluginMeta().getVersion() + " đã khởi chạy thành công trên Paper 26.3!");
+    }
+
+    @Override
+    public void onDisable() {
+        if (companionManager != null) companionManager.shutdown();
+        if (accessoryManager != null) accessoryManager.shutdown();
+        if (regionTitleManager != null) regionTitleManager.shutdown();
+        if (worldBossManager != null) worldBossManager.shutdown();
+        if (dungeonBossManager != null) dungeonBossManager.shutdown();
+        if (originManager != null) originManager.shutdown();
+        if (databaseManager != null) {
+            databaseManager.close();
+        }
+        getLogger().info("EndlessTraveler đã lưu dữ liệu và tắt an toàn.");
+    }
+
+    public void reloadAllSystems() {
+        configManager.reloadAll();
+        questManager.reload();
+        achievementManager.reload();
+        bossVisualManager.reload();
+        shopManager.reload();
+        spellManager.restartTask();
+        worldBossManager.restartTimer();
+        dungeonBossManager.restartTask();
+        originManager.registerRebirthRecipe();
+        vaultHook.setup();
+    }
+
+    public ConfigManager getConfigManager() { return configManager; }
+    public MessageManager getMessages() { return messageManager; }
+    public DatabaseManager getDatabaseManager() { return databaseManager; }
+    public VaultHook getVaultHook() { return vaultHook; }
+    public OraxenHook getOraxenHook() { return oraxenHook; }
+    public MythicMobsHook getMythicMobsHook() { return mythicMobsHook; }
+    public QuestManager getQuestManager() { return questManager; }
+    public AchievementManager getAchievementManager() { return achievementManager; }
+    public BossVisualManager getBossVisualManager() { return bossVisualManager; }
+    public AccessoryManager getAccessoryManager() { return accessoryManager; }
+    public ForgeManager getForgeManager() { return forgeManager; }
+    public CompanionManager getCompanionManager() { return companionManager; }
+    public SpellManager getSpellManager() { return spellManager; }
+    public CombatManager getCombatManager() { return combatManager; }
+    public SurvivalManager getSurvivalManager() { return survivalManager; }
+    public RegionTitleManager getRegionTitleManager() { return regionTitleManager; }
+    public WorldBossManager getWorldBossManager() { return worldBossManager; }
+    public DungeonBossManager getDungeonBossManager() { return dungeonBossManager; }
+    public BackpackManager getBackpackManager() { return backpackManager; }
+    public WaystoneManager getWaystoneManager() { return waystoneManager; }
+    public ElementManager getElementManager() { return elementManager; }
+    public OriginManager getOriginManager() { return originManager; }
+    public ShopManager getShopManager() { return shopManager; }
+}
