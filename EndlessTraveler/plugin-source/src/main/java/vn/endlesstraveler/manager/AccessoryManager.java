@@ -16,6 +16,7 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.scheduler.BukkitTask;
 import vn.endlesstraveler.EndlessTravelerPlugin;
 import vn.endlesstraveler.model.PlayerProfile;
+import vn.endlesstraveler.util.InventoryUtil;
 
 import java.util.*;
 
@@ -156,10 +157,7 @@ public class AccessoryManager {
         if (previous != null && !previous.isEmpty()) {
             ItemStack oldItem = plugin.getOraxenHook().createItem(previous, 1);
             if (oldItem != null) {
-                Map<Integer, ItemStack> left = player.getInventory().addItem(oldItem);
-                for (ItemStack drop : left.values()) {
-                    player.getWorld().dropItemNaturally(player.getLocation(), drop);
-                }
+                InventoryUtil.giveOrDrop(plugin, player, oldItem);
             }
         }
 
@@ -180,10 +178,7 @@ public class AccessoryManager {
 
         ItemStack item = plugin.getOraxenHook().createItem(removed, 1);
         if (item != null) {
-            Map<Integer, ItemStack> left = player.getInventory().addItem(item);
-            for (ItemStack drop : left.values()) {
-                player.getWorld().dropItemNaturally(player.getLocation(), drop);
-            }
+            InventoryUtil.giveOrDrop(plugin, player, item);
         }
         if (slot == SlotType.LANTERN) {
             clearLight(player);
@@ -215,10 +210,7 @@ public class AccessoryManager {
 
         ItemStack emblem = plugin.getOraxenHook().createItem("et_emblem_chronicle", 1);
         if (emblem != null) {
-            Map<Integer, ItemStack> left = player.getInventory().addItem(emblem);
-            for (ItemStack drop : left.values()) {
-                player.getWorld().dropItemNaturally(player.getLocation(), drop);
-            }
+            InventoryUtil.giveOrDrop(plugin, player, emblem);
         }
         player.playSound(player.getLocation(), Sound.UI_TOAST_CHALLENGE_COMPLETE, 1.0f, 1.2f);
         player.getWorld().spawnParticle(Particle.TOTEM_OF_UNDYING, player.getLocation().add(0, 1.2, 0), 36, 0.6, 0.6, 0.6, 0.12);
@@ -257,12 +249,13 @@ public class AccessoryManager {
         applyAttribute(player.getAttribute(Attribute.MOVEMENT_SPEED), spdKey, totals.moveSpeedPercent(), AttributeModifier.Operation.ADD_SCALAR);
 
         AttributeInstance maxHpAttr = player.getAttribute(Attribute.MAX_HEALTH);
-        if (maxHpAttr != null && player.getHealth() > maxHpAttr.getValue()) {
+        if (maxHpAttr != null && plugin.getCombatManager().isSafeToHeal(player) && player.getHealth() > maxHpAttr.getValue()) {
             player.setHealth(maxHpAttr.getValue());
         }
 
         double baseMana = plugin.getConfigManager().getConfig().getDouble("mana.max-mana", 100.0);
-        profile.setMaxMana(baseMana + totals.maxMana());
+        double crownMana = plugin.getCrownManager() != null ? plugin.getCrownManager().getBonusMaxMana(player) : 0.0;
+        profile.setMaxMana(baseMana + totals.maxMana() + crownMana);
     }
 
     private void applyAttribute(AttributeInstance attr, NamespacedKey key, double amount, AttributeModifier.Operation op) {

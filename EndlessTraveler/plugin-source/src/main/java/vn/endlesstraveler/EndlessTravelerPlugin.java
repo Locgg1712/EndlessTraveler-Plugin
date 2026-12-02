@@ -42,6 +42,7 @@ public class EndlessTravelerPlugin extends JavaPlugin {
     private OriginManager originManager;
     private RecipeManager recipeManager;
     private ShopManager shopManager;
+    private CrownManager crownManager;
     private EndDragonFixManager endDragonFixManager;
     private RetiredItemRecallManager retiredItemRecallManager;
 
@@ -77,6 +78,7 @@ public class EndlessTravelerPlugin extends JavaPlugin {
             Bukkit.getScheduler().runTaskLater(this, () -> this.recipeManager.registerAll(), 40L);
         }
         this.shopManager = new ShopManager(this);
+        this.crownManager = new CrownManager(this);
         this.endDragonFixManager = new EndDragonFixManager(this);
         this.retiredItemRecallManager = new RetiredItemRecallManager(this);
 
@@ -88,6 +90,7 @@ public class EndlessTravelerPlugin extends JavaPlugin {
         pm.registerEvents(elementManager, this);
         pm.registerEvents(originManager, this);
         pm.registerEvents(recipeManager, this);
+        pm.registerEvents(crownManager, this);
         pm.registerEvents(new CustomItemProtectionListener(this), this);
         pm.registerEvents(endDragonFixManager, this);
         pm.registerEvents(retiredItemRecallManager, this);
@@ -118,6 +121,7 @@ public class EndlessTravelerPlugin extends JavaPlugin {
     public void onDisable() {
         if (companionManager != null) companionManager.shutdown();
         if (accessoryManager != null) accessoryManager.shutdown();
+        if (crownManager != null) crownManager.shutdown();
         if (regionTitleManager != null) regionTitleManager.shutdown();
         if (worldBossManager != null) worldBossManager.shutdown();
         if (dungeonBossManager != null) dungeonBossManager.shutdown();
@@ -168,6 +172,7 @@ public class EndlessTravelerPlugin extends JavaPlugin {
     public OriginManager getOriginManager() { return originManager; }
     public RecipeManager getRecipeManager() { return recipeManager; }
     public ShopManager getShopManager() { return shopManager; }
+    public CrownManager getCrownManager() { return crownManager; }
     public EndDragonFixManager getEndDragonFixManager() { return endDragonFixManager; }
     public RetiredItemRecallManager getRetiredItemRecallManager() { return retiredItemRecallManager; }
 }

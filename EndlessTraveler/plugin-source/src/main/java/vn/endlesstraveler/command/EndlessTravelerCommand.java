@@ -16,6 +16,7 @@ import vn.endlesstraveler.model.Chapter;
 import vn.endlesstraveler.model.ElementType;
 import vn.endlesstraveler.model.OriginType;
 import vn.endlesstraveler.model.PlayerProfile;
+import vn.endlesstraveler.util.InventoryUtil;
 
 import java.util.*;
 
@@ -95,7 +96,7 @@ public class EndlessTravelerCommand implements CommandExecutor, TabCompleter {
                 }
                 ItemStack book = plugin.getOraxenHook().createItem(bookId, 1);
                 if (book != null) {
-                    player.getInventory().addItem(book);
+                    InventoryUtil.giveOrDrop(plugin, player, book);
                     plugin.getMessages().send(player, "handbook-received");
                 }
             }
@@ -141,10 +142,7 @@ public class EndlessTravelerCommand implements CommandExecutor, TabCompleter {
                     plugin.getMessages().sendRaw(sender, "<red>Vật phẩm không hợp lệ: " + args[3]);
                     return true;
                 }
-                Map<Integer, ItemStack> left = target.getInventory().addItem(item);
-                for (ItemStack drop : left.values()) {
-                    target.getWorld().dropItemNaturally(target.getLocation(), drop);
-                }
+                InventoryUtil.giveOrDrop(plugin, target, item);
                 plugin.getMessages().sendRaw(sender, "<green>Đã gửi " + amt + "x " + args[3] + " cho " + target.getName());
             }
             case "summon" -> {

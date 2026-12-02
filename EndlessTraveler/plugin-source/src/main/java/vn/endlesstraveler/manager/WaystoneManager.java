@@ -6,13 +6,17 @@ import org.bukkit.Particle;
 import org.bukkit.Sound;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
 import vn.endlesstraveler.EndlessTravelerPlugin;
+import vn.endlesstraveler.gui.WaystoneGui;
 import vn.endlesstraveler.model.PlayerProfile;
 
 import java.util.*;
 
 public class WaystoneManager {
-    public static final int MAX_WAYSTONES = 6;
+    public static final int DEFAULT_WAYSTONE_SLOTS = 2;
+    public static final int MAX_WAYSTONES = 12;
+    public static final int EXPAND_STEP = 2;
     private static final double TELEPORT_MANA_COST = 20.0;
     private static final long COOLDOWN_MS = 15_000L;
 
@@ -44,10 +48,43 @@ public class WaystoneManager {
         return list;
     }
 
+    public int getMaxWaystones(PlayerProfile profile) {
+        int slots = Math.max(DEFAULT_WAYSTONE_SLOTS, Math.min(MAX_WAYSTONES, profile.getWaystoneSlots()));
+        int existing = Math.min(MAX_WAYSTONES, profile.getWaystones().size());
+        if (existing > slots) {
+            slots = existing;
+            profile.setWaystoneSlots(slots);
+        }
+        return slots;
+    }
+
+    public boolean tryExpandOrOpen(Player player, ItemStack item) {
+        PlayerProfile profile = plugin.getDatabaseManager().getOrLoad(player.getUniqueId(), player.getName());
+        int currentMax = getMaxWaystones(profile);
+        if (currentMax >= MAX_WAYSTONES) {
+            plugin.getMessages().send(player, "waystone-max-size", Map.of("max", String.valueOf(MAX_WAYSTONES)));
+            WaystoneGui.open(plugin, player);
+            return false;
+        }
+        int newSlots = Math.min(MAX_WAYSTONES, currentMax + EXPAND_STEP);
+        profile.setWaystoneSlots(newSlots);
+        if (item != null && item.getAmount() > 0) {
+            item.setAmount(item.getAmount() - 1);
+        }
+        player.playSound(player.getLocation(), Sound.ENTITY_PLAYER_LEVELUP, 0.85f, 1.35f);
+        plugin.getMessages().send(player, "waystone-expanded", Map.of(
+                "slots", String.valueOf(newSlots),
+                "max", String.valueOf(MAX_WAYSTONES)
+        ));
+        WaystoneGui.open(plugin, player);
+        return true;
+    }
+
     public boolean saveCurrentLocation(Player player) {
         PlayerProfile profile = plugin.getDatabaseManager().getOrLoad(player.getUniqueId(), player.getName());
-        if (profile.getWaystones().size() >= MAX_WAYSTONES) {
-            plugin.getMessages().send(player, "waystone-full", Map.of("max", String.valueOf(MAX_WAYSTONES)));
+        int maxWaystones = getMaxWaystones(profile);
+        if (profile.getWaystones().size() >= maxWaystones) {
+            plugin.getMessages().send(player, "waystone-full", Map.of("max", String.valueOf(maxWaystones)));
             return false;
         }
         Location loc = player.getLocation();

@@ -43,6 +43,9 @@ shop-not-enough-coins: "<red>Không đủ Xu Lữ Khách! Cần <gold>%coins% Xu
 shop-not-buyable: "<red>Vật phẩm này hiện không thể mua từ cửa hàng."
 shop-not-sellable: "<red>Vật phẩm này không thể bán lại."
 shop-missing-item: "<red>Bạn không có đủ vật phẩm trong túi để bán."
+inventory-full-need-slots: "<red>⛔ Túi đồ của bạn đã đầy! Cần thêm ít nhất <yellow>%needed% ô trống</yellow> để nhận vật phẩm. Hãy dọn bớt túi rồi thử lại!"
+inventory-full-dropped: "<yellow>⚠ Túi đồ đã đầy — <gold>%amount%x %item%</gold> đã được thả rơi ngay dưới chân bạn!"
+crown-equipped: "<gold>👑 Đã đội %item% <gold>lên đầu! <gray>(Chỉ số & nội tại mũ đã kích hoạt)"
 
 title-equipped: "<green>✔ Đã trang bị danh hiệu: %title%"
 title-locked: "<red>Bạn chưa mở khóa danh hiệu này!"
@@ -99,18 +102,25 @@ boss-map-located: "<gold>🗺 Bản Đồ đã đánh dấu %boss% <gold>tại <
 boss-map-switched: "<aqua>🗺 Đã chuyển mục tiêu Bản Đồ sang: %boss% <gray>(%ritual%)"
 ritual-need-map: "<red>🗺 Bạn cần mang theo <gold>Bản Đồ Du Hành Thủ Lĩnh</gold> (mua tại <yellow>/et shop</yellow>) để tiến hành nghi thức hoặc dò tọa độ Boss!"
 
-waystone-full: "<red>Đã đạt giới hạn <yellow>%max%</yellow> Đá Dịch Chuyển! Hãy xóa bớt điểm cũ (Chuột phải)."
+waystone-full: "<red>Đã đạt giới hạn <yellow>%max%</yellow> Đá Dịch Chuyển! Dùng Cuộn Đá Dịch Chuyển (Chuột phải) để mở rộng hoặc xóa bớt điểm cũ."
 waystone-saved: "<green>✔ Đã lưu Đá Dịch Chuyển <aqua>%name%</aqua>!"
 waystone-deleted: "<yellow>Đã xóa Đá Dịch Chuyển <white>%name%</white>."
 waystone-teleported: "<aqua>✦ Đã dịch chuyển tới <gold>%name%</gold> (-20 Mana)!"
+waystone-expanded: "<green>★ Đã hợp nhất Cuộn Đá Dịch Chuyển! Sức chứa Waystones hiện tại: <aqua>%slots%/%max% điểm</aqua>."
+waystone-max-size: "<gold>✦ Waystones đã đạt giới hạn tối đa <aqua>%max% điểm</aqua>!"
+backpack-expanded: "<green>★ Đã mở rộng Ba Lô Lữ Khách! Sức chứa hiện tại: <gold>%rows% hàng (%slots%/%max% ô)</gold>."
+backpack-max-size: "<gold>✦ Ba Lô Lữ Khách đã đạt giới hạn tối đa <yellow>%max% ô (6 hàng)</yellow>!"
 
 origin-chosen: "<green>✔ Bạn đã chọn Chủng Tộc %origin%! <gray>Dùng <yellow>Shift + F</yellow> hoặc <yellow>/et power</yellow> để kích hoạt: <gold>%active%</gold>."
 origin-power-cooldown: "<yellow>Kỹ năng Chủng Tộc đang hồi: còn <red>%seconds%s</red>."
+human-no-active: "<aqua>✦ Nhân Loại không dùng kỹ năng chủ động — sức mạnh của bạn là <gold>Tiềm Năng Song Hệ</gold>! Dùng <light_purple>Ngọc Luân Hồi</light_purple> để sở hữu cùng lúc 2 Hệ Nguyên Tố."
 origin-diet-avian: "<red>Điểu Nhân ăn chay! Thịt khiến bạn bị Đói cồn cào."
 origin-diet-arachnid: "<red>Nhện Nhân là loài ăn thịt! Đồ thực vật không hợp khẩu vị của bạn."
 
 element-assigned: "<gold>✦ Hệ Ngũ Hành (MU) ngẫu nhiên của bạn là %element% <dark_gray>(%passive%)</dark_gray>!"
 element-changed: "<green>★ Đã chuyển Hệ Ngũ Hành (MU) sang %element% <dark_gray>(%passive%)</dark_gray>!"
+element-secondary-changed: "<green>★ Đã thức tỉnh/đổi <gold>Hệ Phụ (Song Hệ)</gold> sang %element% <dark_gray>(%passive%)</dark_gray>!"
+element-dual-changed: "<gold>★ Tiềm Năng Song Hệ thức tỉnh: %elements% <dark_gray>(Hưởng đồng thời nội tại & khắc chế từ cả 2 Hệ)</dark_gray>!"
 element-advantage: "<green>▲ Khắc chế Nguyên Tố: %atk% <white>gây</white> <gold>%pct%</gold> <white>sát thương lên</white> %def%!"
 element-disadvantage: "<red>▼ Bị khắc chế Nguyên Tố: %atk% <white>chỉ gây</white> <yellow>%pct%</yellow> <white>sát thương lên</white> %def%!"
 

@@ -185,7 +185,7 @@ public class SpellManager {
                     double tickDmg = (8.0 * mult) / 3.0;
                     for (int wave = 0; wave < 3; wave++) {
                         Bukkit.getScheduler().runTaskLater(plugin, () -> {
-                            if (!p.isOnline()) return;
+                            if (!plugin.getCombatManager().isSafeToHeal(p)) return;
                             center.getWorld().spawnParticle(Particle.PORTAL, center, 60, 2.0, 1.2, 2.0, 0.25);
                             for (Entity e : center.getWorld().getNearbyEntities(center, 7.0, 5.0, 7.0)) {
                                 if (isValidEnemy(p, e) && e instanceof LivingEntity le) {
@@ -215,6 +215,7 @@ public class SpellManager {
 
         spellbooks.put("et_spellbook_holy", List.of(
                 new SpellDef("holy_heal", "<green>Thánh Quang Chữa Lành</green>", 35, 4, (p, mult) -> {
+                    if (!plugin.getCombatManager().isSafeToHeal(p)) return;
                     var maxAttr = p.getAttribute(org.bukkit.attribute.Attribute.MAX_HEALTH);
                     double maxHp = maxAttr != null ? maxAttr.getValue() : 20.0;
                     p.setHealth(Math.min(maxHp, p.getHealth() + 6.0 * mult));
@@ -279,6 +280,7 @@ public class SpellManager {
                     double bonusRegen = plugin.getAccessoryManager().getBonusManaRegen(profile)
                             + plugin.getCompanionManager().getBonusManaRegen(profile)
                             + plugin.getElementManager().getBonusManaRegen(player, profile)
+                            + plugin.getCrownManager().getBonusManaRegen(player)
                             + profile.getActiveFoodManaBonus();
                     double regenStep = (baseRegen + bonusRegen) * scale;
                     profile.setMana(profile.getMana() + regenStep);
@@ -355,6 +357,16 @@ public class SpellManager {
         return itemId != null && spellbooks.containsKey(itemId);
     }
 
+    public List<String> getSpellbookSummaries(String itemId) {
+        List<SpellDef> list = itemId != null ? spellbooks.get(itemId) : null;
+        if (list == null || list.isEmpty()) return List.of();
+        List<String> out = new ArrayList<>();
+        for (SpellDef s : list) {
+            out.add("  <gold>• " + s.displayName() + " <dark_gray>(" + (int) s.manaCost() + " Mana · Hồi " + s.cooldownSeconds() + "s)</dark_gray>");
+        }
+        return out;
+    }
+
     public boolean cycleSpellbook(Player player, ItemStack item, String itemId) {
         List<SpellDef> list = spellbooks.get(itemId);
         if (list == null || list.isEmpty()) return false;
@@ -411,7 +423,8 @@ public class SpellManager {
         int enhanceLevel = plugin.getForgeManager().getEnhanceLevel(item);
         double forgeMult = plugin.getForgeManager().getDamageMultiplier(enhanceLevel);
         double accMult = plugin.getAccessoryManager().getSpellPowerMultiplier(profile);
-        return forgeMult * accMult;
+        double crownMult = 1.0 + plugin.getCrownManager().getBonusSpellPower(player);
+        return forgeMult * accMult * crownMult;
     }
 
     public boolean tryUseManaElixir(Player player) {
@@ -580,7 +593,7 @@ public class SpellManager {
         }
         double healAmt = Math.min(6.0 * mult, totalDealt * 0.25);
         var maxHp = player.getAttribute(org.bukkit.attribute.Attribute.MAX_HEALTH);
-        if (maxHp != null && healAmt > 0.1) {
+        if (maxHp != null && healAmt > 0.1 && plugin.getCombatManager().isSafeToHeal(player)) {
             player.setHealth(Math.min(maxHp.getValue(), player.getHealth() + healAmt));
         }
     }
@@ -663,7 +676,7 @@ public class SpellManager {
                 hitCount++;
             }
         }
-        if (hitCount > 0) {
+        if (hitCount > 0 && plugin.getCombatManager().isSafeToHeal(player)) {
             var maxHp = player.getAttribute(org.bukkit.attribute.Attribute.MAX_HEALTH);
             if (maxHp != null) {
                 player.setHealth(Math.min(maxHp.getValue(), player.getHealth() + Math.min(6.0, hitCount * 1.0)));

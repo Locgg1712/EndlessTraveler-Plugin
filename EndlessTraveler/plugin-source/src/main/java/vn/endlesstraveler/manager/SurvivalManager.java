@@ -19,6 +19,7 @@ import org.bukkit.potion.PotionEffectType;
 import vn.endlesstraveler.EndlessTravelerPlugin;
 import vn.endlesstraveler.model.PlayerProfile;
 import vn.endlesstraveler.model.QuestType;
+import vn.endlesstraveler.util.InventoryUtil;
 
 import java.util.*;
 import java.util.concurrent.ThreadLocalRandom;
@@ -226,10 +227,7 @@ public class SurvivalManager {
     }
 
     private void giveItemStack(Player player, ItemStack item) {
-        Map<Integer, ItemStack> left = player.getInventory().addItem(item);
-        for (ItemStack drop : left.values()) {
-            player.getWorld().dropItemNaturally(player.getLocation(), drop);
-        }
+        InventoryUtil.giveOrDrop(plugin, player, item);
     }
 
     private boolean isDeepOrSpecialRealm(Player player) {
@@ -268,29 +266,30 @@ public class SurvivalManager {
 
         if (id == null) return;
         PlayerProfile profile = plugin.getDatabaseManager().getOrLoad(player.getUniqueId(), player.getName());
+        double durMult = plugin.getCrownManager() != null && plugin.getCrownManager().hasChefHat(player) ? 1.5 : 1.0;
         switch (id) {
             case "et_stew_traveler" -> {
-                player.addPotionEffect(new PotionEffect(PotionEffectType.REGENERATION, 20 * 300, 0));
-                player.addPotionEffect(new PotionEffect(PotionEffectType.SATURATION, 20 * 20, 0));
+                player.addPotionEffect(new PotionEffect(PotionEffectType.REGENERATION, (int) Math.round(20 * 300 * durMult), 0));
+                player.addPotionEffect(new PotionEffect(PotionEffectType.SATURATION, (int) Math.round(20 * 20 * durMult), 0));
             }
             case "et_honey_cake" -> {
-                player.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, 20 * 360, 0));
-                player.addPotionEffect(new PotionEffect(PotionEffectType.REGENERATION, 20 * 120, 0));
+                player.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, (int) Math.round(20 * 360 * durMult), 0));
+                player.addPotionEffect(new PotionEffect(PotionEffectType.REGENERATION, (int) Math.round(20 * 120 * durMult), 0));
             }
             case "et_dish_herb_soup" -> {
-                player.addPotionEffect(new PotionEffect(PotionEffectType.REGENERATION, 20 * 480, 1));
-                profile.setFoodManaBuff(3.0, 480_000L);
+                player.addPotionEffect(new PotionEffect(PotionEffectType.REGENERATION, (int) Math.round(20 * 480 * durMult), 1));
+                profile.setFoodManaBuff(3.0, Math.round(480_000L * durMult));
             }
             case "et_dish_star_feast" -> {
-                player.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, 20 * 600, 1));
-                player.addPotionEffect(new PotionEffect(PotionEffectType.ABSORPTION, 20 * 600, 1));
-                player.addPotionEffect(new PotionEffect(PotionEffectType.NIGHT_VISION, 20 * 600, 0));
-                profile.setFoodManaBuff(5.0, 600_000L);
+                player.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, (int) Math.round(20 * 600 * durMult), 1));
+                player.addPotionEffect(new PotionEffect(PotionEffectType.ABSORPTION, (int) Math.round(20 * 600 * durMult), 1));
+                player.addPotionEffect(new PotionEffect(PotionEffectType.NIGHT_VISION, (int) Math.round(20 * 600 * durMult), 0));
+                profile.setFoodManaBuff(5.0, Math.round(600_000L * durMult));
             }
             case "et_dish_dragon_steak" -> {
-                player.addPotionEffect(new PotionEffect(PotionEffectType.STRENGTH, 20 * 600, 1));
-                player.addPotionEffect(new PotionEffect(PotionEffectType.FIRE_RESISTANCE, 20 * 600, 0));
-                player.addPotionEffect(new PotionEffect(PotionEffectType.HEALTH_BOOST, 20 * 600, 0));
+                player.addPotionEffect(new PotionEffect(PotionEffectType.STRENGTH, (int) Math.round(20 * 600 * durMult), 1));
+                player.addPotionEffect(new PotionEffect(PotionEffectType.FIRE_RESISTANCE, (int) Math.round(20 * 600 * durMult), 0));
+                player.addPotionEffect(new PotionEffect(PotionEffectType.HEALTH_BOOST, (int) Math.round(20 * 600 * durMult), 0));
             }
             default -> {}
         }
@@ -312,10 +311,7 @@ public class SurvivalManager {
         }
         ItemStack dish = plugin.getOraxenHook().createItem(recipe.resultItemId(), 1);
         if (dish != null) {
-            Map<Integer, ItemStack> left = player.getInventory().addItem(dish);
-            for (ItemStack drop : left.values()) {
-                player.getWorld().dropItemNaturally(player.getLocation(), drop);
-            }
+            InventoryUtil.giveOrDrop(plugin, player, dish);
         }
         player.playSound(player.getLocation(), Sound.BLOCK_CAMPFIRE_CRACKLE, 1.0f, 1.2f);
         player.playSound(player.getLocation(), Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 0.8f, 1.3f);
@@ -325,6 +321,11 @@ public class SurvivalManager {
     }
 
     public boolean openAbyssChest(Player player) {
+        if (InventoryUtil.countFreeSlots(player) < 2) {
+            plugin.getMessages().send(player, "inventory-full-need-slots", Map.of("needed", "2"));
+            player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 0.8f, 1.0f);
+            return false;
+        }
         ThreadLocalRandom rnd = ThreadLocalRandom.current();
         int coins = rnd.nextInt(2, 6);
         PlayerProfile profile = plugin.getDatabaseManager().getOrLoad(player.getUniqueId(), player.getName());
@@ -367,10 +368,7 @@ public class SurvivalManager {
     private void giveItem(Player player, String id, int amt) {
         ItemStack stack = plugin.getOraxenHook().createItem(id, amt);
         if (stack != null) {
-            Map<Integer, ItemStack> left = player.getInventory().addItem(stack);
-            for (ItemStack drop : left.values()) {
-                player.getWorld().dropItemNaturally(player.getLocation(), drop);
-            }
+            InventoryUtil.giveOrDrop(plugin, player, stack);
         }
     }
 

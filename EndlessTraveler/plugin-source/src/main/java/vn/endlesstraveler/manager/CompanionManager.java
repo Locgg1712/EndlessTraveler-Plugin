@@ -360,6 +360,7 @@ public class CompanionManager implements Listener {
         this.companionTask = Bukkit.getScheduler().runTaskTimer(plugin, () -> {
             long now = System.currentTimeMillis();
             for (Player player : Bukkit.getOnlinePlayers()) {
+                if (!plugin.getCombatManager().isSafeToHeal(player)) continue;
                 PlayerProfile profile = plugin.getDatabaseManager().getOrLoad(player.getUniqueId(), player.getName());
                 if (!profile.isPetActive() || profile.getPetType().isEmpty()) continue;
                 if (getRemainingReviveSeconds(profile) > 0) continue;
@@ -381,7 +382,9 @@ public class CompanionManager implements Listener {
                 if (pet instanceof LivingEntity living) {
                     long lastHit = petLastDamaged.getOrDefault(pet.getUniqueId(), 0L);
                     AttributeInstance maxAttr = living.getAttribute(Attribute.MAX_HEALTH);
-                    if (now - lastHit >= 6000L && maxAttr != null && living.getHealth() < maxAttr.getValue()) {
+                    if (now - lastHit >= 6000L && maxAttr != null
+                            && !living.isDead() && living.getHealth() > 0.0
+                            && living.getHealth() < maxAttr.getValue()) {
                         living.setHealth(Math.min(maxAttr.getValue(), living.getHealth() + 0.5));
                     }
                     try {
@@ -397,6 +400,7 @@ public class CompanionManager implements Listener {
     }
 
     private void applyPetAbility(Player player, PlayerProfile profile, Entity pet) {
+        if (!plugin.getCombatManager().isSafeToHeal(player)) return;
         int lvl = profile.getPetLevel();
         switch (profile.getPetType().toUpperCase(Locale.ROOT)) {
             case "ALLAY" -> {
@@ -412,7 +416,7 @@ public class CompanionManager implements Listener {
                     }
                 }
                 AttributeInstance maxHp = player.getAttribute(Attribute.MAX_HEALTH);
-                if (maxHp != null && player.getHealth() < maxHp.getValue()) {
+                if (maxHp != null && plugin.getCombatManager().isSafeToHeal(player) && player.getHealth() < maxHp.getValue()) {
                     player.setHealth(Math.min(maxHp.getValue(), player.getHealth() + 0.35 * lvl));
                 }
             }

@@ -19,6 +19,7 @@ import vn.endlesstraveler.EndlessTravelerPlugin;
 import vn.endlesstraveler.gui.MenuHolder;
 import vn.endlesstraveler.hook.OraxenHook;
 import vn.endlesstraveler.model.PlayerProfile;
+import vn.endlesstraveler.util.InventoryUtil;
 
 import java.util.*;
 
@@ -284,10 +285,7 @@ public class RetiredItemRecallManager implements Listener {
             int give = Math.min(64, rem);
             ItemStack stack = plugin.getOraxenHook().createItem(itemId, give);
             if (stack != null) {
-                Map<Integer, ItemStack> left = player.getInventory().addItem(stack);
-                for (ItemStack drop : left.values()) {
-                    player.getWorld().dropItemNaturally(player.getLocation(), drop);
-                }
+                InventoryUtil.giveOrDrop(plugin, player, stack);
             }
             rem -= give;
         }

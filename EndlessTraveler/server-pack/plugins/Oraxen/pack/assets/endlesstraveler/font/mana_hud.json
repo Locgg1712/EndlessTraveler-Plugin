@@ -3,14 +3,14 @@
     {
       "type": "space",
       "advances": {
-        " ": 2
+        " ": 4
       }
     },
     {
       "type": "bitmap",
       "file": "endlesstraveler:font/mana_hud.png",
-      "height": 6,
-      "ascent": 1,
+      "height": 11,
+      "ascent": 6,
       "chars": [
         "0123456789/✦▮▯[]"
       ]

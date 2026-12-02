@@ -10,6 +10,7 @@ public record ShopItem(
         double vaultPrice,
         int coinsPrice,
         double sellVault,
-        Material iconMaterial
+        Material iconMaterial,
+        String category
 ) {
 }

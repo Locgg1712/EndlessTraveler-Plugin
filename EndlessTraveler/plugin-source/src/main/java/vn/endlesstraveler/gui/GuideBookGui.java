@@ -10,6 +10,7 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.BookMeta;
 import org.bukkit.persistence.PersistentDataType;
 import vn.endlesstraveler.EndlessTravelerPlugin;
+import vn.endlesstraveler.util.InventoryUtil;
 
 import java.util.List;
 import java.util.Map;
@@ -154,10 +155,7 @@ public class GuideBookGui {
             return;
         }
         ItemStack book = createPhysicalBook(plugin);
-        Map<Integer, ItemStack> left = player.getInventory().addItem(book);
-        for (ItemStack drop : left.values()) {
-            player.getWorld().dropItemNaturally(player.getLocation(), drop);
-        }
+        InventoryUtil.giveOrDrop(plugin, player, book);
         player.playSound(player.getLocation(), Sound.ENTITY_ITEM_PICKUP, 0.8f, 1.2f);
         plugin.getMessages().send(player, "guide-received");
     }

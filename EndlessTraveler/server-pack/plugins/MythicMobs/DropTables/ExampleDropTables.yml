@@ -1,0 +1,20 @@
+# ==============================================================================
+# MythicMobs ExampleDropTables (Rebalanced for EndlessTraveler)
+# ==============================================================================
+
+SkeletonKingDrops:
+  Conditions:
+  - playerwithin{d=40}
+  Drops:
+  - SkeletonKingItemDrops 1
+  - experience 60
+
+SkeletonKingItemDrops:
+  MinItems: 1
+  MaxItems: 2
+  Drops:
+  - KingsCrown 1 0.05
+  - SkeletonKingSword 0.1
+  - GOLD_NUGGET 8-16 1
+  - IRON_INGOT 2-5 0.6
+  - DIAMOND 1-2 0.25

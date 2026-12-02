@@ -9,6 +9,7 @@ import org.bukkit.inventory.ItemStack;
 import vn.endlesstraveler.EndlessTravelerPlugin;
 import vn.endlesstraveler.model.PlayerProfile;
 import vn.endlesstraveler.model.ShopItem;
+import vn.endlesstraveler.util.InventoryUtil;
 
 import java.util.*;
 
@@ -32,6 +33,7 @@ public class ShopManager {
             if (s == null) continue;
             Material mat = Material.matchMaterial(s.getString("icon-material", "PAPER"));
             if (mat == null) mat = Material.PAPER;
+            String category = s.getString("category", inferCategory(id)).toUpperCase(Locale.ROOT);
             items.put(id, new ShopItem(
                     id,
                     s.getString("item-id", id),
@@ -40,9 +42,39 @@ public class ShopManager {
                     Math.max(0.0, s.getDouble("vault-price", 0.0)),
                     Math.max(0, s.getInt("coins-price", 0)),
                     Math.max(0.0, s.getDouble("sell-vault", 0.0)),
-                    mat
+                    mat,
+                    category
             ));
         }
+    }
+
+    private String inferCategory(String id) {
+        if (id.startsWith("ing_") || id.startsWith("fish_") || id.startsWith("dish_")
+                || id.equals("herb_vital") || id.equals("stew_traveler") || id.equals("honey_cake")) {
+            return "FOOD";
+        }
+        if (id.startsWith("mat_")) return "MATERIAL";
+        if (id.startsWith("ring_") || id.startsWith("amulet_") || id.startsWith("belt_") || id.startsWith("emblem_")) {
+            return "ACCESSORY";
+        }
+        if (id.startsWith("spellbook_")) return "SPELLBOOK";
+        if (id.startsWith("crown_") || id.startsWith("mask_") || id.startsWith("halo_") || id.startsWith("hat_")) {
+            return "CROWN";
+        }
+        return "UTILITY";
+    }
+
+    public List<ShopItem> getShopItems(String category) {
+        if (category == null || category.isBlank() || category.equalsIgnoreCase("ALL")) {
+            return new ArrayList<>(items.values());
+        }
+        List<ShopItem> filtered = new ArrayList<>();
+        for (ShopItem it : items.values()) {
+            if (category.equalsIgnoreCase(it.category())) {
+                filtered.add(it);
+            }
+        }
+        return filtered;
     }
 
     public Collection<ShopItem> getShopItems() {
@@ -65,6 +97,14 @@ public class ShopManager {
             player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 0.8f, 1.0f);
             return;
         }
+        ItemStack stack = plugin.getOraxenHook().createItem(shopItem.itemId(), shopItem.amount());
+        if (stack != null && !InventoryUtil.canFit(player, List.of(stack))) {
+            plugin.getMessages().send(player, "inventory-full-need-slots", Map.of(
+                    "needed", String.valueOf(InventoryUtil.missingSlots(player, List.of(stack)))
+            ));
+            player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 0.8f, 1.0f);
+            return;
+        }
         if (shopItem.vaultPrice() > 0) {
             if (!plugin.getVaultHook().isAvailable() || !plugin.getVaultHook().has(player, shopItem.vaultPrice())) {
                 plugin.getMessages().send(player, "shop-not-enough-money",
@@ -78,12 +118,8 @@ public class ShopManager {
             profile.addCoins(-shopItem.coinsPrice());
         }
 
-        ItemStack stack = plugin.getOraxenHook().createItem(shopItem.itemId(), shopItem.amount());
         if (stack != null) {
-            Map<Integer, ItemStack> left = player.getInventory().addItem(stack);
-            for (ItemStack drop : left.values()) {
-                player.getWorld().dropItemNaturally(player.getLocation(), drop);
-            }
+            InventoryUtil.giveOrDrop(plugin, player, stack);
         }
         plugin.getMessages().send(player, "shop-bought", Map.of(
                 "amount", String.valueOf(shopItem.amount()),
@@ -93,13 +129,17 @@ public class ShopManager {
     }
 
     public void sell(Player player, ShopItem shopItem) {
+        sell(player, shopItem, false);
+    }
+
+    public void sell(Player player, ShopItem shopItem, boolean sellAll) {
         if (shopItem.sellVault() <= 0 || !plugin.getVaultHook().isAvailable()) {
             plugin.getMessages().send(player, "shop-not-sellable");
             return;
         }
         boolean expectCustom = shopItem.itemId().toLowerCase(Locale.ROOT).startsWith("et_");
         ItemStack[] contents = player.getInventory().getContents();
-        int soldIndex = -1;
+        int soldCount = 0;
         for (int i = 0; i < contents.length; i++) {
             ItemStack item = contents[i];
             if (item == null || item.getType() == Material.AIR) continue;
@@ -107,22 +147,26 @@ public class ShopManager {
                 continue; // Never sell custom et_* items as vanilla ingredients
             }
             if (plugin.getOraxenHook().matchesId(item, shopItem.itemId())) {
-                soldIndex = i;
-                break;
+                if (sellAll) {
+                    soldCount += item.getAmount();
+                    player.getInventory().setItem(i, null);
+                } else {
+                    soldCount = 1;
+                    item.setAmount(item.getAmount() - 1);
+                    if (item.getAmount() <= 0) {
+                        player.getInventory().setItem(i, null);
+                    }
+                    break;
+                }
             }
         }
-        if (soldIndex < 0) {
+        if (soldCount <= 0) {
             plugin.getMessages().send(player, "shop-missing-item");
             return;
         }
-        ItemStack sold = contents[soldIndex];
-        sold.setAmount(sold.getAmount() - 1);
-        if (sold.getAmount() <= 0) {
-            player.getInventory().setItem(soldIndex, null);
-        }
-        plugin.getVaultHook().deposit(player, shopItem.sellVault());
+        plugin.getVaultHook().deposit(player, shopItem.sellVault() * soldCount);
         plugin.getMessages().send(player, "shop-sold", Map.of(
-                "amount", "1",
+                "amount", String.valueOf(soldCount),
                 "item", plugin.getOraxenHook().friendlyName(shopItem.itemId())
         ));
         player.playSound(player.getLocation(), Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 0.9f, 1.0f);

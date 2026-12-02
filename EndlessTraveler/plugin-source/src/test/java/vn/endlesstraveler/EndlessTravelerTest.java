@@ -10,15 +10,20 @@ import vn.endlesstraveler.hook.OraxenHook;
 import vn.endlesstraveler.listener.CustomItemProtectionListener;
 import vn.endlesstraveler.listener.PlayerActivityListener;
 import vn.endlesstraveler.manager.AccessoryManager;
+import vn.endlesstraveler.manager.BackpackManager;
 import vn.endlesstraveler.manager.CombatManager;
+import vn.endlesstraveler.manager.CrownManager;
 import vn.endlesstraveler.manager.DungeonBossManager;
+import vn.endlesstraveler.manager.ElementManager;
 import vn.endlesstraveler.manager.ForgeManager;
 import vn.endlesstraveler.manager.QuestManager;
 import vn.endlesstraveler.manager.RecipeManager;
 import vn.endlesstraveler.manager.RegionTitleManager;
 import vn.endlesstraveler.manager.RetiredItemRecallManager;
 import vn.endlesstraveler.manager.SurvivalManager;
+import vn.endlesstraveler.manager.WaystoneManager;
 import vn.endlesstraveler.model.ElementType;
+import vn.endlesstraveler.model.OriginType;
 import vn.endlesstraveler.model.PlayerProfile;
 
 import java.io.InputStream;
@@ -297,20 +302,28 @@ class EndlessTravelerTest {
             assertTrue(sec.contains("ing_honey"), "Shop phải bán Chai Mật Ong.");
             assertTrue(sec.contains("ing_blaze_powder"), "Shop phải bán Bột Quỷ Lửa.");
             assertTrue(sec.contains("fish_star"), "Shop phải giao dịch Cá Ánh Sao.");
-            assertTrue(sec.contains("fish_carp"), "Shop phải thu mua Cá Chép Mộ Quang.");
+            assertTrue(sec.contains("fish_carp"), "Shop phải giao dịch Cá Chép Mộ Quang.");
+            assertTrue(sec.contains("ring_vampiric"), "Shop phải mở bán Nhẫn Huyết Nguyệt.");
+            assertTrue(sec.contains("emblem_endless"), "Shop phải mở bán Huy Hiệu Vô Tận.");
+            assertTrue(sec.contains("spellbook_fire"), "Shop phải mở bán Sách Phép.");
+            assertTrue(sec.contains("crown_overlord"), "Shop phải mở bán Vương Miện & Mũ 3D.");
+            assertTrue(sec.contains("mat_diamond"), "Shop phải mở bán Khoáng Sản & Lễ Vật.");
+            assertTrue(sec.getInt("abyss_chest.coins-price", 0) >= 10,
+                    "Giá Rương Vực Sâu phải >= 10 Xu để tránh lỗ/farm Xu.");
             for (String key : sec.getKeys(false)) {
                 String itemId = sec.getString(key + ".item-id", "");
                 boolean buyable = sec.getBoolean(key + ".buyable", true);
+                int amount = Math.max(1, sec.getInt(key + ".amount", 1));
+                double vaultPrice = sec.getDouble(key + ".vault-price", 0.0);
+                double sellVault = sec.getDouble(key + ".sell-vault", 0.0);
                 assertFalse(itemId.startsWith("et_summon_"), "Shop không được bán Đá Triệu Hồi: " + itemId);
                 assertNotEquals("et_upgrade_stone", itemId, "Shop không được bán Đá Tinh Luyện.");
                 assertFalse(ALL_WEAPONS_AND_SHIELDS.contains(itemId), "Shop không được bán vũ khí/khiên: " + itemId);
-                if (buyable) {
-                    assertTrue(sec.getDouble(key + ".vault-price", 0.0) > 0.0 || sec.getInt(key + ".coins-price", 0) > 0,
-                            "Shop item mở bán phải có giá > 0: " + key);
-                } else {
-                    assertTrue(sec.getDouble(key + ".sell-vault", 0.0) > 0.0,
-                            "Shop item chỉ thu mua phải có giá bán lại > 0: " + key);
-                }
+                assertTrue(buyable, "Mọi mặt hàng Shop đều phải mua được: " + key);
+                assertTrue(vaultPrice > 0.0, "Shop item phải có giá Vault > 0: " + key);
+                assertTrue(sellVault > 0.0, "Mọi mặt hàng Shop đều phải bán lại được: " + key);
+                assertTrue(sellVault < (vaultPrice / amount),
+                        "Giá bán lại phải nhỏ hơn đơn giá mua để tránh farm tiền vô hạn: " + key);
             }
         }
 
@@ -336,6 +349,70 @@ class EndlessTravelerTest {
                     }
                 }
             }
+        }
+    }
+
+    @Test
+    void backpackAndWaystoneSlotDefaultsAndClamping() {
+        assertEquals(1, BackpackManager.DEFAULT_ROWS);
+        assertEquals(6, BackpackManager.MAX_ROWS);
+        assertEquals(2, WaystoneManager.DEFAULT_WAYSTONE_SLOTS);
+        assertEquals(12, WaystoneManager.MAX_WAYSTONES);
+
+        PlayerProfile profile = new PlayerProfile(UUID.randomUUID(), "SlotTester", 5, 100.0, true);
+        assertEquals(1, profile.getBackpackRows());
+        assertEquals(2, profile.getWaystoneSlots());
+
+        profile.setBackpackRows(0);
+        assertEquals(1, profile.getBackpackRows());
+        profile.setBackpackRows(10);
+        assertEquals(6, profile.getBackpackRows());
+
+        profile.setWaystoneSlots(1);
+        assertEquals(2, profile.getWaystoneSlots());
+        profile.setWaystoneSlots(20);
+        assertEquals(12, profile.getWaystoneSlots());
+    }
+
+    @Test
+    void all12CrownsRegisteredWithVietnameseNames() {
+        Map<String, CrownManager.CrownSpec> specs = new LinkedHashMap<>();
+        CrownManager.registerDefaultSpecs(specs);
+        assertEquals(12, specs.size(), "Phải đăng ký đủ 12 Vương Miện / Mũ 3D.");
+        for (CrownManager.CrownSpec spec : specs.values()) {
+            assertTrue(spec.armor() > 0.0, "Mũ " + spec.itemId() + " phải có giáp.");
+            assertFalse(spec.passiveSummary().isBlank(), "Mũ " + spec.itemId() + " phải có nội tại.");
+            String friendly = OraxenHook.resolveFriendlyName(spec.itemId());
+            assertNotEquals(spec.itemId(), friendly, "Mũ " + spec.itemId() + " chưa có tên tiếng Việt.");
+        }
+    }
+
+    @Test
+    void humanDualElementReworkAndMultiplier() {
+        assertEquals(0, OriginType.HUMAN.activeCooldownSec());
+        assertEquals(0, OriginType.HUMAN.activeManaCost());
+        assertTrue(OriginType.HUMAN.powers().stream().anyMatch(p -> p.contains("Song Hệ")));
+
+        PlayerProfile profile = new PlayerProfile(UUID.randomUUID(), "HumanTester", 5, 100.0, true);
+        assertEquals("", profile.getSecondaryElementType());
+        profile.setOriginType("HUMAN");
+        profile.setElementType("FIRE");
+        profile.setSecondaryElementType("WATER");
+        assertEquals("WATER", profile.getSecondaryElementType());
+
+        double bestAtk = ElementManager.computeMultiElementMultiplier(
+                List.of(ElementType.FIRE, ElementType.WATER), List.of(ElementType.FIRE), false, false);
+        assertEquals(1.20, bestAtk, 0.001, "Song Hệ Fire+Water đánh Fire phải lấy hệ có lợi nhất (Water=1.20).");
+
+        double bestDef = ElementManager.computeMultiElementMultiplier(
+                List.of(ElementType.FIRE), List.of(ElementType.FIRE, ElementType.WATER), false, false);
+        assertEquals(0.80, bestDef, 0.001, "Đánh vào người có Song Hệ Fire+Water bị bù trừ (Water=0.80).");
+
+        for (int i = 0; i < 15; i++) {
+            ElementType rolled = ElementManager.rollDistinctElement(ElementType.FIRE, ElementType.WATER);
+            assertTrue(rolled.isPlayable());
+            assertNotEquals(ElementType.FIRE, rolled);
+            assertNotEquals(ElementType.WATER, rolled);
         }
     }
 }

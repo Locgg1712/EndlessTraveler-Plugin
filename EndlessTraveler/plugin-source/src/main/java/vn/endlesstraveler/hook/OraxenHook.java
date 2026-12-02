@@ -205,6 +205,14 @@ public class OraxenHook {
             case "et_backpack" -> "Ba Lô Vô Tận Lữ Khách";
             case "et_waystone_scroll" -> "Cuộn Đá Dịch Chuyển";
             case "et_orb_rebirth" -> "Ngọc Luân Hồi Tộc & Hệ";
+            case "et_crown_twilight" -> "Vương Miện Mộ Quang";
+            case "et_crown_lich" -> "Vương Miện Pháp Sư Bất Tử";
+            case "et_crown_frost" -> "Vương Miện Băng Tuyết";
+            case "et_mask_echo" -> "Mặt Nạ Tử Thần Viễn Cổ";
+            case "et_halo_valkyrie" -> "Vầng Hào Quang Valkyrie";
+            case "et_crown_overlord" -> "Vương Miện Chúa Tể Vô Tận";
+            case "et_crown_honey" -> "Vương Miện Ong Chúa";
+            case "et_crown_starlight" -> "Vương Miện Tinh Tú";
             case "et_crown_slime" -> "Vương Miện Vua Slime";
             case "et_hat_demon_horns" -> "Sừng Ác Quỷ Vô Tận";
             case "et_hat_witch" -> "Mũ Phù Thủy Hắc Ám";
@@ -291,6 +299,17 @@ public class OraxenHook {
             case "GLOWSTONE_DUST" -> "Bụi Đá Phát Sáng";
             case "AMETHYST_SHARD" -> "Mảnh Thạch Anh";
             case "ENDER_EYE" -> "Mắt Ender";
+            case "GOLD_INGOT" -> "Phôi Vàng";
+            case "EMERALD" -> "Ngọc Lục Bảo";
+            case "COAL" -> "Than Đá";
+            case "REDSTONE" -> "Đá Đỏ";
+            case "LAPIS_LAZULI" -> "Ngọc Lưu Ly";
+            case "QUARTZ" -> "Thạch Anh Nether";
+            case "NETHERITE_SCRAP" -> "Mảnh Netherite";
+            case "OAK_LOG" -> "Gỗ Sồi";
+            case "COBBLESTONE" -> "Đá Cuội";
+            case "EXPERIENCE_BOTTLE" -> "Chai Kinh Nghiệm";
+            case "COOKED_SALMON" -> "Cá Hồi Chín";
             default -> id;
         };
     }

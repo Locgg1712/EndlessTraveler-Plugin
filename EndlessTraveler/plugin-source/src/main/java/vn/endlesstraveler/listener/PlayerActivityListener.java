@@ -22,6 +22,7 @@ import vn.endlesstraveler.gui.MainMenuGui;
 import vn.endlesstraveler.model.BossVisualSpec;
 import vn.endlesstraveler.model.PlayerProfile;
 import vn.endlesstraveler.model.QuestType;
+import vn.endlesstraveler.util.InventoryUtil;
 
 import java.util.*;
 
@@ -84,6 +85,7 @@ public class PlayerActivityListener implements Listener {
     @EventHandler
     public void onJoin(PlayerJoinEvent event) {
         Player player = event.getPlayer();
+        plugin.getCombatManager().clearDead(player.getUniqueId());
         PlayerProfile profile = plugin.getDatabaseManager().getOrLoad(player.getUniqueId(), player.getName());
         plugin.getQuestManager().ensureDefaultUnlocked(profile);
         plugin.getQuestManager().syncCompletedBossQuests(player, profile);
@@ -93,13 +95,14 @@ public class PlayerActivityListener implements Listener {
         plugin.getElementManager().ensureAssigned(player, profile, true);
         plugin.getElementManager().applyPassiveStats(player, profile);
         plugin.getOriginManager().applyOriginStats(player, profile);
+        plugin.getCrownManager().applyCrownStats(player);
         plugin.getAccessoryManager().applyStats(player, profile);
 
         if (!player.hasPlayedBefore() && plugin.getConfigManager().getConfig().getBoolean("plugin.give-handbook-on-first-join", true)) {
             String bookId = plugin.getConfigManager().getConfig().getString("plugin.handbook-item-id", "et_handbook");
             ItemStack book = plugin.getOraxenHook().createItem(bookId, 1);
             if (book != null) {
-                player.getInventory().addItem(book);
+                InventoryUtil.giveOrDrop(plugin, player, book);
                 plugin.getMessages().send(player, "handbook-received");
             }
         }
@@ -139,6 +142,7 @@ public class PlayerActivityListener implements Listener {
         plugin.getAccessoryManager().clearLight(player);
         plugin.getCompanionManager().dismiss(player, false);
         plugin.getCombatManager().cleanup(player.getUniqueId());
+        plugin.getCrownManager().cleanup(player.getUniqueId());
         plugin.getOriginManager().cleanup(player.getUniqueId());
         plugin.getElementManager().cleanup(player.getUniqueId());
         plugin.getRegionTitleManager().cleanup(player.getUniqueId());
@@ -153,9 +157,10 @@ public class PlayerActivityListener implements Listener {
         plugin.getAccessoryManager().clearLight(player);
         PlayerProfile profile = plugin.getDatabaseManager().getOrLoad(player.getUniqueId(), player.getName());
         Bukkit.getScheduler().runTaskLater(plugin, () -> {
-            if (player.isOnline()) {
+            if (player.isOnline() && !player.isDead() && player.getHealth() > 0.0) {
                 plugin.getElementManager().applyPassiveStats(player, profile);
                 plugin.getOriginManager().applyOriginStats(player, profile);
+                plugin.getCrownManager().applyCrownStats(player);
                 plugin.getAccessoryManager().applyStats(player, profile);
                 plugin.getCompanionManager().spawnOrRespawn(player, profile);
             }
@@ -198,9 +203,10 @@ public class PlayerActivityListener implements Listener {
         Player player = event.getPlayer();
         PlayerProfile profile = plugin.getDatabaseManager().getOrLoad(player.getUniqueId(), player.getName());
         Bukkit.getScheduler().runTaskLater(plugin, () -> {
-            if (player.isOnline()) {
+            if (player.isOnline() && !player.isDead() && player.getHealth() > 0.0) {
                 plugin.getElementManager().applyPassiveStats(player, profile);
                 plugin.getOriginManager().applyOriginStats(player, profile);
+                plugin.getCrownManager().applyCrownStats(player);
                 plugin.getAccessoryManager().applyStats(player, profile);
                 plugin.getCompanionManager().spawnOrRespawn(player, profile);
             }
@@ -213,7 +219,8 @@ public class PlayerActivityListener implements Listener {
         Player player = event.getPlayer();
         PlayerProfile profile = plugin.getDatabaseManager().getOrLoad(player.getUniqueId(), player.getName());
         double mult = plugin.getAccessoryManager().getXpMultiplier(profile)
-                * plugin.getOriginManager().getXpMultiplier(profile);
+                * plugin.getOriginManager().getXpMultiplier(profile)
+                * plugin.getCrownManager().getXpMultiplier(player);
         if (mult > 1.001) {
             event.setAmount((int) Math.round(event.getAmount() * mult));
         }
@@ -274,13 +281,13 @@ public class PlayerActivityListener implements Listener {
 
         if (itemId.equalsIgnoreCase("et_backpack")) {
             event.setCancelled(true);
-            plugin.getBackpackManager().open(player);
+            plugin.getBackpackManager().tryExpandOrOpen(player, item);
             return;
         }
 
         if (itemId.equalsIgnoreCase("et_waystone_scroll")) {
             event.setCancelled(true);
-            vn.endlesstraveler.gui.WaystoneGui.open(plugin, player);
+            plugin.getWaystoneManager().tryExpandOrOpen(player, item);
             return;
         }
 
@@ -336,6 +343,18 @@ public class PlayerActivityListener implements Listener {
             if (plugin.getSpellManager().trySummonBoss(player, summonBoss)) {
                 item.setAmount(item.getAmount() - 1);
             }
+            return;
+        }
+
+        if (plugin.getCrownManager().isCrown(itemId)) {
+            event.setCancelled(true);
+            plugin.getCrownManager().equipFromHand(player, item);
+            return;
+        }
+
+        if (plugin.getAccessoryManager().getSpec(itemId) != null) {
+            event.setCancelled(true);
+            plugin.getAccessoryManager().equipFromInventory(player, item);
             return;
         }
 

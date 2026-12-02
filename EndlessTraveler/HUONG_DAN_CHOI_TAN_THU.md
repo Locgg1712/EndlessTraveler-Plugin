@@ -69,9 +69,9 @@ Dùng **`Shift + F`** (hoặc `/et power`) để kích hoạt kỹ năng chủ �
 - **Khóa Tiến Trình Cốt Truyện:** Toàn bộ Vũ khí Boss, Sách Phép, Lò Rèn, Boss Công Trình và các Chương nhánh phụ đều mở khóa tuần tự theo cốt truyện; khi cầm vũ khí/Sách Phép vượt cấp chưa mở khóa Chương tương ứng sẽ bị giới hạn sát thương & không thể thi triển kỹ năng.
 - **Thu Hồi & Bồi Hoàn Đồ Cũ:** Các vũ khí cũ ngừng lưu hành (`et_blade_echo`, `et_staff_frost`, `et_staff_snake`, `et_staff_anubis`, `et_gauntlet_titan`) và toàn bộ **Đá Triệu Hồi cũ (`et_summon_*`)** được tự động thu hồi ngay lần đầu đăng nhập (kể cả trong Ender Chest / Ba Lô / Rương) để bồi hoàn **`Đá Tinh Luyện + Vault`** hoặc đổi sang **`Bản Đồ Du Hành Thủ Lĩnh + 150 Vault`**.
 - **Ưu Tiên Rương & Bàn Chế Tạo Khi Chuột Phải:** Khi cầm vũ khí kỹ năng, Sách Phép hay Sổ Tay và chuột phải (không bấm `Shift`) vào Rương, Bàn Chế Tạo, Lò Nung, Đe, Cửa, Dân Làng..., hệ thống luôn ưu tiên mở/dùng khối đó trước, không phóng nhầm kỹ năng.
-- **Khoang Phụ Kiện (`/et acc`):** 4 ô Nhẫn, Dây Chuyền, Đai Đèn (phát sáng quanh người), Huy Hiệu (trần tổng: `+8 HP`, `+3 ST`, `+80 Mana`, `+20% Phép`, `5% hút máu`).
-- **Lò Rèn (`/et forge`):** Dùng **Đá Tinh Luyện Dị Giới** (chỉ rơi từ Boss & Quest) để cường hóa `+1 ~ +10` (`+4% ST & Phép` mỗi cấp). Trần cấp mở theo Chương: **Ch I (+2) · Ch II (+3) · Ch III (+5) · Ch IV (+7) · Ch V (+10)**.
-- **Ba Lô (`/et bp`), Waystones (`/et ws`), Pet (`/et pet`):** Kho 27 ô Soulbound, 6 điểm dịch chuyển (`-20 Mana`), Pet có Máu riêng (chết chờ 120s).
+- **Khoang Phụ Kiện (`/et acc`):** 4 ô Nhẫn, Dây Chuyền, Đai Đèn (phát sáng quanh người), Huy Hiệu (trần tổng: `+8 HP`, `+3 ST`, `+80 Mana`, `+20% Phép`, `5% hút máu`). Có thể chuột phải trực tiếp Phụ Kiện trên tay (ngoài rương/bàn chế tạo) để trang bị nhanh vào Sổ Tay!
+- **Lò Rèn (`/et forge`):** Dùng **Đá Tinh Luyện Dị Giới** (chỉ rơi từ Boss & Quest) để cường hóa `+1 ~ +10` (`+4% ST & Phép` mỗi cấp). Mở từ Sổ Tay rồi **click thẳng vào Vũ khí / Sách Phép trong túi đồ bên dưới** để đặt lên đe rèn (không bắt buộc cầm sẵn trên tay chính). Trần cấp mở theo Chương: **Ch I (+2) · Ch II (+3) · Ch III (+5) · Ch IV (+7) · Ch V (+10)**.
+- **Ba Lô (`/et bp`), Waystones (`/et ws`), Pet (`/et pet`):** Ba Lô mặc định **9 ô** (1 hàng, Soulbound), chuột phải thêm `et_backpack` mua ở Shop để nâng +9 ô mỗi lần tới tối đa **54 ô**; Waystones mặc định **2 ô** (`-20 Mana`), dùng thêm `Cuộn Đá Dịch Chuyển` để mở rộng +2 ô mỗi lần tới tối đa **12 ô**; Pet có Máu riêng (chết chờ 120s).
 - **Câu Cá Nâng Cấp & Nồi Nấu (`/et cook`, `/et shop`):**
   - Câu liên tiếp trong 90 giây tạo **Chuỗi Câu (`×3`, `×5`, `×8`)**, kết hợp **Trời Mưa** và phù phép **May Mắn Của Biển** tăng tối đa **+60%** tỉ lệ rớt đồ hiếm và giảm **20%** thời gian cắn câu; ban đêm **×1.5 Cá Chép Mộ Quang** (kèm cân nặng `kg`, `+15 Mana`, `+40 Vault`); **Rương Vực Sâu** có cơ hội rớt `Bản Đồ Du Hành Thủ Lĩnh`.
   - **Vô Tận Lữ Quán (`/et shop`):** Mở bán thêm đầy đủ **Nguyên Liệu Nấu Ăn** cho `/et cook` và **thu mua Hải Sản** giá cao.
@@ -98,8 +98,8 @@ Dùng **`Shift + F`** (hoặc `/et power`) để kích hoạt kỹ năng chủ �
 /et forge       Mở Lò Rèn Cường Hóa (+1 ~ +10, khóa theo Chương)
 /et cook        Mở Nồi Nấu Lữ Khách
 /et pet         Quản lý Bạn Đồng Hành
-/et bp          Mở Ba Lô 27 ô
-/et ws          Mở Đá Dịch Chuyển (Waystones)
+/et bp          Mở Ba Lô Lữ Khách (9 → tối đa 54 ô Soulbound)
+/et ws          Mở Đá Dịch Chuyển Waystones (2 → tối đa 12 ô)
 /et ritual      Thực hiện Nghi Thức thức tỉnh Boss ngay tại công trình (mang Bản Đồ + Lễ vật)
 /et shop        Mở Vô Tận Lữ Quán (Cửa Hàng 10 món tiện ích & Bản Đồ Thủ Lĩnh)
 /et top         Xem Bảng Xếp Hạng

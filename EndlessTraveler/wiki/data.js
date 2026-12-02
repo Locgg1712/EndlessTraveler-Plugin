@@ -78,7 +78,7 @@ window.ET_WIKI_DATA = {
       "recipes": 19,
       "chapters": 16,
       "quests": 39,
-      "shop": 21,
+      "shop": 80,
       "origins": 9,
       "elements": 5,
       "spells": 29,
@@ -96,15 +96,17 @@ window.ET_WIKI_DATA = {
       "powers": [
         "+10% Kinh nghiệm (XP) nhận được từ mọi nguồn",
         "+1 Xu Lữ Khách thưởng thêm khi hoàn thành Nhiệm Vụ",
-        "Không có điểm yếu môi trường"
+        "Tiềm Năng Song Hệ: Ngọc Luân Hồi đầu tiên mở khóa ngẫu nhiên Hệ thứ 2!",
+        "Từ Ngọc thứ 2 trở đi: chọn quay ngẫu nhiên Hệ 1, Hệ 2 hoặc cả 2 Hệ",
+        "Hưởng nội tại & ưu thế khắc chế tốt nhất từ cả 2 Hệ, không điểm yếu môi trường"
       ],
       "weaknesses": [
-        "Không có nhược điểm đặc biệt"
+        "Không có kỹ năng chủ động (Shift+F)"
       ],
-      "activeName": "Ý Chí Lữ Khách",
-      "activeDesc": "Hồi 25 Mana (0 tốn Mana) & Tăng Tốc I (5s)",
+      "activeName": "Tiềm Năng Song Hệ (Nội Tại)",
+      "activeDesc": "Ngọc 1: ngẫu nhiên Hệ 2 · Từ Ngọc 2: chọn quay ngẫu nhiên 1 trong 2 hoặc cả 2 Hệ",
       "activeMana": 0,
-      "activeCooldown": 20
+      "activeCooldown": 0
     },
     {
       "id": "AVIAN",
@@ -3960,8 +3962,10 @@ window.ET_WIKI_DATA = {
       "category": "Vương Miện & Mũ 3D",
       "material": "PAPER",
       "lore": [
-        "Model 3D dành riêng cho Boss & Lữ Khách.",
-        "Hiển thị trực tiếp qua Resource Pack (không cần Skin)."
+        "Mũ 3D Rừng Mộ Quang — Hiển thị trực tiếp trên đầu.",
+        "• +2 Giáp · +2 Máu · +15 Mana Tối Đa",
+        "✦ Nội tại: Nhìn Đêm khi ở nơi tối (Ánh sáng ≤ 7)",
+        "▸ Chuột phải hoặc kéo vào ô Mũ để đội!"
       ],
       "icon": "assets/icons/et_crown_twilight.png",
       "is3d": true,
@@ -3980,7 +3984,10 @@ window.ET_WIKI_DATA = {
       "category": "Vương Miện & Mũ 3D",
       "material": "PAPER",
       "lore": [
-        "Model 3D Vương Miện Tử Linh phát sáng."
+        "Mũ 3D Vương Miện Tử Linh phát sáng.",
+        "• +3 Giáp · +35 Mana · +1.5 Mana/giây · +8% Phép",
+        "✦ Nội tại: Hào quang Tử Linh quanh đầu",
+        "▸ Chuột phải hoặc kéo vào ô Mũ để đội!"
       ],
       "icon": "assets/icons/et_crown_lich.png",
       "is3d": true,
@@ -3999,7 +4006,10 @@ window.ET_WIKI_DATA = {
       "category": "Vương Miện & Mũ 3D",
       "material": "PAPER",
       "lore": [
-        "Model 3D Vương Miện Pha Lê Băng."
+        "Mũ 3D Vương Miện Pha Lê Băng.",
+        "• +3 Giáp · +3 Máu · +25 Mana · +6% Phép",
+        "✦ Nội tại: Miễn nhiễm làm Chậm & hào quang tuyết",
+        "▸ Chuột phải hoặc kéo vào ô Mũ để đội!"
       ],
       "icon": "assets/icons/et_crown_frost.png",
       "is3d": true,
@@ -4025,7 +4035,10 @@ window.ET_WIKI_DATA = {
       "category": "Vương Miện & Mũ 3D",
       "material": "PAPER",
       "lore": [
-        "Model 3D Mũ Giáp Tử Thần từ Vườn Địa Hạ."
+        "Mũ 3D Giáp Tử Thần từ Vườn Địa Hạ.",
+        "• +4 Giáp · +4 Máu · +1.5 Sát Thương",
+        "✦ Nội tại: Nhìn Đêm & miễn nhiễm Mù / Bóng Tối",
+        "▸ Chuột phải hoặc kéo vào ô Mũ để đội!"
       ],
       "icon": "assets/icons/et_mask_echo.png",
       "is3d": true,
@@ -4051,7 +4064,10 @@ window.ET_WIKI_DATA = {
       "category": "Vương Miện & Mũ 3D",
       "material": "PAPER",
       "lore": [
-        "Model 3D Vòng Thiên Thần Chiến Tranh."
+        "Mũ 3D Vòng Thiên Thần Chiến Tranh.",
+        "• +4 Giáp · +4 Máu · +10% Tốc Độ · +25 Mana",
+        "✦ Nội tại: Giữ Shift khi rơi để kích hoạt Rơi Chậm",
+        "▸ Chuột phải hoặc kéo vào ô Mũ để đội!"
       ],
       "icon": "assets/icons/et_halo_valkyrie.png",
       "is3d": true,
@@ -4070,7 +4086,10 @@ window.ET_WIKI_DATA = {
       "category": "Vương Miện & Mũ 3D",
       "material": "PAPER",
       "lore": [
-        "Model 3D Vương Miện Tối Thượng của Boss Cuối."
+        "Mũ 3D Vương Miện Tối Thượng của Boss Cuối.",
+        "• +6 Giáp · +6 Máu · +2.0 ST · +50 Mana · +12% Phép",
+        "✦ Nội tại: Kháng Lửa vĩnh viễn & hào quang Hư Vô",
+        "▸ Chuột phải hoặc kéo vào ô Mũ để đội!"
       ],
       "icon": "assets/icons/et_crown_overlord.png",
       "is3d": true,
@@ -4096,7 +4115,10 @@ window.ET_WIKI_DATA = {
       "category": "Vương Miện & Mũ 3D",
       "material": "PAPER",
       "lore": [
-        "Model 3D Vương Miện Vàng của Thế Giới Mật Ngọt."
+        "Mũ 3D Vương Miện Vàng của Thế Giới Mật Ngọt.",
+        "• +2 Giáp · +2 Máu · +1.0 Mana/giây",
+        "✦ Nội tại: Tốc Độ I khi Máu ≥ 80% & hạt mật ong",
+        "▸ Chuột phải hoặc kéo vào ô Mũ để đội!"
       ],
       "icon": "assets/icons/et_crown_honey.png",
       "is3d": true,
@@ -4129,7 +4151,10 @@ window.ET_WIKI_DATA = {
       "category": "Vương Miện & Mũ 3D",
       "material": "PAPER",
       "lore": [
-        "Model 3D Vương Miện Ánh Sao của Vệ Binh Tinh Tú."
+        "Mũ 3D Vương Miện Ánh Sao của Vệ Binh Tinh Tú.",
+        "• +4 Giáp · +45 Mana · +2.0 Mana/s · +10% Phép",
+        "✦ Nội tại: +10% Kinh Nghiệm & hào quang Tinh Tú",
+        "▸ Chuột phải hoặc kéo vào ô Mũ để đội!"
       ],
       "icon": "assets/icons/et_crown_starlight.png",
       "is3d": true,
@@ -4155,7 +4180,10 @@ window.ET_WIKI_DATA = {
       "category": "Vương Miện & Mũ 3D",
       "material": "PAPER",
       "lore": [
-        "Model 3D Vương Miện Hoàng Kim của Vua Slime Hội Lưu."
+        "Mũ 3D Vương Miện Hoàng Kim của Vua Slime Hội Lưu.",
+        "• +2 Giáp · +2 Máu · +15% Kháng Đẩy Lùi",
+        "✦ Nội tại: Bật Nhảy I & giảm 40% sát thương rơi",
+        "▸ Chuột phải hoặc kéo vào ô Mũ để đội!"
       ],
       "icon": "assets/icons/et_crown_slime.png",
       "is3d": true,
@@ -4188,7 +4216,10 @@ window.ET_WIKI_DATA = {
       "category": "Vương Miện & Mũ 3D",
       "material": "PAPER",
       "lore": [
-        "Model 3D cặp sừng Quỷ Vương rớt từ Chúa Tể Vô Tận."
+        "Mũ 3D cặp sừng Quỷ Vương rớt từ Chúa Tể Vô Tận.",
+        "• +4 Giáp · +2 Máu · +2.5 Sát Thương",
+        "✦ Nội tại: Kháng Lửa vĩnh viễn & hào quang lửa",
+        "▸ Chuột phải hoặc kéo vào ô Mũ để đội!"
       ],
       "icon": "assets/icons/et_hat_demon_horns.png",
       "is3d": true,
@@ -4220,7 +4251,10 @@ window.ET_WIKI_DATA = {
       "category": "Vương Miện & Mũ 3D",
       "material": "PAPER",
       "lore": [
-        "Model 3D Mũ Phù Thủy cổ điển."
+        "Mũ 3D Mũ Phù Thủy cổ điển.",
+        "• +2 Giáp · +35 Mana · +2.0 Mana/s · +10% Phép",
+        "✦ Nội tại: Miễn nhiễm Độc & hào quang ma thuật",
+        "▸ Chuột phải hoặc kéo vào ô Mũ để đội!"
       ],
       "icon": "assets/icons/et_hat_witch.png",
       "is3d": true,
@@ -4246,7 +4280,10 @@ window.ET_WIKI_DATA = {
       "category": "Vương Miện & Mũ 3D",
       "material": "PAPER",
       "lore": [
-        "Model 3D Mũ Đầu Bếp dành cho bậc thầy ẩm thực."
+        "Mũ 3D Mũ Đầu Bếp dành cho bậc thầy ẩm thực.",
+        "• +2 Giáp · +2 Máu",
+        "✦ Nội tại: Tự hồi nhẹ độ no & ×1.5 thời gian buff /et cook",
+        "▸ Chuột phải hoặc kéo vào ô Mũ để đội!"
       ],
       "icon": "assets/icons/et_hat_chef.png",
       "is3d": true,
@@ -5123,8 +5160,9 @@ window.ET_WIKI_DATA = {
       "category": "Đá Triệu Hồi & Thánh Vật",
       "material": "CHEST",
       "lore": [
-        "Kho chứa di động 27 ô (lưu an toàn trong SQLite).",
-        "▸ Chuột phải hoặc gõ /et bp để mở Ba Lô!",
+        "Kho chứa di động trong Sổ Tay (/et), lưu an toàn trong SQLite.",
+        "▸ Chuột phải: Nâng +9 ô sức chứa Ba Lô (/et bp) lên tối đa 54 ô",
+        "▸ Khi đã tối đa 54 ô: Mở trực tiếp Ba Lô",
         "✦ Linh Hồn Gắn Kết: Không bị rơi khi chết"
       ],
       "icon": "assets/icons/et_backpack.png",
@@ -5239,8 +5277,9 @@ window.ET_WIKI_DATA = {
       "category": "Đá Triệu Hồi & Thánh Vật",
       "material": "PAPER",
       "lore": [
-        "Lưu tối đa 6 tọa độ cá nhân và dịch chuyển nhanh.",
-        "▸ Chuột phải hoặc gõ /et ws để mở Waystones!"
+        "Kho lưu tọa độ dịch chuyển nhanh trong Sổ Tay (/et ws).",
+        "▸ Chuột phải: Mở rộng +2 ô Waystones (mặc định 2, tối đa 12 ô)",
+        "▸ Khi đã tối đa 12 ô: Mở giao diện Waystones"
       ],
       "icon": "assets/icons/et_waystone_scroll.png",
       "is3d": false,
@@ -8724,51 +8763,106 @@ window.ET_WIKI_DATA = {
       "key": "handbook",
       "itemId": "et_handbook",
       "name": "Sổ Tay Vô Tận Lữ Khách",
-      "category": "Đá Triệu Hồi & Thánh Vật",
+      "category": "Tiện Ích & Sinh Tồn",
       "icon": "assets/icons/et_handbook.png",
       "amount": 1,
       "buyVault": 50.0,
       "buyCoins": 0,
-      "sellVault": 0.0
+      "sellVault": 15.0
     },
     {
       "key": "boss_map",
       "itemId": "et_boss_map",
       "name": "Bản Đồ Du Hành Thủ Lĩnh",
-      "category": "Chìa Khóa & Ấn Ký",
+      "category": "Tiện Ích & Sinh Tồn",
       "icon": "assets/icons/et_boss_map.png",
       "amount": 1,
       "buyVault": 150.0,
       "buyCoins": 0,
-      "sellVault": 0.0
+      "sellVault": 45.0
     },
     {
       "key": "mana_elixir",
       "itemId": "et_mana_elixir",
       "name": "Linh Dịch Mana",
-      "category": "Đá Triệu Hồi & Thánh Vật",
+      "category": "Tiện Ích & Sinh Tồn",
       "icon": "assets/icons/et_mana_elixir.png",
       "amount": 2,
       "buyVault": 250.0,
       "buyCoins": 1,
-      "sellVault": 40.0
+      "sellVault": 45.0
+    },
+    {
+      "key": "backpack",
+      "itemId": "et_backpack",
+      "name": "Ba Lô Lữ Khách",
+      "category": "Tiện Ích & Sinh Tồn",
+      "icon": "assets/icons/et_backpack.png",
+      "amount": 1,
+      "buyVault": 2000.0,
+      "buyCoins": 5,
+      "sellVault": 550.0
+    },
+    {
+      "key": "waystone_scroll",
+      "itemId": "et_waystone_scroll",
+      "name": "Cuộn Giấy Dịch Chuyển",
+      "category": "Tiện Ích & Sinh Tồn",
+      "icon": "assets/icons/et_waystone_scroll.png",
+      "amount": 1,
+      "buyVault": 1200.0,
+      "buyCoins": 3,
+      "sellVault": 320.0
+    },
+    {
+      "key": "orb_rebirth",
+      "itemId": "et_orb_rebirth",
+      "name": "Ngọc Luân Hồi Tộc & Hệ",
+      "category": "Tiện Ích & Sinh Tồn",
+      "icon": "assets/icons/et_orb_rebirth.png",
+      "amount": 1,
+      "buyVault": 3500.0,
+      "buyCoins": 10,
+      "sellVault": 900.0
+    },
+    {
+      "key": "abyss_chest",
+      "itemId": "et_abyss_chest",
+      "name": "Rương Kho Báu Vực Sâu",
+      "category": "Tiện Ích & Sinh Tồn",
+      "icon": "assets/icons/et_abyss_chest.png",
+      "amount": 1,
+      "buyVault": 4500.0,
+      "buyCoins": 10,
+      "sellVault": 1200.0
+    },
+    {
+      "key": "exp_bottle",
+      "itemId": "EXPERIENCE_BOTTLE",
+      "name": "Chai Kinh Nghiệm",
+      "category": "Tiện Ích & Sinh Tồn",
+      "icon": null,
+      "amount": 4,
+      "buyVault": 120.0,
+      "buyCoins": 0,
+      "sellVault": 12.0
     },
     {
       "key": "herb_vital",
       "itemId": "et_herb_vital",
       "name": "Thảo Dược Sinh Mệnh",
-      "category": "Ẩm Thực, Cá & Huân Chương",
+      "category": "Ẩm Thực & Câu Cá",
       "icon": "assets/icons/et_herb_vital.png",
       "amount": 2,
       "buyVault": 160.0,
       "buyCoins": 0,
-      "sellVault": 20.0
+      "sellVault": 25.0
     },
     {
       "key": "stew_traveler",
       "itemId": "et_stew_traveler",
       "name": "Món Hầm Lữ Khách",
-      "category": "Ẩm Thực, Cá & Huân Chương",
+      "category": "Ẩm Thực & Câu Cá",
       "icon": "assets/icons/et_stew_traveler.png",
       "amount": 3,
       "buyVault": 180.0,
@@ -8779,161 +8873,51 @@ window.ET_WIKI_DATA = {
       "key": "honey_cake",
       "itemId": "et_honey_cake",
       "name": "Bánh Mật Ngọt",
-      "category": "Ẩm Thực, Cá & Huân Chương",
+      "category": "Ẩm Thực & Câu Cá",
       "icon": "assets/icons/et_honey_cake.png",
       "amount": 2,
       "buyVault": 220.0,
       "buyCoins": 0,
-      "sellVault": 25.0
+      "sellVault": 30.0
     },
     {
-      "key": "ring_mana",
-      "itemId": "et_ring_mana",
-      "name": "Nhẫn Ma Lực",
-      "category": "Phụ Kiện Curios",
-      "icon": "assets/icons/et_ring_mana.png",
+      "key": "dish_herb_soup",
+      "itemId": "et_dish_herb_soup",
+      "name": "Canh Thảo Dược Sinh Mệnh",
+      "category": "Ẩm Thực & Câu Cá",
+      "icon": "assets/icons/et_dish_herb_soup.png",
       "amount": 1,
-      "buyVault": 2200.0,
-      "buyCoins": 6,
-      "sellVault": 400.0
+      "buyVault": 320.0,
+      "buyCoins": 0,
+      "sellVault": 95.0
     },
     {
-      "key": "belt_lantern",
-      "itemId": "et_belt_lantern",
-      "name": "Đai Đèn Thắt Lưng",
-      "category": "Phụ Kiện Curios",
-      "icon": "assets/icons/et_belt_lantern.png",
+      "key": "dish_star_feast",
+      "itemId": "et_dish_star_feast",
+      "name": "Yến Tiệc Cá Ánh Sao",
+      "category": "Ẩm Thực & Câu Cá",
+      "icon": "assets/icons/et_dish_star_feast.png",
       "amount": 1,
-      "buyVault": 1800.0,
-      "buyCoins": 5,
-      "sellVault": 350.0
+      "buyVault": 520.0,
+      "buyCoins": 0,
+      "sellVault": 160.0
     },
     {
-      "key": "backpack",
-      "itemId": "et_backpack",
-      "name": "Ba Lô Lữ Khách",
-      "category": "Đá Triệu Hồi & Thánh Vật",
-      "icon": "assets/icons/et_backpack.png",
+      "key": "dish_dragon_steak",
+      "itemId": "et_dish_dragon_steak",
+      "name": "Bít Tết Long Hỏa",
+      "category": "Ẩm Thực & Câu Cá",
+      "icon": "assets/icons/et_dish_dragon_steak.png",
       "amount": 1,
-      "buyVault": 1500.0,
-      "buyCoins": 4,
-      "sellVault": 0.0
-    },
-    {
-      "key": "waystone_scroll",
-      "itemId": "et_waystone_scroll",
-      "name": "Cuộn Giấy Dịch Chuyển",
-      "category": "Đá Triệu Hồi & Thánh Vật",
-      "icon": "assets/icons/et_waystone_scroll.png",
-      "amount": 1,
-      "buyVault": 900.0,
-      "buyCoins": 2,
-      "sellVault": 0.0
-    },
-    {
-      "key": "ing_carrot",
-      "itemId": "CARROT",
-      "name": "Cà Rốt",
-      "category": "Nguyên Liệu Nấu Ăn",
-      "icon": null,
-      "amount": 4,
-      "buyVault": 40.0,
+      "buyVault": 560.0,
       "buyCoins": 0,
-      "sellVault": 5.0
-    },
-    {
-      "key": "ing_potato",
-      "itemId": "POTATO",
-      "name": "Khoai Tây",
-      "category": "Nguyên Liệu Nấu Ăn",
-      "icon": null,
-      "amount": 4,
-      "buyVault": 40.0,
-      "buyCoins": 0,
-      "sellVault": 5.0
-    },
-    {
-      "key": "ing_wheat",
-      "itemId": "WHEAT",
-      "name": "Lúa Mì",
-      "category": "Nguyên Liệu Nấu Ăn",
-      "icon": null,
-      "amount": 6,
-      "buyVault": 50.0,
-      "buyCoins": 0,
-      "sellVault": 5.0
-    },
-    {
-      "key": "ing_sugar",
-      "itemId": "SUGAR",
-      "name": "Đường",
-      "category": "Nguyên Liệu Nấu Ăn",
-      "icon": null,
-      "amount": 4,
-      "buyVault": 45.0,
-      "buyCoins": 0,
-      "sellVault": 5.0
-    },
-    {
-      "key": "ing_bread",
-      "itemId": "BREAD",
-      "name": "Bánh Mì",
-      "category": "Nguyên Liệu Nấu Ăn",
-      "icon": null,
-      "amount": 4,
-      "buyVault": 60.0,
-      "buyCoins": 0,
-      "sellVault": 8.0
-    },
-    {
-      "key": "ing_mushroom",
-      "itemId": "BROWN_MUSHROOM",
-      "name": "Nấm Nâu",
-      "category": "Nguyên Liệu Nấu Ăn",
-      "icon": null,
-      "amount": 4,
-      "buyVault": 60.0,
-      "buyCoins": 0,
-      "sellVault": 8.0
-    },
-    {
-      "key": "ing_honey",
-      "itemId": "HONEY_BOTTLE",
-      "name": "Chai Mật Ong",
-      "category": "Nguyên Liệu Nấu Ăn",
-      "icon": null,
-      "amount": 2,
-      "buyVault": 90.0,
-      "buyCoins": 0,
-      "sellVault": 15.0
-    },
-    {
-      "key": "ing_beef",
-      "itemId": "COOKED_BEEF",
-      "name": "Thịt Bò Chín",
-      "category": "Nguyên Liệu Nấu Ăn",
-      "icon": null,
-      "amount": 3,
-      "buyVault": 110.0,
-      "buyCoins": 0,
-      "sellVault": 18.0
-    },
-    {
-      "key": "ing_blaze_powder",
-      "itemId": "BLAZE_POWDER",
-      "name": "Bột Quỷ Lửa",
-      "category": "Nguyên Liệu Nấu Ăn",
-      "icon": null,
-      "amount": 2,
-      "buyVault": 180.0,
-      "buyCoins": 0,
-      "sellVault": 25.0
+      "sellVault": 175.0
     },
     {
       "key": "fish_star",
       "itemId": "et_star_fish",
       "name": "Cá Ánh Sao",
-      "category": "Hải Sản & Câu Cá",
+      "category": "Ẩm Thực & Câu Cá",
       "icon": "assets/icons/et_star_fish.png",
       "amount": 1,
       "buyVault": 220.0,
@@ -8944,12 +8928,716 @@ window.ET_WIKI_DATA = {
       "key": "fish_carp",
       "itemId": "et_twilight_carp",
       "name": "Cá Chép Mộ Quang",
-      "category": "Hải Sản & Câu Cá",
+      "category": "Ẩm Thực & Câu Cá",
       "icon": "assets/icons/et_twilight_carp.png",
       "amount": 1,
-      "buyVault": 0.0,
+      "buyVault": 380.0,
       "buyCoins": 0,
       "sellVault": 160.0
+    },
+    {
+      "key": "ing_carrot",
+      "itemId": "CARROT",
+      "name": "Cà Rốt",
+      "category": "Ẩm Thực & Câu Cá",
+      "icon": null,
+      "amount": 4,
+      "buyVault": 40.0,
+      "buyCoins": 0,
+      "sellVault": 5.0
+    },
+    {
+      "key": "ing_potato",
+      "itemId": "POTATO",
+      "name": "Khoai Tây",
+      "category": "Ẩm Thực & Câu Cá",
+      "icon": null,
+      "amount": 4,
+      "buyVault": 40.0,
+      "buyCoins": 0,
+      "sellVault": 5.0
+    },
+    {
+      "key": "ing_wheat",
+      "itemId": "WHEAT",
+      "name": "Lúa Mì",
+      "category": "Ẩm Thực & Câu Cá",
+      "icon": null,
+      "amount": 6,
+      "buyVault": 50.0,
+      "buyCoins": 0,
+      "sellVault": 5.0
+    },
+    {
+      "key": "ing_sugar",
+      "itemId": "SUGAR",
+      "name": "Đường",
+      "category": "Ẩm Thực & Câu Cá",
+      "icon": null,
+      "amount": 4,
+      "buyVault": 45.0,
+      "buyCoins": 0,
+      "sellVault": 5.0
+    },
+    {
+      "key": "ing_bread",
+      "itemId": "BREAD",
+      "name": "Bánh Mì",
+      "category": "Ẩm Thực & Câu Cá",
+      "icon": null,
+      "amount": 4,
+      "buyVault": 60.0,
+      "buyCoins": 0,
+      "sellVault": 8.0
+    },
+    {
+      "key": "ing_mushroom",
+      "itemId": "BROWN_MUSHROOM",
+      "name": "Nấm Nâu",
+      "category": "Ẩm Thực & Câu Cá",
+      "icon": null,
+      "amount": 4,
+      "buyVault": 60.0,
+      "buyCoins": 0,
+      "sellVault": 8.0
+    },
+    {
+      "key": "ing_honey",
+      "itemId": "HONEY_BOTTLE",
+      "name": "Chai Mật Ong",
+      "category": "Ẩm Thực & Câu Cá",
+      "icon": null,
+      "amount": 2,
+      "buyVault": 90.0,
+      "buyCoins": 0,
+      "sellVault": 15.0
+    },
+    {
+      "key": "ing_beef",
+      "itemId": "COOKED_BEEF",
+      "name": "Thịt Bò Chín",
+      "category": "Ẩm Thực & Câu Cá",
+      "icon": null,
+      "amount": 3,
+      "buyVault": 110.0,
+      "buyCoins": 0,
+      "sellVault": 18.0
+    },
+    {
+      "key": "ing_salmon",
+      "itemId": "COOKED_SALMON",
+      "name": "Cá Hồi Chín",
+      "category": "Ẩm Thực & Câu Cá",
+      "icon": null,
+      "amount": 3,
+      "buyVault": 100.0,
+      "buyCoins": 0,
+      "sellVault": 16.0
+    },
+    {
+      "key": "ing_blaze_powder",
+      "itemId": "BLAZE_POWDER",
+      "name": "Bột Quỷ Lửa",
+      "category": "Ẩm Thực & Câu Cá",
+      "icon": null,
+      "amount": 2,
+      "buyVault": 180.0,
+      "buyCoins": 0,
+      "sellVault": 25.0
+    },
+    {
+      "key": "mat_oak_log",
+      "itemId": "OAK_LOG",
+      "name": "Gỗ Sồi",
+      "category": "Khoáng Sản & Lễ Vật",
+      "icon": null,
+      "amount": 16,
+      "buyVault": 64.0,
+      "buyCoins": 0,
+      "sellVault": 2.0
+    },
+    {
+      "key": "mat_cobblestone",
+      "itemId": "COBBLESTONE",
+      "name": "Đá Cuội",
+      "category": "Khoáng Sản & Lễ Vật",
+      "icon": null,
+      "amount": 32,
+      "buyVault": 64.0,
+      "buyCoins": 0,
+      "sellVault": 1.0
+    },
+    {
+      "key": "mat_coal",
+      "itemId": "COAL",
+      "name": "Than Đá",
+      "category": "Khoáng Sản & Lễ Vật",
+      "icon": null,
+      "amount": 8,
+      "buyVault": 64.0,
+      "buyCoins": 0,
+      "sellVault": 4.0
+    },
+    {
+      "key": "mat_iron_ingot",
+      "itemId": "IRON_INGOT",
+      "name": "Phôi Sắt",
+      "category": "Khoáng Sản & Lễ Vật",
+      "icon": null,
+      "amount": 4,
+      "buyVault": 120.0,
+      "buyCoins": 0,
+      "sellVault": 14.0
+    },
+    {
+      "key": "mat_gold_ingot",
+      "itemId": "GOLD_INGOT",
+      "name": "Phôi Vàng",
+      "category": "Khoáng Sản & Lễ Vật",
+      "icon": null,
+      "amount": 4,
+      "buyVault": 180.0,
+      "buyCoins": 0,
+      "sellVault": 22.0
+    },
+    {
+      "key": "mat_redstone",
+      "itemId": "REDSTONE",
+      "name": "Đá Đỏ",
+      "category": "Khoáng Sản & Lễ Vật",
+      "icon": null,
+      "amount": 8,
+      "buyVault": 80.0,
+      "buyCoins": 0,
+      "sellVault": 5.0
+    },
+    {
+      "key": "mat_lapis",
+      "itemId": "LAPIS_LAZULI",
+      "name": "Ngọc Lưu Ly",
+      "category": "Khoáng Sản & Lễ Vật",
+      "icon": null,
+      "amount": 8,
+      "buyVault": 96.0,
+      "buyCoins": 0,
+      "sellVault": 6.0
+    },
+    {
+      "key": "mat_quartz",
+      "itemId": "QUARTZ",
+      "name": "Thạch Anh Nether",
+      "category": "Khoáng Sản & Lễ Vật",
+      "icon": null,
+      "amount": 8,
+      "buyVault": 112.0,
+      "buyCoins": 0,
+      "sellVault": 7.0
+    },
+    {
+      "key": "mat_emerald",
+      "itemId": "EMERALD",
+      "name": "Ngọc Lục Bảo",
+      "category": "Khoáng Sản & Lễ Vật",
+      "icon": null,
+      "amount": 2,
+      "buyVault": 200.0,
+      "buyCoins": 0,
+      "sellVault": 45.0
+    },
+    {
+      "key": "mat_diamond",
+      "itemId": "DIAMOND",
+      "name": "Kim Cương",
+      "category": "Khoáng Sản & Lễ Vật",
+      "icon": null,
+      "amount": 1,
+      "buyVault": 600.0,
+      "buyCoins": 0,
+      "sellVault": 200.0
+    },
+    {
+      "key": "mat_netherite_scrap",
+      "itemId": "NETHERITE_SCRAP",
+      "name": "Mảnh Netherite",
+      "category": "Khoáng Sản & Lễ Vật",
+      "icon": null,
+      "amount": 1,
+      "buyVault": 3500.0,
+      "buyCoins": 4,
+      "sellVault": 900.0
+    },
+    {
+      "key": "mat_honeycomb",
+      "itemId": "HONEYCOMB",
+      "name": "Sáp Ong",
+      "category": "Khoáng Sản & Lễ Vật",
+      "icon": null,
+      "amount": 4,
+      "buyVault": 100.0,
+      "buyCoins": 0,
+      "sellVault": 12.0
+    },
+    {
+      "key": "mat_slime_ball",
+      "itemId": "SLIME_BALL",
+      "name": "Bóng Slime",
+      "category": "Khoáng Sản & Lễ Vật",
+      "icon": null,
+      "amount": 4,
+      "buyVault": 120.0,
+      "buyCoins": 0,
+      "sellVault": 14.0
+    },
+    {
+      "key": "mat_prismarine_shard",
+      "itemId": "PRISMARINE_SHARD",
+      "name": "Mảnh Lăng Kính",
+      "category": "Khoáng Sản & Lễ Vật",
+      "icon": null,
+      "amount": 4,
+      "buyVault": 140.0,
+      "buyCoins": 0,
+      "sellVault": 16.0
+    },
+    {
+      "key": "mat_bone",
+      "itemId": "BONE",
+      "name": "Xương",
+      "category": "Khoáng Sản & Lễ Vật",
+      "icon": null,
+      "amount": 8,
+      "buyVault": 64.0,
+      "buyCoins": 0,
+      "sellVault": 4.0
+    },
+    {
+      "key": "mat_ender_pearl",
+      "itemId": "ENDER_PEARL",
+      "name": "Ngọc Ender",
+      "category": "Khoáng Sản & Lễ Vật",
+      "icon": null,
+      "amount": 2,
+      "buyVault": 160.0,
+      "buyCoins": 0,
+      "sellVault": 35.0
+    },
+    {
+      "key": "mat_packed_ice",
+      "itemId": "PACKED_ICE",
+      "name": "Băng Nén",
+      "category": "Khoáng Sản & Lễ Vật",
+      "icon": null,
+      "amount": 8,
+      "buyVault": 120.0,
+      "buyCoins": 0,
+      "sellVault": 7.0
+    },
+    {
+      "key": "mat_blue_ice",
+      "itemId": "BLUE_ICE",
+      "name": "Băng Xanh",
+      "category": "Khoáng Sản & Lễ Vật",
+      "icon": null,
+      "amount": 4,
+      "buyVault": 240.0,
+      "buyCoins": 0,
+      "sellVault": 28.0
+    },
+    {
+      "key": "mat_iron_bars",
+      "itemId": "IRON_BARS",
+      "name": "Song Sắt",
+      "category": "Khoáng Sản & Lễ Vật",
+      "icon": null,
+      "amount": 8,
+      "buyVault": 112.0,
+      "buyCoins": 0,
+      "sellVault": 7.0
+    },
+    {
+      "key": "mat_iron_block",
+      "itemId": "IRON_BLOCK",
+      "name": "Khối Sắt",
+      "category": "Khoáng Sản & Lễ Vật",
+      "icon": null,
+      "amount": 1,
+      "buyVault": 280.0,
+      "buyCoins": 0,
+      "sellVault": 100.0
+    },
+    {
+      "key": "mat_echo_shard",
+      "itemId": "ECHO_SHARD",
+      "name": "Mảnh Vọng Âm",
+      "category": "Khoáng Sản & Lễ Vật",
+      "icon": null,
+      "amount": 1,
+      "buyVault": 1200.0,
+      "buyCoins": 0,
+      "sellVault": 360.0
+    },
+    {
+      "key": "mat_carved_pumpkin",
+      "itemId": "CARVED_PUMPKIN",
+      "name": "Bí Ngô Khắc",
+      "category": "Khoáng Sản & Lễ Vật",
+      "icon": null,
+      "amount": 2,
+      "buyVault": 60.0,
+      "buyCoins": 0,
+      "sellVault": 12.0
+    },
+    {
+      "key": "mat_blaze_rod",
+      "itemId": "BLAZE_ROD",
+      "name": "Que Quỷ Lửa",
+      "category": "Khoáng Sản & Lễ Vật",
+      "icon": null,
+      "amount": 2,
+      "buyVault": 240.0,
+      "buyCoins": 0,
+      "sellVault": 55.0
+    },
+    {
+      "key": "mat_magma_cream",
+      "itemId": "MAGMA_CREAM",
+      "name": "Kem Dung Nham",
+      "category": "Khoáng Sản & Lễ Vật",
+      "icon": null,
+      "amount": 4,
+      "buyVault": 180.0,
+      "buyCoins": 0,
+      "sellVault": 20.0
+    },
+    {
+      "key": "mat_feather",
+      "itemId": "FEATHER",
+      "name": "Lông Vũ",
+      "category": "Khoáng Sản & Lễ Vật",
+      "icon": null,
+      "amount": 8,
+      "buyVault": 64.0,
+      "buyCoins": 0,
+      "sellVault": 4.0
+    },
+    {
+      "key": "mat_golden_apple",
+      "itemId": "GOLDEN_APPLE",
+      "name": "Táo Vàng",
+      "category": "Khoáng Sản & Lễ Vật",
+      "icon": null,
+      "amount": 1,
+      "buyVault": 380.0,
+      "buyCoins": 0,
+      "sellVault": 130.0
+    },
+    {
+      "key": "mat_glowstone_dust",
+      "itemId": "GLOWSTONE_DUST",
+      "name": "Bụi Đá Phát Sáng",
+      "category": "Khoáng Sản & Lễ Vật",
+      "icon": null,
+      "amount": 8,
+      "buyVault": 120.0,
+      "buyCoins": 0,
+      "sellVault": 7.0
+    },
+    {
+      "key": "mat_amethyst_shard",
+      "itemId": "AMETHYST_SHARD",
+      "name": "Mảnh Thạch Anh",
+      "category": "Khoáng Sản & Lễ Vật",
+      "icon": null,
+      "amount": 4,
+      "buyVault": 120.0,
+      "buyCoins": 0,
+      "sellVault": 14.0
+    },
+    {
+      "key": "mat_ender_eye",
+      "itemId": "ENDER_EYE",
+      "name": "Mắt Ender",
+      "category": "Khoáng Sản & Lễ Vật",
+      "icon": null,
+      "amount": 2,
+      "buyVault": 320.0,
+      "buyCoins": 0,
+      "sellVault": 75.0
+    },
+    {
+      "key": "ring_mana",
+      "itemId": "et_ring_mana",
+      "name": "Nhẫn Ma Lực",
+      "category": "Phụ Kiện Curios",
+      "icon": "assets/icons/et_ring_mana.png",
+      "amount": 1,
+      "buyVault": 2800.0,
+      "buyCoins": 8,
+      "sellVault": 700.0
+    },
+    {
+      "key": "ring_power",
+      "itemId": "et_ring_power",
+      "name": "Nhẫn Sức Mạnh",
+      "category": "Phụ Kiện Curios",
+      "icon": "assets/icons/et_ring_power.png",
+      "amount": 1,
+      "buyVault": 4500.0,
+      "buyCoins": 12,
+      "sellVault": 1150.0
+    },
+    {
+      "key": "ring_vampiric",
+      "itemId": "et_ring_vampiric",
+      "name": "Nhẫn Huyết Nguyệt",
+      "category": "Phụ Kiện Curios",
+      "icon": "assets/icons/et_ring_vampiric.png",
+      "amount": 1,
+      "buyVault": 5500.0,
+      "buyCoins": 16,
+      "sellVault": 1400.0
+    },
+    {
+      "key": "amulet_vitality",
+      "itemId": "et_amulet_vitality",
+      "name": "Dây Chuyền Sinh Lực",
+      "category": "Phụ Kiện Curios",
+      "icon": "assets/icons/et_amulet_vitality.png",
+      "amount": 1,
+      "buyVault": 3800.0,
+      "buyCoins": 10,
+      "sellVault": 950.0
+    },
+    {
+      "key": "amulet_wind",
+      "itemId": "et_amulet_wind",
+      "name": "Dây Chuyền Phong Thần",
+      "category": "Phụ Kiện Curios",
+      "icon": "assets/icons/et_amulet_wind.png",
+      "amount": 1,
+      "buyVault": 3800.0,
+      "buyCoins": 10,
+      "sellVault": 950.0
+    },
+    {
+      "key": "belt_lantern",
+      "itemId": "et_belt_lantern",
+      "name": "Đai Đèn Thắt Lưng",
+      "category": "Phụ Kiện Curios",
+      "icon": "assets/icons/et_belt_lantern.png",
+      "amount": 1,
+      "buyVault": 2200.0,
+      "buyCoins": 6,
+      "sellVault": 550.0
+    },
+    {
+      "key": "emblem_scholar",
+      "itemId": "et_emblem_scholar",
+      "name": "Huy Hiệu Học Giả",
+      "category": "Phụ Kiện Curios",
+      "icon": "assets/icons/et_emblem_scholar.png",
+      "amount": 1,
+      "buyVault": 4800.0,
+      "buyCoins": 14,
+      "sellVault": 1200.0
+    },
+    {
+      "key": "emblem_endless",
+      "itemId": "et_emblem_endless",
+      "name": "Huy Hiệu Vô Tận",
+      "category": "Phụ Kiện Curios",
+      "icon": "assets/icons/et_emblem_endless.png",
+      "amount": 1,
+      "buyVault": 12000.0,
+      "buyCoins": 35,
+      "sellVault": 3200.0
+    },
+    {
+      "key": "spellbook_fire",
+      "itemId": "et_spellbook_fire",
+      "name": "Sách Phép: Hỏa Ngục",
+      "category": "Sách Phép",
+      "icon": "assets/icons/et_spellbook_fire.png",
+      "amount": 1,
+      "buyVault": 5000.0,
+      "buyCoins": 14,
+      "sellVault": 1300.0
+    },
+    {
+      "key": "spellbook_frost",
+      "itemId": "et_spellbook_frost",
+      "name": "Sách Phép: Băng Hàn",
+      "category": "Sách Phép",
+      "icon": "assets/icons/et_spellbook_frost.png",
+      "amount": 1,
+      "buyVault": 5000.0,
+      "buyCoins": 14,
+      "sellVault": 1300.0
+    },
+    {
+      "key": "spellbook_void",
+      "itemId": "et_spellbook_void",
+      "name": "Sách Phép: Hư Không",
+      "category": "Sách Phép",
+      "icon": "assets/icons/et_spellbook_void.png",
+      "amount": 1,
+      "buyVault": 7000.0,
+      "buyCoins": 20,
+      "sellVault": 1800.0
+    },
+    {
+      "key": "spellbook_lightning",
+      "itemId": "et_spellbook_lightning",
+      "name": "Sách Phép: Thiên Lôi",
+      "category": "Sách Phép",
+      "icon": "assets/icons/et_spellbook_lightning.png",
+      "amount": 1,
+      "buyVault": 9000.0,
+      "buyCoins": 26,
+      "sellVault": 2400.0
+    },
+    {
+      "key": "spellbook_holy",
+      "itemId": "et_spellbook_holy",
+      "name": "Sách Phép: Thánh Quang",
+      "category": "Sách Phép",
+      "icon": "assets/icons/et_spellbook_holy.png",
+      "amount": 1,
+      "buyVault": 10500.0,
+      "buyCoins": 30,
+      "sellVault": 2800.0
+    },
+    {
+      "key": "crown_twilight",
+      "itemId": "et_crown_twilight",
+      "name": "Vương Miện Mộ Quang",
+      "category": "Mũ & Vương Miện 3D",
+      "icon": "assets/icons/et_crown_twilight.png",
+      "amount": 1,
+      "buyVault": 2400.0,
+      "buyCoins": 6,
+      "sellVault": 650.0
+    },
+    {
+      "key": "crown_honey",
+      "itemId": "et_crown_honey",
+      "name": "Vương Miện Ong Chúa",
+      "category": "Mũ & Vương Miện 3D",
+      "icon": "assets/icons/et_crown_honey.png",
+      "amount": 1,
+      "buyVault": 2600.0,
+      "buyCoins": 7,
+      "sellVault": 700.0
+    },
+    {
+      "key": "crown_slime",
+      "itemId": "et_crown_slime",
+      "name": "Vương Miện Vua Slime",
+      "category": "Mũ & Vương Miện 3D",
+      "icon": "assets/icons/et_crown_slime.png",
+      "amount": 1,
+      "buyVault": 2600.0,
+      "buyCoins": 7,
+      "sellVault": 700.0
+    },
+    {
+      "key": "crown_lich",
+      "itemId": "et_crown_lich",
+      "name": "Vương Miện Pháp Sư Bất Tử",
+      "category": "Mũ & Vương Miện 3D",
+      "icon": "assets/icons/et_crown_lich.png",
+      "amount": 1,
+      "buyVault": 4500.0,
+      "buyCoins": 12,
+      "sellVault": 1200.0
+    },
+    {
+      "key": "crown_frost",
+      "itemId": "et_crown_frost",
+      "name": "Vương Miện Băng Tuyết",
+      "category": "Mũ & Vương Miện 3D",
+      "icon": "assets/icons/et_crown_frost.png",
+      "amount": 1,
+      "buyVault": 4800.0,
+      "buyCoins": 13,
+      "sellVault": 1250.0
+    },
+    {
+      "key": "mask_echo",
+      "itemId": "et_mask_echo",
+      "name": "Mặt Nạ Tử Thần Viễn Cổ",
+      "category": "Mũ & Vương Miện 3D",
+      "icon": "assets/icons/et_mask_echo.png",
+      "amount": 1,
+      "buyVault": 6800.0,
+      "buyCoins": 18,
+      "sellVault": 1800.0
+    },
+    {
+      "key": "halo_valkyrie",
+      "itemId": "et_halo_valkyrie",
+      "name": "Vầng Hào Quang Valkyrie",
+      "category": "Mũ & Vương Miện 3D",
+      "icon": "assets/icons/et_halo_valkyrie.png",
+      "amount": 1,
+      "buyVault": 8200.0,
+      "buyCoins": 22,
+      "sellVault": 2200.0
+    },
+    {
+      "key": "crown_starlight",
+      "itemId": "et_crown_starlight",
+      "name": "Vương Miện Tinh Tú",
+      "category": "Mũ & Vương Miện 3D",
+      "icon": "assets/icons/et_crown_starlight.png",
+      "amount": 1,
+      "buyVault": 8800.0,
+      "buyCoins": 24,
+      "sellVault": 2350.0
+    },
+    {
+      "key": "crown_overlord",
+      "itemId": "et_crown_overlord",
+      "name": "Vương Miện Chúa Tể Vô Tận",
+      "category": "Mũ & Vương Miện 3D",
+      "icon": "assets/icons/et_crown_overlord.png",
+      "amount": 1,
+      "buyVault": 15000.0,
+      "buyCoins": 45,
+      "sellVault": 4000.0
+    },
+    {
+      "key": "hat_demon_horns",
+      "itemId": "et_hat_demon_horns",
+      "name": "Sừng Ác Quỷ Vô Tận",
+      "category": "Mũ & Vương Miện 3D",
+      "icon": "assets/icons/et_hat_demon_horns.png",
+      "amount": 1,
+      "buyVault": 9500.0,
+      "buyCoins": 26,
+      "sellVault": 2500.0
+    },
+    {
+      "key": "hat_witch",
+      "itemId": "et_hat_witch",
+      "name": "Mũ Phù Thủy Hắc Ám",
+      "category": "Mũ & Vương Miện 3D",
+      "icon": "assets/icons/et_hat_witch.png",
+      "amount": 1,
+      "buyVault": 5200.0,
+      "buyCoins": 14,
+      "sellVault": 1400.0
+    },
+    {
+      "key": "hat_chef",
+      "itemId": "et_hat_chef",
+      "name": "Mũ Đầu Bếp Hoàng Gia",
+      "category": "Mũ & Vương Miện 3D",
+      "icon": "assets/icons/et_hat_chef.png",
+      "amount": 1,
+      "buyVault": 2800.0,
+      "buyCoins": 8,
+      "sellVault": 750.0
     }
   ],
   "mechanics": {
@@ -9315,16 +10003,16 @@ window.ET_WIKI_DATA = {
     },
     "utilities": [
       {
-        "name": "Ba Lô Vô Tận (27 Ô)",
+        "name": "Ba Lô Vô Tận (9 → 54 Ô)",
         "cmd": "/et bp",
         "icon": "assets/icons/et_backpack.png",
-        "desc": "Kho đồ di động lưu an toàn trong SQLite, Linh Hồn Gắn Kết (không mất khi chết)."
+        "desc": "Mặc định 9 ô; mua thêm Ba Lô tại Shop rồi chuột phải để nâng +9 ô mỗi lần tới tối đa 54 ô, Linh Hồn Gắn Kết."
       },
       {
-        "name": "Đá Dịch Chuyển Waystones",
+        "name": "Đá Dịch Chuyển Waystones (2 → 12 Ô)",
         "cmd": "/et ws",
         "icon": "assets/icons/et_waystone_scroll.png",
-        "desc": "Lưu tối đa 6 tọa độ cá nhân; mỗi lần dịch chuyển tốn 20 Mana (Cooldown 15s)."
+        "desc": "Mặc định 2 điểm; dùng thêm Cuộn Đá Dịch Chuyển để mở +2 ô tới tối đa 12 điểm, mỗi lần dịch chuyển tốn 20 Mana (Cooldown 15s)."
       },
       {
         "name": "Thanh Mana Gọn Đẹp",
@@ -10510,7 +11198,10 @@ window.ET_WIKI_DATA = {
     "tips": [
       "Mua Bản Đồ Du Hành Thủ Lĩnh (150 Vault tại /et shop) để tìm tọa độ Boss tiếp theo đúng cốt truyện; đứng trong công trình + đủ lễ vật & Mana rồi chuột phải Bản Đồ (hoặc /et ritual) để đánh thức Boss.",
       "Nhiệm vụ không còn phát Đá Triệu Hồi và toàn bộ Đá Triệu Hồi cũ còn tồn được tự động thu hồi đổi sang Bản Đồ Du Hành Thủ Lĩnh + 150 Vault khi vào game.",
-      "Vô Tận Lữ Quán (/et shop) đã mở bán đủ Nguyên Liệu Nấu Ăn (/et cook) và thu mua Hải Sản (Cá Ánh Sao, Cá Chép Mộ Quang).",
+      "Vô Tận Lữ Quán (/et shop) bán đủ 80 mặt hàng (vừa mua vừa bán): hỗ trợ lọc danh mục, Shift + Chuột trái xem chi tiết công dụng/chỉ số và Shift + Chuột phải bán toàn bộ.",
+      "12 Vương Miện & Mũ 3D có thể đội trực tiếp (Chuột phải hoặc kéo/Shift+Click vào ô Mũ) để nhận Giáp, Máu, Mana, Phép thuật & nội tại riêng biệt.",
+      "Chủng tộc Nhân Loại (Human) sở hữu nội tại Tiềm Năng Song Hệ: viên Ngọc đầu tiên thức tỉnh ngẫu nhiên Hệ 2; từ viên thứ 2 chọn quay ngẫu nhiên Hệ 1, Hệ 2 hoặc cả 2.",
+      "Lò Rèn (/et forge) mở trực tiếp từ Sổ Tay và hỗ trợ click thẳng vào Vũ khí hoặc Sách Phép trong túi đồ bên dưới để đặt lên đe cường hóa (không bắt buộc cầm tay chính).",
       "Chế độ Câu Cá hỗ trợ Chuỗi Combo (×3/×5/×8), Trời Mưa & May Mắn Của Biển tăng tới +60% tỉ lệ cá hiếm, Ban Đêm ×1.5 Cá Chép Mộ Quang (+40 Vault + cân nặng kg).",
       "12 Vũ khí & Khiên 3D chỉ rơi độc quyền từ 12 Boss riêng biệt (1 Boss = 1 món), không bán ở Shop.",
       "Thu thập đủ 5 Chứng Nhận hoàn thành Chương I–V hợp thành Thánh Ấn Biên Niên Lữ Khách (et_emblem_chronicle) tại /et acc hoặc Bàn Chế Tạo.",

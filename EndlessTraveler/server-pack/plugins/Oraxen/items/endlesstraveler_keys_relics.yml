@@ -313,8 +313,9 @@ et_backpack:
   displayname: "<gradient:#F4A261:#E76F51><bold>Ba Lô Vô Tận Lữ Khách</bold></gradient>"
   material: CHEST
   lore:
-    - "<gray>Kho chứa di động 27 ô (lưu an toàn trong SQLite)."
-    - "<yellow>▸ Chuột phải hoặc gõ /et bp để mở Ba Lô!"
+    - "<gray>Kho chứa di động trong <yellow>Sổ Tay (/et)</yellow>, lưu an toàn trong SQLite."
+    - "<green>▸ Chuột phải: <white>Nâng +9 ô sức chứa Ba Lô (/et bp) lên tối đa 54 ô"
+    - "<yellow>▸ Khi đã tối đa 54 ô: <white>Mở trực tiếp Ba Lô"
     - "<aqua>✦ Linh Hồn Gắn Kết: <gray>Không bị rơi khi chết"
   Pack:
     generate_model: true
@@ -326,8 +327,9 @@ et_waystone_scroll:
   displayname: "<gradient:#00F5D4:#00BBF9><bold>Cuộn Đá Dịch Chuyển (Waystone)</bold></gradient>"
   material: PAPER
   lore:
-    - "<gray>Lưu tối đa 6 tọa độ cá nhân và dịch chuyển nhanh."
-    - "<yellow>▸ Chuột phải hoặc gõ /et ws để mở Waystones!"
+    - "<gray>Kho lưu tọa độ dịch chuyển nhanh trong <yellow>Sổ Tay (/et ws)</yellow>."
+    - "<green>▸ Chuột phải: <white>Mở rộng +2 ô Waystones (mặc định 2, tối đa 12 ô)"
+    - "<yellow>▸ Khi đã tối đa 12 ô: <white>Mở giao diện Waystones"
   Pack:
     generate_model: true
     parent_model: "item/generated"

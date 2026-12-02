@@ -3,14 +3,14 @@
     {
       "type": "space",
       "advances": {
-        " ": 3
+        " ": 5
       }
     },
     {
       "type": "bitmap",
       "file": "endlesstraveler:font/compact_title.png",
-      "height": 6,
-      "ascent": 5,
+      "height": 11,
+      "ascent": 9,
       "chars": [
         "!\"#$%&'()*+,-./0",
         "123456789:;<=>?@",

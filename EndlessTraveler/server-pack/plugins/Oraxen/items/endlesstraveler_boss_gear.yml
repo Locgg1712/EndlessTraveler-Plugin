@@ -2,8 +2,10 @@ et_crown_twilight:
   displayname: "<gradient:#55FF55:#AA00AA><bold>Vương Miện Mộ Quang</bold></gradient>"
   material: PAPER
   lore:
-    - "<gray>Model 3D dành riêng cho Boss & Lữ Khách."
-    - "<yellow>Hiển thị trực tiếp qua Resource Pack (không cần Skin)."
+    - "<gray>Mũ 3D Rừng Mộ Quang — Hiển thị trực tiếp trên đầu."
+    - "<aqua>• +2 Giáp · +2 Máu · +15 Mana Tối Đa</aqua>"
+    - "<green>✦ Nội tại: Nhìn Đêm khi ở nơi tối (Ánh sáng ≤ 7)</green>"
+    - "<yellow>▸ Chuột phải hoặc kéo vào ô Mũ để đội!"
   Pack:
     generate_model: false
     model: endlesstraveler/crown_twilight
@@ -15,7 +17,10 @@ et_crown_lich:
   displayname: "<gradient:#9D4EDD:#FF006E><bold>Vương Miện Pháp Sư Bất Tử</bold></gradient>"
   material: PAPER
   lore:
-    - "<gray>Model 3D Vương Miện Tử Linh phát sáng."
+    - "<gray>Mũ 3D Vương Miện Tử Linh phát sáng."
+    - "<aqua>• +3 Giáp · +35 Mana · +1.5 Mana/giây · +8% Phép</aqua>"
+    - "<light_purple>✦ Nội tại: Hào quang Tử Linh quanh đầu</light_purple>"
+    - "<yellow>▸ Chuột phải hoặc kéo vào ô Mũ để đội!"
   Pack:
     generate_model: false
     model: endlesstraveler/crown_lich
@@ -27,7 +32,10 @@ et_crown_frost:
   displayname: "<gradient:#00F5D4:#FFFFFF><bold>Vương Miện Băng Tuyết</bold></gradient>"
   material: PAPER
   lore:
-    - "<gray>Model 3D Vương Miện Pha Lê Băng."
+    - "<gray>Mũ 3D Vương Miện Pha Lê Băng."
+    - "<aqua>• +3 Giáp · +3 Máu · +25 Mana · +6% Phép</aqua>"
+    - "<aqua>✦ Nội tại: Miễn nhiễm làm Chậm & hào quang tuyết</aqua>"
+    - "<yellow>▸ Chuột phải hoặc kéo vào ô Mũ để đội!"
   Pack:
     generate_model: false
     model: endlesstraveler/crown_frost
@@ -39,7 +47,10 @@ et_mask_echo:
   displayname: "<gradient:#00B4D8:#03045E><bold>Mặt Nạ Tử Thần Viễn Cổ</bold></gradient>"
   material: PAPER
   lore:
-    - "<gray>Model 3D Mũ Giáp Tử Thần từ Vườn Địa Hạ."
+    - "<gray>Mũ 3D Giáp Tử Thần từ Vườn Địa Hạ."
+    - "<red>• +4 Giáp · +4 Máu · +1.5 Sát Thương</red>"
+    - "<dark_aqua>✦ Nội tại: Nhìn Đêm & miễn nhiễm Mù / Bóng Tối</dark_aqua>"
+    - "<yellow>▸ Chuột phải hoặc kéo vào ô Mũ để đội!"
   Pack:
     generate_model: false
     model: endlesstraveler/weapons_3d/boss_helmet
@@ -51,7 +62,10 @@ et_halo_valkyrie:
   displayname: "<gradient:#FFD166:#FFFFFF><bold>Vầng Hào Quang Valkyrie</bold></gradient>"
   material: PAPER
   lore:
-    - "<gray>Model 3D Vòng Thiên Thần Chiến Tranh."
+    - "<gray>Mũ 3D Vòng Thiên Thần Chiến Tranh."
+    - "<gold>• +4 Giáp · +4 Máu · +10% Tốc Độ · +25 Mana</gold>"
+    - "<yellow>✦ Nội tại: Giữ Shift khi rơi để kích hoạt Rơi Chậm</yellow>"
+    - "<yellow>▸ Chuột phải hoặc kéo vào ô Mũ để đội!"
   Pack:
     generate_model: false
     model: endlesstraveler/weapons_3d/halo
@@ -63,7 +77,10 @@ et_crown_overlord:
   displayname: "<gradient:#FF0054:#FFD700><bold>Vương Miện Chúa Tể Vô Tận</bold></gradient>"
   material: PAPER
   lore:
-    - "<gray>Model 3D Vương Miện Tối Thượng của Boss Cuối."
+    - "<gray>Mũ 3D Vương Miện Tối Thượng của Boss Cuối."
+    - "<gold>• +6 Giáp · +6 Máu · +2.0 ST · +50 Mana · +12% Phép</gold>"
+    - "<red>✦ Nội tại: Kháng Lửa vĩnh viễn & hào quang Hư Vô</red>"
+    - "<yellow>▸ Chuột phải hoặc kéo vào ô Mũ để đội!"
   Pack:
     generate_model: false
     model: endlesstraveler/crown_overlord
@@ -75,7 +92,10 @@ et_crown_honey:
   displayname: "<gradient:#FFD166:#F77F00><bold>Vương Miện Ong Chúa</bold></gradient>"
   material: PAPER
   lore:
-    - "<gray>Model 3D Vương Miện Vàng của Thế Giới Mật Ngọt."
+    - "<gray>Mũ 3D Vương Miện Vàng của Thế Giới Mật Ngọt."
+    - "<gold>• +2 Giáp · +2 Máu · +1.0 Mana/giây</gold>"
+    - "<yellow>✦ Nội tại: Tốc Độ I khi Máu ≥ 80% & hạt mật ong</yellow>"
+    - "<yellow>▸ Chuột phải hoặc kéo vào ô Mũ để đội!"
   Pack:
     generate_model: false
     model: endlesstraveler/crown_honey
@@ -87,7 +107,10 @@ et_crown_starlight:
   displayname: "<gradient:#C77DFF:#55FFFF><bold>Vương Miện Tinh Tú</bold></gradient>"
   material: PAPER
   lore:
-    - "<gray>Model 3D Vương Miện Ánh Sao của Vệ Binh Tinh Tú."
+    - "<gray>Mũ 3D Vương Miện Ánh Sao của Vệ Binh Tinh Tú."
+    - "<aqua>• +4 Giáp · +45 Mana · +2.0 Mana/s · +10% Phép</aqua>"
+    - "<green>✦ Nội tại: +10% Kinh Nghiệm & hào quang Tinh Tú</green>"
+    - "<yellow>▸ Chuột phải hoặc kéo vào ô Mũ để đội!"
   Pack:
     generate_model: false
     model: endlesstraveler/crown_starlight
@@ -99,7 +122,10 @@ et_crown_slime:
   displayname: "<gradient:#4CC9F0:#FFD166><bold>Vương Miện Vua Slime</bold></gradient>"
   material: PAPER
   lore:
-    - "<gray>Model 3D Vương Miện Hoàng Kim của Vua Slime Hội Lưu."
+    - "<gray>Mũ 3D Vương Miện Hoàng Kim của Vua Slime Hội Lưu."
+    - "<aqua>• +2 Giáp · +2 Máu · +15% Kháng Đẩy Lùi</aqua>"
+    - "<green>✦ Nội tại: Bật Nhảy I & giảm 40% sát thương rơi</green>"
+    - "<yellow>▸ Chuột phải hoặc kéo vào ô Mũ để đội!"
   Pack:
     generate_model: false
     model: endlesstraveler/crown_slime
@@ -111,7 +137,10 @@ et_hat_demon_horns:
   displayname: "<gradient:#D90429:#590D22><bold>Sừng Ác Quỷ Vô Tận</bold></gradient>"
   material: PAPER
   lore:
-    - "<gray>Model 3D cặp sừng Quỷ Vương rớt từ Chúa Tể Vô Tận."
+    - "<gray>Mũ 3D cặp sừng Quỷ Vương rớt từ Chúa Tể Vô Tận."
+    - "<red>• +4 Giáp · +2 Máu · +2.5 Sát Thương</red>"
+    - "<gold>✦ Nội tại: Kháng Lửa vĩnh viễn & hào quang lửa</gold>"
+    - "<yellow>▸ Chuột phải hoặc kéo vào ô Mũ để đội!"
   Pack:
     generate_model: false
     model: endlesstraveler/weapons_3d/demon_horn
@@ -123,7 +152,10 @@ et_hat_witch:
   displayname: "<gradient:#9D4EDD:#3C096C><bold>Mũ Phù Thủy Hắc Ám</bold></gradient>"
   material: PAPER
   lore:
-    - "<gray>Model 3D Mũ Phù Thủy cổ điển."
+    - "<gray>Mũ 3D Mũ Phù Thủy cổ điển."
+    - "<light_purple>• +2 Giáp · +35 Mana · +2.0 Mana/s · +10% Phép</light_purple>"
+    - "<green>✦ Nội tại: Miễn nhiễm Độc & hào quang ma thuật</green>"
+    - "<yellow>▸ Chuột phải hoặc kéo vào ô Mũ để đội!"
   Pack:
     generate_model: false
     model: endlesstraveler/weapons_3d/witch_hat
@@ -135,7 +167,10 @@ et_hat_chef:
   displayname: "<gradient:#FFFFFF:#FFD166><bold>Mũ Đầu Bếp Hoàng Gia</bold></gradient>"
   material: PAPER
   lore:
-    - "<gray>Model 3D Mũ Đầu Bếp dành cho bậc thầy ẩm thực."
+    - "<gray>Mũ 3D Mũ Đầu Bếp dành cho bậc thầy ẩm thực."
+    - "<green>• +2 Giáp · +2 Máu</green>"
+    - "<gold>✦ Nội tại: Tự hồi nhẹ độ no & ×1.5 thời gian buff /et cook</gold>"
+    - "<yellow>▸ Chuột phải hoặc kéo vào ô Mũ để đội!"
   Pack:
     generate_model: false
     model: endlesstraveler/weapons_3d/chef_hat

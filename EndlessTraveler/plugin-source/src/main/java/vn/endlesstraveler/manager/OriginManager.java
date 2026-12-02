@@ -93,12 +93,19 @@ public class OriginManager implements Listener {
             return;
         }
         profile.setOriginType(origin.name());
+        if (origin != OriginType.HUMAN && !profile.getSecondaryElementType().isEmpty()) {
+            profile.setSecondaryElementType("");
+            plugin.getElementManager().applyPassiveStats(player, profile);
+        }
         applyOriginStats(player, profile);
         player.playSound(player.getLocation(), Sound.UI_TOAST_CHALLENGE_COMPLETE, 0.9f, 1.15f);
         player.getWorld().spawnParticle(Particle.END_ROD, player.getLocation().add(0, 1.2, 0), 36, 0.7, 0.8, 0.7, 0.05);
+        String subtitle = origin == OriginType.HUMAN
+                ? "<gray>Nội tại độc quyền: <gold>Tiềm Năng Song Hệ (2 Nguyên Tố)</gold></gray>"
+                : "<gray>Kỹ năng kích hoạt (<yellow>Shift+F</yellow>): " + origin.activeName() + "</gray>";
         player.showTitle(Title.title(
                 plugin.getMessages().parse(origin.coloredName()),
-                plugin.getMessages().parse("<gray>Kỹ năng kích hoạt (<yellow>Shift+F</yellow>): " + origin.activeName() + "</gray>"),
+                plugin.getMessages().parse(subtitle),
                 Title.Times.times(Duration.ofMillis(300), Duration.ofMillis(2600), Duration.ofMillis(600))
         ));
         plugin.getMessages().send(player, "origin-chosen", Map.of(
@@ -145,7 +152,7 @@ public class OriginManager implements Listener {
         applyAttr(player.getAttribute(Attribute.BLOCK_INTERACTION_RANGE), reachBlockKey, reachBlk, AttributeModifier.Operation.ADD_NUMBER);
 
         AttributeInstance maxHpAttr = player.getAttribute(Attribute.MAX_HEALTH);
-        if (maxHpAttr != null && player.getHealth() > maxHpAttr.getValue()) {
+        if (maxHpAttr != null && plugin.getCombatManager().isSafeToHeal(player) && player.getHealth() > maxHpAttr.getValue()) {
             player.setHealth(Math.max(1.0, maxHpAttr.getValue()));
         }
     }
@@ -304,6 +311,11 @@ public class OriginManager implements Listener {
             vn.endlesstraveler.gui.OriginGui.openPicker(plugin, player, false);
             return;
         }
+        if (origin == OriginType.HUMAN) {
+            plugin.getMessages().send(player, "human-no-active");
+            vn.endlesstraveler.gui.OriginGui.openProfile(plugin, player);
+            return;
+        }
 
         long now = System.currentTimeMillis();
         long until = activeCooldowns.getOrDefault(player.getUniqueId(), 0L);
@@ -330,13 +342,7 @@ public class OriginManager implements Listener {
         Location loc = player.getLocation();
         Vector dir = loc.getDirection().normalize();
         switch (origin) {
-            case HUMAN -> {
-                profile.setMana(profile.getMana() + 25.0);
-                plugin.getSpellManager().sendManaActionBar(player, profile);
-                player.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, 100, 0));
-                player.playSound(loc, Sound.ENTITY_PLAYER_LEVELUP, 0.8f, 1.4f);
-                player.getWorld().spawnParticle(Particle.END_ROD, loc.clone().add(0, 1, 0), 20, 0.4, 0.6, 0.4, 0.04);
-            }
+            case HUMAN -> {}
             case AVIAN -> {
                 player.setFallDistance(0f);
                 player.setVelocity(dir.clone().multiply(0.85).setY(0.95));
@@ -520,7 +526,9 @@ public class OriginManager implements Listener {
     public void onBedLeave(PlayerBedLeaveEvent event) {
         Player player = event.getPlayer();
         PlayerProfile profile = plugin.getDatabaseManager().getOrLoad(player.getUniqueId(), player.getName());
-        if (OriginType.fromString(profile.getOriginType()) == OriginType.AVIAN && player.getLocation().getY() >= 86.0) {
+        if (OriginType.fromString(profile.getOriginType()) == OriginType.AVIAN
+                && player.getLocation().getY() >= 86.0
+                && plugin.getCombatManager().isSafeToHeal(player)) {
             AttributeInstance maxHp = player.getAttribute(Attribute.MAX_HEALTH);
             if (maxHp != null) player.setHealth(maxHp.getValue());
             profile.setMana(profile.getMaxMana());

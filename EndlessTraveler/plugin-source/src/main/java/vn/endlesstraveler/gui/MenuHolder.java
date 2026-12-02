@@ -18,9 +18,15 @@ import java.util.Map;
 import java.util.function.BiConsumer;
 
 public class MenuHolder implements InventoryHolder {
+    @FunctionalInterface
+    public interface BottomSlotClickHandler {
+        void onClick(Player player, int slot, ItemStack clickedItem);
+    }
+
     private final Inventory inventory;
     private final Map<Integer, BiConsumer<Player, ClickType>> actions = new HashMap<>();
     private BiConsumer<Player, ItemStack> bottomClickHandler;
+    private BottomSlotClickHandler bottomSlotClickHandler;
 
     public MenuHolder(EndlessTravelerPlugin plugin, int size, String titleMiniMessage) {
         this.inventory = Bukkit.createInventory(this, size, plugin.getMessages().parse(titleMiniMessage));
@@ -42,6 +48,10 @@ public class MenuHolder implements InventoryHolder {
         this.bottomClickHandler = handler;
     }
 
+    public void setBottomSlotClickHandler(BottomSlotClickHandler handler) {
+        this.bottomSlotClickHandler = handler;
+    }
+
     public void handleClick(int slot, Player player, ClickType clickType) {
         BiConsumer<Player, ClickType> action = actions.get(slot);
         if (action != null) {
@@ -50,7 +60,14 @@ public class MenuHolder implements InventoryHolder {
     }
 
     public void handleBottomClick(Player player, ItemStack clickedItem) {
-        if (bottomClickHandler != null && clickedItem != null && clickedItem.getType() != Material.AIR) {
+        handleBottomClick(player, -1, clickedItem);
+    }
+
+    public void handleBottomClick(Player player, int slot, ItemStack clickedItem) {
+        if (clickedItem == null || clickedItem.getType() == Material.AIR) return;
+        if (bottomSlotClickHandler != null) {
+            bottomSlotClickHandler.onClick(player, slot, clickedItem);
+        } else if (bottomClickHandler != null) {
             bottomClickHandler.accept(player, clickedItem);
         }
     }

@@ -1,0 +1,20 @@
+# ==============================================================================
+# MythicMobs ExampleRandomSpawns (Rebalanced for EndlessTraveler)
+# Lưu ý: chỉnh Chance: 0 nếu muốn tắt hoàn toàn spawn tự nhiên của mob ví dụ
+# ==============================================================================
+
+RandomSkeletonKing:
+  Type: SkeletonKing
+  Worlds: world
+  Chance: 0.0005
+  Priority: 1
+  Action: REPLACE
+  Conditions:
+  - outside true
+
+RandomSkeletalKnight:
+  Type: SkeletalKnight
+  Worlds: world
+  Chance: 0.005
+  Priority: 1
+  Action: REPLACE

@@ -1,6 +1,7 @@
 package vn.endlesstraveler.gui;
 
 import org.bukkit.Material;
+import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import vn.endlesstraveler.EndlessTravelerPlugin;
@@ -12,6 +13,13 @@ import java.util.List;
 
 public class ForgeGui {
     public static void open(EndlessTravelerPlugin plugin, Player player) {
+        int heldSlot = player.getInventory().getHeldItemSlot();
+        ItemStack held = player.getInventory().getItem(heldSlot);
+        int initialSlot = plugin.getForgeManager().isEnhanceable(held) ? heldSlot : -1;
+        open(plugin, player, initialSlot);
+    }
+
+    public static void open(EndlessTravelerPlugin plugin, Player player, int selectedSlot) {
         ForgeManager forge = plugin.getForgeManager();
         PlayerProfile profile = plugin.getDatabaseManager().getOrLoad(player.getUniqueId(), player.getName());
         plugin.getQuestManager().ensureDefaultUnlocked(profile);
@@ -20,17 +28,39 @@ public class ForgeGui {
         MenuHolder menu = new MenuHolder(plugin, 36, "<gold><bold>⚒ Lò Rèn Lữ Khách</bold></gold>");
         menu.fillBorder(plugin, Material.ORANGE_STAINED_GLASS_PANE);
 
-        ItemStack hand = player.getInventory().getItemInMainHand();
-        boolean valid = forge.isEnhanceable(hand);
-        int curLvl = valid ? forge.getEnhanceLevel(hand) : 0;
+        boolean validSlot = selectedSlot >= 0 && selectedSlot < player.getInventory().getSize();
+        ItemStack target = validSlot ? player.getInventory().getItem(selectedSlot) : null;
+        boolean valid = forge.isEnhanceable(target);
+        int curLvl = valid ? forge.getEnhanceLevel(target) : 0;
 
         if (!valid) {
-            menu.setItem(13, MenuHolder.makeIcon(plugin, Material.BARRIER,
-                    "<red><bold>Hãy cầm Vũ Khí hoặc Sách Phép trên tay chính!</bold></red>",
-                    List.of("<gray>Hỗ trợ Kiếm, Rìu, Đinh Ba, Cung & vũ khí/sách phép EndlessTraveler.",
-                            "<yellow>Giới hạn cường hóa hiện tại theo Chương: <gold>+" + chapterCap + "</gold>"), false), null);
+            menu.setItem(11, MenuHolder.makeIcon(plugin, Material.LIGHT_GRAY_STAINED_GLASS_PANE,
+                    "<yellow><bold>⬇ Ô Đặt Trang Bị Vào Đe</bold></yellow>",
+                    List.of(
+                            "<gray>Click trực tiếp vào <aqua>Vũ Khí</aqua> hoặc <light_purple>Sách Phép</light_purple>",
+                            "<gray>trong túi đồ bên dưới để đặt vào đe cường hóa!",
+                            "<dark_gray>(Không cần phải cầm sẵn trên tay chính)"
+                    ), false), null);
+            menu.setItem(13, MenuHolder.makeIcon(plugin, Material.ORANGE_STAINED_GLASS_PANE,
+                    "<gray>Chọn trang bị bên dưới ▸", List.of(), false), null);
+            menu.setItem(15, MenuHolder.makeIcon(plugin, Material.ANVIL,
+                    "<gold><bold>⚒ Chọn Đồ Để Rèn</bold></gold>",
+                    List.of(
+                            "<gray>Hỗ trợ Kiếm, Rìu, Đinh Ba, Cung & vũ khí/sách phép EndlessTraveler.",
+                            "<yellow>Giới hạn cường hóa hiện tại theo Chương: <gold>+" + chapterCap + "</gold>"
+                    ), false), null);
         } else {
-            menu.setItem(11, hand.clone(), null);
+            menu.setItem(11, target.clone(), (p, c) -> {
+                p.playSound(p.getLocation(), Sound.UI_BUTTON_CLICK, 0.7f, 0.9f);
+                open(plugin, p, -1);
+            });
+            menu.setItem(13, MenuHolder.makeIcon(plugin, Material.BLAZE_POWDER,
+                    "<gold>⚒ Đã đặt vào đe</gold>",
+                    List.of(
+                            "<gray>Trang bị ở ô túi đồ #<yellow>" + (selectedSlot + 1) + "</yellow>",
+                            "<gray>Click vào ô trang bị bên trái để bỏ chọn,",
+                            "<gray>hoặc click món khác trong túi đồ để đổi."
+                    ), false), null);
             if (curLvl >= ForgeManager.MAX_LEVEL) {
                 menu.setItem(15, MenuHolder.makeIcon(plugin, Material.NETHER_STAR,
                         "<gold><bold>Đã Đạt Cấp Tối Đa (+10)!</bold></gold>",
@@ -66,13 +96,24 @@ public class ForgeGui {
                 lore.add("");
                 lore.add("<gold><bold>▸ Click để Cường Hóa!</bold></gold>");
 
+                final int chosenSlot = selectedSlot;
                 menu.setItem(15, MenuHolder.makeIcon(plugin, Material.ANVIL,
                         "<gold><bold>Cường Hóa Lên +" + (curLvl + 1) + "</bold></gold>", lore, true), (p, c) -> {
-                    forge.attemptEnhance(p);
-                    open(plugin, p);
+                    forge.attemptEnhance(p, chosenSlot);
+                    open(plugin, p, chosenSlot);
                 });
             }
         }
+
+        menu.setBottomSlotClickHandler((p, slot, clicked) -> {
+            if (!forge.isEnhanceable(clicked)) {
+                plugin.getMessages().send(p, "forge-invalid-item");
+                p.playSound(p.getLocation(), Sound.ENTITY_VILLAGER_NO, 0.8f, 1.0f);
+                return;
+            }
+            p.playSound(p.getLocation(), Sound.BLOCK_ANVIL_PLACE, 0.7f, 1.3f);
+            open(plugin, p, slot);
+        });
 
         menu.setItem(31, MenuHolder.makeIcon(plugin, Material.ARROW, "<yellow>◀ Quay lại Sổ Tay</yellow>", List.of(), false),
                 (p, c) -> MainMenuGui.open(plugin, p));

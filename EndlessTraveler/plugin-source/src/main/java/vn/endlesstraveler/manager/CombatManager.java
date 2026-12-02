@@ -19,7 +19,9 @@ import org.bukkit.event.block.Action;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.entity.EntityTargetLivingEntityEvent;
+import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.event.player.PlayerRespawnEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
@@ -69,9 +71,36 @@ public class CombatManager implements Listener {
     private final Map<UUID, Long> chronicleAegisCooldown = new HashMap<>();
     private final Map<UUID, Long> chapterWarnCooldown = new HashMap<>();
     private final Set<UUID> inComboSweep = new HashSet<>();
+    private final Set<UUID> awaitingRespawn = new HashSet<>();
 
     public CombatManager(EndlessTravelerPlugin plugin) {
         this.plugin = plugin;
+    }
+
+    public void markDead(UUID uuid) {
+        if (uuid != null) awaitingRespawn.add(uuid);
+    }
+
+    public void clearDead(UUID uuid) {
+        if (uuid != null) awaitingRespawn.remove(uuid);
+    }
+
+    public boolean isSafeToHeal(Player player) {
+        return player != null
+                && player.isOnline()
+                && !player.isDead()
+                && player.getHealth() > 0.0
+                && !awaitingRespawn.contains(player.getUniqueId());
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onPlayerDeathLock(PlayerDeathEvent event) {
+        markDead(event.getPlayer().getUniqueId());
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST)
+    public void onPlayerRespawnUnlock(PlayerRespawnEvent event) {
+        clearDead(event.getPlayer().getUniqueId());
     }
 
     public static Double getRetiredWeaponCap(String itemId) {
@@ -199,6 +228,9 @@ public class CombatManager implements Listener {
 
         if (!(event.getDamager() instanceof Player attacker)) return;
         if (!(event.getEntity() instanceof LivingEntity target)) return;
+        if (attacker.equals(target)) return;
+        if (event.getCause() == EntityDamageEvent.DamageCause.THORNS) return;
+        if (!isSafeToHeal(attacker)) return;
         if (inComboSweep.contains(attacker.getUniqueId())) return;
 
         ItemStack weapon = attacker.getInventory().getItemInMainHand();
@@ -266,15 +298,27 @@ public class CombatManager implements Listener {
         }
 
         event.setDamage(damage);
+    }
 
-        // Vampiric ring lifesteal (capped 5% up to 3.0 HP/hit)
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onVampiricLifesteal(EntityDamageByEntityEvent event) {
+        if (!(event.getDamager() instanceof Player attacker)) return;
+        if (!(event.getEntity() instanceof LivingEntity target)) return;
+        if (attacker.equals(target)) return;
+        if (event.getCause() == EntityDamageEvent.DamageCause.THORNS) return;
+        if (!isSafeToHeal(attacker)) return;
+        if (plugin.getCompanionManager().isCompanionEntity(target)) return;
+
+        double finalDmg = event.getFinalDamage();
+        if (finalDmg <= 0.1) return;
+
         PlayerProfile profile = plugin.getDatabaseManager().getOrLoad(attacker.getUniqueId(), attacker.getName());
-        if (plugin.getAccessoryManager().hasAccessory(profile, "et_ring_vampiric")) {
-            double heal = Math.min(3.0, damage * AccessoryManager.VAMPIRIC_LIFESTEAL);
-            AttributeInstance maxHp = attacker.getAttribute(Attribute.MAX_HEALTH);
-            if (maxHp != null && heal > 0.1) {
-                attacker.setHealth(Math.min(maxHp.getValue(), attacker.getHealth() + heal));
-            }
+        if (!plugin.getAccessoryManager().hasAccessory(profile, "et_ring_vampiric")) return;
+
+        double heal = Math.min(3.0, finalDmg * AccessoryManager.VAMPIRIC_LIFESTEAL);
+        AttributeInstance maxHp = attacker.getAttribute(Attribute.MAX_HEALTH);
+        if (maxHp != null && heal > 0.1 && isSafeToHeal(attacker)) {
+            attacker.setHealth(Math.min(maxHp.getValue(), attacker.getHealth() + heal));
         }
     }
 
@@ -341,6 +385,7 @@ public class CombatManager implements Listener {
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onChronicleAegis(EntityDamageEvent event) {
         if (!(event.getEntity() instanceof Player player)) return;
+        if (!isSafeToHeal(player)) return;
         if (player.getHealth() - event.getFinalDamage() > 0.5) return;
 
         PlayerProfile profile = plugin.getDatabaseManager().getOrLoad(player.getUniqueId(), player.getName());
@@ -411,5 +456,6 @@ public class CombatManager implements Listener {
         chronicleAegisCooldown.remove(uuid);
         chapterWarnCooldown.remove(uuid);
         inComboSweep.remove(uuid);
+        awaitingRespawn.remove(uuid);
     }
 }

@@ -250,22 +250,31 @@ public class MainMenuGui {
             ProgressGui.open(plugin, p, 0);
         });
 
+        int bpCap = plugin.getBackpackManager().getCapacitySlots(profile);
+        int bpUsed = plugin.getBackpackManager().countUsedSlots(profile);
         menu.setItem(48, MenuHolder.makeIcon(plugin,
                 plugin.getOraxenHook().createGuiIcon("et_backpack", Material.CHEST),
-                "<gold><bold>🎒 Ba Lô Lữ Khách (27 Ô)</bold></gold>",
+                "<gold><bold>🎒 Ba Lô Lữ Khách (" + bpCap + " Ô)</bold></gold>",
                 List.of(
                         "<gray>Kho đồ di động lưu an toàn (không mất khi chết).",
-                        "<gray>Đang dùng: <yellow>" + plugin.getBackpackManager().countUsedSlots(profile) + "/27 ô</yellow>",
+                        "<gray>Đang dùng: <yellow>" + bpUsed + "/" + bpCap + " ô</yellow>",
+                        bpCap < 54
+                                ? "<gray>Mở rộng: <aqua>Mua thêm Ba Lô trong Shop → Chuột phải (+9 ô, tối đa 54)</aqua>"
+                                : "<green>✔ Đã mở khóa sức chứa tối đa 54 ô!",
                         "",
                         "<yellow>▸ Click để mở Ba Lô"
                 ), false), (p, c) -> plugin.getBackpackManager().open(p));
 
+        int wsMax = plugin.getWaystoneManager().getMaxWaystones(profile);
         menu.setItem(50, MenuHolder.makeIcon(plugin,
                 plugin.getOraxenHook().createGuiIcon("et_waystone_scroll", Material.LODESTONE),
-                "<aqua><bold>🗿 Đá Dịch Chuyển (Waystones)</bold></aqua>",
+                "<aqua><bold>🗿 Đá Dịch Chuyển (" + wsMax + " Ô)</bold></aqua>",
                 List.of(
-                        "<gray>Lưu tối đa 6 tọa độ cá nhân và dịch chuyển nhanh.",
-                        "<gray>Đã lưu: <aqua>" + profile.getWaystones().size() + "/6 điểm</aqua>",
+                        "<gray>Lưu tọa độ cá nhân và dịch chuyển nhanh mọi nơi.",
+                        "<gray>Đã lưu: <aqua>" + profile.getWaystones().size() + "/" + wsMax + " điểm</aqua>",
+                        wsMax < 12
+                                ? "<gray>Mở rộng: <aqua>Mua Cuộn Đá Dịch Chuyển → Chuột phải (+2 ô, tối đa 12)</aqua>"
+                                : "<green>✔ Đã mở khóa tối đa 12 ô Waystones!",
                         "",
                         "<yellow>▸ Click để mở Waystones"
                 ), false), (p, c) -> {

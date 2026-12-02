@@ -17,6 +17,7 @@ public class OriginGui {
     public static void openPicker(EndlessTravelerPlugin plugin, Player player, boolean consumeOrbOnPick) {
         PlayerProfile profile = plugin.getDatabaseManager().getOrLoad(player.getUniqueId(), player.getName());
         ElementType elem = plugin.getElementManager().ensureAssigned(player, profile, false);
+        String elemDisplay = plugin.getElementManager().formatElementsDisplay(player, profile);
 
         String title = consumeOrbOnPick
                 ? "<gradient:#FF66FF:#55FFFF><bold>🔮 Đổi Chủng Tộc (Tốn 1 Ngọc)</bold></gradient>"
@@ -27,9 +28,10 @@ public class OriginGui {
         menu.setItem(4, MenuHolder.makeIcon(plugin, elem.icon(),
                 "<gold><bold>Hệ Nguyên Tố Ngẫu Nhiên Của Bạn</bold></gold>",
                 List.of(
-                        "<gray>Hệ hiện tại: " + elem.coloredName(),
+                        "<gray>Hệ hiện tại: " + elemDisplay,
                         "<gray>Nội tại: <aqua>" + elem.passiveSummary() + "</aqua>",
                         "<gray>Khắc chế: " + elem.strongAgainstText(),
+                        "<gold>✦ Chủng tộc Nhân Loại có Tiềm Năng Song Hệ (2 Nguyên Tố) khi dùng Ngọc Luân Hồi!</gold>",
                         "",
                         "<yellow>▸ Hãy chọn 1 trong 9 Chủng Tộc bên dưới!"
                 ), true), null);
@@ -86,26 +88,44 @@ public class OriginGui {
         oLore.add("<red><bold>✖ Điểm Yếu:</bold></red>");
         for (String w : origin.weaknesses()) oLore.add("  <red>- <gray>" + w);
         oLore.add("");
-        oLore.add("<aqua>⚡ Kỹ năng (<yellow>Shift+F</yellow> hoặc <yellow>/et power</yellow>):");
-        oLore.add("  <gold>" + origin.activeName() + " <dark_gray>(" + origin.activeManaCost() + " Mana | " + origin.activeCooldownSec() + "s)</dark_gray>");
-        oLore.add("  <gray>" + origin.activeDesc());
-        oLore.add("");
-        oLore.add("<yellow>▸ Click để kích hoạt ngay Kỹ Năng Tộc!");
+        if (origin == OriginType.HUMAN) {
+            oLore.add("<gold>✦ Tiềm Năng Song Hệ (Nội Tại — Không dùng Shift+F)</gold>");
+            oLore.add("  <gray>" + origin.activeDesc());
+            oLore.add("");
+            oLore.add("<dark_gray>(Click vào Ngọc Luân Hồi bên phải để chọn 2 Hệ Nguyên Tố)");
+        } else {
+            oLore.add("<aqua>⚡ Kỹ năng (<yellow>Shift+F</yellow> hoặc <yellow>/et power</yellow>):");
+            oLore.add("  <gold>" + origin.activeName() + " <dark_gray>(" + origin.activeManaCost() + " Mana | " + origin.activeCooldownSec() + "s)</dark_gray>");
+            oLore.add("  <gray>" + origin.activeDesc());
+            oLore.add("");
+            oLore.add("<yellow>▸ Click để kích hoạt ngay Kỹ Năng Tộc!");
+        }
         menu.setItem(11, MenuHolder.makeIcon(plugin, origin.icon(), origin.coloredName(), oLore, true), (p, c) -> {
             p.closeInventory();
             plugin.getOriginManager().triggerActivePower(p);
         });
 
+        ElementType secElem = plugin.getElementManager().getSecondaryElement(profile);
+        String elemDisplay = plugin.getElementManager().formatElementsDisplay(player, profile);
         List<String> eLore = new ArrayList<>();
-        eLore.add("<gray>Hệ nguyên tố (Ngũ Hành MU): " + elem.coloredName());
-        eLore.add("<gray>Nội tại: <aqua>" + elem.passiveSummary() + "</aqua>");
+        eLore.add("<gray>Hệ nguyên tố (Ngũ Hành MU): " + elemDisplay);
+        eLore.add("<gray>Nội tại Chính: <aqua>" + elem.passiveSummary() + "</aqua>");
+        if (secElem.isPlayable()) {
+            eLore.add("<gray>Nội tại Phụ: <aqua>" + secElem.passiveSummary() + "</aqua>");
+            eLore.add("<gold>✦ Đang kích hoạt Song Hệ (hưởng khắc chế tốt nhất từ cả 2 Hệ!)</gold>");
+        } else if (origin == OriginType.HUMAN) {
+            eLore.add("<yellow>✦ Bạn là Nhân Loại — hãy dùng Ngọc Luân Hồi để thức tỉnh thêm Hệ thứ 2!</yellow>");
+        }
         eLore.add("");
-        eLore.add("<green>▲ Khắc chế mạnh: " + elem.strongAgainstText());
-        eLore.add("<red>▼ Bị khắc chế bởi: " + elem.weakAgainstText());
+        eLore.add("<green>▲ Khắc chế mạnh (" + elem.plainName() + "): " + elem.strongAgainstText());
+        eLore.add("<red>▼ Bị khắc chế bởi (" + elem.plainName() + "): " + elem.weakAgainstText());
+        if (secElem.isPlayable()) {
+            eLore.add("<green>▲ Khắc chế mạnh (" + secElem.plainName() + "): " + secElem.strongAgainstText());
+        }
         eLore.add("<gray>✦ Kẻ địch Vô Hệ (None): <gold>120% Sát Thương</gold>");
         eLore.add("");
         eLore.add("<dark_gray>Chu kỳ: Hỏa > Bóng Tối > Phong/Thổ > Thủy > Hỏa");
-        menu.setItem(13, MenuHolder.makeIcon(plugin, elem.icon(), elem.coloredName(), eLore, true), null);
+        menu.setItem(13, MenuHolder.makeIcon(plugin, elem.icon(), elemDisplay, eLore, true), null);
 
         boolean hasOrb = plugin.getOriginManager().hasRebirthOrb(player);
         menu.setItem(15, MenuHolder.makeIcon(plugin,

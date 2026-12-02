@@ -1,0 +1,37 @@
+# ==============================================================================
+# MythicMobs ExampleSkills (Rebalanced for EndlessTraveler)
+# ==============================================================================
+
+SmashAttack:
+  Cooldown: 12
+  Conditions:
+  - targetwithin{d=25}
+  Skills:
+  - message{cooldown=30;m="<mob.name><&co> Hahahah! I will crush you, fool!"} @PlayersInRadius{r=40}
+  - teleport @target
+  - effect:sound{s=entity.enderman.teleport;volume=1.0;pitch=0.5}
+  - delay 18
+  - damage{amount=5;ignoreArmor=false} @PlayersInRadius{r=5}
+  - throw{velocity=1.4;velocityY=0.6} @PlayersInRadius{r=5}
+  - effect:explosion @Self
+
+SummonSkeletons:
+  Cooldown: 20
+  Skills:
+  - message{m="<caster.name><&co> Arise, my minions!"} @PlayersInRadius{r=40}
+  - delay 20
+  - summon{mob=SkeletalMinion;amount=2;noise=5} @Self
+  - delay 20
+  - summon{mob=SkeletalMinion;amount=2;noise=5} @Self
+
+SheepStaticShock:
+  Cooldown: 6
+  Skills:
+  - effect:lightning @PlayersInRadius{r=8}
+  - damage{amount=3;ignoreArmor=false} @PlayersInRadius{r=6}
+
+AngrySludgePoison:
+  Cooldown: 14
+  Skills:
+  - potion{type=POISON;lvl=1;duration=60} @PlayersInRadius{r=8}
+  - effect:particles{p=happy_villager;amount=80;hSpread=8;ySpread=1;speed=0;yOffset=0.5} @Self

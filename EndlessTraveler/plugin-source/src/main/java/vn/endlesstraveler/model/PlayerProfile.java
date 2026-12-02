@@ -27,8 +27,11 @@ public class PlayerProfile {
     private boolean petActive = false;
     private long petReviveAt = 0L;
     private String backpackData = "";
+    private int backpackRows = 1;
+    private int waystoneSlots = 2;
     private String originType = "";
     private String elementType = "";
+    private String secondaryElementType = "";
     private long foodManaBuffUntil = 0L;
     private double foodManaBonusRegen = 0.0;
     private boolean dirty = false;
@@ -73,6 +76,12 @@ public class PlayerProfile {
     public String getElementType() { return elementType; }
     public void setElementType(String elementType) {
         this.elementType = elementType == null ? "" : elementType;
+        this.dirty = true;
+    }
+
+    public String getSecondaryElementType() { return secondaryElementType; }
+    public void setSecondaryElementType(String secondaryElementType) {
+        this.secondaryElementType = secondaryElementType == null ? "" : secondaryElementType;
         this.dirty = true;
     }
 
@@ -137,6 +146,18 @@ public class PlayerProfile {
     public long getPetReviveAt() { return petReviveAt; }
     public void setPetReviveAt(long petReviveAt) {
         this.petReviveAt = Math.max(0L, petReviveAt);
+        this.dirty = true;
+    }
+
+    public int getBackpackRows() { return backpackRows; }
+    public void setBackpackRows(int backpackRows) {
+        this.backpackRows = Math.max(1, Math.min(6, backpackRows));
+        this.dirty = true;
+    }
+
+    public int getWaystoneSlots() { return waystoneSlots; }
+    public void setWaystoneSlots(int waystoneSlots) {
+        this.waystoneSlots = Math.max(2, Math.min(12, waystoneSlots));
         this.dirty = true;
     }
 

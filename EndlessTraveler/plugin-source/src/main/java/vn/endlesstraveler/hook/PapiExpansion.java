@@ -59,7 +59,7 @@ public class PapiExpansion extends PlaceholderExpansion {
                 OriginType o = OriginType.fromString(profile.getOriginType());
                 yield o != null ? o.displayName() : "Chưa chọn";
             }
-            case "element" -> ElementType.fromString(profile.getElementType()).plainName();
+            case "element" -> plugin.getElementManager().formatElementsPlain(player.isOnline() ? player.getPlayer() : null, profile);
             default -> null;
         };
     }

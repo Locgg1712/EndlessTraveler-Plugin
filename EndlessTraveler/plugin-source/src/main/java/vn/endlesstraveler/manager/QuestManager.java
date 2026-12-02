@@ -11,6 +11,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import vn.endlesstraveler.EndlessTravelerPlugin;
 import vn.endlesstraveler.model.*;
+import vn.endlesstraveler.util.InventoryUtil;
 
 import java.time.Duration;
 import java.util.*;
@@ -291,6 +292,17 @@ public class QuestManager {
             return;
         }
 
+        List<ItemStack> rewardStacks = new ArrayList<>();
+        for (String spec : quest.rewardItems()) {
+            String[] parts = spec.split(":");
+            String itemId = parts[0].trim();
+            int amt = parts.length > 1 ? parseSafeInt(parts[1].trim(), 1) : 1;
+            ItemStack reward = plugin.getOraxenHook().createItem(itemId, amt);
+            if (reward != null) {
+                rewardStacks.add(reward);
+            }
+        }
+
         if (!profile.getCompletedQuests().contains(quest.id())) {
             if (quest.type() == QuestType.COLLECT_ITEM) {
                 int count = countMatchingItems(player, quest.target());
@@ -298,6 +310,13 @@ public class QuestManager {
                     plugin.getMessages().send(player, "quest-need-items", Map.of(
                             "amount", String.valueOf(quest.amount()),
                             "item", plugin.getOraxenHook().friendlyName(quest.target())
+                    ));
+                    player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 0.8f, 1.0f);
+                    return;
+                }
+                if (!rewardStacks.isEmpty() && !InventoryUtil.canFit(player, rewardStacks)) {
+                    plugin.getMessages().send(player, "inventory-full-need-slots", Map.of(
+                            "needed", String.valueOf(InventoryUtil.missingSlots(player, rewardStacks))
                     ));
                     player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 0.8f, 1.0f);
                     return;
@@ -312,12 +331,25 @@ public class QuestManager {
                     player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 0.8f, 1.0f);
                     return;
                 }
+                if (!rewardStacks.isEmpty() && !InventoryUtil.canFit(player, rewardStacks)) {
+                    plugin.getMessages().send(player, "inventory-full-need-slots", Map.of(
+                            "needed", String.valueOf(InventoryUtil.missingSlots(player, rewardStacks))
+                    ));
+                    player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 0.8f, 1.0f);
+                    return;
+                }
                 profile.getQuestProgress().put(quest.id(), quest.amount());
                 profile.getCompletedQuests().add(quest.id());
             } else {
                 player.playSound(player.getLocation(), Sound.UI_BUTTON_CLICK, 0.6f, 0.8f);
                 return;
             }
+        } else if (!rewardStacks.isEmpty() && !InventoryUtil.canFit(player, rewardStacks)) {
+            plugin.getMessages().send(player, "inventory-full-need-slots", Map.of(
+                    "needed", String.valueOf(InventoryUtil.missingSlots(player, rewardStacks))
+            ));
+            player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 0.8f, 1.0f);
+            return;
         }
 
         // Grant rewards
@@ -332,17 +364,8 @@ public class QuestManager {
         if (quest.rewardXp() > 0) {
             player.giveExp(quest.rewardXp());
         }
-        for (String spec : quest.rewardItems()) {
-            String[] parts = spec.split(":");
-            String itemId = parts[0].trim();
-            int amt = parts.length > 1 ? parseSafeInt(parts[1].trim(), 1) : 1;
-            ItemStack reward = plugin.getOraxenHook().createItem(itemId, amt);
-            if (reward != null) {
-                Map<Integer, ItemStack> left = player.getInventory().addItem(reward);
-                for (ItemStack drop : left.values()) {
-                    player.getWorld().dropItemNaturally(player.getLocation(), drop);
-                }
-            }
+        for (ItemStack reward : rewardStacks) {
+            InventoryUtil.giveOrDrop(plugin, player, reward);
         }
         if (quest.unlockTitle() != null && !quest.unlockTitle().isEmpty()) {
             profile.getUnlockedTitles().add(quest.unlockTitle());

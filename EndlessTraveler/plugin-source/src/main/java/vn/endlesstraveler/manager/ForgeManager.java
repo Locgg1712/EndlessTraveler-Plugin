@@ -96,7 +96,15 @@ public class ForgeManager {
     }
 
     public boolean attemptEnhance(Player player) {
-        ItemStack hand = player.getInventory().getItemInMainHand();
+        return attemptEnhance(player, player.getInventory().getHeldItemSlot());
+    }
+
+    public boolean attemptEnhance(Player player, int inventorySlot) {
+        if (inventorySlot < 0 || inventorySlot >= player.getInventory().getSize()) {
+            plugin.getMessages().send(player, "forge-invalid-item");
+            return false;
+        }
+        ItemStack hand = player.getInventory().getItem(inventorySlot);
         if (!isEnhanceable(hand)) {
             plugin.getMessages().send(player, "forge-invalid-item");
             return false;
@@ -161,6 +169,7 @@ public class ForgeManager {
 
         int next = cur + 1;
         applyEnhanceMeta(hand, next);
+        player.getInventory().setItem(inventorySlot, hand);
         player.playSound(player.getLocation(), Sound.BLOCK_ANVIL_USE, 1.0f, 1.25f);
         player.getWorld().spawnParticle(Particle.TOTEM_OF_UNDYING, player.getLocation().add(0, 1.2, 0), 25, 0.5, 0.5, 0.5, 0.1);
         plugin.getMessages().send(player, "forge-success", Map.of("level", String.valueOf(next)));

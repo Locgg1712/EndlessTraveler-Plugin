@@ -59,7 +59,10 @@ public class DatabaseManager {
                         origin_type TEXT NOT NULL DEFAULT '',
                         element_type TEXT NOT NULL DEFAULT '',
                         owned_pets TEXT NOT NULL DEFAULT '',
-                        pet_revive_at INTEGER NOT NULL DEFAULT 0
+                        pet_revive_at INTEGER NOT NULL DEFAULT 0,
+                        backpack_rows INTEGER NOT NULL DEFAULT 1,
+                        waystone_slots INTEGER NOT NULL DEFAULT 2,
+                        secondary_element_type TEXT NOT NULL DEFAULT ''
                     )
                     """);
             }
@@ -77,6 +80,9 @@ public class DatabaseManager {
             ensureColumn("element_type", "TEXT NOT NULL DEFAULT ''");
             ensureColumn("owned_pets", "TEXT NOT NULL DEFAULT ''");
             ensureColumn("pet_revive_at", "INTEGER NOT NULL DEFAULT 0");
+            ensureColumn("backpack_rows", "INTEGER NOT NULL DEFAULT 1");
+            ensureColumn("waystone_slots", "INTEGER NOT NULL DEFAULT 2");
+            ensureColumn("secondary_element_type", "TEXT NOT NULL DEFAULT ''");
         } catch (Exception e) {
             plugin.getLogger().severe("Lỗi khởi tạo SQLite: " + e.getMessage());
         }
@@ -162,6 +168,11 @@ public class DatabaseManager {
                         profile.getOwnedPets().add(profile.getPetType().toUpperCase(Locale.ROOT));
                     }
                     profile.setPetReviveAt(rs.getLong("pet_revive_at"));
+                    int bpRows = rs.getInt("backpack_rows");
+                    profile.setBackpackRows(!rs.wasNull() && bpRows >= 1 ? bpRows : 1);
+                    int wsSlots = rs.getInt("waystone_slots");
+                    profile.setWaystoneSlots(!rs.wasNull() && wsSlots >= 2 ? wsSlots : 2);
+                    profile.setSecondaryElementType(rs.getString("secondary_element_type"));
                     profile.clearDirty();
                 } else {
                     profile.markDirty();
@@ -181,8 +192,9 @@ public class DatabaseManager {
                 region_titles_enabled, unlocked_chapters, quest_progress, completed_quests,
                 claimed_quests, bosses_slain, unlocked_titles, unlocked_realms,
                 accessories, pet_type, pet_level, pet_active, discovered_biomes,
-                backpack_data, waystones, origin_type, element_type, owned_pets, pet_revive_at
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                backpack_data, waystones, origin_type, element_type, owned_pets, pet_revive_at,
+                backpack_rows, waystone_slots, secondary_element_type
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             ON CONFLICT(uuid) DO UPDATE SET
                 name = excluded.name,
                 coins = excluded.coins,
@@ -208,7 +220,10 @@ public class DatabaseManager {
                 origin_type = excluded.origin_type,
                 element_type = excluded.element_type,
                 owned_pets = excluded.owned_pets,
-                pet_revive_at = excluded.pet_revive_at
+                pet_revive_at = excluded.pet_revive_at,
+                backpack_rows = excluded.backpack_rows,
+                waystone_slots = excluded.waystone_slots,
+                secondary_element_type = excluded.secondary_element_type
             """;
         try (PreparedStatement ps = connection.prepareStatement(sql)) {
             ps.setString(1, profile.getUuid().toString());
@@ -237,6 +252,9 @@ public class DatabaseManager {
             ps.setString(24, profile.getElementType());
             ps.setString(25, writeSet(profile.getOwnedPets()));
             ps.setLong(26, profile.getPetReviveAt());
+            ps.setInt(27, profile.getBackpackRows());
+            ps.setInt(28, profile.getWaystoneSlots());
+            ps.setString(29, profile.getSecondaryElementType());
             ps.executeUpdate();
             profile.clearDirty();
         } catch (SQLException e) {

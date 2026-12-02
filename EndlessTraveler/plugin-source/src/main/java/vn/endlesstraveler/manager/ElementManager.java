@@ -16,6 +16,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import vn.endlesstraveler.EndlessTravelerPlugin;
 import vn.endlesstraveler.model.ElementType;
+import vn.endlesstraveler.model.OriginType;
 import vn.endlesstraveler.model.PlayerProfile;
 
 import java.time.Duration;
@@ -61,6 +62,45 @@ public class ElementManager implements Listener {
         bossElements.put("ET_EndlessOverlord", ElementType.DARKNESS);
     }
 
+    public boolean isDualElementEligible(PlayerProfile profile) {
+        return profile != null && OriginType.fromString(profile.getOriginType()) == OriginType.HUMAN;
+    }
+
+    public ElementType getSecondaryElement(PlayerProfile profile) {
+        if (!isDualElementEligible(profile)) return ElementType.NONE;
+        ElementType primary = ElementType.fromString(profile.getElementType());
+        ElementType secondary = ElementType.fromString(profile.getSecondaryElementType());
+        if (!secondary.isPlayable() || secondary == primary) return ElementType.NONE;
+        return secondary;
+    }
+
+    public List<ElementType> getActiveElements(Player player, PlayerProfile profile) {
+        ElementType primary = ensureAssigned(player, profile, false);
+        ElementType secondary = getSecondaryElement(profile);
+        if (secondary.isPlayable() && secondary != primary) {
+            return List.of(primary, secondary);
+        }
+        return List.of(primary);
+    }
+
+    public String formatElementsDisplay(Player player, PlayerProfile profile) {
+        ElementType primary = ensureAssigned(player, profile, false);
+        ElementType secondary = getSecondaryElement(profile);
+        if (secondary.isPlayable()) {
+            return primary.coloredName() + " <gray>+</gray> " + secondary.coloredName();
+        }
+        return primary.coloredName();
+    }
+
+    public String formatElementsPlain(Player player, PlayerProfile profile) {
+        ElementType primary = player != null ? ensureAssigned(player, profile, false) : ElementType.fromString(profile.getElementType());
+        ElementType secondary = getSecondaryElement(profile);
+        if (secondary.isPlayable()) {
+            return primary.plainName() + " + " + secondary.plainName();
+        }
+        return primary.plainName();
+    }
+
     public ElementType ensureAssigned(Player player, PlayerProfile profile, boolean announce) {
         ElementType current = ElementType.fromString(profile.getElementType());
         if (current.isPlayable()) {
@@ -69,7 +109,7 @@ public class ElementManager implements Listener {
         ElementType rolled = ElementType.randomPlayable();
         profile.setElementType(rolled.name());
         applyPassiveStats(player, profile);
-        if (announce && player.isOnline()) {
+        if (announce && player != null && player.isOnline()) {
             player.playSound(player.getLocation(), Sound.BLOCK_AMETHYST_BLOCK_CHIME, 1.0f, 1.2f);
             plugin.getMessages().send(player, "element-assigned", Map.of(
                     "element", rolled.coloredName(),
@@ -108,12 +148,158 @@ public class ElementManager implements Listener {
         ));
     }
 
+    public void setSecondaryElement(Player player, PlayerProfile profile, ElementType target) {
+        if (!isDualElementEligible(profile) || target == null || !target.isPlayable()) return;
+        ElementType primary = ensureAssigned(player, profile, false);
+        if (target == primary) return;
+        profile.setSecondaryElementType(target.name());
+        applyPassiveStats(player, profile);
+        player.playSound(player.getLocation(), Sound.UI_TOAST_CHALLENGE_COMPLETE, 0.9f, 1.3f);
+        player.getWorld().spawnParticle(target.particle(), player.getLocation().add(0, 1.2, 0), 32, 0.6, 0.7, 0.6, 0.06);
+        player.showTitle(Title.title(
+                plugin.getMessages().parse(formatElementsDisplay(player, profile)),
+                plugin.getMessages().parse("<gold>✦ Tiềm Năng Song Hệ Nhân Loại</gold>"),
+                Title.Times.times(Duration.ofMillis(300), Duration.ofMillis(2400), Duration.ofMillis(500))
+        ));
+        plugin.getMessages().send(player, "element-secondary-changed", Map.of(
+                "element", target.coloredName(),
+                "passive", target.passiveSummary()
+        ));
+    }
+
+    public void setElementForHuman(Player player, PlayerProfile profile, ElementType newPrimary) {
+        if (newPrimary == null || !newPrimary.isPlayable()) return;
+        if (!isDualElementEligible(profile)) {
+            setElement(player, profile, newPrimary);
+            return;
+        }
+        ElementType oldSec = getSecondaryElement(profile);
+        profile.setElementType(newPrimary.name());
+        if (!oldSec.isPlayable() || oldSec == newPrimary) {
+            List<ElementType> others = new ArrayList<>();
+            for (ElementType t : ElementType.playableValues()) {
+                if (t != newPrimary) others.add(t);
+            }
+            oldSec = others.get(ThreadLocalRandom.current().nextInt(others.size()));
+            profile.setSecondaryElementType(oldSec.name());
+        }
+        applyPassiveStats(player, profile);
+        player.playSound(player.getLocation(), Sound.UI_TOAST_CHALLENGE_COMPLETE, 0.95f, 1.25f);
+        player.getWorld().spawnParticle(newPrimary.particle(), player.getLocation().add(0, 1.2, 0), 24, 0.6, 0.7, 0.6, 0.06);
+        player.getWorld().spawnParticle(oldSec.particle(), player.getLocation().add(0, 1.2, 0), 24, 0.6, 0.7, 0.6, 0.06);
+        String combined = formatElementsDisplay(player, profile);
+        player.showTitle(Title.title(
+                plugin.getMessages().parse(combined),
+                plugin.getMessages().parse("<gold>✦ Tiềm Năng Song Hệ Nhân Loại</gold>"),
+                Title.Times.times(Duration.ofMillis(300), Duration.ofMillis(2500), Duration.ofMillis(500))
+        ));
+        plugin.getMessages().send(player, "element-dual-changed", Map.of("elements", combined));
+    }
+
+    public static ElementType rollDistinctElement(ElementType... excluded) {
+        Set<ElementType> skip = new HashSet<>();
+        if (excluded != null) {
+            for (ElementType e : excluded) {
+                if (e != null && e.isPlayable()) skip.add(e);
+            }
+        }
+        List<ElementType> candidates = new ArrayList<>();
+        for (ElementType t : ElementType.playableValues()) {
+            if (!skip.contains(t)) {
+                candidates.add(t);
+            }
+        }
+        if (candidates.isEmpty()) {
+            ElementType firstExcl = (excluded != null && excluded.length > 0) ? excluded[0] : ElementType.NONE;
+            for (ElementType t : ElementType.playableValues()) {
+                if (t != firstExcl) candidates.add(t);
+            }
+        }
+        if (candidates.isEmpty()) {
+            return ElementType.randomPlayable();
+        }
+        return candidates.get(ThreadLocalRandom.current().nextInt(candidates.size()));
+    }
+
+    public void awakenRandomSecondary(Player player, PlayerProfile profile) {
+        if (!isDualElementEligible(profile)) return;
+        ElementType primary = ensureAssigned(player, profile, false);
+        ElementType rolled = rollDistinctElement(primary);
+        profile.setSecondaryElementType(rolled.name());
+        announceDualChange(player, profile, primary, rolled);
+    }
+
+    public void rerollPrimaryForHuman(Player player, PlayerProfile profile) {
+        if (!isDualElementEligible(profile)) {
+            rerollRandom(player, profile);
+            return;
+        }
+        ElementType primary = ensureAssigned(player, profile, false);
+        ElementType secondary = getSecondaryElement(profile);
+        if (!secondary.isPlayable()) {
+            awakenRandomSecondary(player, profile);
+            return;
+        }
+        ElementType nextPrimary = rollDistinctElement(primary, secondary);
+        profile.setElementType(nextPrimary.name());
+        announceDualChange(player, profile, nextPrimary, secondary);
+    }
+
+    public void rerollSecondaryForHuman(Player player, PlayerProfile profile) {
+        if (!isDualElementEligible(profile)) return;
+        ElementType primary = ensureAssigned(player, profile, false);
+        ElementType secondary = getSecondaryElement(profile);
+        if (!secondary.isPlayable()) {
+            awakenRandomSecondary(player, profile);
+            return;
+        }
+        ElementType nextSecondary = rollDistinctElement(secondary, primary);
+        profile.setSecondaryElementType(nextSecondary.name());
+        announceDualChange(player, profile, primary, nextSecondary);
+    }
+
+    public void rerollDualRandom(Player player, PlayerProfile profile) {
+        if (!isDualElementEligible(profile)) {
+            rerollRandom(player, profile);
+            return;
+        }
+        ElementType cur1 = ElementType.fromString(profile.getElementType());
+        ElementType cur2 = getSecondaryElement(profile);
+        List<ElementType> pool = new ArrayList<>(Arrays.asList(ElementType.playableValues()));
+        Collections.shuffle(pool, ThreadLocalRandom.current());
+        ElementType first = pool.get(0);
+        ElementType second = pool.get(1);
+        if ((first == cur1 && second == cur2) || (first == cur2 && second == cur1)) {
+            second = pool.get(2);
+        }
+        profile.setElementType(first.name());
+        profile.setSecondaryElementType(second.name());
+        announceDualChange(player, profile, first, second);
+    }
+
+    private void announceDualChange(Player player, PlayerProfile profile, ElementType first, ElementType second) {
+        applyPassiveStats(player, profile);
+        player.playSound(player.getLocation(), Sound.UI_TOAST_CHALLENGE_COMPLETE, 0.95f, 1.25f);
+        player.getWorld().spawnParticle(first.particle(), player.getLocation().add(0, 1.2, 0), 24, 0.6, 0.7, 0.6, 0.06);
+        player.getWorld().spawnParticle(second.particle(), player.getLocation().add(0, 1.2, 0), 24, 0.6, 0.7, 0.6, 0.06);
+        String combined = formatElementsDisplay(player, profile);
+        player.showTitle(Title.title(
+                plugin.getMessages().parse(combined),
+                plugin.getMessages().parse("<gold>✦ Tiềm Năng Song Hệ Nhân Loại</gold>"),
+                Title.Times.times(Duration.ofMillis(300), Duration.ofMillis(2500), Duration.ofMillis(500))
+        ));
+        plugin.getMessages().send(player, "element-dual-changed", Map.of("elements", combined));
+    }
+
     public void applyPassiveStats(Player player, PlayerProfile profile) {
-        ElementType elem = ElementType.fromString(profile.getElementType());
+        if (player == null || profile == null) return;
+        List<ElementType> active = getActiveElements(player, profile);
+        boolean hasEarth = active.contains(ElementType.EARTH);
+        boolean hasWind = active.contains(ElementType.WIND);
         applyAttribute(player.getAttribute(Attribute.ARMOR), elemArmorKey,
-                elem == ElementType.EARTH ? 2.0 : 0.0, AttributeModifier.Operation.ADD_NUMBER);
+                hasEarth ? 2.0 : 0.0, AttributeModifier.Operation.ADD_NUMBER);
         applyAttribute(player.getAttribute(Attribute.MOVEMENT_SPEED), elemSpeedKey,
-                elem == ElementType.WIND ? 0.06 : 0.0, AttributeModifier.Operation.ADD_SCALAR);
+                hasWind ? 0.06 : 0.0, AttributeModifier.Operation.ADD_SCALAR);
     }
 
     private void applyAttribute(AttributeInstance attr, NamespacedKey key, double val, AttributeModifier.Operation op) {
@@ -125,8 +311,8 @@ public class ElementManager implements Listener {
     }
 
     public double getBonusManaRegen(Player player, PlayerProfile profile) {
-        ElementType elem = ElementType.fromString(profile.getElementType());
-        if (elem == ElementType.WATER && (player.isInWater() || player.isInRain())) {
+        List<ElementType> active = getActiveElements(player, profile);
+        if (active.contains(ElementType.WATER) && (player.isInWater() || player.isInRain())) {
             return 1.2;
         }
         return 0.0;
@@ -143,6 +329,35 @@ public class ElementManager implements Listener {
             return bossElements.getOrDefault(bossId, ElementType.DARKNESS);
         }
         return mapVanillaMobElement(entity.getType());
+    }
+
+    private List<ElementType> getEntityElements(LivingEntity entity) {
+        if (entity instanceof Player p) {
+            PlayerProfile prof = plugin.getDatabaseManager().getOrLoad(p.getUniqueId(), p.getName());
+            return getActiveElements(p, prof);
+        }
+        return List.of(getEntityElement(entity));
+    }
+
+    public static double computeMultiElementMultiplier(List<ElementType> atkElems, List<ElementType> defElems,
+                                                       boolean targetBurning, boolean darkArea) {
+        double bestMult = 0.0;
+        for (ElementType atk : atkElems) {
+            double againstDef = Double.MAX_VALUE;
+            for (ElementType def : defElems) {
+                againstDef = Math.min(againstDef, atk.damageMultiplierAgainst(def));
+            }
+            if (againstDef == Double.MAX_VALUE) againstDef = 1.0;
+            if (atk == ElementType.FIRE && targetBurning) {
+                againstDef *= 1.06;
+            } else if (atk == ElementType.DARKNESS && darkArea) {
+                againstDef *= 1.10;
+            }
+            if (againstDef > bestMult) {
+                bestMult = againstDef;
+            }
+        }
+        return bestMult > 0.0 ? bestMult : 1.0;
     }
 
     private ElementType mapVanillaMobElement(EntityType type) {
@@ -170,17 +385,22 @@ public class ElementManager implements Listener {
         if (attacker == null || attacker.equals(defender)) return;
         if (plugin.getCompanionManager().isCompanionEntity(attacker)) return;
 
-        ElementType atkElem = getEntityElement(attacker);
-        ElementType defElem = getEntityElement(defender);
-        double mult = atkElem.damageMultiplierAgainst(defElem);
+        List<ElementType> atkElems = getEntityElements(attacker);
+        List<ElementType> defElems = getEntityElements(defender);
 
-        if (attacker instanceof Player player) {
-            if (atkElem == ElementType.FIRE && defender.getFireTicks() > 0) {
-                mult *= 1.06;
-            } else if (atkElem == ElementType.DARKNESS && player.getLocation().getBlock().getLightLevel() <= 7) {
-                mult *= 1.10;
+        boolean burning = attacker instanceof Player && defender.getFireTicks() > 0;
+        boolean dark = attacker instanceof Player pAtk && pAtk.getLocation().getBlock().getLightLevel() <= 7;
+
+        ElementType bestAtkElem = atkElems.get(0);
+        double bestMult = -1.0;
+        for (ElementType atk : atkElems) {
+            double m = computeMultiElementMultiplier(List.of(atk), defElems, burning, dark);
+            if (m > bestMult) {
+                bestMult = m;
+                bestAtkElem = atk;
             }
         }
+        double mult = bestMult > 0.0 ? bestMult : 1.0;
 
         if (defender instanceof Player defPlayer && plugin.getBossVisualManager().getBossId(attacker) != null) {
             mult = Math.min(mult, 1.10);
@@ -194,11 +414,11 @@ public class ElementManager implements Listener {
             event.setDamage(event.getDamage() * mult);
         }
 
-        if (mult >= 1.15 && atkElem.isPlayable()) {
-            defender.getWorld().spawnParticle(atkElem.particle(), defender.getLocation().add(0, 1.0, 0), 8, 0.3, 0.35, 0.3, 0.02);
+        if (mult >= 1.15 && bestAtkElem.isPlayable()) {
+            defender.getWorld().spawnParticle(bestAtkElem.particle(), defender.getLocation().add(0, 1.0, 0), 8, 0.3, 0.35, 0.3, 0.02);
         }
 
-        // Throttled chat hint only for meaningful fights (Bosses or PvP), never touching ActionBar
+        ElementType primaryDef = defElems.get(0);
         if (attacker instanceof Player p && (defender instanceof Player || plugin.getBossVisualManager().getBossId(defender) != null)) {
             if (mult >= 1.15 || mult <= 0.85) {
                 long now = System.currentTimeMillis();
@@ -207,8 +427,8 @@ public class ElementManager implements Listener {
                     hintCooldown.put(p.getUniqueId(), now);
                     String pct = Math.round(mult * 100) + "%";
                     plugin.getMessages().send(p, mult >= 1.15 ? "element-advantage" : "element-disadvantage", Map.of(
-                            "atk", atkElem.coloredName(),
-                            "def", defElem.coloredName(),
+                            "atk", bestAtkElem.coloredName(),
+                            "def", primaryDef.coloredName(),
                             "pct", pct
                     ));
                 }

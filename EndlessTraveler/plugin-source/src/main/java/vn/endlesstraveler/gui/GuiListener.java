@@ -16,7 +16,7 @@ public class GuiListener implements Listener {
         if (event.getClickedInventory().equals(event.getInventory())) {
             holder.handleClick(event.getRawSlot(), player, event.getClick());
         } else if (event.getClickedInventory().equals(player.getInventory())) {
-            holder.handleBottomClick(player, event.getCurrentItem());
+            holder.handleBottomClick(player, event.getSlot(), event.getCurrentItem());
         }
     }
 
