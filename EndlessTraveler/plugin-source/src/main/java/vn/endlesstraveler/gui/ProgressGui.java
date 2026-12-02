@@ -6,6 +6,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import vn.endlesstraveler.EndlessTravelerPlugin;
 import vn.endlesstraveler.manager.AccessoryManager;
+import vn.endlesstraveler.manager.DungeonBossManager;
 import vn.endlesstraveler.model.BossVisualSpec;
 import vn.endlesstraveler.model.Chapter;
 import vn.endlesstraveler.model.ElementType;
@@ -177,8 +178,11 @@ public class ProgressGui {
             ItemStack icon = slain
                     ? plugin.getOraxenHook().createGuiIcon(spec.helmetOraxenId(), Material.NETHER_STAR)
                     : new ItemStack(Material.GRAY_DYE);
+            String reqChId = DungeonBossManager.getRequiredChapterForBoss(bossId);
+            Chapter reqCh = plugin.getQuestManager().getChapter(reqChId);
+            String chapLabel = reqCh != null ? reqCh.title() : reqChId;
             menu.setItem(slots[idx], MenuHolder.makeIcon(plugin, icon, spec.displayName(), List.of(
-                    "<gray>ID: <dark_gray>" + bossId + "</dark_gray>",
+                    "<gray>Khu vực: <gold>" + chapLabel + "</gold>",
                     slain ? "<green>✔ Đã hạ gục: <gold>" + kills + " lần</gold></green>" : "<red>✘ Chưa từng đánh bại</red>"
             ), slain), null);
             idx++;

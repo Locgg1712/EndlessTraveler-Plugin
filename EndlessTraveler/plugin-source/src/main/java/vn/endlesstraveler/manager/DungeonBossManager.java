@@ -31,9 +31,11 @@ import vn.endlesstraveler.hook.OraxenHook;
 import vn.endlesstraveler.model.BossVisualSpec;
 import vn.endlesstraveler.model.Chapter;
 import vn.endlesstraveler.model.PlayerProfile;
+import vn.endlesstraveler.util.InventoryUtil;
 
 import java.time.Duration;
 import java.util.*;
+import java.util.concurrent.ThreadLocalRandom;
 
 public class DungeonBossManager {
     public record StructureRule(String primaryBoss, String secondaryBoss) {}
@@ -234,6 +236,61 @@ public class DungeonBossManager {
         return lastUnlocked;
     }
 
+    public record NewMapSelection(String bossId, boolean randomized, String nextStoryBoss) {}
+
+    public static boolean hasPendingStorylineBoss(PlayerProfile profile) {
+        if (profile == null) return true;
+        Set<String> unlocked = profile.getUnlockedChapters();
+        Set<String> claimed = profile.getClaimedQuests();
+        Map<String, Integer> slain = profile.getBossesSlain();
+        for (String bossId : STORYLINE_BOSS_ORDER) {
+            RitualSpec r = RITUAL_SPECS.get(bossId);
+            if (r == null || !unlocked.contains(r.requiredChapter())) continue;
+            if (!claimed.contains(r.questId()) || slain.getOrDefault(bossId, 0) <= 0) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static NewMapSelection selectBossForNewMap(PlayerProfile profile, Set<String> alreadyMappedBosses, Random random) {
+        List<String> unlocked = getUnlockedStorylineBosses(profile);
+        String nextStory = getNextStorylineBoss(profile);
+        Set<String> mapped = alreadyMappedBosses != null ? alreadyMappedBosses : Set.of();
+
+        if (!mapped.contains(nextStory) && hasPendingStorylineBoss(profile)) {
+            return new NewMapSelection(nextStory, false, nextStory);
+        }
+
+        if (unlocked.size() <= 1) {
+            return new NewMapSelection(nextStory, false, nextStory);
+        }
+
+        Random rng = random != null ? random : ThreadLocalRandom.current();
+        boolean hasNextMapAlready = mapped.contains(nextStory);
+
+        List<String> preferred = new ArrayList<>();
+        for (String b : unlocked) {
+            if (!mapped.contains(b) && (!hasNextMapAlready || !b.equals(nextStory))) {
+                preferred.add(b);
+            }
+        }
+        if (!preferred.isEmpty()) {
+            return new NewMapSelection(preferred.get(rng.nextInt(preferred.size())), true, nextStory);
+        }
+
+        List<String> fallback = new ArrayList<>();
+        for (String b : unlocked) {
+            if (!hasNextMapAlready || !b.equals(nextStory)) {
+                fallback.add(b);
+            }
+        }
+        if (fallback.isEmpty()) {
+            fallback = unlocked;
+        }
+        return new NewMapSelection(fallback.get(rng.nextInt(fallback.size())), true, nextStory);
+    }
+
     public static List<String> getUnlockedStorylineBosses(PlayerProfile profile) {
         List<String> list = new ArrayList<>();
         if (profile == null) return List.of("ET_ForestGuardian");
@@ -356,7 +413,7 @@ public class DungeonBossManager {
     public boolean tryPerformRitualFromCommand(Player player) {
         PlayerProfile profile = plugin.getDatabaseManager().getOrLoad(player.getUniqueId(), player.getName());
         plugin.getQuestManager().ensureDefaultUnlocked(profile);
-        ItemStack mapStack = findBossMapInInventory(player);
+        ItemStack mapStack = findBestBossMapInInventory(player);
         if (mapStack == null) {
             plugin.getMessages().send(player, "ritual-need-map");
             player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 0.8f, 1.0f);
@@ -379,31 +436,52 @@ public class DungeonBossManager {
                 BoundingBox box = gs.getBoundingBox().clone().expand(16.0);
                 if (!box.contains(loc.getX(), loc.getY(), loc.getZ())) continue;
 
-                String bossId = selectBossForRule(rule, profile, plugin.getConfigManager().getConfig().getBoolean("dungeon-boss.require-chapter", true));
-                if (bossId == null) {
-                    notifyChapterLocked(player, rule.primaryBoss(), System.currentTimeMillis());
-                    return false;
+                boolean requireChapter = plugin.getConfigManager().getConfig().getBoolean("dungeon-boss.require-chapter", true);
+                String boundBoss = getBoundBoss(mapItem);
+                String bossId;
+                if (boundBoss != null) {
+                    if (!boundBoss.equals(rule.primaryBoss()) && !boundBoss.equals(rule.secondaryBoss())) {
+                        BossVisualSpec boundSpec = plugin.getBossVisualManager().getByBossId(boundBoss);
+                        String boundName = boundSpec != null ? boundSpec.displayName() : boundBoss;
+                        plugin.getMessages().send(player, "boss-map-wrong-structure", Map.of(
+                                "boss", boundName,
+                                "structure", prettifyStruct(structKey)
+                        ));
+                        player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 0.8f, 1.0f);
+                        return false;
+                    }
+                    if (requireChapter && !hasUnlockedBossChapter(profile, boundBoss)) {
+                        notifyChapterLocked(player, boundBoss, System.currentTimeMillis());
+                        return false;
+                    }
+                    bossId = boundBoss;
+                } else {
+                    bossId = selectBossForRule(rule, profile, requireChapter);
+                    if (bossId == null) {
+                        notifyChapterLocked(player, rule.primaryBoss(), System.currentTimeMillis());
+                        return false;
+                    }
                 }
                 String instanceKey = buildInstanceKey(loc, structKey, box);
                 return tryPerformRitualSummon(player, profile, bossId, instanceKey, mapItem);
             }
         }
 
-        // Outside structure or sneaking: locate/cycle storyline boss structure
+        // Outside structure or sneaking: locate/cycle storyline or random unlocked boss structure
         List<String> unlockedBosses = getUnlockedStorylineBosses(profile);
-        String currentBound = null;
-        if (mapItem != null && mapItem.hasItemMeta()) {
-            currentBound = mapItem.getItemMeta().getPersistentDataContainer().get(mapBossKey, PersistentDataType.STRING);
-        }
+        String currentBound = getBoundBoss(mapItem);
 
         String targetBoss;
+        NewMapSelection rolledSelection = null;
         if (sneaking) {
             int idx = currentBound != null ? unlockedBosses.indexOf(currentBound) : -1;
             targetBoss = unlockedBosses.get((idx + 1) % unlockedBosses.size());
+        } else if (currentBound != null && unlockedBosses.contains(currentBound)) {
+            targetBoss = currentBound;
         } else {
-            targetBoss = (currentBound != null && unlockedBosses.contains(currentBound))
-                    ? currentBound
-                    : getNextStorylineBoss(profile);
+            Set<String> alreadyMapped = collectMappedBossesInInventory(player, mapItem);
+            rolledSelection = selectBossForNewMap(profile, alreadyMapped, ThreadLocalRandom.current());
+            targetBoss = rolledSelection.bossId();
         }
 
         BossVisualSpec spec = plugin.getBossVisualManager().getByBossId(targetBoss);
@@ -418,10 +496,24 @@ public class DungeonBossManager {
             ));
         }
 
+        boolean splitStack = !sneaking && mapItem != null && mapItem.getAmount() > 1 && currentBound == null;
+
         World world = player.getWorld();
         if (ritual != null && !ritual.matchesDimension(world.getEnvironment())) {
+            ItemStack targetMap = mapItem;
+            if (splitStack) {
+                mapItem.setAmount(mapItem.getAmount() - 1);
+                targetMap = mapItem.clone();
+                targetMap.setAmount(1);
+            }
             String dimName = formatDimensionName(ritual.dimension());
-            updateMapMetadata(mapItem, targetBoss, bossName, dimName + " (Chưa tới chiều không gian)", 0, 0, reqStr, false);
+            updateMapMetadata(targetMap, targetBoss, bossName, dimName + " (Chưa tới chiều không gian)", 0, 0, reqStr, false);
+            if (splitStack) {
+                InventoryUtil.giveOrDrop(plugin, player, targetMap);
+            }
+            if (rolledSelection != null && rolledSelection.randomized()) {
+                notifyRandomRolled(player, rolledSelection.nextStoryBoss(), bossName, reqStr);
+            }
             plugin.getMessages().send(player, "ritual-wrong-dimension", Map.of(
                     "boss", bossName,
                     "dimension", dimName,
@@ -468,10 +560,22 @@ public class DungeonBossManager {
         String dir = cardinalDirection(tx - playerLoc.getX(), tz - playerLoc.getZ());
         String prettyStruct = prettifyStruct(bestStructKey);
 
-        attachMapView(world, mapItem, tx, tz);
-        updateMapMetadata(mapItem, targetBoss, bossName, prettyStruct, tx, tz, reqStr, true);
+        ItemStack targetMap = mapItem;
+        if (splitStack) {
+            mapItem.setAmount(mapItem.getAmount() - 1);
+            targetMap = mapItem.clone();
+            targetMap.setAmount(1);
+        }
+        attachMapView(world, targetMap, tx, tz);
+        updateMapMetadata(targetMap, targetBoss, bossName, prettyStruct, tx, tz, reqStr, true);
+        if (splitStack) {
+            InventoryUtil.giveOrDrop(plugin, player, targetMap);
+        }
 
         player.playSound(playerLoc, Sound.UI_CARTOGRAPHY_TABLE_TAKE_RESULT, 1.0f, 1.1f);
+        if (rolledSelection != null && rolledSelection.randomized()) {
+            notifyRandomRolled(player, rolledSelection.nextStoryBoss(), bossName, reqStr);
+        }
         plugin.getMessages().send(player, "boss-map-located", Map.of(
                 "boss", bossName,
                 "structure", prettyStruct,
@@ -482,6 +586,16 @@ public class DungeonBossManager {
                 "ritual", reqStr
         ));
         return true;
+    }
+
+    private void notifyRandomRolled(Player player, String nextStoryBoss, String rolledBossName, String reqStr) {
+        BossVisualSpec nextSpec = plugin.getBossVisualManager().getByBossId(nextStoryBoss);
+        String nextName = nextSpec != null ? nextSpec.displayName() : nextStoryBoss;
+        plugin.getMessages().send(player, "boss-map-random-rolled", Map.of(
+                "boss", rolledBossName,
+                "next", nextName,
+                "ritual", reqStr
+        ));
     }
 
     private boolean tryPerformRitualSummon(Player player, PlayerProfile profile, String bossId, String instanceKey, ItemStack mapItem) {
@@ -552,13 +666,67 @@ public class DungeonBossManager {
         return plugin.getSpellManager().trySummonBoss(player, spec, true, instanceKey);
     }
 
-    private ItemStack findBossMapInInventory(Player player) {
-        ItemStack hand = player.getInventory().getItemInMainHand();
-        if (plugin.getOraxenHook().matchesId(hand, "et_boss_map")) return hand;
+    private String getBoundBoss(ItemStack stack) {
+        if (stack == null || stack.getType() == Material.AIR || !stack.hasItemMeta()) return null;
+        String val = stack.getItemMeta().getPersistentDataContainer().get(mapBossKey, PersistentDataType.STRING);
+        return (val != null && !val.isBlank()) ? val : null;
+    }
+
+    private Set<String> collectMappedBossesInInventory(Player player, ItemStack exclude) {
+        Set<String> mapped = new LinkedHashSet<>();
+        if (player == null) return mapped;
         for (ItemStack item : player.getInventory().getContents()) {
-            if (plugin.getOraxenHook().matchesId(item, "et_boss_map")) return item;
+            if (item == null || item == exclude) continue;
+            if (!plugin.getOraxenHook().matchesId(item, "et_boss_map")) continue;
+            String bound = getBoundBoss(item);
+            if (bound != null) {
+                mapped.add(bound);
+            }
         }
-        return null;
+        return mapped;
+    }
+
+    private ItemStack findBestBossMapInInventory(Player player) {
+        StructureRule currentRule = null;
+        Location loc = player.getLocation();
+        for (GeneratedStructure gs : loc.getChunk().getStructures()) {
+            String structKey = gs.getStructure().getKey().toString().toLowerCase(Locale.ROOT);
+            StructureRule rule = STRUCTURE_RULES.get(structKey);
+            if (rule == null) continue;
+            BoundingBox box = gs.getBoundingBox().clone().expand(16.0);
+            if (box.contains(loc.getX(), loc.getY(), loc.getZ())) {
+                currentRule = rule;
+                break;
+            }
+        }
+
+        ItemStack hand = player.getInventory().getItemInMainHand();
+        boolean handIsMap = plugin.getOraxenHook().matchesId(hand, "et_boss_map");
+        if (handIsMap) {
+            String handBound = getBoundBoss(hand);
+            if (currentRule == null) return hand;
+            if (handBound == null || handBound.equals(currentRule.primaryBoss()) || handBound.equals(currentRule.secondaryBoss())) {
+                return hand;
+            }
+        }
+
+        ItemStack blankFallback = null;
+        ItemStack anyFallback = handIsMap ? hand : null;
+        for (ItemStack item : player.getInventory().getContents()) {
+            if (!plugin.getOraxenHook().matchesId(item, "et_boss_map")) continue;
+            String bound = getBoundBoss(item);
+            if (currentRule != null && bound != null
+                    && (bound.equals(currentRule.primaryBoss()) || bound.equals(currentRule.secondaryBoss()))) {
+                return item;
+            }
+            if (bound == null && blankFallback == null) {
+                blankFallback = item;
+            }
+            if (anyFallback == null) {
+                anyFallback = item;
+            }
+        }
+        return blankFallback != null ? blankFallback : anyFallback;
     }
 
     private void attachMapView(World world, ItemStack mapItem, int targetX, int targetZ) {

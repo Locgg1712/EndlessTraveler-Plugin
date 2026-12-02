@@ -182,12 +182,21 @@ for bid, bcfg in bosses.items():
 shop = (yaml.safe_load((RES / "shop.yml").read_text(encoding="utf-8")) or {}).get("shop", {})
 for sid, scfg in shop.items():
     iv = scfg.get("item-id")
+    buyable = scfg.get("buyable", True)
+    vp = float(scfg.get("vault-price", 0.0))
+    cp = int(scfg.get("coins-price", 0))
+    sv = float(scfg.get("sell-vault", 0.0))
     if iv and iv.startswith("et_") and iv not in items:
         errors.append(f"[SHOP] {sid} -> thieu {iv}")
-    if iv in ALL_WEAPONS:
-        errors.append(f"[SHOP-WEAPON] {sid} van ban vu khi/khien {iv}")
-    if iv and (iv.startswith("et_summon_") or iv == "et_upgrade_stone"):
-        errors.append(f"[SHOP-BANNED] {sid} van ban {iv}")
+    if iv and iv.startswith("et_summon_"):
+        errors.append(f"[SHOP-BANNED] {sid} van chua Da Trieu Hoi {iv}")
+    if iv in RETIRED_WEAPONS:
+        errors.append(f"[SHOP-WEAPON] {sid} van chua vu khi retire {iv}")
+    if iv in ("ELYTRA", "NETHERITE_SCRAP", "NETHERITE_INGOT"):
+        errors.append(f"[SHOP-BANNED] {sid} van chua vat pham cam trong shop: {iv}")
+    if iv in ACTIVE_WEAPONS or iv == "et_upgrade_stone":
+        if buyable is not False or vp != 0.0 or cp != 0 or sv <= 0.0:
+            errors.append(f"[SHOP-BANNED] {sid} ({iv}) chi duoc thu mua (buyable:false, gia mua=0, sell-vault>0)")
 
 quests = (yaml.safe_load((RES / "quests.yml").read_text(encoding="utf-8")) or {}).get("chapters", {})
 for chid, ch in quests.items():

@@ -45,6 +45,7 @@ public class EndlessTravelerPlugin extends JavaPlugin {
     private CrownManager crownManager;
     private EndDragonFixManager endDragonFixManager;
     private RetiredItemRecallManager retiredItemRecallManager;
+    private MarketManager marketManager;
 
     @Override
     public void onEnable() {
@@ -78,6 +79,7 @@ public class EndlessTravelerPlugin extends JavaPlugin {
             Bukkit.getScheduler().runTaskLater(this, () -> this.recipeManager.registerAll(), 40L);
         }
         this.shopManager = new ShopManager(this);
+        this.marketManager = new MarketManager(this);
         this.crownManager = new CrownManager(this);
         this.endDragonFixManager = new EndDragonFixManager(this);
         this.retiredItemRecallManager = new RetiredItemRecallManager(this);
@@ -171,6 +173,7 @@ public class EndlessTravelerPlugin extends JavaPlugin {
     public ElementManager getElementManager() { return elementManager; }
     public OriginManager getOriginManager() { return originManager; }
     public RecipeManager getRecipeManager() { return recipeManager; }
+    public MarketManager getMarketManager() { return marketManager; }
     public ShopManager getShopManager() { return shopManager; }
     public CrownManager getCrownManager() { return crownManager; }
     public EndDragonFixManager getEndDragonFixManager() { return endDragonFixManager; }

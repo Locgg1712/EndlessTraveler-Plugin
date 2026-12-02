@@ -48,9 +48,9 @@ public class ShopGui {
         menu.fillBorder(plugin, Material.YELLOW_STAINED_GLASS_PANE);
 
         setCategoryTab(plugin, menu, 0, "ALL", activeCategory, Material.NETHER_STAR, "<gold><bold>✦ Tất Cả</bold></gold>");
-        setCategoryTab(plugin, menu, 1, "UTILITY", activeCategory, Material.CHEST, "<aqua><bold>🎒 Tiện Ích</bold></aqua>");
-        setCategoryTab(plugin, menu, 2, "FOOD", activeCategory, Material.COOKED_BEEF, "<green><bold>🍲 Ẩm Thực & Cá</bold></green>");
-        setCategoryTab(plugin, menu, 3, "MATERIAL", activeCategory, Material.DIAMOND, "<yellow><bold>⛏ Khoáng Sản & Lễ Vật</bold></yellow>");
+        setCategoryTab(plugin, menu, 1, "UTILITY", activeCategory, Material.CHEST, "<aqua><bold>🎒 Tiện Ích & Trang Bị</bold></aqua>");
+        setCategoryTab(plugin, menu, 2, "FOOD", activeCategory, Material.COOKED_BEEF, "<green><bold>🍲 Ẩm Thực & Nông Sản</bold></green>");
+        setCategoryTab(plugin, menu, 3, "MATERIAL", activeCategory, Material.DIAMOND, "<yellow><bold>⛏ Khoáng Sản, Khối & Mob</bold></yellow>");
 
         String vaultBal = plugin.getVaultHook().isAvailable()
                 ? plugin.getVaultHook().format(plugin.getVaultHook().getBalance(player))
@@ -68,14 +68,13 @@ public class ShopGui {
         setCategoryTab(plugin, menu, 5, "ACCESSORY", activeCategory, Material.AMETHYST_SHARD, "<light_purple><bold>💍 Phụ Kiện</bold></light_purple>");
         setCategoryTab(plugin, menu, 6, "SPELLBOOK", activeCategory, Material.ENCHANTED_BOOK, "<blue><bold>📖 Sách Phép</bold></blue>");
         setCategoryTab(plugin, menu, 7, "CROWN", activeCategory, Material.GOLDEN_HELMET, "<gold><bold>👑 Mũ & Vương Miện</bold></gold>");
+        setCategoryTab(plugin, menu, 8, "BOSS_SELL", activeCategory, Material.NETHERITE_SWORD, "<red><bold>⚔ Thu Mua Đồ Boss</bold></red>");
 
         int start = safePage * pageSize;
         for (int i = 0; i < pageSize && (start + i) < all.size(); i++) {
             ShopItem item = all.get(start + i);
-            List<String> lore = new ArrayList<>();
-            String summary = shortSummary(plugin, item.itemId());
-            if (summary != null && !summary.isEmpty()) {
-                lore.add("<dark_aqua>" + summary + "</dark_aqua>");
+            List<String> lore = new ArrayList<>(buildHoverBenefitLines(plugin, item.itemId()));
+            if (!lore.isEmpty()) {
                 lore.add("");
             }
             if (item.buyable() && (item.vaultPrice() > 0 || item.coinsPrice() > 0)) {
@@ -121,6 +120,19 @@ public class ShopGui {
                 open(plugin, p, activeCategory, safePage);
             });
         }
+
+        menu.setItem(45, MenuHolder.makeIcon(plugin, Material.ENDER_CHEST,
+                "<light_purple><bold>🏪 Shop 2: Chợ Người Chơi</bold></light_purple>",
+                List.of(
+                        "<gray>Mua bán trực tiếp trang bị & vật phẩm",
+                        "<gray>giữa các người chơi bằng Tiền Vault.",
+                        "<gray>Gõ <white>/et sell <giá></white> hoặc đăng ngay trong GUI!",
+                        "",
+                        "<yellow>▸ Click để mở Chợ Người Chơi"
+                ), true), (p, c) -> {
+            p.playSound(p.getLocation(), Sound.UI_BUTTON_CLICK, 0.7f, 1.2f);
+            MarketGui.open(plugin, p, 0);
+        });
 
         if (safePage > 0) {
             menu.setItem(48, MenuHolder.makeIcon(plugin, Material.SPECTRAL_ARROW,
@@ -168,12 +180,16 @@ public class ShopGui {
                 : "0";
         List<String> tradeLore = new ArrayList<>();
         tradeLore.add("<gray>Danh mục: <aqua>" + categoryTitle(item.category()) + "</aqua>");
-        tradeLore.add("<gray>Số lượng mỗi gói mua: <white>" + item.amount() + "x</white>");
-        if (item.vaultPrice() > 0) {
-            tradeLore.add("<gray>Giá Mua (Vault): <yellow>" + plugin.getVaultHook().format(item.vaultPrice()) + "</yellow>");
-        }
-        if (item.coinsPrice() > 0) {
-            tradeLore.add("<gray>Giá Mua (Xu): <gold>" + item.coinsPrice() + " Xu</gold>");
+        if (item.buyable() && (item.vaultPrice() > 0 || item.coinsPrice() > 0)) {
+            tradeLore.add("<gray>Số lượng mỗi gói mua: <white>" + item.amount() + "x</white>");
+            if (item.vaultPrice() > 0) {
+                tradeLore.add("<gray>Giá Mua (Vault): <yellow>" + plugin.getVaultHook().format(item.vaultPrice()) + "</yellow>");
+            }
+            if (item.coinsPrice() > 0) {
+                tradeLore.add("<gray>Giá Mua (Xu): <gold>" + item.coinsPrice() + " Xu</gold>");
+            }
+        } else {
+            tradeLore.add("<dark_gray>Trạng thái: Chỉ thu mua (không bán ra)</dark_gray>");
         }
         if (item.sellVault() > 0) {
             tradeLore.add("<gray>Giá Bán Lại (1x): <green>" + plugin.getVaultHook().format(item.sellVault()) + "</green>");
@@ -285,8 +301,9 @@ public class ShopGui {
             case "et_boss_map" -> {
                 out.add("<gold><bold>✦ Bản Đồ Du Hành Thủ Lĩnh</bold></gold>");
                 out.add("<gray>• Ngoài công trình: Chuột phải để định vị Boss cốt truyện kế tiếp.");
-                out.add("<gray>• Shift + Chuột phải: Chuyển mục tiêu giữa các Boss đã mở khóa.");
-                out.add("<gray>• Trong công trình: Chuột phải để dâng Lễ Vật + Mana triệu hồi Boss!");
+                out.add("<light_purple>• Nếu đã có Bản Đồ chỉ tới Boss tiếp theo: Bản Đồ mới tự dò ngẫu nhiên Boss đã mở khóa (kể cả Boss cũ)!</light_purple>");
+                out.add("<gray>• Shift + Chuột phải: Chuyển mục tiêu giữa mọi Boss đã mở khóa.");
+                out.add("<gray>• Trong công trình: Chuột phải để dâng Lễ Vật + Mana triệu hồi đúng Boss ghi trên Bản Đồ!");
             }
             case "et_mana_elixir" -> {
                 out.add("<aqua><bold>✦ Linh Dịch Mana</bold></aqua>");
@@ -354,7 +371,19 @@ public class ShopGui {
                 out.add("<light_purple><bold>✦ Cá Chép Mộ Quang</bold></light_purple>");
                 out.add("<gray>Cá sử thi câu vào ban đêm / rừng sâu. Dùng nấu Yến Tiệc hoặc bán giá cao.</gray>");
             }
-            default -> {}
+            case "et_upgrade_stone" -> {
+                out.add("<light_purple><bold>✦ Đá Tinh Luyện Dị Giới</bold></light_purple>");
+                out.add("<gray>Nguyên liệu hiếm rơi từ Boss để cường hóa vũ khí/sách phép tại <white>/et forge</white>.");
+                out.add("<dark_gray>• Shop 1 chỉ thu mua lại nếu dư dùng (hoặc tự rao bán ở Shop 2).</dark_gray>");
+            }
+            default -> {
+                if (isBossGearId(id)) {
+                    out.add("<red><bold>✦ Trang Bị Boss Độc Quyền</bold></red>");
+                    out.add("<gray>Chiến lợi phẩm rơi riêng từ Thủ Lĩnh MythicMobs.");
+                    out.add("<gray>Có thể cường hóa tới <yellow>+10</yellow> tại Lò Rèn (<white>/et forge</white>).");
+                    out.add("<dark_gray>• Shop 1 chỉ thu mua chiến lợi phẩm (không bán ra). Bạn cũng có thể đăng bán cho người chơi khác tại Shop 2 (/et market).</dark_gray>");
+                }
+            }
         }
 
         // Check cooking recipes using this item
@@ -404,31 +433,116 @@ public class ShopGui {
         return out;
     }
 
-    private static String shortSummary(EndlessTravelerPlugin plugin, String itemId) {
+    private static List<String> buildHoverBenefitLines(EndlessTravelerPlugin plugin, String itemId) {
+        List<String> out = new ArrayList<>();
         String id = itemId.toLowerCase();
+
         CrownManager.CrownSpec crown = plugin.getCrownManager() != null ? plugin.getCrownManager().getSpec(id) : null;
         if (crown != null) {
-            return "+" + (int) crown.armor() + " Giáp"
-                    + (crown.maxHealth() > 0 ? " · +" + (int) crown.maxHealth() + " HP" : "")
-                    + (crown.maxMana() > 0 ? " · +" + (int) crown.maxMana() + " Mana" : "")
-                    + " · " + crown.passiveSummary();
+            out.add("<gold>✦ Mũ 3D (Đội ô Đầu):</gold>");
+            if (crown.armor() > 0) out.add("  <green>• +" + (int) crown.armor() + " Giáp</green>");
+            if (crown.maxHealth() > 0) out.add("  <green>• +" + (int) crown.maxHealth() + " HP</green>");
+            if (crown.attackDamage() > 0) out.add("  <red>• +" + crown.attackDamage() + " Sát Thương</red>");
+            if (crown.moveSpeedPct() > 0) out.add("  <aqua>• +" + Math.round(crown.moveSpeedPct() * 100) + "% Tốc Độ</aqua>");
+            if (crown.knockbackResist() > 0) out.add("  <yellow>• +" + Math.round(crown.knockbackResist() * 100) + "% Kháng Đẩy Lùi</yellow>");
+            if (crown.maxMana() > 0) out.add("  <aqua>• +" + (int) crown.maxMana() + " Mana Tối Đa</aqua>");
+            if (crown.manaRegen() > 0) out.add("  <aqua>• +" + crown.manaRegen() + "/s Hồi Mana</aqua>");
+            if (crown.spellPowerBonus() > 0) out.add("  <light_purple>• +" + Math.round(crown.spellPowerBonus() * 100) + "% Sát Thương Phép</light_purple>");
+            if (crown.xpBonus() > 0) out.add("  <green>• +" + Math.round(crown.xpBonus() * 100) + "% Kinh Nghiệm</green>");
+            out.add("  <yellow>• Nội tại: <white>" + crown.passiveSummary() + "</white></yellow>");
+            return out;
         }
+
         AccessoryManager.AccessorySpec acc = plugin.getAccessoryManager().getSpec(id);
         if (acc != null) {
-            return "Phụ Kiện [" + acc.slot().plainName() + "] · Xem Shift+Chuột trái";
+            out.add("<light_purple>✦ Phụ Kiện ô [" + acc.slot().plainName() + "] (/et acc):</light_purple>");
+            if (acc.maxHealthBonus() > 0) {
+                out.add("  <green>• +" + acc.maxHealthBonus() + " Máu Tối Đa (" + (acc.maxHealthBonus() / 2.0) + " Tim)</green>");
+            }
+            if (acc.attackDamageBonus() > 0) out.add("  <red>• +" + acc.attackDamageBonus() + " Sát Thương Cận Chiến</red>");
+            if (acc.moveSpeedPercent() > 0) out.add("  <aqua>• +" + Math.round(acc.moveSpeedPercent() * 100) + "% Tốc Độ Di Chuyển</aqua>");
+            if (acc.maxManaBonus() > 0) out.add("  <aqua>• +" + (int) acc.maxManaBonus() + " Mana Tối Đa</aqua>");
+            if (acc.manaRegenBonus() > 0) out.add("  <aqua>• +" + acc.manaRegenBonus() + "/s Hồi Mana</aqua>");
+            if (acc.spellPowerBonus() > 0) out.add("  <light_purple>• +" + Math.round(acc.spellPowerBonus() * 100) + "% Sức Mạnh Phép</light_purple>");
+            if (acc.xpBonus() > 0) out.add("  <green>• +" + Math.round(acc.xpBonus() * 100) + "% Kinh Nghiệm (XP)</green>");
+            if (acc.vampiric()) out.add("  <red>• Hút 5% máu khi gây sát thương (tối đa +3.0 HP/đòn)</red>");
+            if (acc.dynamicLight()) out.add("  <yellow>• Phát Sáng Động quanh người trong hang tối</yellow>");
+            if (acc.chronicleRelic()) out.add("  <gold>• Chặn đòn chí tử (hồi 90 giây)</gold>");
+            return out;
         }
+
         if (plugin.getSpellManager().isSpellbook(id)) {
-            return "Sách Phép 3 chiêu · Shift+Chuột trái xem chi tiết";
+            String reqChId = CombatManager.getRequiredChapterForItem(id);
+            Chapter reqCh = reqChId != null ? plugin.getQuestManager().getChapter(reqChId) : null;
+            out.add("<blue>✦ Sách Phép 3 Chiêu" + (reqCh != null ? " (" + reqCh.title() + ")" : "") + "</blue>");
+            out.addAll(plugin.getSpellManager().getSpellbookSummaries(id));
+            return out;
         }
-        return switch (id) {
-            case "et_backpack" -> "Mở rộng Ba Lô +9 ô (tối đa 54 ô)";
-            case "et_waystone_scroll" -> "Mở rộng Waystones +2 ô (tối đa 12 ô)";
-            case "et_orb_rebirth" -> "Đổi Chủng Tộc / Hệ (Human mở Song Hệ)";
-            case "et_abyss_chest" -> "Mở kho báu Xu, Đá Tinh Luyện & 25% Phụ Kiện";
-            case "et_boss_map" -> "Định vị & triệu hồi 18 Boss tại công trình";
-            case "et_mana_elixir" -> "Hồi nhanh +60 Mana khi chiến đấu";
-            default -> "Shift + Chuột trái để xem công dụng chi tiết";
-        };
+
+        switch (id) {
+            case "et_handbook" -> out.add("<aqua>• Mở menu trung tâm Nhiệm Vụ, Rèn, Nấu, Shop, Pet, Ba Lô (/et)</aqua>");
+            case "et_boss_map" -> {
+                out.add("<gold>• Ngoài công trình: Dò tọa độ Boss kế tiếp (đã có thì random Boss cũ)</gold>");
+                out.add("<gray>• Trong công trình: Dâng lễ vật + Mana triệu hồi đúng Boss trên bản đồ</gray>");
+            }
+            case "et_mana_elixir" -> out.add("<aqua>• Chuột phải uống hồi ngay +60 Mana trong giao tranh</aqua>");
+            case "et_backpack" -> out.add("<green>• Chuột phải để mở rộng Ba Lô thêm +9 ô (tối đa 54 ô)</green>");
+            case "et_waystone_scroll" -> out.add("<aqua>• Chuột phải để mở rộng thêm +2 điểm Waystone (tối đa 12 điểm)</aqua>");
+            case "et_orb_rebirth" -> out.add("<light_purple>• Đổi Chủng Tộc / Quay Hệ Ngũ Hành (Human mở Song Hệ)</light_purple>");
+            case "et_abyss_chest" -> out.add("<gold>• Mở nhận 2–5 Xu + Đá Tinh Luyện / Linh Dịch + 25% rơi Phụ Kiện</gold>");
+            case "et_herb_vital" -> out.add("<green>• Thảo dược nấu Canh Thảo Dược & Yến Tiệc tại /et cook</green>");
+            case "et_stew_traveler" -> out.add("<green>• Buff ăn ngay: Hồi Phục I (5 phút) + Bảo Hòa (20s)</green>");
+            case "et_honey_cake" -> {
+                out.add("<yellow>• Buff ăn ngay: Tốc Độ I (6 phút) + Hồi Phục I (2 phút)</yellow>");
+                out.add("<aqua>• Dùng nâng cấp Bạn Đồng Hành (/et pet) lên Lv.5</aqua>");
+            }
+            case "et_dish_herb_soup" -> out.add("<green>• Buff: Hồi Phục II + +3.0 Hồi Mana/s trong 8 phút</green>");
+            case "et_dish_star_feast" -> out.add("<aqua>• Buff: Tốc Độ II + Hấp Thụ II + Nhìn Đêm + +5.0 Mana/s (10 phút)</aqua>");
+            case "et_dish_dragon_steak" -> out.add("<red>• Buff: Sức Mạnh II + Kháng Lửa + +4 HP tối đa (10 phút)</red>");
+            case "et_star_fish" -> out.add("<aqua>• Hải sản hiếm nấu Yến Tiệc Cá Ánh Sao (/et cook)</aqua>");
+            case "et_twilight_carp" -> out.add("<light_purple>• Cá sử thi nấu ăn cao cấp hoặc bán thu Vault</light_purple>");
+            case "et_upgrade_stone" -> out.add("<light_purple>• Nguyên liệu rèn vũ khí/sách phép tại /et forge (Chỉ thu mua)</light_purple>");
+            default -> {
+                if (isBossGearId(id)) {
+                    out.add("<red>• Trang bị Boss độc quyền (Chỉ thu mua, không bán ra)</red>");
+                    out.add("<gray>• Có thể rèn tới +10 (/et forge) hoặc rao bán trên Shop 2</gray>");
+                }
+            }
+        }
+        if (!out.isEmpty()) return out;
+
+        for (SurvivalManager.CookRecipe r : plugin.getSurvivalManager().getRecipes()) {
+            for (SurvivalManager.IngredientReq req : r.ingredients()) {
+                if (req.itemId().equalsIgnoreCase(itemId)) {
+                    out.add("<green>• Nguyên liệu nấu ăn (/et cook): <white>" + r.displayName() + "</white></green>");
+                    break;
+                }
+            }
+            if (out.size() >= 2) break;
+        }
+        for (DungeonBossManager.RitualSpec rs : DungeonBossManager.getAllRitualSpecs()) {
+            boolean m1 = rs.offering1() != null && rs.offering1().name().equalsIgnoreCase(itemId);
+            boolean m2 = rs.offering2() != null && rs.offering2().name().equalsIgnoreCase(itemId);
+            if (m1 || m2) {
+                BossVisualSpec bSpec = plugin.getBossVisualManager().getByBossId(rs.bossId());
+                String bossName = bSpec != null ? bSpec.displayName() : rs.bossId();
+                int reqAmt = m1 ? rs.amount1() : rs.amount2();
+                out.add("<gold>• Lễ vật triệu hồi: <white>" + reqAmt + "x</white> → " + bossName + "</gold>");
+                if (out.size() >= 3) break;
+            }
+        }
+        if (out.isEmpty()) {
+            out.add("<gray>• Vật phẩm sinh tồn, chế tạo, trang bị hoặc xây dựng</gray>");
+        }
+        return out;
+    }
+
+    private static boolean isBossGearId(String id) {
+        return id.startsWith("et_blade_") || id.startsWith("et_staff_")
+                || id.startsWith("et_scythe_") || id.startsWith("et_dagger_")
+                || id.startsWith("et_shield_") || id.startsWith("et_trident_")
+                || id.startsWith("et_spear_") || id.startsWith("et_greatsword_")
+                || id.startsWith("et_hammer_");
     }
 
     private static void setCategoryTab(EndlessTravelerPlugin plugin, MenuHolder menu, int slot,
@@ -445,12 +559,13 @@ public class ShopGui {
 
     private static String categoryTitle(String category) {
         return switch (category.toUpperCase()) {
-            case "UTILITY" -> "Tiện Ích";
-            case "FOOD" -> "Ẩm Thực & Cá";
-            case "MATERIAL" -> "Khoáng Sản & Lễ Vật";
+            case "UTILITY" -> "Tiện Ích & Trang Bị";
+            case "FOOD" -> "Ẩm Thực & Nông Sản";
+            case "MATERIAL" -> "Khoáng Sản, Khối & Mob";
             case "ACCESSORY" -> "Phụ Kiện";
             case "SPELLBOOK" -> "Sách Phép";
             case "CROWN" -> "Mũ & Vương Miện";
+            case "BOSS_SELL" -> "Thu Mua Đồ Boss";
             default -> "Tất Cả";
         };
     }

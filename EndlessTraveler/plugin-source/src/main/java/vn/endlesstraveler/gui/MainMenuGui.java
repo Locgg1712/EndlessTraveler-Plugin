@@ -140,6 +140,19 @@ public class MainMenuGui {
             ShopGui.open(plugin, p, 0);
         });
 
+        menu.setItem(29, MenuHolder.makeIcon(plugin, Material.ENDER_CHEST,
+                "<light_purple><bold>🏪 Shop 2: Chợ Người Chơi</bold></light_purple>",
+                List.of(
+                        "<gray>Rao bán vật phẩm thu thập được & đồ hiếm",
+                        "<gray>cho những Lữ Khách khác bằng Tiền Vault.",
+                        "<aqua>Lệnh nhanh: <white>/et market</white> · <white>/et sell <giá></white>",
+                        "",
+                        "<yellow>▸ Click để mở Chợ Người Chơi"
+                ), true), (p, c) -> {
+            p.playSound(p.getLocation(), Sound.UI_BUTTON_CLICK, 0.7f, 1.15f);
+            MarketGui.open(plugin, p, 0);
+        });
+
         menu.setItem(30, MenuHolder.makeIcon(plugin,
                 plugin.getOraxenHook().createGuiIcon("et_ring_mana", Material.EMERALD),
                 "<light_purple><bold>💍 Khoang Phụ Kiện (Curios)</bold></light_purple>",

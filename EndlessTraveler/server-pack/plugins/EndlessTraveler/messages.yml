@@ -100,6 +100,8 @@ ritual-wrong-dimension: "<red>🧭 %boss% <red>ẩn náu ở chiều không gian
 ritual-structure-not-found: "<yellow>⚠ Chưa tìm thấy công trình của %boss% <yellow>trong bán kính dò tìm quanh đây — hãy di chuyển xa hơn rồi chuột phải Bản Đồ lại!"
 boss-map-located: "<gold>🗺 Bản Đồ đã đánh dấu %boss% <gold>tại <aqua>%structure%</aqua> (<yellow>X: %x%, Z: %z%</yellow> · cách <white>%distance%m</white> hướng <aqua>%direction%</aqua>). <gray>Nghi thức khi tới nơi: <white>%ritual%</white>"
 boss-map-switched: "<aqua>🗺 Đã chuyển mục tiêu Bản Đồ sang: %boss% <gray>(%ritual%)"
+boss-map-random-rolled: "<light_purple>🎲 Bạn đã có Bản Đồ chỉ tới mục tiêu tiếp theo (%next%<light_purple>) — Bản Đồ này dò ngẫu nhiên sang %boss%<light_purple>! <gray>(Shift + Chuột phải để tự đổi sang Boss cũ khác)"
+boss-map-wrong-structure: "<yellow>🗺 Bản Đồ này đang trỏ tới %boss%<yellow>, không khớp công trình <aqua>%structure%</aqua>! <gray>Hãy dùng Shift + Chuột phải để đổi mục tiêu hoặc cầm Bản Đồ trắng/đúng Boss."
 ritual-need-map: "<red>🗺 Bạn cần mang theo <gold>Bản Đồ Du Hành Thủ Lĩnh</gold> (mua tại <yellow>/et shop</yellow>) để tiến hành nghi thức hoặc dò tọa độ Boss!"
 
 waystone-full: "<red>Đã đạt giới hạn <yellow>%max%</yellow> Đá Dịch Chuyển! Dùng Cuộn Đá Dịch Chuyển (Chuột phải) để mở rộng hoặc xóa bớt điểm cũ."
@@ -125,3 +127,12 @@ element-advantage: "<green>▲ Khắc chế Nguyên Tố: %atk% <white>gây</whi
 element-disadvantage: "<red>▼ Bị khắc chế Nguyên Tố: %atk% <white>chỉ gây</white> <yellow>%pct%</yellow> <white>sát thương lên</white> %def%!"
 
 rebirth-missing-orb: "<red>Bạn cần có <light_purple>Ngọc Luân Hồi (et_orb_rebirth)</light_purple> trong túi đồ! <gray>(Công thức 3x3: A-D-A / B-E-B / A-D-A với A=Thạch Anh, D=Kim Cương, B=Bột Quỷ Lửa, E=Mắt Ender)"
+
+market-listed: "<green>✔ Đã đăng bán <yellow>%item%</yellow> lên Shop 2 với giá <gold>%price%</gold>!"
+market-bought: "<green>✔ Đã mua <yellow>%item%</yellow> từ <aqua>%seller%</aqua> với giá <gold>%price%</gold>!"
+market-sold-notify: "<gold>💰 Chúc mừng! <aqua>%buyer%</aqua> vừa mua <yellow>%item%</yellow> trên Shop 2 (<green>+%price%</green>)!"
+market-offline-earnings: "<gold>💰 Khi bạn vắng mặt, có <yellow>%count%</yellow> đơn hàng đã bán trên Shop 2 — nhận tổng cộng <green>+%total%</green>!"
+market-cancelled: "<yellow>Đã gỡ <white>%item%</white> khỏi Shop 2 và hoàn trả về túi đồ."
+market-listing-gone: "<red>Vật phẩm này đã có người khác mua hoặc vừa được chủ nhân gỡ xuống!"
+market-limit-reached: "<red>Bạn đã đạt giới hạn tối đa <yellow>%max% tin đăng</yellow> cùng lúc trên Shop 2!"
+market-invalid-price: "<red>Giá đăng bán không hợp lệ! Hãy nhập từ <yellow>%min%</yellow> đến <yellow>%max%</yellow>."

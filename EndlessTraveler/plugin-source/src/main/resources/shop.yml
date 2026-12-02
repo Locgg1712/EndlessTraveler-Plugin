@@ -55,7 +55,7 @@ shop:
     vault-price: 1200.0
     coins-price: 3
     sell-vault: 320.0
-    icon-material: "PAPER"
+    icon-material: "ENDER_PEARL"
 
   orb_rebirth:
     category: "UTILITY"
@@ -86,6 +86,466 @@ shop:
     coins-price: 0
     sell-vault: 12.0
     icon-material: "EXPERIENCE_BOTTLE"
+
+  util_torch:
+    category: "UTILITY"
+    item-id: "TORCH"
+    amount: 16
+    buyable: true
+    vault-price: 48.0
+    coins-price: 0
+    sell-vault: 1.5
+    icon-material: "TORCH"
+
+  util_lantern:
+    category: "UTILITY"
+    item-id: "LANTERN"
+    amount: 4
+    buyable: true
+    vault-price: 80.0
+    coins-price: 0
+    sell-vault: 9.0
+    icon-material: "LANTERN"
+
+  util_book:
+    category: "UTILITY"
+    item-id: "BOOK"
+    amount: 4
+    buyable: true
+    vault-price: 64.0
+    coins-price: 0
+    sell-vault: 7.0
+    icon-material: "BOOK"
+
+  util_bookshelf:
+    category: "UTILITY"
+    item-id: "BOOKSHELF"
+    amount: 2
+    buyable: true
+    vault-price: 120.0
+    coins-price: 0
+    sell-vault: 25.0
+    icon-material: "BOOKSHELF"
+
+  util_paper:
+    category: "UTILITY"
+    item-id: "PAPER"
+    amount: 16
+    buyable: true
+    vault-price: 48.0
+    coins-price: 0
+    sell-vault: 1.5
+    icon-material: "PAPER"
+
+  util_name_tag:
+    category: "UTILITY"
+    item-id: "NAME_TAG"
+    amount: 1
+    buyable: true
+    vault-price: 180.0
+    coins-price: 0
+    sell-vault: 55.0
+    icon-material: "NAME_TAG"
+
+  util_saddle:
+    category: "UTILITY"
+    item-id: "SADDLE"
+    amount: 1
+    buyable: true
+    vault-price: 220.0
+    coins-price: 0
+    sell-vault: 65.0
+    icon-material: "SADDLE"
+
+  util_lead:
+    category: "UTILITY"
+    item-id: "LEAD"
+    amount: 2
+    buyable: true
+    vault-price: 80.0
+    coins-price: 0
+    sell-vault: 15.0
+    icon-material: "LEAD"
+
+  util_spyglass:
+    category: "UTILITY"
+    item-id: "SPYGLASS"
+    amount: 1
+    buyable: true
+    vault-price: 160.0
+    coins-price: 0
+    sell-vault: 45.0
+    icon-material: "SPYGLASS"
+
+  util_bucket:
+    category: "UTILITY"
+    item-id: "BUCKET"
+    amount: 1
+    buyable: true
+    vault-price: 90.0
+    coins-price: 0
+    sell-vault: 28.0
+    icon-material: "BUCKET"
+
+  util_water_bucket:
+    category: "UTILITY"
+    item-id: "WATER_BUCKET"
+    amount: 1
+    buyable: true
+    vault-price: 100.0
+    coins-price: 0
+    sell-vault: 30.0
+    icon-material: "WATER_BUCKET"
+
+  util_lava_bucket:
+    category: "UTILITY"
+    item-id: "LAVA_BUCKET"
+    amount: 1
+    buyable: true
+    vault-price: 140.0
+    coins-price: 0
+    sell-vault: 40.0
+    icon-material: "LAVA_BUCKET"
+
+  util_flint_steel:
+    category: "UTILITY"
+    item-id: "FLINT_AND_STEEL"
+    amount: 1
+    buyable: true
+    vault-price: 80.0
+    coins-price: 0
+    sell-vault: 25.0
+    icon-material: "FLINT_AND_STEEL"
+
+  util_shears:
+    category: "UTILITY"
+    item-id: "SHEARS"
+    amount: 1
+    buyable: true
+    vault-price: 70.0
+    coins-price: 0
+    sell-vault: 20.0
+    icon-material: "SHEARS"
+
+  util_compass:
+    category: "UTILITY"
+    item-id: "COMPASS"
+    amount: 1
+    buyable: true
+    vault-price: 140.0
+    coins-price: 0
+    sell-vault: 40.0
+    icon-material: "COMPASS"
+
+  util_clock:
+    category: "UTILITY"
+    item-id: "CLOCK"
+    amount: 1
+    buyable: true
+    vault-price: 220.0
+    coins-price: 0
+    sell-vault: 65.0
+    icon-material: "CLOCK"
+
+  util_firework:
+    category: "UTILITY"
+    item-id: "FIREWORK_ROCKET"
+    amount: 16
+    buyable: true
+    vault-price: 160.0
+    coins-price: 0
+    sell-vault: 4.0
+    icon-material: "FIREWORK_ROCKET"
+
+  util_chest:
+    category: "UTILITY"
+    item-id: "CHEST"
+    amount: 4
+    buyable: true
+    vault-price: 64.0
+    coins-price: 0
+    sell-vault: 6.0
+    icon-material: "CHEST"
+
+  util_ender_chest:
+    category: "UTILITY"
+    item-id: "ENDER_CHEST"
+    amount: 1
+    buyable: true
+    vault-price: 450.0
+    coins-price: 0
+    sell-vault: 130.0
+    icon-material: "ENDER_CHEST"
+
+  util_shulker_box:
+    category: "UTILITY"
+    item-id: "SHULKER_BOX"
+    amount: 1
+    buyable: true
+    vault-price: 1850.0
+    coins-price: 0
+    sell-vault: 520.0
+    icon-material: "SHULKER_BOX"
+
+  util_anvil:
+    category: "UTILITY"
+    item-id: "ANVIL"
+    amount: 1
+    buyable: true
+    vault-price: 850.0
+    coins-price: 0
+    sell-vault: 250.0
+    icon-material: "ANVIL"
+
+  util_enchanting_table:
+    category: "UTILITY"
+    item-id: "ENCHANTING_TABLE"
+    amount: 1
+    buyable: true
+    vault-price: 1400.0
+    coins-price: 0
+    sell-vault: 400.0
+    icon-material: "ENCHANTING_TABLE"
+
+  util_brewing_stand:
+    category: "UTILITY"
+    item-id: "BREWING_STAND"
+    amount: 1
+    buyable: true
+    vault-price: 280.0
+    coins-price: 0
+    sell-vault: 80.0
+    icon-material: "BREWING_STAND"
+
+  util_beacon:
+    category: "UTILITY"
+    item-id: "BEACON"
+    amount: 1
+    buyable: true
+    vault-price: 5500.0
+    coins-price: 0
+    sell-vault: 1600.0
+    icon-material: "BEACON"
+
+  util_hopper:
+    category: "UTILITY"
+    item-id: "HOPPER"
+    amount: 2
+    buyable: true
+    vault-price: 320.0
+    coins-price: 0
+    sell-vault: 65.0
+    icon-material: "HOPPER"
+
+  util_piston:
+    category: "UTILITY"
+    item-id: "PISTON"
+    amount: 4
+    buyable: true
+    vault-price: 160.0
+    coins-price: 0
+    sell-vault: 16.0
+    icon-material: "PISTON"
+
+  util_sticky_piston:
+    category: "UTILITY"
+    item-id: "STICKY_PISTON"
+    amount: 4
+    buyable: true
+    vault-price: 240.0
+    coins-price: 0
+    sell-vault: 24.0
+    icon-material: "STICKY_PISTON"
+
+  util_observer:
+    category: "UTILITY"
+    item-id: "OBSERVER"
+    amount: 2
+    buyable: true
+    vault-price: 180.0
+    coins-price: 0
+    sell-vault: 35.0
+    icon-material: "OBSERVER"
+
+  util_repeater:
+    category: "UTILITY"
+    item-id: "REPEATER"
+    amount: 4
+    buyable: true
+    vault-price: 120.0
+    coins-price: 0
+    sell-vault: 12.0
+    icon-material: "REPEATER"
+
+  util_comparator:
+    category: "UTILITY"
+    item-id: "COMPARATOR"
+    amount: 4
+    buyable: true
+    vault-price: 160.0
+    coins-price: 0
+    sell-vault: 16.0
+    icon-material: "COMPARATOR"
+
+  util_rail:
+    category: "UTILITY"
+    item-id: "RAIL"
+    amount: 16
+    buyable: true
+    vault-price: 160.0
+    coins-price: 0
+    sell-vault: 4.0
+    icon-material: "RAIL"
+
+  util_powered_rail:
+    category: "UTILITY"
+    item-id: "POWERED_RAIL"
+    amount: 8
+    buyable: true
+    vault-price: 320.0
+    coins-price: 0
+    sell-vault: 16.0
+    icon-material: "POWERED_RAIL"
+
+  util_minecart:
+    category: "UTILITY"
+    item-id: "MINECART"
+    amount: 1
+    buyable: true
+    vault-price: 160.0
+    coins-price: 0
+    sell-vault: 45.0
+    icon-material: "MINECART"
+
+  util_bow:
+    category: "UTILITY"
+    item-id: "BOW"
+    amount: 1
+    buyable: true
+    vault-price: 120.0
+    coins-price: 0
+    sell-vault: 30.0
+    icon-material: "BOW"
+
+  util_crossbow:
+    category: "UTILITY"
+    item-id: "CROSSBOW"
+    amount: 1
+    buyable: true
+    vault-price: 200.0
+    coins-price: 0
+    sell-vault: 55.0
+    icon-material: "CROSSBOW"
+
+  util_shield:
+    category: "UTILITY"
+    item-id: "SHIELD"
+    amount: 1
+    buyable: true
+    vault-price: 120.0
+    coins-price: 0
+    sell-vault: 32.0
+    icon-material: "SHIELD"
+
+  util_fishing_rod:
+    category: "UTILITY"
+    item-id: "FISHING_ROD"
+    amount: 1
+    buyable: true
+    vault-price: 100.0
+    coins-price: 0
+    sell-vault: 25.0
+    icon-material: "FISHING_ROD"
+
+  util_trident:
+    category: "UTILITY"
+    item-id: "TRIDENT"
+    amount: 1
+    buyable: true
+    vault-price: 2800.0
+    coins-price: 0
+    sell-vault: 800.0
+    icon-material: "TRIDENT"
+
+  util_diamond_sword:
+    category: "UTILITY"
+    item-id: "DIAMOND_SWORD"
+    amount: 1
+    buyable: true
+    vault-price: 1250.0
+    coins-price: 0
+    sell-vault: 360.0
+    icon-material: "DIAMOND_SWORD"
+
+  util_diamond_pickaxe:
+    category: "UTILITY"
+    item-id: "DIAMOND_PICKAXE"
+    amount: 1
+    buyable: true
+    vault-price: 1850.0
+    coins-price: 0
+    sell-vault: 520.0
+    icon-material: "DIAMOND_PICKAXE"
+
+  util_diamond_axe:
+    category: "UTILITY"
+    item-id: "DIAMOND_AXE"
+    amount: 1
+    buyable: true
+    vault-price: 1850.0
+    coins-price: 0
+    sell-vault: 520.0
+    icon-material: "DIAMOND_AXE"
+
+  util_diamond_shovel:
+    category: "UTILITY"
+    item-id: "DIAMOND_SHOVEL"
+    amount: 1
+    buyable: true
+    vault-price: 650.0
+    coins-price: 0
+    sell-vault: 190.0
+    icon-material: "DIAMOND_SHOVEL"
+
+  util_diamond_helmet:
+    category: "UTILITY"
+    item-id: "DIAMOND_HELMET"
+    amount: 1
+    buyable: true
+    vault-price: 3000.0
+    coins-price: 0
+    sell-vault: 850.0
+    icon-material: "DIAMOND_HELMET"
+
+  util_diamond_chestplate:
+    category: "UTILITY"
+    item-id: "DIAMOND_CHESTPLATE"
+    amount: 1
+    buyable: true
+    vault-price: 4800.0
+    coins-price: 0
+    sell-vault: 1350.0
+    icon-material: "DIAMOND_CHESTPLATE"
+
+  util_diamond_leggings:
+    category: "UTILITY"
+    item-id: "DIAMOND_LEGGINGS"
+    amount: 1
+    buyable: true
+    vault-price: 4200.0
+    coins-price: 0
+    sell-vault: 1200.0
+    icon-material: "DIAMOND_LEGGINGS"
+
+  util_diamond_boots:
+    category: "UTILITY"
+    item-id: "DIAMOND_BOOTS"
+    amount: 1
+    buyable: true
+    vault-price: 2400.0
+    coins-price: 0
+    sell-vault: 680.0
+    icon-material: "DIAMOND_BOOTS"
 
   # --- ẨM THỰC & HẢI SẢN (FOOD) ---
   herb_vital:
@@ -268,6 +728,316 @@ shop:
     sell-vault: 25.0
     icon-material: "BLAZE_POWDER"
 
+  ing_beetroot:
+    category: "FOOD"
+    item-id: "BEETROOT"
+    amount: 4
+    buyable: true
+    vault-price: 40.0
+    coins-price: 0
+    sell-vault: 5.0
+    icon-material: "BEETROOT"
+
+  ing_melon_slice:
+    category: "FOOD"
+    item-id: "MELON_SLICE"
+    amount: 6
+    buyable: true
+    vault-price: 48.0
+    coins-price: 0
+    sell-vault: 4.0
+    icon-material: "MELON_SLICE"
+
+  ing_sweet_berries:
+    category: "FOOD"
+    item-id: "SWEET_BERRIES"
+    amount: 6
+    buyable: true
+    vault-price: 48.0
+    coins-price: 0
+    sell-vault: 4.0
+    icon-material: "SWEET_BERRIES"
+
+  ing_glow_berries:
+    category: "FOOD"
+    item-id: "GLOW_BERRIES"
+    amount: 4
+    buyable: true
+    vault-price: 64.0
+    coins-price: 0
+    sell-vault: 8.0
+    icon-material: "GLOW_BERRIES"
+
+  ing_apple:
+    category: "FOOD"
+    item-id: "APPLE"
+    amount: 4
+    buyable: true
+    vault-price: 60.0
+    coins-price: 0
+    sell-vault: 8.0
+    icon-material: "APPLE"
+
+  ing_red_mushroom:
+    category: "FOOD"
+    item-id: "RED_MUSHROOM"
+    amount: 4
+    buyable: true
+    vault-price: 60.0
+    coins-price: 0
+    sell-vault: 8.0
+    icon-material: "RED_MUSHROOM"
+
+  ing_cocoa_beans:
+    category: "FOOD"
+    item-id: "COCOA_BEANS"
+    amount: 6
+    buyable: true
+    vault-price: 60.0
+    coins-price: 0
+    sell-vault: 5.0
+    icon-material: "COCOA_BEANS"
+
+  ing_egg:
+    category: "FOOD"
+    item-id: "EGG"
+    amount: 4
+    buyable: true
+    vault-price: 50.0
+    coins-price: 0
+    sell-vault: 6.0
+    icon-material: "EGG"
+
+  ing_milk_bucket:
+    category: "FOOD"
+    item-id: "MILK_BUCKET"
+    amount: 1
+    buyable: true
+    vault-price: 80.0
+    coins-price: 0
+    sell-vault: 25.0
+    icon-material: "MILK_BUCKET"
+
+  ing_raw_beef:
+    category: "FOOD"
+    item-id: "BEEF"
+    amount: 3
+    buyable: true
+    vault-price: 75.0
+    coins-price: 0
+    sell-vault: 12.0
+    icon-material: "BEEF"
+
+  ing_raw_porkchop:
+    category: "FOOD"
+    item-id: "PORKCHOP"
+    amount: 3
+    buyable: true
+    vault-price: 70.0
+    coins-price: 0
+    sell-vault: 11.0
+    icon-material: "PORKCHOP"
+
+  ing_cooked_porkchop:
+    category: "FOOD"
+    item-id: "COOKED_PORKCHOP"
+    amount: 3
+    buyable: true
+    vault-price: 105.0
+    coins-price: 0
+    sell-vault: 17.0
+    icon-material: "COOKED_PORKCHOP"
+
+  ing_raw_chicken:
+    category: "FOOD"
+    item-id: "CHICKEN"
+    amount: 4
+    buyable: true
+    vault-price: 60.0
+    coins-price: 0
+    sell-vault: 8.0
+    icon-material: "CHICKEN"
+
+  ing_cooked_chicken:
+    category: "FOOD"
+    item-id: "COOKED_CHICKEN"
+    amount: 4
+    buyable: true
+    vault-price: 90.0
+    coins-price: 0
+    sell-vault: 12.0
+    icon-material: "COOKED_CHICKEN"
+
+  ing_raw_salmon:
+    category: "FOOD"
+    item-id: "SALMON"
+    amount: 4
+    buyable: true
+    vault-price: 80.0
+    coins-price: 0
+    sell-vault: 10.0
+    icon-material: "SALMON"
+
+  ing_wheat_seeds:
+    category: "FOOD"
+    item-id: "WHEAT_SEEDS"
+    amount: 8
+    buyable: true
+    vault-price: 32.0
+    coins-price: 0
+    sell-vault: 1.5
+    icon-material: "WHEAT_SEEDS"
+
+  ing_pumpkin:
+    category: "FOOD"
+    item-id: "PUMPKIN"
+    amount: 4
+    buyable: true
+    vault-price: 56.0
+    coins-price: 0
+    sell-vault: 6.0
+    icon-material: "PUMPKIN"
+
+  ing_melon:
+    category: "FOOD"
+    item-id: "MELON"
+    amount: 4
+    buyable: true
+    vault-price: 72.0
+    coins-price: 0
+    sell-vault: 8.0
+    icon-material: "MELON"
+
+  ing_chorus_fruit:
+    category: "FOOD"
+    item-id: "CHORUS_FRUIT"
+    amount: 4
+    buyable: true
+    vault-price: 140.0
+    coins-price: 0
+    sell-vault: 15.0
+    icon-material: "CHORUS_FRUIT"
+
+  ing_golden_carrot:
+    category: "FOOD"
+    item-id: "GOLDEN_CARROT"
+    amount: 4
+    buyable: true
+    vault-price: 280.0
+    coins-price: 0
+    sell-vault: 30.0
+    icon-material: "GOLDEN_CARROT"
+
+  ing_baked_potato:
+    category: "FOOD"
+    item-id: "BAKED_POTATO"
+    amount: 4
+    buyable: true
+    vault-price: 72.0
+    coins-price: 0
+    sell-vault: 8.0
+    icon-material: "BAKED_POTATO"
+
+  ing_raw_mutton:
+    category: "FOOD"
+    item-id: "MUTTON"
+    amount: 3
+    buyable: true
+    vault-price: 70.0
+    coins-price: 0
+    sell-vault: 10.0
+    icon-material: "MUTTON"
+
+  ing_cooked_mutton:
+    category: "FOOD"
+    item-id: "COOKED_MUTTON"
+    amount: 3
+    buyable: true
+    vault-price: 105.0
+    coins-price: 0
+    sell-vault: 16.0
+    icon-material: "COOKED_MUTTON"
+
+  ing_raw_cod:
+    category: "FOOD"
+    item-id: "COD"
+    amount: 4
+    buyable: true
+    vault-price: 80.0
+    coins-price: 0
+    sell-vault: 10.0
+    icon-material: "COD"
+
+  ing_cooked_cod:
+    category: "FOOD"
+    item-id: "COOKED_COD"
+    amount: 3
+    buyable: true
+    vault-price: 95.0
+    coins-price: 0
+    sell-vault: 14.0
+    icon-material: "COOKED_COD"
+
+  ing_pumpkin_pie:
+    category: "FOOD"
+    item-id: "PUMPKIN_PIE"
+    amount: 2
+    buyable: true
+    vault-price: 80.0
+    coins-price: 0
+    sell-vault: 18.0
+    icon-material: "PUMPKIN_PIE"
+
+  ing_cake:
+    category: "FOOD"
+    item-id: "CAKE"
+    amount: 1
+    buyable: true
+    vault-price: 160.0
+    coins-price: 0
+    sell-vault: 45.0
+    icon-material: "CAKE"
+
+  ing_cookie:
+    category: "FOOD"
+    item-id: "COOKIE"
+    amount: 8
+    buyable: true
+    vault-price: 64.0
+    coins-price: 0
+    sell-vault: 3.0
+    icon-material: "COOKIE"
+
+  ing_mushroom_stew:
+    category: "FOOD"
+    item-id: "MUSHROOM_STEW"
+    amount: 2
+    buyable: true
+    vault-price: 90.0
+    coins-price: 0
+    sell-vault: 20.0
+    icon-material: "MUSHROOM_STEW"
+
+  ing_dried_kelp_block:
+    category: "FOOD"
+    item-id: "DRIED_KELP_BLOCK"
+    amount: 4
+    buyable: true
+    vault-price: 96.0
+    coins-price: 0
+    sell-vault: 10.0
+    icon-material: "DRIED_KELP_BLOCK"
+
+  ing_enchanted_golden_apple:
+    category: "FOOD"
+    item-id: "ENCHANTED_GOLDEN_APPLE"
+    amount: 1
+    buyable: true
+    vault-price: 4200.0
+    coins-price: 0
+    sell-vault: 1200.0
+    icon-material: "ENCHANTED_GOLDEN_APPLE"
+
   # --- KHOÁNG SẢN & LỄ VẬT NGHI THỨC (MATERIAL) ---
   mat_oak_log:
     category: "MATERIAL"
@@ -368,16 +1138,6 @@ shop:
     coins-price: 0
     sell-vault: 200.0
     icon-material: "DIAMOND"
-
-  mat_netherite_scrap:
-    category: "MATERIAL"
-    item-id: "NETHERITE_SCRAP"
-    amount: 1
-    buyable: true
-    vault-price: 3500.0
-    coins-price: 4
-    sell-vault: 900.0
-    icon-material: "NETHERITE_SCRAP"
 
   mat_honeycomb:
     category: "MATERIAL"
@@ -559,6 +1319,656 @@ shop:
     sell-vault: 75.0
     icon-material: "ENDER_EYE"
 
+  mat_spruce_log:
+    category: "MATERIAL"
+    item-id: "SPRUCE_LOG"
+    amount: 16
+    buyable: true
+    vault-price: 64.0
+    coins-price: 0
+    sell-vault: 2.0
+    icon-material: "SPRUCE_LOG"
+
+  mat_birch_log:
+    category: "MATERIAL"
+    item-id: "BIRCH_LOG"
+    amount: 16
+    buyable: true
+    vault-price: 64.0
+    coins-price: 0
+    sell-vault: 2.0
+    icon-material: "BIRCH_LOG"
+
+  mat_dark_oak_log:
+    category: "MATERIAL"
+    item-id: "DARK_OAK_LOG"
+    amount: 16
+    buyable: true
+    vault-price: 68.0
+    coins-price: 0
+    sell-vault: 2.0
+    icon-material: "DARK_OAK_LOG"
+
+  mat_sand:
+    category: "MATERIAL"
+    item-id: "SAND"
+    amount: 32
+    buyable: true
+    vault-price: 64.0
+    coins-price: 0
+    sell-vault: 1.0
+    icon-material: "SAND"
+
+  mat_gravel:
+    category: "MATERIAL"
+    item-id: "GRAVEL"
+    amount: 32
+    buyable: true
+    vault-price: 64.0
+    coins-price: 0
+    sell-vault: 1.0
+    icon-material: "GRAVEL"
+
+  mat_clay_ball:
+    category: "MATERIAL"
+    item-id: "CLAY_BALL"
+    amount: 16
+    buyable: true
+    vault-price: 80.0
+    coins-price: 0
+    sell-vault: 2.5
+    icon-material: "CLAY_BALL"
+
+  mat_copper_ingot:
+    category: "MATERIAL"
+    item-id: "COPPER_INGOT"
+    amount: 8
+    buyable: true
+    vault-price: 96.0
+    coins-price: 0
+    sell-vault: 5.0
+    icon-material: "COPPER_INGOT"
+
+  mat_rotten_flesh:
+    category: "MATERIAL"
+    item-id: "ROTTEN_FLESH"
+    amount: 16
+    buyable: true
+    vault-price: 64.0
+    coins-price: 0
+    sell-vault: 2.0
+    icon-material: "ROTTEN_FLESH"
+
+  mat_string:
+    category: "MATERIAL"
+    item-id: "STRING"
+    amount: 8
+    buyable: true
+    vault-price: 80.0
+    coins-price: 0
+    sell-vault: 5.0
+    icon-material: "STRING"
+
+  mat_spider_eye:
+    category: "MATERIAL"
+    item-id: "SPIDER_EYE"
+    amount: 4
+    buyable: true
+    vault-price: 96.0
+    coins-price: 0
+    sell-vault: 10.0
+    icon-material: "SPIDER_EYE"
+
+  mat_gunpowder:
+    category: "MATERIAL"
+    item-id: "GUNPOWDER"
+    amount: 8
+    buyable: true
+    vault-price: 128.0
+    coins-price: 0
+    sell-vault: 8.0
+    icon-material: "GUNPOWDER"
+
+  mat_arrow:
+    category: "MATERIAL"
+    item-id: "ARROW"
+    amount: 16
+    buyable: true
+    vault-price: 96.0
+    coins-price: 0
+    sell-vault: 3.0
+    icon-material: "ARROW"
+
+  mat_leather:
+    category: "MATERIAL"
+    item-id: "LEATHER"
+    amount: 8
+    buyable: true
+    vault-price: 112.0
+    coins-price: 0
+    sell-vault: 7.0
+    icon-material: "LEATHER"
+
+  mat_white_wool:
+    category: "MATERIAL"
+    item-id: "WHITE_WOOL"
+    amount: 8
+    buyable: true
+    vault-price: 96.0
+    coins-price: 0
+    sell-vault: 6.0
+    icon-material: "WHITE_WOOL"
+
+  mat_ink_sac:
+    category: "MATERIAL"
+    item-id: "INK_SAC"
+    amount: 4
+    buyable: true
+    vault-price: 80.0
+    coins-price: 0
+    sell-vault: 9.0
+    icon-material: "INK_SAC"
+
+  mat_glow_ink_sac:
+    category: "MATERIAL"
+    item-id: "GLOW_INK_SAC"
+    amount: 4
+    buyable: true
+    vault-price: 120.0
+    coins-price: 0
+    sell-vault: 14.0
+    icon-material: "GLOW_INK_SAC"
+
+  mat_sugar_cane:
+    category: "MATERIAL"
+    item-id: "SUGAR_CANE"
+    amount: 16
+    buyable: true
+    vault-price: 80.0
+    coins-price: 0
+    sell-vault: 2.0
+    icon-material: "SUGAR_CANE"
+
+  mat_bamboo:
+    category: "MATERIAL"
+    item-id: "BAMBOO"
+    amount: 16
+    buyable: true
+    vault-price: 64.0
+    coins-price: 0
+    sell-vault: 1.5
+    icon-material: "BAMBOO"
+
+  mat_cactus:
+    category: "MATERIAL"
+    item-id: "CACTUS"
+    amount: 16
+    buyable: true
+    vault-price: 64.0
+    coins-price: 0
+    sell-vault: 1.5
+    icon-material: "CACTUS"
+
+  mat_kelp:
+    category: "MATERIAL"
+    item-id: "KELP"
+    amount: 16
+    buyable: true
+    vault-price: 64.0
+    coins-price: 0
+    sell-vault: 1.5
+    icon-material: "KELP"
+
+  mat_nether_wart:
+    category: "MATERIAL"
+    item-id: "NETHER_WART"
+    amount: 8
+    buyable: true
+    vault-price: 160.0
+    coins-price: 0
+    sell-vault: 10.0
+    icon-material: "NETHER_WART"
+
+  mat_ghast_tear:
+    category: "MATERIAL"
+    item-id: "GHAST_TEAR"
+    amount: 2
+    buyable: true
+    vault-price: 320.0
+    coins-price: 0
+    sell-vault: 75.0
+    icon-material: "GHAST_TEAR"
+
+  mat_phantom_membrane:
+    category: "MATERIAL"
+    item-id: "PHANTOM_MEMBRANE"
+    amount: 2
+    buyable: true
+    vault-price: 280.0
+    coins-price: 0
+    sell-vault: 65.0
+    icon-material: "PHANTOM_MEMBRANE"
+
+  mat_shulker_shell:
+    category: "MATERIAL"
+    item-id: "SHULKER_SHELL"
+    amount: 1
+    buyable: true
+    vault-price: 900.0
+    coins-price: 0
+    sell-vault: 260.0
+    icon-material: "SHULKER_SHELL"
+
+  mat_jungle_log:
+    category: "MATERIAL"
+    item-id: "JUNGLE_LOG"
+    amount: 16
+    buyable: true
+    vault-price: 64.0
+    coins-price: 0
+    sell-vault: 2.0
+    icon-material: "JUNGLE_LOG"
+
+  mat_acacia_log:
+    category: "MATERIAL"
+    item-id: "ACACIA_LOG"
+    amount: 16
+    buyable: true
+    vault-price: 64.0
+    coins-price: 0
+    sell-vault: 2.0
+    icon-material: "ACACIA_LOG"
+
+  mat_mangrove_log:
+    category: "MATERIAL"
+    item-id: "MANGROVE_LOG"
+    amount: 16
+    buyable: true
+    vault-price: 72.0
+    coins-price: 0
+    sell-vault: 2.0
+    icon-material: "MANGROVE_LOG"
+
+  mat_cherry_log:
+    category: "MATERIAL"
+    item-id: "CHERRY_LOG"
+    amount: 16
+    buyable: true
+    vault-price: 72.0
+    coins-price: 0
+    sell-vault: 2.0
+    icon-material: "CHERRY_LOG"
+
+  mat_crimson_stem:
+    category: "MATERIAL"
+    item-id: "CRIMSON_STEM"
+    amount: 16
+    buyable: true
+    vault-price: 96.0
+    coins-price: 0
+    sell-vault: 3.0
+    icon-material: "CRIMSON_STEM"
+
+  mat_warped_stem:
+    category: "MATERIAL"
+    item-id: "WARPED_STEM"
+    amount: 16
+    buyable: true
+    vault-price: 96.0
+    coins-price: 0
+    sell-vault: 3.0
+    icon-material: "WARPED_STEM"
+
+  mat_stone:
+    category: "MATERIAL"
+    item-id: "STONE"
+    amount: 32
+    buyable: true
+    vault-price: 80.0
+    coins-price: 0
+    sell-vault: 1.2
+    icon-material: "STONE"
+
+  mat_deepslate:
+    category: "MATERIAL"
+    item-id: "DEEPSLATE"
+    amount: 32
+    buyable: true
+    vault-price: 96.0
+    coins-price: 0
+    sell-vault: 1.5
+    icon-material: "DEEPSLATE"
+
+  mat_cobbled_deepslate:
+    category: "MATERIAL"
+    item-id: "COBBLED_DEEPSLATE"
+    amount: 32
+    buyable: true
+    vault-price: 80.0
+    coins-price: 0
+    sell-vault: 1.2
+    icon-material: "COBBLED_DEEPSLATE"
+
+  mat_dirt:
+    category: "MATERIAL"
+    item-id: "DIRT"
+    amount: 32
+    buyable: true
+    vault-price: 48.0
+    coins-price: 0
+    sell-vault: 0.8
+    icon-material: "DIRT"
+
+  mat_grass_block:
+    category: "MATERIAL"
+    item-id: "GRASS_BLOCK"
+    amount: 16
+    buyable: true
+    vault-price: 64.0
+    coins-price: 0
+    sell-vault: 2.0
+    icon-material: "GRASS_BLOCK"
+
+  mat_glass:
+    category: "MATERIAL"
+    item-id: "GLASS"
+    amount: 16
+    buyable: true
+    vault-price: 80.0
+    coins-price: 0
+    sell-vault: 2.5
+    icon-material: "GLASS"
+
+  mat_obsidian:
+    category: "MATERIAL"
+    item-id: "OBSIDIAN"
+    amount: 8
+    buyable: true
+    vault-price: 240.0
+    coins-price: 0
+    sell-vault: 14.0
+    icon-material: "OBSIDIAN"
+
+  mat_crying_obsidian:
+    category: "MATERIAL"
+    item-id: "CRYING_OBSIDIAN"
+    amount: 4
+    buyable: true
+    vault-price: 320.0
+    coins-price: 0
+    sell-vault: 35.0
+    icon-material: "CRYING_OBSIDIAN"
+
+  mat_netherrack:
+    category: "MATERIAL"
+    item-id: "NETHERRACK"
+    amount: 32
+    buyable: true
+    vault-price: 64.0
+    coins-price: 0
+    sell-vault: 1.0
+    icon-material: "NETHERRACK"
+
+  mat_soul_sand:
+    category: "MATERIAL"
+    item-id: "SOUL_SAND"
+    amount: 16
+    buyable: true
+    vault-price: 96.0
+    coins-price: 0
+    sell-vault: 3.0
+    icon-material: "SOUL_SAND"
+
+  mat_blackstone:
+    category: "MATERIAL"
+    item-id: "BLACKSTONE"
+    amount: 32
+    buyable: true
+    vault-price: 96.0
+    coins-price: 0
+    sell-vault: 1.5
+    icon-material: "BLACKSTONE"
+
+  mat_basalt:
+    category: "MATERIAL"
+    item-id: "BASALT"
+    amount: 32
+    buyable: true
+    vault-price: 96.0
+    coins-price: 0
+    sell-vault: 1.5
+    icon-material: "BASALT"
+
+  mat_end_stone:
+    category: "MATERIAL"
+    item-id: "END_STONE"
+    amount: 32
+    buyable: true
+    vault-price: 128.0
+    coins-price: 0
+    sell-vault: 2.0
+    icon-material: "END_STONE"
+
+  mat_brick:
+    category: "MATERIAL"
+    item-id: "BRICK"
+    amount: 16
+    buyable: true
+    vault-price: 80.0
+    coins-price: 0
+    sell-vault: 2.5
+    icon-material: "BRICK"
+
+  mat_flint:
+    category: "MATERIAL"
+    item-id: "FLINT"
+    amount: 16
+    buyable: true
+    vault-price: 80.0
+    coins-price: 0
+    sell-vault: 2.5
+    icon-material: "FLINT"
+
+  mat_glowstone:
+    category: "MATERIAL"
+    item-id: "GLOWSTONE"
+    amount: 4
+    buyable: true
+    vault-price: 140.0
+    coins-price: 0
+    sell-vault: 16.0
+    icon-material: "GLOWSTONE"
+
+  mat_sea_lantern:
+    category: "MATERIAL"
+    item-id: "SEA_LANTERN"
+    amount: 4
+    buyable: true
+    vault-price: 200.0
+    coins-price: 0
+    sell-vault: 22.0
+    icon-material: "SEA_LANTERN"
+
+  mat_amethyst_block:
+    category: "MATERIAL"
+    item-id: "AMETHYST_BLOCK"
+    amount: 4
+    buyable: true
+    vault-price: 220.0
+    coins-price: 0
+    sell-vault: 25.0
+    icon-material: "AMETHYST_BLOCK"
+
+  mat_raw_copper:
+    category: "MATERIAL"
+    item-id: "RAW_COPPER"
+    amount: 8
+    buyable: true
+    vault-price: 80.0
+    coins-price: 0
+    sell-vault: 5.0
+    icon-material: "RAW_COPPER"
+
+  mat_raw_iron:
+    category: "MATERIAL"
+    item-id: "RAW_IRON"
+    amount: 4
+    buyable: true
+    vault-price: 112.0
+    coins-price: 0
+    sell-vault: 12.0
+    icon-material: "RAW_IRON"
+
+  mat_raw_gold:
+    category: "MATERIAL"
+    item-id: "RAW_GOLD"
+    amount: 4
+    buyable: true
+    vault-price: 168.0
+    coins-price: 0
+    sell-vault: 20.0
+    icon-material: "RAW_GOLD"
+
+  mat_charcoal:
+    category: "MATERIAL"
+    item-id: "CHARCOAL"
+    amount: 8
+    buyable: true
+    vault-price: 64.0
+    coins-price: 0
+    sell-vault: 4.0
+    icon-material: "CHARCOAL"
+
+  mat_prismarine_crystals:
+    category: "MATERIAL"
+    item-id: "PRISMARINE_CRYSTALS"
+    amount: 4
+    buyable: true
+    vault-price: 160.0
+    coins-price: 0
+    sell-vault: 18.0
+    icon-material: "PRISMARINE_CRYSTALS"
+
+  mat_bone_meal:
+    category: "MATERIAL"
+    item-id: "BONE_MEAL"
+    amount: 16
+    buyable: true
+    vault-price: 48.0
+    coins-price: 0
+    sell-vault: 1.5
+    icon-material: "BONE_MEAL"
+
+  mat_rabbit_hide:
+    category: "MATERIAL"
+    item-id: "RABBIT_HIDE"
+    amount: 8
+    buyable: true
+    vault-price: 96.0
+    coins-price: 0
+    sell-vault: 5.0
+    icon-material: "RABBIT_HIDE"
+
+  mat_rabbit_foot:
+    category: "MATERIAL"
+    item-id: "RABBIT_FOOT"
+    amount: 2
+    buyable: true
+    vault-price: 180.0
+    coins-price: 0
+    sell-vault: 40.0
+    icon-material: "RABBIT_FOOT"
+
+  mat_nautilus_shell:
+    category: "MATERIAL"
+    item-id: "NAUTILUS_SHELL"
+    amount: 2
+    buyable: true
+    vault-price: 320.0
+    coins-price: 0
+    sell-vault: 75.0
+    icon-material: "NAUTILUS_SHELL"
+
+  mat_heart_of_the_sea:
+    category: "MATERIAL"
+    item-id: "HEART_OF_THE_SEA"
+    amount: 1
+    buyable: true
+    vault-price: 1500.0
+    coins-price: 0
+    sell-vault: 450.0
+    icon-material: "HEART_OF_THE_SEA"
+
+  mat_wither_skull:
+    category: "MATERIAL"
+    item-id: "WITHER_SKELETON_SKULL"
+    amount: 1
+    buyable: true
+    vault-price: 2800.0
+    coins-price: 0
+    sell-vault: 800.0
+    icon-material: "WITHER_SKELETON_SKULL"
+
+  mat_nether_star:
+    category: "MATERIAL"
+    item-id: "NETHER_STAR"
+    amount: 1
+    buyable: true
+    vault-price: 5200.0
+    coins-price: 0
+    sell-vault: 1500.0
+    icon-material: "NETHER_STAR"
+
+  mat_dragon_breath:
+    category: "MATERIAL"
+    item-id: "DRAGON_BREATH"
+    amount: 2
+    buyable: true
+    vault-price: 360.0
+    coins-price: 0
+    sell-vault: 85.0
+    icon-material: "DRAGON_BREATH"
+
+  mat_totem:
+    category: "MATERIAL"
+    item-id: "TOTEM_OF_UNDYING"
+    amount: 1
+    buyable: true
+    vault-price: 3200.0
+    coins-price: 0
+    sell-vault: 950.0
+    icon-material: "TOTEM_OF_UNDYING"
+
+  mat_turtle_scute:
+    category: "MATERIAL"
+    item-id: "TURTLE_SCUTE"
+    amount: 2
+    buyable: true
+    vault-price: 240.0
+    coins-price: 0
+    sell-vault: 55.0
+    icon-material: "TURTLE_SCUTE"
+
+  mat_armadillo_scute:
+    category: "MATERIAL"
+    item-id: "ARMADILLO_SCUTE"
+    amount: 2
+    buyable: true
+    vault-price: 240.0
+    coins-price: 0
+    sell-vault: 55.0
+    icon-material: "ARMADILLO_SCUTE"
+
+  mat_breeze_rod:
+    category: "MATERIAL"
+    item-id: "BREEZE_ROD"
+    amount: 2
+    buyable: true
+    vault-price: 380.0
+    coins-price: 0
+    sell-vault: 90.0
+    icon-material: "BREEZE_ROD"
+
   # --- PHỤ KIỆN CURIOS (ACCESSORY) ---
   ring_mana:
     category: "ACCESSORY"
@@ -568,7 +1978,7 @@ shop:
     vault-price: 2800.0
     coins-price: 8
     sell-vault: 700.0
-    icon-material: "PAPER"
+    icon-material: "PRISMARINE_CRYSTALS"
 
   ring_power:
     category: "ACCESSORY"
@@ -578,7 +1988,7 @@ shop:
     vault-price: 4500.0
     coins-price: 12
     sell-vault: 1150.0
-    icon-material: "PAPER"
+    icon-material: "BLAZE_POWDER"
 
   ring_vampiric:
     category: "ACCESSORY"
@@ -588,7 +1998,7 @@ shop:
     vault-price: 5500.0
     coins-price: 16
     sell-vault: 1400.0
-    icon-material: "PAPER"
+    icon-material: "REDSTONE"
 
   amulet_vitality:
     category: "ACCESSORY"
@@ -598,7 +2008,7 @@ shop:
     vault-price: 3800.0
     coins-price: 10
     sell-vault: 950.0
-    icon-material: "PAPER"
+    icon-material: "HEART_OF_THE_SEA"
 
   amulet_wind:
     category: "ACCESSORY"
@@ -608,7 +2018,7 @@ shop:
     vault-price: 3800.0
     coins-price: 10
     sell-vault: 950.0
-    icon-material: "PAPER"
+    icon-material: "FEATHER"
 
   belt_lantern:
     category: "ACCESSORY"
@@ -628,7 +2038,7 @@ shop:
     vault-price: 4800.0
     coins-price: 14
     sell-vault: 1200.0
-    icon-material: "PAPER"
+    icon-material: "ENCHANTED_BOOK"
 
   emblem_endless:
     category: "ACCESSORY"
@@ -638,7 +2048,7 @@ shop:
     vault-price: 12000.0
     coins-price: 35
     sell-vault: 3200.0
-    icon-material: "PAPER"
+    icon-material: "NETHER_STAR"
 
   # --- SÁCH PHÉP (SPELLBOOK) ---
   spellbook_fire:
@@ -811,3 +2221,134 @@ shop:
     coins-price: 8
     sell-vault: 750.0
     icon-material: "GOLDEN_HELMET"
+
+  # --- THU MUA CHIẾN LỢI PHẨM BOSS (BOSS_SELL - CHỈ BÁN, KHÔNG BÁN RA) ---
+  boss_sell_upgrade_stone:
+    category: "BOSS_SELL"
+    item-id: "et_upgrade_stone"
+    amount: 1
+    buyable: false
+    vault-price: 0.0
+    coins-price: 0
+    sell-vault: 450.0
+    icon-material: "QUARTZ"
+
+  boss_sell_blade_origin:
+    category: "BOSS_SELL"
+    item-id: "et_blade_origin"
+    amount: 1
+    buyable: false
+    vault-price: 0.0
+    coins-price: 0
+    sell-vault: 650.0
+    icon-material: "IRON_SWORD"
+
+  boss_sell_blade_twilight:
+    category: "BOSS_SELL"
+    item-id: "et_blade_twilight"
+    amount: 1
+    buyable: false
+    vault-price: 0.0
+    coins-price: 0
+    sell-vault: 950.0
+    icon-material: "DIAMOND_SWORD"
+
+  boss_sell_staff_lich:
+    category: "BOSS_SELL"
+    item-id: "et_staff_lich"
+    amount: 1
+    buyable: false
+    vault-price: 0.0
+    coins-price: 0
+    sell-vault: 1100.0
+    icon-material: "BLAZE_ROD"
+
+  boss_sell_dagger_shadow:
+    category: "BOSS_SELL"
+    item-id: "et_dagger_shadow"
+    amount: 1
+    buyable: false
+    vault-price: 0.0
+    coins-price: 0
+    sell-vault: 1400.0
+    icon-material: "DIAMOND_SWORD"
+
+  boss_sell_shield_medusa:
+    category: "BOSS_SELL"
+    item-id: "et_shield_medusa"
+    amount: 1
+    buyable: false
+    vault-price: 0.0
+    coins-price: 0
+    sell-vault: 1600.0
+    icon-material: "SHIELD"
+
+  boss_sell_scythe_reaper:
+    category: "BOSS_SELL"
+    item-id: "et_scythe_reaper"
+    amount: 1
+    buyable: false
+    vault-price: 0.0
+    coins-price: 0
+    sell-vault: 1850.0
+    icon-material: "NETHERITE_HOE"
+
+  boss_sell_trident_aegir:
+    category: "BOSS_SELL"
+    item-id: "et_trident_aegir"
+    amount: 1
+    buyable: false
+    vault-price: 0.0
+    coins-price: 0
+    sell-vault: 2100.0
+    icon-material: "TRIDENT"
+
+  boss_sell_spear_valkyrie:
+    category: "BOSS_SELL"
+    item-id: "et_spear_valkyrie"
+    amount: 1
+    buyable: false
+    vault-price: 0.0
+    coins-price: 0
+    sell-vault: 2400.0
+    icon-material: "TRIDENT"
+
+  boss_sell_greatsword_surtr:
+    category: "BOSS_SELL"
+    item-id: "et_greatsword_surtr"
+    amount: 1
+    buyable: false
+    vault-price: 0.0
+    coins-price: 0
+    sell-vault: 2800.0
+    icon-material: "NETHERITE_SWORD"
+
+  boss_sell_shield_aether:
+    category: "BOSS_SELL"
+    item-id: "et_shield_aether"
+    amount: 1
+    buyable: false
+    vault-price: 0.0
+    coins-price: 0
+    sell-vault: 3000.0
+    icon-material: "SHIELD"
+
+  boss_sell_hammer_mjolnir:
+    category: "BOSS_SELL"
+    item-id: "et_hammer_mjolnir"
+    amount: 1
+    buyable: false
+    vault-price: 0.0
+    coins-price: 0
+    sell-vault: 3500.0
+    icon-material: "MACE"
+
+  boss_sell_greatsword_endless:
+    category: "BOSS_SELL"
+    item-id: "et_greatsword_endless"
+    amount: 1
+    buyable: false
+    vault-price: 0.0
+    coins-price: 0
+    sell-vault: 4500.0
+    icon-material: "NETHERITE_SWORD"

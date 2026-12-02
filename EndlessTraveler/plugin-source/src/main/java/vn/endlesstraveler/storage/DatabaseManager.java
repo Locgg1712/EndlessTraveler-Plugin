@@ -83,9 +83,38 @@ public class DatabaseManager {
             ensureColumn("backpack_rows", "INTEGER NOT NULL DEFAULT 1");
             ensureColumn("waystone_slots", "INTEGER NOT NULL DEFAULT 2");
             ensureColumn("secondary_element_type", "TEXT NOT NULL DEFAULT ''");
+
+            try (Statement st = connection.createStatement()) {
+                st.executeUpdate("""
+                    CREATE TABLE IF NOT EXISTS et_market_listings (
+                        id INTEGER PRIMARY KEY AUTOINCREMENT,
+                        seller_uuid TEXT NOT NULL,
+                        seller_name TEXT NOT NULL,
+                        item_id TEXT NOT NULL,
+                        display_name TEXT NOT NULL,
+                        amount INTEGER NOT NULL,
+                        price_vault REAL NOT NULL,
+                        item_data TEXT NOT NULL,
+                        created_at INTEGER NOT NULL
+                    )
+                    """);
+                st.executeUpdate("""
+                    CREATE TABLE IF NOT EXISTS et_market_earnings (
+                        id INTEGER PRIMARY KEY AUTOINCREMENT,
+                        seller_uuid TEXT NOT NULL,
+                        amount REAL NOT NULL,
+                        summary TEXT NOT NULL,
+                        created_at INTEGER NOT NULL
+                    )
+                    """);
+            }
         } catch (Exception e) {
             plugin.getLogger().severe("Lỗi khởi tạo SQLite: " + e.getMessage());
         }
+    }
+
+    public Connection getConnection() {
+        return connection;
     }
 
     private void ensureColumn(String colName, String colDef) {

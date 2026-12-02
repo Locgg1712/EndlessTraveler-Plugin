@@ -1,5 +1,6 @@
 package vn.endlesstraveler.manager;
 
+import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -16,6 +17,7 @@ import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryType;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitTask;
@@ -89,6 +91,81 @@ public class CrownManager implements Listener {
         return Collections.unmodifiableCollection(specs.values());
     }
 
+    public void applyCrownLore(ItemStack stack, String itemId) {
+        if (stack == null || stack.getType() == Material.AIR || plugin.getMessages() == null) return;
+        String resolvedId = itemId != null ? itemId : plugin.getOraxenHook().getItemId(stack);
+        CrownSpec spec = getSpec(resolvedId);
+        if (spec == null) return;
+
+        ItemMeta meta = stack.getItemMeta();
+        if (meta == null) return;
+
+        if (!meta.hasDisplayName()) {
+            meta.displayName(plugin.getMessages().parse("<gold><bold>"
+                    + plugin.getOraxenHook().friendlyName(spec.itemId()) + "</bold></gold>"));
+        }
+
+        List<Component> lore = new ArrayList<>();
+        lore.add(plugin.getMessages().parse("<gray>Trang Bị Đầu 3D • <yellow>Đội lên đầu để kích hoạt</yellow></gray>"));
+        lore.add(plugin.getMessages().parse(""));
+        lore.add(plugin.getMessages().parse("<gold>✦ Chỉ Số Khi Đội:</gold>"));
+        if (spec.armor() > 0) {
+            lore.add(plugin.getMessages().parse("<aqua>• +<white>" + fmtStat(spec.armor()) + "</white> Giáp</aqua>"));
+        }
+        if (spec.maxHealth() > 0) {
+            lore.add(plugin.getMessages().parse("<red>• +<white>" + fmtStat(spec.maxHealth())
+                    + "</white> Máu Tối Đa (<white>" + fmtStat(spec.maxHealth() / 2.0) + " ❤</white>)</red>"));
+        }
+        if (spec.attackDamage() > 0) {
+            lore.add(plugin.getMessages().parse("<gold>• +<white>" + fmtStat(spec.attackDamage()) + "</white> Sát Thương</gold>"));
+        }
+        if (spec.moveSpeedPct() > 0) {
+            lore.add(plugin.getMessages().parse("<green>• +<white>" + Math.round(spec.moveSpeedPct() * 100.0) + "%</white> Tốc Độ Di Chuyển</green>"));
+        }
+        if (spec.knockbackResist() > 0) {
+            lore.add(plugin.getMessages().parse("<yellow>• +<white>" + Math.round(spec.knockbackResist() * 100.0) + "%</white> Kháng Đẩy Lùi</yellow>"));
+        }
+        if (spec.maxMana() > 0) {
+            lore.add(plugin.getMessages().parse("<blue>• +<white>" + fmtStat(spec.maxMana()) + "</white> Mana Tối Đa</blue>"));
+        }
+        if (spec.manaRegen() > 0) {
+            lore.add(plugin.getMessages().parse("<aqua>• +<white>" + fmtStat(spec.manaRegen()) + "/s</white> Hồi Mana</aqua>"));
+        }
+        if (spec.spellPowerBonus() > 0) {
+            lore.add(plugin.getMessages().parse("<light_purple>• +<white>" + Math.round(spec.spellPowerBonus() * 100.0) + "%</white> Sát Thương Phép</light_purple>"));
+        }
+        if (spec.xpBonus() > 0) {
+            lore.add(plugin.getMessages().parse("<green>• +<white>" + Math.round(spec.xpBonus() * 100.0) + "%</white> EXP Nhận Được</green>"));
+        }
+        lore.add(plugin.getMessages().parse(""));
+        lore.add(plugin.getMessages().parse("<yellow>✦ Hiệu Ứng Bị Động: <white>" + spec.passiveSummary() + "</white></yellow>"));
+        lore.add(plugin.getMessages().parse("<dark_gray>Chuột phải khi cầm hoặc kéo vào ô Mũ để đội</dark_gray>"));
+
+        meta.lore(lore);
+        stack.setItemMeta(meta);
+    }
+
+    public void refreshInventoryCrownLore(Player player) {
+        if (player == null || !player.isOnline()) return;
+        ItemStack[] contents = player.getInventory().getContents();
+        for (int i = 0; i < contents.length; i++) {
+            ItemStack item = contents[i];
+            if (item == null || item.getType() == Material.AIR) continue;
+            String id = plugin.getOraxenHook().getItemId(item);
+            if (isCrown(id)) {
+                applyCrownLore(item, id);
+                player.getInventory().setItem(i, item);
+            }
+        }
+    }
+
+    private static String fmtStat(double value) {
+        if (Math.abs(value - Math.rint(value)) < 0.001) {
+            return String.valueOf((long) Math.rint(value));
+        }
+        return String.format(Locale.US, "%.1f", value);
+    }
+
     public CrownSpec getEquippedSpec(Player player) {
         if (player == null) return null;
         ItemStack helmet = player.getInventory().getHelmet();
@@ -105,6 +182,7 @@ public class CrownManager implements Listener {
         ItemStack previous = player.getInventory().getHelmet();
         ItemStack crownOne = handItem.clone();
         crownOne.setAmount(1);
+        applyCrownLore(crownOne, spec.itemId());
         player.getInventory().setHelmet(crownOne);
 
         if (handItem.getAmount() <= 1 && previous != null && previous.getType() != Material.AIR) {
@@ -139,6 +217,7 @@ public class CrownManager implements Listener {
                 ItemStack previous = player.getInventory().getHelmet();
                 ItemStack crownOne = cursor.clone();
                 crownOne.setAmount(1);
+                applyCrownLore(crownOne, cursorId);
                 player.getInventory().setHelmet(crownOne);
 
                 if (cursor.getAmount() <= 1) {
@@ -174,6 +253,7 @@ public class CrownManager implements Listener {
                     event.setCancelled(true);
                     ItemStack crownOne = clicked.clone();
                     crownOne.setAmount(1);
+                    applyCrownLore(crownOne, clickedId);
                     player.getInventory().setHelmet(crownOne);
 
                     clicked.setAmount(clicked.getAmount() - 1);

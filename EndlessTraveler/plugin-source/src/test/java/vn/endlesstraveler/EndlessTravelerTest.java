@@ -6,6 +6,7 @@ import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.junit.jupiter.api.Test;
 import org.mockbukkit.mockbukkit.MockBukkit;
+import vn.endlesstraveler.config.ConfigManager;
 import vn.endlesstraveler.hook.OraxenHook;
 import vn.endlesstraveler.listener.CustomItemProtectionListener;
 import vn.endlesstraveler.listener.PlayerActivityListener;
@@ -16,6 +17,7 @@ import vn.endlesstraveler.manager.CrownManager;
 import vn.endlesstraveler.manager.DungeonBossManager;
 import vn.endlesstraveler.manager.ElementManager;
 import vn.endlesstraveler.manager.ForgeManager;
+import vn.endlesstraveler.manager.MarketManager;
 import vn.endlesstraveler.manager.QuestManager;
 import vn.endlesstraveler.manager.RecipeManager;
 import vn.endlesstraveler.manager.RegionTitleManager;
@@ -308,23 +310,72 @@ class EndlessTravelerTest {
             assertTrue(sec.contains("spellbook_fire"), "Shop phải mở bán Sách Phép.");
             assertTrue(sec.contains("crown_overlord"), "Shop phải mở bán Vương Miện & Mũ 3D.");
             assertTrue(sec.contains("mat_diamond"), "Shop phải mở bán Khoáng Sản & Lễ Vật.");
+            assertTrue(sec.contains("ing_beetroot"), "Shop phải có thêm nông sản Củ Dền.");
+            assertTrue(sec.contains("ing_apple"), "Shop phải có thêm Táo Đỏ.");
+            assertTrue(sec.contains("mat_spruce_log"), "Shop phải có thêm Gỗ Vân Sam.");
+            assertTrue(sec.contains("mat_gunpowder"), "Shop phải có thêm Thuốc Súng.");
+            assertTrue(sec.contains("mat_shulker_shell"), "Shop phải có thêm Vỏ Shulker.");
+            assertTrue(sec.contains("boss_sell_upgrade_stone"), "Shop phải thu mua Đá Tinh Luyện.");
+            assertTrue(sec.contains("boss_sell_greatsword_endless"), "Shop phải thu mua Đại Kiếm Vô Tận.");
+            assertTrue(sec.getKeys(false).size() >= 220, "Shop phải có đầy đủ >= 220 mặt hàng, hiện có: " + sec.getKeys(false).size());
             assertTrue(sec.getInt("abyss_chest.coins-price", 0) >= 10,
                     "Giá Rương Vực Sâu phải >= 10 Xu để tránh lỗ/farm Xu.");
+            Set<String> retiredWeapons = Set.of(
+                    "et_blade_echo", "et_staff_frost", "et_staff_snake", "et_staff_anubis", "et_gauntlet_titan"
+            );
+            int bossSellCount = 0;
             for (String key : sec.getKeys(false)) {
+                String category = sec.getString(key + ".category", "");
                 String itemId = sec.getString(key + ".item-id", "");
+                String iconMaterial = sec.getString(key + ".icon-material", "");
                 boolean buyable = sec.getBoolean(key + ".buyable", true);
                 int amount = Math.max(1, sec.getInt(key + ".amount", 1));
                 double vaultPrice = sec.getDouble(key + ".vault-price", 0.0);
+                int coinsPrice = sec.getInt(key + ".coins-price", 0);
                 double sellVault = sec.getDouble(key + ".sell-vault", 0.0);
-                assertFalse(itemId.startsWith("et_summon_"), "Shop không được bán Đá Triệu Hồi: " + itemId);
-                assertNotEquals("et_upgrade_stone", itemId, "Shop không được bán Đá Tinh Luyện.");
-                assertFalse(ALL_WEAPONS_AND_SHIELDS.contains(itemId), "Shop không được bán vũ khí/khiên: " + itemId);
-                assertTrue(buyable, "Mọi mặt hàng Shop đều phải mua được: " + key);
-                assertTrue(vaultPrice > 0.0, "Shop item phải có giá Vault > 0: " + key);
-                assertTrue(sellVault > 0.0, "Mọi mặt hàng Shop đều phải bán lại được: " + key);
-                assertTrue(sellVault < (vaultPrice / amount),
-                        "Giá bán lại phải nhỏ hơn đơn giá mua để tránh farm tiền vô hạn: " + key);
+                assertFalse(itemId.startsWith("et_summon_"), "Shop không được chứa Đá Triệu Hồi: " + itemId);
+                assertFalse(retiredWeapons.contains(itemId), "Shop không được chứa vũ khí retire: " + itemId);
+                assertNotEquals("ELYTRA", itemId, "Cửa hàng không được chứa Cánh Cứng Elytra.");
+                assertNotEquals("NETHERITE_SCRAP", itemId, "Cửa hàng không được chứa Mảnh Netherite.");
+                assertNotEquals("NETHERITE_INGOT", itemId, "Cửa hàng không được chứa Phôi Netherite.");
+
+                String friendly = OraxenHook.resolveFriendlyName(itemId);
+                assertNotEquals(itemId, friendly, "Vật phẩm chưa có tên tiếng Việt: " + itemId);
+                assertFalse(friendly.contains("_"), "Tên hiển thị không được chứa mã ID gạch dưới: " + friendly);
+
+                Material iconMat = Material.matchMaterial(iconMaterial);
+                assertNotNull(iconMat, "icon-material không hợp lệ: " + iconMaterial + " (" + key + ")");
+                assertNotEquals(Material.AIR, iconMat, "icon-material không được là AIR: " + key);
+                if (!itemId.startsWith("et_")) {
+                    assertEquals(itemId, iconMaterial, "Vật phẩm vanilla phải dùng icon trùng item-id: " + key);
+                } else {
+                    if (!"et_boss_map".equals(itemId)) {
+                        assertNotEquals("FILLED_MAP", iconMaterial, "Không dùng FILLED_MAP cho vật phẩm thường: " + key);
+                    }
+                    if (itemId.startsWith("et_ring_") || itemId.startsWith("et_amulet_") || itemId.startsWith("et_emblem_")
+                            || "et_waystone_scroll".equals(itemId)) {
+                        assertNotEquals("PAPER", iconMaterial, "Phụ kiện/Cuộn dịch chuyển phải dùng icon đặc trưng thay vì PAPER: " + key);
+                    }
+                }
+                if (buyable) {
+                    assertNotEquals("et_upgrade_stone", itemId, "Shop không được mở bán Đá Tinh Luyện.");
+                    assertFalse(ALL_WEAPONS_AND_SHIELDS.contains(itemId), "Shop không được mở bán vũ khí/khiên: " + itemId);
+                    assertTrue(vaultPrice > 0.0, "Mặt hàng mua được phải có giá Vault > 0: " + key);
+                    assertTrue(sellVault > 0.0, "Mặt hàng mua được phải bán lại được: " + key);
+                    assertTrue(sellVault < (vaultPrice / amount),
+                            "Giá bán lại phải nhỏ hơn đơn giá mua để tránh farm tiền vô hạn: " + key);
+                } else {
+                    bossSellCount++;
+                    assertEquals("BOSS_SELL", category, "Mặt hàng chỉ thu mua phải thuộc BOSS_SELL: " + key);
+                    assertEquals(0.0, vaultPrice, 0.0001, "Mặt hàng chỉ thu mua phải có vault-price=0: " + key);
+                    assertEquals(0, coinsPrice, "Mặt hàng chỉ thu mua phải có coins-price=0: " + key);
+                    assertTrue(sellVault > 0.0, "Mặt hàng BOSS_SELL phải có sell-vault > 0: " + key);
+                    assertTrue(itemId.equals("et_upgrade_stone")
+                                    || (ALL_WEAPONS_AND_SHIELDS.contains(itemId) && !retiredWeapons.contains(itemId)),
+                            "BOSS_SELL chỉ dành cho 12 vũ khí Boss active + Đá Tinh Luyện: " + key);
+                }
             }
+            assertEquals(13, bossSellCount, "Phải có đúng 13 mục Thu Mua Đồ Boss (12 vũ khí Boss + Đá Tinh Luyện).");
         }
 
         try (InputStream is = getClass().getClassLoader().getResourceAsStream("quests.yml")) {
@@ -414,5 +465,99 @@ class EndlessTravelerTest {
             assertNotEquals(ElementType.FIRE, rolled);
             assertNotEquals(ElementType.WATER, rolled);
         }
+    }
+
+    @Test
+    void marketManagerConstantsBlocklistAndShopMaterialsNamed() {
+        assertEquals(8, MarketManager.MAX_LISTINGS_PER_PLAYER);
+        assertEquals(10.0, MarketManager.MIN_PRICE, 0.001);
+        assertEquals(10_000_000.0, MarketManager.MAX_PRICE, 0.001);
+        assertTrue(MarketManager.isBlockedItemId("et_handbook"));
+        assertTrue(MarketManager.isBlockedItemId("et_guide_book"));
+        assertTrue(MarketManager.isBlockedItemId("et_summon_naga"));
+        assertTrue(MarketManager.isBlockedItemId("et_blade_echo"));
+        assertFalse(MarketManager.isBlockedItemId("et_blade_origin"));
+        assertFalse(MarketManager.isBlockedItemId("DIAMOND"));
+
+        assertEquals("Củ Dền", OraxenHook.resolveFriendlyName("BEETROOT"));
+        assertEquals("Gỗ Vân Sam", OraxenHook.resolveFriendlyName("SPRUCE_LOG"));
+        assertEquals("Vỏ Shulker", OraxenHook.resolveFriendlyName("SHULKER_SHELL"));
+    }
+
+    @Test
+    void bossMapSelectsNextStoryFirstThenRandomizesOldUnlockedBosses() {
+        PlayerProfile profile = new PlayerProfile(UUID.randomUUID(), "MapTester", 0, 100.0, true);
+        profile.getUnlockedChapters().addAll(List.of("ch1_origin", "ch2_twilight", "ch2b_bumblezone"));
+        profile.getClaimedQuests().add("q1_guardian");
+        profile.getBossesSlain().put("ET_ForestGuardian", 1);
+
+        String expectedNext = DungeonBossManager.getNextStorylineBoss(profile);
+        assertEquals("ET_HoneyQueen", expectedNext);
+        assertTrue(DungeonBossManager.hasPendingStorylineBoss(profile));
+
+        // 1st map (no map pointing to next storyline boss yet): deterministically picks nextStory
+        DungeonBossManager.NewMapSelection first = DungeonBossManager.selectBossForNewMap(
+                profile, Set.of(), new Random(42L));
+        assertEquals("ET_HoneyQueen", first.bossId());
+        assertFalse(first.randomized());
+
+        // 2nd map (already holding map to ET_HoneyQueen): randomly rolls another unlocked boss (old or other unlocked)
+        Set<String> unlocked = Set.copyOf(DungeonBossManager.getUnlockedStorylineBosses(profile));
+        DungeonBossManager.NewMapSelection second = DungeonBossManager.selectBossForNewMap(
+                profile, Set.of("ET_HoneyQueen"), new Random(42L));
+        assertTrue(second.randomized());
+        assertTrue(unlocked.contains(second.bossId()));
+        assertNotEquals("ET_HoneyQueen", second.bossId());
+
+        // 3rd map prefers bosses not yet mapped
+        DungeonBossManager.NewMapSelection third = DungeonBossManager.selectBossForNewMap(
+                profile, Set.of("ET_HoneyQueen", second.bossId()), new Random(99L));
+        assertTrue(third.randomized());
+        assertTrue(unlocked.contains(third.bossId()));
+        assertNotEquals("ET_HoneyQueen", third.bossId());
+        assertNotEquals(second.bossId(), third.bossId());
+
+        // Player who has slain & claimed every unlocked boss gets randomized immediately even without holding maps
+        PlayerProfile maxedUnlocked = new PlayerProfile(UUID.randomUUID(), "ReplayTester", 0, 100.0, true);
+        maxedUnlocked.getUnlockedChapters().addAll(List.of("ch1_origin", "ch2b_bumblezone"));
+        maxedUnlocked.getClaimedQuests().addAll(List.of("q1_guardian", "q2b_queen"));
+        maxedUnlocked.getBossesSlain().put("ET_ForestGuardian", 2);
+        maxedUnlocked.getBossesSlain().put("ET_HoneyQueen", 1);
+        assertFalse(DungeonBossManager.hasPendingStorylineBoss(maxedUnlocked));
+
+        DungeonBossManager.NewMapSelection replay = DungeonBossManager.selectBossForNewMap(
+                maxedUnlocked, Set.of(), new Random(7L));
+        assertTrue(replay.randomized());
+        assertTrue(Set.of("ET_ForestGuardian", "ET_HoneyQueen").contains(replay.bossId()));
+    }
+
+    @Test
+    void configMergeUpdatesOldShopYamlAndReplacesPaperAccessoryIcons() throws Exception {
+        YamlConfiguration defShop;
+        try (InputStream is = getClass().getClassLoader().getResourceAsStream("shop.yml")) {
+            assertNotNull(is);
+            defShop = YamlConfiguration.loadConfiguration(new InputStreamReader(is, StandardCharsets.UTF_8));
+        }
+        YamlConfiguration oldShop = new YamlConfiguration();
+        oldShop.set("shop.handbook.item-id", "et_handbook");
+        oldShop.set("shop.handbook.vault-price", 99.0); // Custom admin price must be preserved
+        oldShop.set("shop.ring_mana.item-id", "et_ring_mana");
+        oldShop.set("shop.ring_mana.icon-material", "PAPER");
+        oldShop.set("shop.util_elytra.item-id", "ELYTRA");
+        oldShop.set("shop.mat_netherite_scrap.item-id", "NETHERITE_SCRAP");
+        oldShop.set("shop.mat_netherite_ingot.item-id", "NETHERITE_INGOT");
+
+        boolean dirty = ConfigManager.mergeShopDefaults(oldShop, defShop);
+        assertTrue(dirty, "mergeShopDefaults phải đánh dấu thay đổi khi nạp shop.yml cũ.");
+        assertEquals(99.0, oldShop.getDouble("shop.handbook.vault-price"), 0.001, "Giá admin tùy chỉnh phải được giữ nguyên.");
+        assertEquals("UTILITY", oldShop.getString("shop.handbook.category"), "Category thiếu phải được tự bổ sung.");
+        assertEquals("PRISMARINE_CRYSTALS", oldShop.getString("shop.ring_mana.icon-material"),
+                "Icon PAPER cũ của Phụ Kiện phải tự cập nhật sang icon mới.");
+        assertTrue(oldShop.isConfigurationSection("shop.util_trident"), "Mặt hàng mới phải được tự chép vào shop cũ.");
+        assertFalse(oldShop.contains("shop.util_elytra"), "Elytra phải tự bị xóa khỏi shop cũ.");
+        assertFalse(oldShop.contains("shop.mat_netherite_scrap"), "Mảnh Netherite phải tự bị xóa khỏi shop cũ.");
+        assertFalse(oldShop.contains("shop.mat_netherite_ingot"), "Phôi Netherite phải tự bị xóa khỏi shop cũ.");
+        assertTrue(oldShop.getConfigurationSection("shop").getKeys(false).size() >= 220);
+        assertFalse(ConfigManager.mergeShopDefaults(oldShop, defShop), "Lần gọi merge thứ hai không được còn dirty.");
     }
 }

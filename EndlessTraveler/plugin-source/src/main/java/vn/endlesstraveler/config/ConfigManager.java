@@ -1,5 +1,6 @@
 package vn.endlesstraveler.config;
 
+import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import vn.endlesstraveler.EndlessTravelerPlugin;
 
@@ -44,11 +45,91 @@ public class ConfigManager {
             if (defStream != null) {
                 YamlConfiguration defCfg = YamlConfiguration.loadConfiguration(
                         new InputStreamReader(defStream, StandardCharsets.UTF_8));
+                // Merge BEFORE calling setDefaults so contains()/isConfigurationSection() don't falsely hit defaults!
+                boolean dirty = false;
+                if ("messages.yml".equals(fileName)) {
+                    dirty = mergeMissingKeys(cfg, defCfg, "");
+                } else if ("shop.yml".equals(fileName)) {
+                    dirty = mergeShopDefaults(cfg, defCfg);
+                }
                 cfg.setDefaults(defCfg);
+                if (dirty) {
+                    try {
+                        cfg.save(file);
+                        plugin.getLogger().info("[Config] Da tu dong bo sung muc moi vao " + fileName);
+                    } catch (IOException ex) {
+                        plugin.getLogger().warning("Khong the luu " + fileName + ": " + ex.getMessage());
+                    }
+                }
             }
         } catch (IOException ignored) {
         }
         return cfg;
+    }
+
+    public static boolean mergeMissingKeys(YamlConfiguration target, YamlConfiguration defaults, String prefix) {
+        boolean changed = false;
+        ConfigurationSection section = prefix.isEmpty() ? defaults : defaults.getConfigurationSection(prefix);
+        if (section == null) return false;
+        for (String key : section.getKeys(false)) {
+            String fullKey = prefix.isEmpty() ? key : prefix + "." + key;
+            if (defaults.isConfigurationSection(fullKey)) {
+                if (mergeMissingKeys(target, defaults, fullKey)) {
+                    changed = true;
+                }
+            } else if (!target.contains(fullKey)) {
+                target.set(fullKey, defaults.get(fullKey));
+                changed = true;
+            }
+        }
+        return changed;
+    }
+
+    public static boolean mergeShopDefaults(YamlConfiguration target, YamlConfiguration defaults) {
+        ConfigurationSection defShop = defaults.getConfigurationSection("shop");
+        if (defShop == null) return false;
+        ConfigurationSection targetShop = target.getConfigurationSection("shop");
+        if (targetShop == null) {
+            targetShop = target.createSection("shop");
+        }
+        boolean changed = false;
+        for (String existingId : new java.util.ArrayList<>(targetShop.getKeys(false))) {
+            String itemId = targetShop.getString(existingId + ".item-id", "");
+            if ("util_elytra".equalsIgnoreCase(existingId)
+                    || "mat_netherite_scrap".equalsIgnoreCase(existingId)
+                    || "mat_netherite_ingot".equalsIgnoreCase(existingId)
+                    || "ELYTRA".equalsIgnoreCase(itemId)
+                    || "NETHERITE_SCRAP".equalsIgnoreCase(itemId)
+                    || "NETHERITE_INGOT".equalsIgnoreCase(itemId)) {
+                targetShop.set(existingId, null);
+                changed = true;
+            }
+        }
+        for (String id : defShop.getKeys(false)) {
+            ConfigurationSection defEntry = defShop.getConfigurationSection(id);
+            if (defEntry == null) continue;
+            if (!targetShop.isConfigurationSection(id)) {
+                targetShop.createSection(id, defEntry.getValues(true));
+                changed = true;
+                continue;
+            }
+            ConfigurationSection existing = targetShop.getConfigurationSection(id);
+            if (existing != null) {
+                for (String subKey : defEntry.getKeys(false)) {
+                    if (!existing.contains(subKey)) {
+                        existing.set(subKey, defEntry.get(subKey));
+                        changed = true;
+                    }
+                }
+                String curIcon = existing.getString("icon-material", "");
+                String defIcon = defEntry.getString("icon-material", "");
+                if ("PAPER".equalsIgnoreCase(curIcon) && !defIcon.isEmpty() && !"PAPER".equalsIgnoreCase(defIcon)) {
+                    existing.set("icon-material", defIcon);
+                    changed = true;
+                }
+            }
+        }
+        return changed;
     }
 
     public void saveRealms() {

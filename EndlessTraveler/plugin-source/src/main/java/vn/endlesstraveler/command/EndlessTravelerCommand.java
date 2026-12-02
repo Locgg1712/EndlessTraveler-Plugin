@@ -51,6 +51,19 @@ public class EndlessTravelerCommand implements CommandExecutor, TabCompleter {
         switch (sub) {
             case "quests" -> ChapterListGui.open(plugin, player, "MAIN");
             case "shop" -> ShopGui.open(plugin, player, 0);
+            case "market", "shop2", "cho" -> MarketGui.open(plugin, player, 0);
+            case "sell", "dangban" -> {
+                if (args.length < 2) {
+                    MarketGui.openSellPicker(plugin, player, -1, 500.0);
+                } else {
+                    try {
+                        double price = Double.parseDouble(args[1].replace(",", ""));
+                        plugin.getMarketManager().listItemFromSlot(player, player.getInventory().getHeldItemSlot(), price);
+                    } catch (NumberFormatException e) {
+                        plugin.getMessages().sendRaw(player, "<red>Cú pháp: /et sell <giá Vault> (VD: /et sell 1500)");
+                    }
+                }
+            }
             case "titles" -> AchievementGui.open(plugin, player);
             case "accessories", "acc" -> AccessoryGui.open(plugin, player);
             case "forge" -> ForgeGui.open(plugin, player);
@@ -268,11 +281,14 @@ public class EndlessTravelerCommand implements CommandExecutor, TabCompleter {
     @Override
     public @Nullable List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command, @NotNull String alias, @NotNull String[] args) {
         if (args.length == 1) {
-            List<String> list = new ArrayList<>(List.of("quests", "shop", "titles",
+            List<String> list = new ArrayList<>(List.of("quests", "shop", "market", "sell", "titles",
                     "accessories", "forge", "cook", "pet", "top", "progress", "backpack", "waystone", "ritual",
                     "origin", "element", "power", "rebirth", "guide", "hud", "regiontitle", "handbook"));
             if (sender.hasPermission("endlesstraveler.admin")) list.add("admin");
             return filter(list, args[0]);
+        }
+        if (args.length == 2 && (args[0].equalsIgnoreCase("sell") || args[0].equalsIgnoreCase("dangban"))) {
+            return filter(List.of("100", "500", "1000", "5000", "10000"), args[1]);
         }
         if (args.length == 2 && args[0].equalsIgnoreCase("admin") && sender.hasPermission("endlesstraveler.admin")) {
             return filter(List.of("reload", "give", "summon", "worldboss", "unlock", "coins", "setorigin", "setelement", "fixend"), args[1]);

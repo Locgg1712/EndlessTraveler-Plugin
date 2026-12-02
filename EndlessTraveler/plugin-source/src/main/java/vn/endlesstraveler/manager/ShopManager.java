@@ -61,6 +61,7 @@ public class ShopManager {
         if (id.startsWith("crown_") || id.startsWith("mask_") || id.startsWith("halo_") || id.startsWith("hat_")) {
             return "CROWN";
         }
+        if (id.startsWith("boss_sell_")) return "BOSS_SELL";
         return "UTILITY";
     }
 

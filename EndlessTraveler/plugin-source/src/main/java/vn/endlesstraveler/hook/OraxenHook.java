@@ -11,7 +11,9 @@ import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataType;
 import vn.endlesstraveler.EndlessTravelerPlugin;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 public class OraxenHook {
     private final EndlessTravelerPlugin plugin;
@@ -32,18 +34,34 @@ public class OraxenHook {
     }
 
     public ItemStack createGuiIcon(String itemId, Material fallbackMat) {
+        if (itemId != null && !itemId.isEmpty() && !itemId.startsWith("et_")) {
+            Material vanilla = Material.matchMaterial(itemId.toUpperCase(Locale.ROOT));
+            if (vanilla != null && vanilla != Material.AIR) {
+                return new ItemStack(vanilla);
+            }
+        }
+        ItemStack result = null;
         if (itemId != null && !itemId.isEmpty() && isAvailable()) {
             try {
                 if (OraxenItems.exists(itemId)) {
                     ItemBuilder builder = OraxenItems.getItemById(itemId);
                     if (builder != null) {
-                        return builder.build();
+                        result = builder.build();
                     }
                 }
             } catch (Throwable ignored) {
             }
         }
-        return new ItemStack(fallbackMat != null ? fallbackMat : Material.PAPER);
+        if (result == null) {
+            Material resolved = (fallbackMat != null && fallbackMat != Material.AIR && fallbackMat != Material.PAPER)
+                    ? fallbackMat
+                    : resolveFallbackMaterial(itemId);
+            result = new ItemStack(resolved);
+        }
+        if (plugin.getCrownManager() != null && plugin.getCrownManager().isCrown(itemId)) {
+            plugin.getCrownManager().applyCrownLore(result, itemId);
+        }
+        return result;
     }
 
     public ItemStack createItem(String id, int amount) {
@@ -57,6 +75,9 @@ public class OraxenHook {
                         ItemStack stack = builder.build();
                         stack.setAmount(Math.max(1, amount));
                         tagId(stack, id);
+                        if (plugin.getCrownManager() != null && plugin.getCrownManager().isCrown(id)) {
+                            plugin.getCrownManager().applyCrownLore(stack, id);
+                        }
                         return stack;
                     }
                 }
@@ -115,9 +136,10 @@ public class OraxenHook {
         }
     }
 
-    private ItemStack createFallbackItem(String id, int amount) {
-        Material mat = switch (id) {
-            case "et_handbook" -> Material.BOOK;
+    private static Material resolveFallbackMaterial(String id) {
+        if (id == null) return Material.CHEST;
+        return switch (id) {
+            case "et_handbook", "et_guide_book" -> Material.BOOK;
             case "et_boss_map" -> Material.FILLED_MAP;
             case "et_coin" -> Material.GOLD_NUGGET;
             case "et_blade_origin" -> Material.IRON_SWORD;
@@ -132,22 +154,27 @@ public class OraxenHook {
             case "et_dagger_shadow" -> Material.DIAMOND_SWORD;
             case "et_staff_snake", "et_staff_anubis" -> Material.BLAZE_ROD;
             case "et_gauntlet_titan" -> Material.NETHERITE_AXE;
-            case "et_backpack" -> Material.CHEST;
-            case "et_waystone_scroll" -> Material.PAPER;
+            case "et_backpack", "et_abyss_chest" -> Material.CHEST;
+            case "et_waystone_scroll" -> Material.ENDER_PEARL;
             case "et_orb_rebirth" -> Material.AMETHYST_SHARD;
-            case "et_mana_elixir" -> Material.GLASS_BOTTLE;
+            case "et_mana_elixir" -> Material.POTION;
             case "et_upgrade_stone" -> Material.QUARTZ;
             case "et_herb_vital" -> Material.DRIED_KELP;
             case "et_stew_traveler" -> Material.RABBIT_STEW;
             case "et_honey_cake" -> Material.PUMPKIN_PIE;
             case "et_star_fish" -> Material.TROPICAL_FISH;
             case "et_twilight_carp" -> Material.COD;
-            case "et_abyss_chest" -> Material.CHEST;
             case "et_dish_herb_soup" -> Material.MUSHROOM_STEW;
             case "et_dish_star_feast" -> Material.COOKED_SALMON;
             case "et_dish_dragon_steak" -> Material.COOKED_BEEF;
+            case "et_ring_mana" -> Material.PRISMARINE_CRYSTALS;
+            case "et_ring_power" -> Material.BLAZE_POWDER;
+            case "et_ring_vampiric" -> Material.REDSTONE;
+            case "et_amulet_vitality" -> Material.HEART_OF_THE_SEA;
+            case "et_amulet_wind" -> Material.FEATHER;
             case "et_belt_lantern" -> Material.LANTERN;
-            case "et_emblem_chronicle" -> Material.PAPER;
+            case "et_emblem_scholar" -> Material.ENCHANTED_BOOK;
+            case "et_emblem_endless", "et_emblem_chronicle" -> Material.NETHER_STAR;
             case "et_spellbook_fire", "et_spellbook_frost", "et_spellbook_lightning",
                     "et_spellbook_void", "et_spellbook_holy" -> Material.ENCHANTED_BOOK;
             case "et_crown_twilight", "et_crown_lich", "et_crown_frost", "et_mask_echo",
@@ -156,21 +183,42 @@ public class OraxenHook {
                     "et_hat_witch", "et_hat_chef" -> Material.GOLDEN_HELMET;
             default -> id.startsWith("et_key_") ? Material.TRIPWIRE_HOOK
                     : id.startsWith("et_summon_") ? Material.NETHER_STAR
-                    : Material.PAPER;
+                    : Material.BOOK;
         };
+    }
+
+    private ItemStack createFallbackItem(String id, int amount) {
+        Material mat = resolveFallbackMaterial(id);
 
         ItemStack stack = new ItemStack(mat, Math.max(1, amount));
         ItemMeta meta = stack.getItemMeta();
         if (meta != null) {
             meta.displayName(plugin.getMessages().parse("<gold><bold>" + friendlyName(id) + "</bold></gold>"));
-            meta.lore(List.of(
-                    plugin.getMessages().parse("<gray>ID: <yellow>" + id + "</yellow>"),
-                    plugin.getMessages().parse("<dark_gray>(Cài thêm Oraxen.jar để hiện texture 32x32 & 3D)")
-            ));
+            List<net.kyori.adventure.text.Component> lore = new ArrayList<>();
+            var acc = plugin.getAccessoryManager() != null ? plugin.getAccessoryManager().getSpec(id) : null;
+            if (acc != null) {
+                lore.add(plugin.getMessages().parse("<gray>Phụ kiện ô <aqua>[" + acc.slot().plainName() + "]</aqua> — Đeo qua <yellow>/et acc</yellow></gray>"));
+                if (acc.maxHealthBonus() > 0) lore.add(plugin.getMessages().parse("<green>• +" + acc.maxHealthBonus() + " Máu Tối Đa</green>"));
+                if (acc.attackDamageBonus() > 0) lore.add(plugin.getMessages().parse("<red>• +" + acc.attackDamageBonus() + " Sát Thương Cận Chiến</red>"));
+                if (acc.moveSpeedPercent() > 0) lore.add(plugin.getMessages().parse("<aqua>• +" + Math.round(acc.moveSpeedPercent() * 100) + "% Tốc Độ Di Chuyển</aqua>"));
+                if (acc.maxManaBonus() > 0) lore.add(plugin.getMessages().parse("<blue>• +" + (int) acc.maxManaBonus() + " Mana Tối Đa</blue>"));
+                if (acc.manaRegenBonus() > 0) lore.add(plugin.getMessages().parse("<aqua>• +" + acc.manaRegenBonus() + "/giây Hồi Mana</aqua>"));
+                if (acc.spellPowerBonus() > 0) lore.add(plugin.getMessages().parse("<light_purple>• +" + Math.round(acc.spellPowerBonus() * 100) + "% Sức Mạnh Phép</light_purple>"));
+                if (acc.xpBonus() > 0) lore.add(plugin.getMessages().parse("<green>• +" + Math.round(acc.xpBonus() * 100) + "% Kinh Nghiệm (XP)</green>"));
+                if (acc.vampiric()) lore.add(plugin.getMessages().parse("<red>• Hút 5% Máu khi tấn công kẻ địch</red>"));
+                if (acc.dynamicLight()) lore.add(plugin.getMessages().parse("<yellow>• Tự động thắp sáng trong hang tối</yellow>"));
+                if (acc.chronicleRelic()) lore.add(plugin.getMessages().parse("<gold>• Thánh Vật: Chặn đòn chí tử (90s hồi)</gold>"));
+            } else {
+                lore.add(plugin.getMessages().parse("<gray>Vật phẩm thế giới <gold>Vô Tận Lữ Khách</gold></gray>"));
+            }
+            meta.lore(lore);
             meta.addEnchant(Enchantment.UNBREAKING, 1, true);
             meta.addItemFlags(ItemFlag.HIDE_ENCHANTS);
             meta.getPersistentDataContainer().set(customIdKey, PersistentDataType.STRING, id);
             stack.setItemMeta(meta);
+        }
+        if (plugin.getCrownManager() != null && plugin.getCrownManager().isCrown(id)) {
+            plugin.getCrownManager().applyCrownLore(stack, id);
         }
         return stack;
     }
@@ -310,7 +358,163 @@ public class OraxenHook {
             case "COBBLESTONE" -> "Đá Cuội";
             case "EXPERIENCE_BOTTLE" -> "Chai Kinh Nghiệm";
             case "COOKED_SALMON" -> "Cá Hồi Chín";
-            default -> id;
+            case "BEETROOT" -> "Củ Dền";
+            case "MELON_SLICE" -> "Dưa Hấu Miếng";
+            case "SWEET_BERRIES" -> "Quả Mọng Ngọt";
+            case "GLOW_BERRIES" -> "Quả Mọng Phát Sáng";
+            case "APPLE" -> "Táo Đỏ";
+            case "RED_MUSHROOM" -> "Nấm Đỏ";
+            case "COCOA_BEANS" -> "Hạt Ca Cao";
+            case "EGG" -> "Trứng Gà";
+            case "MILK_BUCKET" -> "Xô Sữa";
+            case "BEEF" -> "Thịt Bò Sống";
+            case "PORKCHOP" -> "Thịt Heo Sống";
+            case "COOKED_PORKCHOP" -> "Thịt Heo Chín";
+            case "CHICKEN" -> "Thịt Gà Sống";
+            case "COOKED_CHICKEN" -> "Thịt Gà Chín";
+            case "SALMON" -> "Cá Hồi Sống";
+            case "SPRUCE_LOG" -> "Gỗ Vân Sam";
+            case "BIRCH_LOG" -> "Gỗ Bạch Dương";
+            case "DARK_OAK_LOG" -> "Gỗ Sồi Sẫm";
+            case "SAND" -> "Cát Vàng";
+            case "GRAVEL" -> "Sỏi Đá";
+            case "CLAY_BALL" -> "Đất Sét";
+            case "COPPER_INGOT" -> "Phôi Đồng";
+            case "ROTTEN_FLESH" -> "Thịt Thối";
+            case "STRING" -> "Tơ Nhện";
+            case "SPIDER_EYE" -> "Mắt Nhện";
+            case "GUNPOWDER" -> "Thuốc Súng";
+            case "ARROW" -> "Mũi Tên";
+            case "LEATHER" -> "Da Thuộc";
+            case "WHITE_WOOL" -> "Len Trắng";
+            case "INK_SAC" -> "Túi Mực";
+            case "GLOW_INK_SAC" -> "Túi Mực Phát Sáng";
+            case "SUGAR_CANE" -> "Mía Đường";
+            case "BAMBOO" -> "Tre Trúc";
+            case "CACTUS" -> "Xương Rồng";
+            case "KELP" -> "Tảo Bẹ";
+            case "NETHER_WART" -> "Bướu Nether";
+            case "GHAST_TEAR" -> "Nước Mắt Ghast";
+            case "PHANTOM_MEMBRANE" -> "Màng Phantom";
+            case "SHULKER_SHELL" -> "Vỏ Shulker";
+            case "TORCH" -> "Đuốc";
+            case "LANTERN" -> "Đèn Lồng";
+            case "BOOK" -> "Sách Thường";
+            case "BOOKSHELF" -> "Giá Sách";
+            case "PAPER" -> "Giấy";
+            case "NAME_TAG" -> "Thẻ Tên";
+            case "SADDLE" -> "Yên Ngựa";
+            case "LEAD" -> "Dây Dắt";
+            case "SPYGLASS" -> "Ống Nhòm";
+            case "BUCKET" -> "Xô Sắt";
+            case "WATER_BUCKET" -> "Xô Nước";
+            case "LAVA_BUCKET" -> "Xô Dung Nham";
+            case "FLINT_AND_STEEL" -> "Bật Lửa";
+            case "SHEARS" -> "Kéo Cắt Lông";
+            case "COMPASS" -> "La Bàn";
+            case "CLOCK" -> "Đồng Hồ";
+            case "FIREWORK_ROCKET" -> "Pháo Hoa Bay";
+            case "CHEST" -> "Rương Gỗ";
+            case "ENDER_CHEST" -> "Rương Ender";
+            case "SHULKER_BOX" -> "Hộp Shulker";
+            case "ANVIL" -> "Đe Rèn";
+            case "ENCHANTING_TABLE" -> "Bàn Phù Phép";
+            case "BREWING_STAND" -> "Giàn Pha Thuốc";
+            case "BEACON" -> "Đèn Hiệu Beacon";
+            case "HOPPER" -> "Phễu Chuyển Đồ";
+            case "PISTON" -> "Piston";
+            case "STICKY_PISTON" -> "Piston Dính";
+            case "OBSERVER" -> "Máy Quan Sát";
+            case "REPEATER" -> "Bộ Lặp Đá Đỏ";
+            case "COMPARATOR" -> "Bộ So Sánh Đá Đỏ";
+            case "RAIL" -> "Đường Ray Thường";
+            case "POWERED_RAIL" -> "Đường Ray Tăng Tốc";
+            case "MINECART" -> "Xe Mỏ";
+            case "BOW" -> "Cung Tên";
+            case "CROSSBOW" -> "Nỏ";
+            case "SHIELD" -> "Khiên Sắt";
+            case "FISHING_ROD" -> "Cần Câu Cá";
+            case "TRIDENT" -> "Đinh Ba Hải Thần";
+            case "ELYTRA" -> "Cánh Cứng Elytra";
+            case "DIAMOND_SWORD" -> "Kiếm Kim Cương";
+            case "DIAMOND_PICKAXE" -> "Cuốc Kim Cương";
+            case "DIAMOND_AXE" -> "Rìu Kim Cương";
+            case "DIAMOND_SHOVEL" -> "Xẻng Kim Cương";
+            case "DIAMOND_HELMET" -> "Mũ Kim Cương";
+            case "DIAMOND_CHESTPLATE" -> "Giáp Ngực Kim Cương";
+            case "DIAMOND_LEGGINGS" -> "Quần Kim Cương";
+            case "DIAMOND_BOOTS" -> "Ủng Kim Cương";
+            case "WHEAT_SEEDS" -> "Hạt Giống Lúa Mì";
+            case "PUMPKIN" -> "Quả Bí Ngô";
+            case "MELON" -> "Quả Dưa Hấu";
+            case "CHORUS_FRUIT" -> "Quả Điệp Khúc";
+            case "GOLDEN_CARROT" -> "Cà Rốt Vàng";
+            case "BAKED_POTATO" -> "Khoai Tây Nướng";
+            case "MUTTON" -> "Thịt Cừu Sống";
+            case "COOKED_MUTTON" -> "Thịt Cừu Chín";
+            case "COD" -> "Cá Tuyết Sống";
+            case "COOKED_COD" -> "Cá Tuyết Chín";
+            case "PUMPKIN_PIE" -> "Bánh Bí Ngô";
+            case "CAKE" -> "Bánh Kem";
+            case "COOKIE" -> "Bánh Quy";
+            case "MUSHROOM_STEW" -> "Súp Nấm";
+            case "DRIED_KELP_BLOCK" -> "Khối Tảo Bẹ Khô";
+            case "ENCHANTED_GOLDEN_APPLE" -> "Táo Vàng Phù Phép";
+            case "JUNGLE_LOG" -> "Gỗ Rừng Nhiệt Đới";
+            case "ACACIA_LOG" -> "Gỗ Keo";
+            case "MANGROVE_LOG" -> "Gỗ Đước";
+            case "CHERRY_LOG" -> "Gỗ Anh Đào";
+            case "CRIMSON_STEM" -> "Thân Nấm Đỏ Thẫm";
+            case "WARPED_STEM" -> "Thân Nấm Xanh Lam";
+            case "STONE" -> "Đá Mịn";
+            case "DEEPSLATE" -> "Đá Phiến Sâu";
+            case "COBBLED_DEEPSLATE" -> "Đá Cuội Phiến Sâu";
+            case "DIRT" -> "Đất";
+            case "GRASS_BLOCK" -> "Khối Cỏ";
+            case "GLASS" -> "Kính Trong Suốt";
+            case "OBSIDIAN" -> "Hắc Diện Thạch";
+            case "CRYING_OBSIDIAN" -> "Hắc Diện Thạch Khóc";
+            case "NETHERRACK" -> "Đá Địa Ngục";
+            case "SOUL_SAND" -> "Cát Linh Hồn";
+            case "BLACKSTONE" -> "Đá Đen";
+            case "BASALT" -> "Đá Bazan";
+            case "END_STONE" -> "Đá End";
+            case "BRICK" -> "Gạch Nung";
+            case "FLINT" -> "Đá Lửa";
+            case "GLOWSTONE" -> "Đá Phát Sáng";
+            case "SEA_LANTERN" -> "Đèn Biển";
+            case "AMETHYST_BLOCK" -> "Khối Thạch Anh Tím";
+            case "RAW_COPPER" -> "Đồng Thô";
+            case "RAW_IRON" -> "Sắt Thô";
+            case "RAW_GOLD" -> "Vàng Thô";
+            case "CHARCOAL" -> "Than Gỗ";
+            case "NETHERITE_INGOT" -> "Phôi Netherite";
+            case "PRISMARINE_CRYSTALS" -> "Tinh Thể Lăng Kính";
+            case "BONE_MEAL" -> "Bột Xương";
+            case "RABBIT_HIDE" -> "Da Thỏ";
+            case "RABBIT_FOOT" -> "Chân Thỏ May Mắn";
+            case "NAUTILUS_SHELL" -> "Vỏ Ốc Anh Vũ";
+            case "HEART_OF_THE_SEA" -> "Trái Tim Biển Cả";
+            case "WITHER_SKELETON_SKULL" -> "Đầu Wither Skeleton";
+            case "NETHER_STAR" -> "Ngôi Sao Nether";
+            case "DRAGON_BREATH" -> "Hơi Thở Rồng";
+            case "TOTEM_OF_UNDYING" -> "Vật Tổ Bất Tử";
+            case "TURTLE_SCUTE" -> "Vảy Rùa";
+            case "ARMADILLO_SCUTE" -> "Vảy Tatu";
+            case "BREEZE_ROD" -> "Que Gió Breeze";
+            default -> humanizeId(id);
         };
+    }
+
+    private static String humanizeId(String id) {
+        String clean = id.startsWith("et_") ? id.substring(3) : id;
+        String[] parts = clean.toLowerCase(Locale.ROOT).split("_");
+        StringBuilder sb = new StringBuilder();
+        for (String p : parts) {
+            if (p.isEmpty()) continue;
+            if (!sb.isEmpty()) sb.append(' ');
+            sb.append(Character.toUpperCase(p.charAt(0))).append(p.substring(1));
+        }
+        return sb.isEmpty() ? clean : sb.toString();
     }
 }

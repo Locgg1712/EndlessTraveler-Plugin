@@ -119,6 +119,12 @@ public class PlayerActivityListener implements Listener {
             if (plugin.getRetiredItemRecallManager() != null) {
                 plugin.getRetiredItemRecallManager().recallForPlayer(player, profile);
             }
+            if (plugin.getCrownManager() != null) {
+                plugin.getCrownManager().refreshInventoryCrownLore(player);
+            }
+            if (plugin.getMarketManager() != null) {
+                plugin.getMarketManager().payoutPendingEarnings(player);
+            }
             if (plugin.getRecipeManager() != null) {
                 plugin.getRecipeManager().syncUnlockedRecipes(player, profile);
             }
