@@ -1,8 +1,8 @@
-// Auto-generated from EndlessTraveler v2.2.0 + Official Datapack Wikis & Assets
+// Auto-generated from EndlessTraveler v2.2.1 + Official Datapack Wikis & Assets
 window.ET_WIKI_DATA = {
   "meta": {
     "name": "EndlessTraveler — Bách Khoa Vô Tận Lữ Khách",
-    "version": "2.2.0",
+    "version": "2.2.1",
     "serverVersion": "Paper 26.3 (Java 25)",
     "clientRequirement": "100% Minecraft Vanilla & Offline-Mode",
     "backdrop": "assets/media/backdrop.jpg",
@@ -43,17 +43,42 @@ window.ET_WIKI_DATA = {
         "id": "et_key_cataclysm",
         "name": "Ấn Ký Hư Vô Chi Địa",
         "icon": "assets/icons/et_key_cataclysm.png"
+      },
+      {
+        "id": "et_trophy_twilight",
+        "name": "Huân Chương: Chinh Phục Mộ Quang",
+        "icon": "assets/icons/et_trophy_twilight.png"
+      },
+      {
+        "id": "et_trophy_abyss",
+        "name": "Huân Chương: Tiếng Vọng Địa Hạ",
+        "icon": "assets/icons/et_trophy_abyss.png"
+      },
+      {
+        "id": "et_trophy_aether",
+        "name": "Huân Chương: Đỉnh Cao Thiên Cảnh",
+        "icon": "assets/icons/et_trophy_aether.png"
+      },
+      {
+        "id": "et_trophy_endless",
+        "name": "Huân Chương: Vô Tận Lữ Khách",
+        "icon": "assets/icons/et_trophy_endless.png"
+      },
+      {
+        "id": "et_emblem_chronicle",
+        "name": "Thánh Ấn Biên Niên Lữ Khách",
+        "icon": "assets/icons/et_emblem_chronicle.png"
       }
     ],
     "startingCoins": 5,
-    "dungeonRespawnMin": 30,
+    "dungeonRespawnMin": 360,
     "counts": {
       "bosses": 18,
-      "items": 85,
-      "recipes": 21,
+      "items": 87,
+      "recipes": 19,
       "chapters": 16,
       "quests": 39,
-      "shop": 52,
+      "shop": 21,
       "origins": 9,
       "elements": 5,
       "spells": 29,
@@ -478,7 +503,7 @@ window.ET_WIKI_DATA = {
       "name": "Hộ Vệ Rừng Sâu",
       "vanillaBase": "IRON_GOLEM",
       "hp": 260,
-      "damage": 10,
+      "damage": 8,
       "armor": 6,
       "scale": 1.4,
       "element": "EARTH",
@@ -491,9 +516,10 @@ window.ET_WIKI_DATA = {
       "weaponId": "et_blade_origin",
       "weaponName": "Kiếm Khởi Nguyên Lữ Khách",
       "weaponIcon": "assets/icons/et_blade_origin.png",
-      "isWorldBoss": true,
+      "isWorldBoss": false,
       "dungeonStructures": [
-        "Các công trình Overworld (Temple / Tower / Ruins)"
+        "minecraft:pillager_outpost",
+        "nova_structures:illager_hideout"
       ],
       "skills": [
         "Rễ Cây Địa Chấn (AOE hất tung + Chậm)"
@@ -516,14 +542,6 @@ window.ET_WIKI_DATA = {
         },
         {
           "type": "custom",
-          "itemId": "et_key_twilight",
-          "name": "Ấn Ký Rừng Mộ Quang",
-          "icon": "assets/icons/et_key_twilight.png",
-          "amount": 1,
-          "chancePct": 100
-        },
-        {
-          "type": "custom",
           "itemId": "et_upgrade_stone",
           "name": "Đá Tinh Luyện Dị Giới",
           "icon": "assets/icons/et_upgrade_stone.png",
@@ -532,13 +550,14 @@ window.ET_WIKI_DATA = {
         },
         {
           "type": "custom",
-          "itemId": "et_gauntlet_titan",
-          "name": "Thiết Quyền Titan",
-          "icon": "assets/icons/et_gauntlet_titan.png",
+          "itemId": "et_blade_origin",
+          "name": "Kiếm Khởi Nguyên Lữ Khách",
+          "icon": "assets/icons/et_blade_origin.png",
           "amount": 1,
-          "chancePct": 25
+          "chancePct": 50
         }
-      ]
+      ],
+      "ritual": "4x Phôi Sắt + 20 Mana + 1 Bản Đồ Du Hành Thủ Lĩnh (Overworld · Chương I)"
     },
     {
       "id": "ET_TwilightNaga",
@@ -558,9 +577,9 @@ window.ET_WIKI_DATA = {
       "weaponId": "et_blade_twilight",
       "weaponName": "Kiếm Huyết Nguyệt Mộ Quang",
       "weaponIcon": "assets/icons/et_blade_twilight.png",
-      "isWorldBoss": true,
+      "isWorldBoss": false,
       "dungeonStructures": [
-        "Ocean Monument / Công trình Overworld"
+        "minecraft:monument"
       ],
       "skills": [
         "Xà Vương Lao Húc (Lướt nhanh + Độc)"
@@ -591,21 +610,14 @@ window.ET_WIKI_DATA = {
         },
         {
           "type": "custom",
-          "itemId": "et_staff_snake",
-          "name": "Trượng Hắc Xà Jormungandr",
-          "icon": "assets/icons/et_staff_snake.png",
+          "itemId": "et_blade_twilight",
+          "name": "Kiếm Huyết Nguyệt Mộ Quang",
+          "icon": "assets/icons/et_blade_twilight.png",
           "amount": 1,
-          "chancePct": 30
-        },
-        {
-          "type": "custom",
-          "itemId": "et_shield_medusa",
-          "name": "Khiên Hóa Đá Medusa",
-          "icon": "assets/icons/et_shield_medusa.png",
-          "amount": 1,
-          "chancePct": 20
+          "chancePct": 35
         }
-      ]
+      ],
+      "ritual": "4x Mảnh Lăng Kính + 30 Mana + 1 Bản Đồ Du Hành Thủ Lĩnh (Overworld · Chương II)"
     },
     {
       "id": "ET_TwilightLich",
@@ -627,7 +639,7 @@ window.ET_WIKI_DATA = {
       "weaponIcon": "assets/icons/et_staff_lich.png",
       "isWorldBoss": false,
       "dungeonStructures": [
-        "Mansion Overhaul / Illager Manor / Mage Complex"
+        "nova_structures:illager_manor"
       ],
       "skills": [
         "Cầu Tử Linh (Bắn chưởng từ xa)",
@@ -675,20 +687,21 @@ window.ET_WIKI_DATA = {
         },
         {
           "type": "custom",
-          "itemId": "et_dagger_shadow",
-          "name": "Đoản Đao Hắc Ám",
-          "icon": "assets/icons/et_dagger_shadow.png",
+          "itemId": "et_staff_lich",
+          "name": "Quyền Trượng Bất Tử",
+          "icon": "assets/icons/et_staff_lich.png",
           "amount": 1,
-          "chancePct": 25
+          "chancePct": 35
         }
-      ]
+      ],
+      "ritual": "4x Xương + 2x Ngọc Ender + 30 Mana + 1 Bản Đồ Du Hành Thủ Lĩnh (Overworld · Chương II)"
     },
     {
       "id": "ET_SnowQueen",
       "name": "Nữ Hoàng Băng Tuyết",
       "vanillaBase": "STRAY",
       "hp": 620,
-      "damage": 15,
+      "damage": 14,
       "armor": 10,
       "scale": 1.45,
       "element": "WATER",
@@ -698,12 +711,12 @@ window.ET_WIKI_DATA = {
       "helmetId": "et_crown_frost",
       "helmetName": "Vương Miện Băng Tuyết",
       "helmetIcon": "assets/icons/et_crown_frost.png",
-      "weaponId": "et_staff_frost",
-      "weaponName": "Trượng Băng Tuyết Nữ Hoàng",
-      "weaponIcon": "assets/icons/et_staff_frost.png",
+      "weaponId": null,
+      "weaponName": null,
+      "weaponIcon": null,
       "isWorldBoss": false,
       "dungeonStructures": [
-        "Công trình băng tuyết (Ice / Cold / Snow)"
+        "nova_structures:lone_citadel"
       ],
       "skills": [
         "Bão Tuyết Đóng Băng (AOE Chậm nặng)"
@@ -726,36 +739,37 @@ window.ET_WIKI_DATA = {
         },
         {
           "type": "custom",
-          "itemId": "et_key_undergarden",
-          "name": "Ấn Ký Vườn Địa Hạ",
-          "icon": "assets/icons/et_key_undergarden.png",
-          "amount": 1,
-          "chancePct": 100
-        },
-        {
-          "type": "custom",
           "itemId": "et_upgrade_stone",
           "name": "Đá Tinh Luyện Dị Giới",
           "icon": "assets/icons/et_upgrade_stone.png",
-          "amount": 4,
+          "amount": 5,
           "chancePct": 100
         },
         {
           "type": "custom",
-          "itemId": "et_staff_frost",
-          "name": "Trượng Băng Tuyết Nữ Hoàng",
-          "icon": "assets/icons/et_staff_frost.png",
+          "itemId": "et_spellbook_frost",
+          "name": "Sách Phép: Băng Hàn",
+          "icon": "assets/icons/et_spellbook_frost.png",
           "amount": 1,
-          "chancePct": 25
+          "chancePct": 30
+        },
+        {
+          "type": "custom",
+          "itemId": "et_crown_frost",
+          "name": "Vương Miện Băng Tuyết",
+          "icon": "assets/icons/et_crown_frost.png",
+          "amount": 1,
+          "chancePct": 30
         }
-      ]
+      ],
+      "ritual": "8x Băng Nén + 35 Mana + 1 Bản Đồ Du Hành Thủ Lĩnh (Overworld · Chương II)"
     },
     {
       "id": "ET_ForgottenGuardian",
       "name": "Kẻ Quên Lãng",
       "vanillaBase": "IRON_GOLEM",
       "hp": 780,
-      "damage": 17,
+      "damage": 16,
       "armor": 12,
       "scale": 1.55,
       "element": "EARTH",
@@ -765,12 +779,13 @@ window.ET_WIKI_DATA = {
       "helmetId": "et_mask_echo",
       "helmetName": "Mặt Nạ Tử Thần Viễn Cổ",
       "helmetIcon": "assets/icons/et_mask_echo.png",
-      "weaponId": "et_blade_echo",
-      "weaponName": "Đại Kiếm Vực Thẳm Viễn Cổ",
-      "weaponIcon": "assets/icons/et_blade_echo.png",
+      "weaponId": null,
+      "weaponName": null,
+      "weaponIcon": null,
       "isWorldBoss": false,
       "dungeonStructures": [
-        "Ancient City / Underground Dungeon / Deep / Crypt / Stronghold"
+        "nova_structures:catacomb",
+        "nova_structures:undead_crypt"
       ],
       "skills": [
         "Địa Chấn Linh Hồn (Kéo & đập AOE)"
@@ -796,17 +811,26 @@ window.ET_WIKI_DATA = {
           "itemId": "et_upgrade_stone",
           "name": "Đá Tinh Luyện Dị Giới",
           "icon": "assets/icons/et_upgrade_stone.png",
-          "amount": 5,
+          "amount": 7,
           "chancePct": 100
+        },
+        {
+          "type": "custom",
+          "itemId": "et_mask_echo",
+          "name": "Mặt Nạ Tử Thần Viễn Cổ",
+          "icon": "assets/icons/et_mask_echo.png",
+          "amount": 1,
+          "chancePct": 25
         }
-      ]
+      ],
+      "ritual": "2x Kim Cương + 40 Mana + 1 Bản Đồ Du Hành Thủ Lĩnh (Overworld · Chương III)"
     },
     {
       "id": "ET_AncientEcho",
       "name": "Tiếng Vọng Viễn Cổ",
       "vanillaBase": "WARDEN",
       "hp": 950,
-      "damage": 19,
+      "damage": 17,
       "armor": 12,
       "scale": 1.25,
       "element": "DARKNESS",
@@ -816,12 +840,13 @@ window.ET_WIKI_DATA = {
       "helmetId": "et_mask_echo",
       "helmetName": "Mặt Nạ Tử Thần Viễn Cổ",
       "helmetIcon": "assets/icons/et_mask_echo.png",
-      "weaponId": "et_blade_echo",
-      "weaponName": "Đại Kiếm Vực Thẳm Viễn Cổ",
-      "weaponIcon": "assets/icons/et_blade_echo.png",
+      "weaponId": "et_dagger_shadow",
+      "weaponName": "Đoản Đao Hắc Ám",
+      "weaponIcon": "assets/icons/et_dagger_shadow.png",
       "isWorldBoss": false,
       "dungeonStructures": [
-        "Ancient City / Underground Dungeon / Deep / Crypt / Stronghold"
+        "minecraft:ancient_city",
+        "nova_structures:catacomb (sau Kẻ Quên Lãng)"
       ],
       "skills": [
         "Sóng Âm Viễn Cổ (Xuyên giáp + Mù Tối)"
@@ -844,14 +869,6 @@ window.ET_WIKI_DATA = {
         },
         {
           "type": "custom",
-          "itemId": "et_key_aether",
-          "name": "Ấn Ký Không Vực Thiên Cảnh",
-          "icon": "assets/icons/et_key_aether.png",
-          "amount": 1,
-          "chancePct": 100
-        },
-        {
-          "type": "custom",
           "itemId": "et_upgrade_stone",
           "name": "Đá Tinh Luyện Dị Giới",
           "icon": "assets/icons/et_upgrade_stone.png",
@@ -866,14 +883,15 @@ window.ET_WIKI_DATA = {
           "amount": 1,
           "chancePct": 35
         }
-      ]
+      ],
+      "ritual": "2x Mảnh Vọng Âm + 45 Mana + 1 Bản Đồ Du Hành Thủ Lĩnh (Overworld · Chương III)"
     },
     {
       "id": "ET_ValkyrieQueen",
       "name": "Nữ Thần Chiến Tranh Valkyrie",
       "vanillaBase": "BREEZE",
       "hp": 1100,
-      "damage": 20,
+      "damage": 18,
       "armor": 14,
       "scale": 1.5,
       "element": "WIND",
@@ -888,7 +906,7 @@ window.ET_WIKI_DATA = {
       "weaponIcon": "assets/icons/et_spear_valkyrie.png",
       "isWorldBoss": false,
       "dungeonStructures": [
-        "The End (End Castle, Structory End Tower)"
+        "structory_towers:end/end_tower"
       ],
       "skills": [
         "Thiên Lôi Chiến Thần (Nhảy bổ gọi sét)"
@@ -916,15 +934,32 @@ window.ET_WIKI_DATA = {
           "icon": "assets/icons/et_upgrade_stone.png",
           "amount": 6,
           "chancePct": 100
+        },
+        {
+          "type": "custom",
+          "itemId": "et_spellbook_lightning",
+          "name": "Sách Phép: Thiên Lôi",
+          "icon": "assets/icons/et_spellbook_lightning.png",
+          "amount": 1,
+          "chancePct": 25
+        },
+        {
+          "type": "custom",
+          "itemId": "et_spear_valkyrie",
+          "name": "Thương Thần Valkyrie",
+          "icon": "assets/icons/et_spear_valkyrie.png",
+          "amount": 1,
+          "chancePct": 35
         }
-      ]
+      ],
+      "ritual": "4x Lông Vũ + 2x Táo Vàng + 55 Mana + 1 Bản Đồ Du Hành Thủ Lĩnh (The End · Chương IV)"
     },
     {
       "id": "ET_SunSpirit",
       "name": "Thái Dương Thần",
       "vanillaBase": "BLAZE",
       "hp": 1300,
-      "damage": 22,
+      "damage": 18,
       "armor": 14,
       "scale": 1.55,
       "element": "FIRE",
@@ -934,12 +969,13 @@ window.ET_WIKI_DATA = {
       "helmetId": "et_halo_valkyrie",
       "helmetName": "Vầng Hào Quang Valkyrie",
       "helmetIcon": "assets/icons/et_halo_valkyrie.png",
-      "weaponId": "et_spear_valkyrie",
-      "weaponName": "Thương Thần Valkyrie",
-      "weaponIcon": "assets/icons/et_spear_valkyrie.png",
+      "weaponId": null,
+      "weaponName": null,
+      "weaponIcon": null,
       "isWorldBoss": false,
       "dungeonStructures": [
-        "Desert Temple / Pyramid / Sacred Relic Temple"
+        "structory_towers:ancient_temple",
+        "stellarity:chapel_of_light"
       ],
       "skills": [
         "Thái Dương Bùng Nổ (Vòng lửa thiêu đốt)"
@@ -962,14 +998,6 @@ window.ET_WIKI_DATA = {
         },
         {
           "type": "custom",
-          "itemId": "et_key_cataclysm",
-          "name": "Ấn Ký Hư Vô Chi Địa",
-          "icon": "assets/icons/et_key_cataclysm.png",
-          "amount": 1,
-          "chancePct": 100
-        },
-        {
-          "type": "custom",
           "itemId": "et_upgrade_stone",
           "name": "Đá Tinh Luyện Dị Giới",
           "icon": "assets/icons/et_upgrade_stone.png",
@@ -978,20 +1006,21 @@ window.ET_WIKI_DATA = {
         },
         {
           "type": "custom",
-          "itemId": "et_staff_anubis",
-          "name": "Quyền Trượng Thần Anubis",
-          "icon": "assets/icons/et_staff_anubis.png",
+          "itemId": "et_shield_aether",
+          "name": "Khiên Thánh Thiên Cảnh",
+          "icon": "assets/icons/et_shield_aether.png",
           "amount": 1,
           "chancePct": 35
         }
-      ]
+      ],
+      "ritual": "8x Bụi Đá Phát Sáng + 2x Táo Vàng + 55 Mana + 1 Bản Đồ Du Hành Thủ Lĩnh (Overworld / The End · Chương IV)"
     },
     {
       "id": "ET_FrostfireLord",
       "name": "Hỏa Băng Song Đế",
       "vanillaBase": "PIGLIN_BRUTE",
       "hp": 1600,
-      "damage": 24,
+      "damage": 20,
       "armor": 16,
       "scale": 1.6,
       "element": "FIRE",
@@ -1001,12 +1030,14 @@ window.ET_WIKI_DATA = {
       "helmetId": "et_crown_frost",
       "helmetName": "Vương Miện Băng Tuyết",
       "helmetIcon": "assets/icons/et_crown_frost.png",
-      "weaponId": "et_greatsword_endless",
-      "weaponName": "Đại Kiếm Vô Tận Lữ Khách",
-      "weaponIcon": "assets/icons/et_greatsword_endless.png",
+      "weaponId": null,
+      "weaponName": null,
+      "weaponIcon": null,
       "isWorldBoss": false,
       "dungeonStructures": [
-        "Nether (Incendium Forbidden Castle, Nether Fortress)"
+        "minecraft:fortress",
+        "incendium:nether_reactor",
+        "incendium:forbidden_castle (sau Hỏa Long)"
       ],
       "skills": [
         "Giao Hòa Băng Hỏa (Băng + Lửa AOE)"
@@ -1032,17 +1063,26 @@ window.ET_WIKI_DATA = {
           "itemId": "et_upgrade_stone",
           "name": "Đá Tinh Luyện Dị Giới",
           "icon": "assets/icons/et_upgrade_stone.png",
-          "amount": 10,
+          "amount": 12,
           "chancePct": 100
+        },
+        {
+          "type": "custom",
+          "itemId": "et_spellbook_fire",
+          "name": "Sách Phép: Hỏa Ngục",
+          "icon": "assets/icons/et_spellbook_fire.png",
+          "amount": 1,
+          "chancePct": 30
         }
-      ]
+      ],
+      "ritual": "4x Băng Xanh + 4x Que Quỷ Lửa + 65 Mana + 1 Bản Đồ Du Hành Thủ Lĩnh (Nether · Chương V)"
     },
     {
       "id": "ET_EndlessOverlord",
       "name": "Chúa Tể Vô Tận",
       "vanillaBase": "WITHER_SKELETON",
       "hp": 2400,
-      "damage": 28,
+      "damage": 22,
       "armor": 18,
       "scale": 1.85,
       "element": "DARKNESS",
@@ -1057,7 +1097,8 @@ window.ET_WIKI_DATA = {
       "weaponIcon": "assets/icons/et_greatsword_endless.png",
       "isWorldBoss": false,
       "dungeonStructures": [
-        "Triệu hồi bằng Ấn Ký Chúa Tể Vô Tận (mua tại Lữ Quán hoặc thưởng Chương V)"
+        "nova_structures:end_castle (sau Vệ Binh Tinh Tú)",
+        "minecraft:end_city"
       ],
       "skills": [
         "Sóng Âm Viễn Cổ (Xuyên giáp + Mù Tối)",
@@ -1117,16 +1158,25 @@ window.ET_WIKI_DATA = {
           "name": "Sừng Ác Quỷ Vô Tận",
           "icon": "assets/icons/et_hat_demon_horns.png",
           "amount": 1,
-          "chancePct": 50
+          "chancePct": 40
+        },
+        {
+          "type": "custom",
+          "itemId": "et_greatsword_endless",
+          "name": "Đại Kiếm Vô Tận Lữ Khách",
+          "icon": "assets/icons/et_greatsword_endless.png",
+          "amount": 1,
+          "chancePct": 40
         }
-      ]
+      ],
+      "ritual": "4x Mắt Ender + 75 Mana + 1 Bản Đồ Du Hành Thủ Lĩnh (The End · Chương V)"
     },
     {
       "id": "ET_HoneyQueen",
       "name": "Ong Chúa Mật Ngọt",
       "vanillaBase": "BEE",
       "hp": 480,
-      "damage": 12,
+      "damage": 9,
       "armor": 6,
       "scale": 2.6,
       "element": "FIRE",
@@ -1136,12 +1186,13 @@ window.ET_WIKI_DATA = {
       "helmetId": "et_crown_honey",
       "helmetName": "Vương Miện Ong Chúa",
       "helmetIcon": "assets/icons/et_crown_honey.png",
-      "weaponId": "",
-      "weaponName": "",
-      "weaponIcon": "",
-      "isWorldBoss": true,
+      "weaponId": null,
+      "weaponName": null,
+      "weaponIcon": null,
+      "isWorldBoss": false,
       "dungeonStructures": [
-        "Công trình Overworld"
+        "terralith:underground/giant_bee_hive",
+        "minecraft:desert_pyramid"
       ],
       "skills": [
         "Bầy Ong Hộ Vệ (Gọi Ong Hộ Vệ + Độc/Chậm)"
@@ -1185,15 +1236,24 @@ window.ET_WIKI_DATA = {
           "icon": "assets/icons/et_amulet_vitality.png",
           "amount": 1,
           "chancePct": 25
+        },
+        {
+          "type": "custom",
+          "itemId": "et_crown_honey",
+          "name": "Vương Miện Ong Chúa",
+          "icon": "assets/icons/et_crown_honey.png",
+          "amount": 1,
+          "chancePct": 30
         }
-      ]
+      ],
+      "ritual": "4x Sáp Ong + 25 Mana + 1 Bản Đồ Du Hành Thủ Lĩnh (Overworld · Chương II-B)"
     },
     {
       "id": "ET_CellWarden",
       "name": "Cai Ngục Tế Bào",
       "vanillaBase": "VINDICATOR",
       "hp": 680,
-      "damage": 16,
+      "damage": 15,
       "armor": 10,
       "scale": 1.45,
       "element": "DARKNESS",
@@ -1206,9 +1266,9 @@ window.ET_WIKI_DATA = {
       "weaponId": "et_scythe_reaper",
       "weaponName": "Lưỡi Hái Tử Thần Hel",
       "weaponIcon": "assets/icons/et_scythe_reaper.png",
-      "isWorldBoss": true,
+      "isWorldBoss": false,
       "dungeonStructures": [
-        "Mansion Overhaul / Illager Manor / Lone Citadel / Prison"
+        "minecraft:mansion"
       ],
       "skills": [
         "Xích Giam Ngục (Kéo tù nhân vào tâm nổ + gọi Tù Nhân)"
@@ -1261,14 +1321,15 @@ window.ET_WIKI_DATA = {
           "amount": 1,
           "chancePct": 35
         }
-      ]
+      ],
+      "ritual": "4x Song Sắt + 35 Mana + 1 Bản Đồ Du Hành Thủ Lĩnh (Overworld · Chương II-C)"
     },
     {
       "id": "ET_StarlightGolem",
       "name": "Vệ Binh Tinh Tú",
       "vanillaBase": "IRON_GOLEM",
       "hp": 1450,
-      "damage": 22,
+      "damage": 19,
       "armor": 14,
       "scale": 1.65,
       "element": "WIND",
@@ -1281,9 +1342,9 @@ window.ET_WIKI_DATA = {
       "weaponId": "et_hammer_mjolnir",
       "weaponName": "Thần Chùy Mjolnir",
       "weaponIcon": "assets/icons/et_hammer_mjolnir.png",
-      "isWorldBoss": true,
+      "isWorldBoss": false,
       "dungeonStructures": [
-        "The End (End Castle, Structory End Tower)"
+        "nova_structures:end_castle"
       ],
       "skills": [
         "Tia Sáng Tinh Tú (Kéo mục tiêu + Sát thương xuyên giáp)"
@@ -1336,14 +1397,15 @@ window.ET_WIKI_DATA = {
           "amount": 1,
           "chancePct": 35
         }
-      ]
+      ],
+      "ritual": "4x Mảnh Thạch Anh + 2x Mắt Ender + 60 Mana + 1 Bản Đồ Du Hành Thủ Lĩnh (The End · Chương IV-B)"
     },
     {
       "id": "ET_FrostDragon",
       "name": "Băng Long Viễn Cổ",
       "vanillaBase": "PHANTOM",
       "hp": 1200,
-      "damage": 20,
+      "damage": 18,
       "armor": 12,
       "scale": 2.0,
       "element": "WATER",
@@ -1356,9 +1418,10 @@ window.ET_WIKI_DATA = {
       "weaponId": "et_trident_aegir",
       "weaponName": "Đinh Ba Hải Thần Aegir",
       "weaponIcon": "assets/icons/et_trident_aegir.png",
-      "isWorldBoss": true,
+      "isWorldBoss": false,
       "dungeonStructures": [
-        "Công trình băng tuyết (Ice / Cold / Snow)"
+        "terralith:underground/frosted_dungeon",
+        "nova_structures:stray_fort"
       ],
       "skills": [
         "Hơi Thở Băng Long (Bão tuyết đóng băng diện rộng)"
@@ -1393,7 +1456,7 @@ window.ET_WIKI_DATA = {
           "name": "Sách Phép: Băng Hàn",
           "icon": "assets/icons/et_spellbook_frost.png",
           "amount": 1,
-          "chancePct": 30
+          "chancePct": 25
         },
         {
           "type": "custom",
@@ -1403,14 +1466,15 @@ window.ET_WIKI_DATA = {
           "amount": 1,
           "chancePct": 35
         }
-      ]
+      ],
+      "ritual": "4x Băng Xanh + 2x Kim Cương + 50 Mana + 1 Bản Đồ Du Hành Thủ Lĩnh (Overworld · Chương IV)"
     },
     {
       "id": "ET_FireDragon",
       "name": "Hỏa Long Luyện Ngục",
       "vanillaBase": "BLAZE",
       "hp": 1350,
-      "damage": 22,
+      "damage": 18,
       "armor": 12,
       "scale": 1.75,
       "element": "FIRE",
@@ -1423,9 +1487,9 @@ window.ET_WIKI_DATA = {
       "weaponId": "et_greatsword_surtr",
       "weaponName": "Hỏa Kiếm Surtr Luyện Ngục",
       "weaponIcon": "assets/icons/et_greatsword_surtr.png",
-      "isWorldBoss": true,
+      "isWorldBoss": false,
       "dungeonStructures": [
-        "Nether (Incendium Forbidden Castle, Sanctum, Nether Fortress)"
+        "incendium:forbidden_castle"
       ],
       "skills": [
         "Hơi Thở Luyện Ngục (Bùng nổ lửa thiêu đốt)"
@@ -1460,7 +1524,7 @@ window.ET_WIKI_DATA = {
           "name": "Sách Phép: Hỏa Ngục",
           "icon": "assets/icons/et_spellbook_fire.png",
           "amount": 1,
-          "chancePct": 30
+          "chancePct": 25
         },
         {
           "type": "custom",
@@ -1470,7 +1534,8 @@ window.ET_WIKI_DATA = {
           "amount": 1,
           "chancePct": 35
         }
-      ]
+      ],
+      "ritual": "6x Que Quỷ Lửa + 4x Kem Dung Nham + 50 Mana + 1 Bản Đồ Du Hành Thủ Lĩnh (Nether · Chương IV)"
     },
     {
       "id": "ET_KingSlime",
@@ -1487,12 +1552,12 @@ window.ET_WIKI_DATA = {
       "helmetId": "et_crown_slime",
       "helmetName": "Vương Miện Vua Slime",
       "helmetIcon": "assets/icons/et_crown_slime.png",
-      "weaponId": "",
-      "weaponName": "",
-      "weaponIcon": "",
-      "isWorldBoss": true,
+      "weaponId": null,
+      "weaponName": null,
+      "weaponIcon": null,
+      "isWorldBoss": false,
       "dungeonStructures": [
-        "Mage Complex / Công trình Overworld"
+        "terralith:mage_complex"
       ],
       "skills": [
         "Vua Slime Nhảy Đè (Đập AOE + tách Slime Hộ Vệ)"
@@ -1535,16 +1600,17 @@ window.ET_WIKI_DATA = {
           "name": "Ba Lô Vô Tận Lữ Khách",
           "icon": "assets/icons/et_backpack.png",
           "amount": 1,
-          "chancePct": 35
+          "chancePct": 30
         }
-      ]
+      ],
+      "ritual": "8x Bóng Slime + 25 Mana + 1 Bản Đồ Du Hành Thủ Lĩnh (Overworld · Chương II)"
     },
     {
       "id": "ET_Wroughtnaut",
       "name": "Thiết Giáp Cổ Đại",
       "vanillaBase": "IRON_GOLEM",
       "hp": 1150,
-      "damage": 20,
+      "damage": 17,
       "armor": 16,
       "scale": 1.6,
       "element": "EARTH",
@@ -1554,12 +1620,12 @@ window.ET_WIKI_DATA = {
       "helmetId": "et_mask_echo",
       "helmetName": "Mặt Nạ Tử Thần Viễn Cổ",
       "helmetIcon": "assets/icons/et_mask_echo.png",
-      "weaponId": "et_gauntlet_titan",
-      "weaponName": "Thiết Quyền Titan",
-      "weaponIcon": "assets/icons/et_gauntlet_titan.png",
-      "isWorldBoss": true,
+      "weaponId": null,
+      "weaponName": null,
+      "weaponIcon": null,
+      "isWorldBoss": false,
       "dungeonStructures": [
-        "Underground Dungeon / Lone Citadel / Đền Cổ / Monument"
+        "structory_towers:sacred_relic_temple"
       ],
       "skills": [
         ""
@@ -1590,20 +1656,21 @@ window.ET_WIKI_DATA = {
         },
         {
           "type": "custom",
-          "itemId": "et_gauntlet_titan",
-          "name": "Thiết Quyền Titan",
-          "icon": "assets/icons/et_gauntlet_titan.png",
+          "itemId": "et_shield_medusa",
+          "name": "Khiên Hóa Đá Medusa",
+          "icon": "assets/icons/et_shield_medusa.png",
           "amount": 1,
-          "chancePct": 45
+          "chancePct": 35
         }
-      ]
+      ],
+      "ritual": "2x Khối Sắt + 45 Mana + 1 Bản Đồ Du Hành Thủ Lĩnh (Overworld · Chương III)"
     },
     {
       "id": "ET_PumpkinLord",
       "name": "Lãnh Chúa Bí Ngô",
       "vanillaBase": "WITHER_SKELETON",
       "hp": 980,
-      "damage": 18,
+      "damage": 16,
       "armor": 12,
       "scale": 1.5,
       "element": "DARKNESS",
@@ -1613,12 +1680,12 @@ window.ET_WIKI_DATA = {
       "helmetId": "et_hat_demon_horns",
       "helmetName": "Sừng Ác Quỷ Vô Tận",
       "helmetIcon": "assets/icons/et_hat_demon_horns.png",
-      "weaponId": "et_scythe_reaper",
-      "weaponName": "Lưỡi Hái Tử Thần Hel",
-      "weaponIcon": "assets/icons/et_scythe_reaper.png",
-      "isWorldBoss": true,
+      "weaponId": null,
+      "weaponName": null,
+      "weaponIcon": null,
+      "isWorldBoss": false,
       "dungeonStructures": [
-        "Nether Sanctum / Lâu đài Mansion & Manor"
+        "incendium:sanctum"
       ],
       "skills": [
         ""
@@ -1644,18 +1711,27 @@ window.ET_WIKI_DATA = {
           "itemId": "et_upgrade_stone",
           "name": "Đá Tinh Luyện Dị Giới",
           "icon": "assets/icons/et_upgrade_stone.png",
-          "amount": 6,
+          "amount": 7,
           "chancePct": 100
         },
         {
           "type": "custom",
-          "itemId": "et_scythe_reaper",
-          "name": "Lưỡi Hái Tử Thần Hel",
-          "icon": "assets/icons/et_scythe_reaper.png",
+          "itemId": "et_waystone_scroll",
+          "name": "Cuộn Đá Dịch Chuyển (Waystone)",
+          "icon": "assets/icons/et_waystone_scroll.png",
           "amount": 1,
-          "chancePct": 40
+          "chancePct": 30
+        },
+        {
+          "type": "custom",
+          "itemId": "et_hat_demon_horns",
+          "name": "Sừng Ác Quỷ Vô Tận",
+          "icon": "assets/icons/et_hat_demon_horns.png",
+          "amount": 1,
+          "chancePct": 25
         }
-      ]
+      ],
+      "ritual": "1x Bí Ngô Khắc + 4x Que Quỷ Lửa + 40 Mana + 1 Bản Đồ Du Hành Thủ Lĩnh (Nether · Chương III)"
     }
   ],
   "items": [
@@ -1666,7 +1742,7 @@ window.ET_WIKI_DATA = {
       "material": "IRON_SWORD",
       "lore": [
         "Thánh kiếm cổ Sekhmet dành cho người bước vào Vô Tận Giới.",
-        "Chương I: Khởi Đầu Hành Trình",
+        "Bậc T1 · Rơi độc quyền: Hộ Vệ Rừng Sâu",
         "✦ Model 3D Cao Cấp",
         "▸ Chuột phải: Không có kỹ năng chủ động"
       ],
@@ -1675,75 +1751,28 @@ window.ET_WIKI_DATA = {
       "attributes": [
         {
           "attribute": "ATTACK_DAMAGE",
-          "amount": 7.5,
+          "amount": 5.0,
+          "slot": "HAND"
+        },
+        {
+          "attribute": "ATTACK_SPEED",
+          "amount": -2.4,
           "slot": "HAND"
         }
       ],
       "weaponSkill": null,
       "accessory": null,
-      "recipe": {
-        "itemId": "et_blade_origin",
-        "outputAmount": 1,
-        "unlockQuestId": "q1_wood",
-        "unlockQuestTitle": "Thu Thập Gỗ Khởi Đầu",
-        "unlockChapterTitle": "Chương I: 《Bước Chân Khởi Đầu》",
-        "grid": [
-          null,
-          {
-            "material": "IRON_INGOT",
-            "name": "Phôi Sắt",
-            "short": "Sắt",
-            "color": "#e2e8f0",
-            "icon": "assets/mc/iron_ingot.png"
-          },
-          null,
-          {
-            "material": "AMETHYST_SHARD",
-            "name": "Mảnh Thạch Anh",
-            "short": "Thạch Anh",
-            "color": "#c084fc",
-            "icon": "assets/mc/amethyst_shard.png"
-          },
-          {
-            "material": "IRON_INGOT",
-            "name": "Phôi Sắt",
-            "short": "Sắt",
-            "color": "#e2e8f0",
-            "icon": "assets/mc/iron_ingot.png"
-          },
-          {
-            "material": "AMETHYST_SHARD",
-            "name": "Mảnh Thạch Anh",
-            "short": "Thạch Anh",
-            "color": "#c084fc",
-            "icon": "assets/mc/amethyst_shard.png"
-          },
-          null,
-          {
-            "material": "STICK",
-            "name": "Que Gỗ",
-            "short": "Que Gỗ",
-            "color": "#a16207",
-            "icon": "assets/mc/stick.png"
-          },
-          null
-        ],
-        "summary": [
-          "2× Phôi Sắt",
-          "2× Mảnh Thạch Anh",
-          "1× Que Gỗ"
-        ]
-      },
+      "recipe": null,
       "soulbound": false,
-      "droppedBy": [],
-      "questRewards": [
+      "droppedBy": [
         {
-          "chapterId": "ch1_origin",
-          "chapterTitle": "Chương I: 《Bước Chân Khởi Đầu》",
-          "questTitle": "Thu Thập Gỗ Khởi Đầu",
+          "bossId": "ET_ForestGuardian",
+          "bossName": "Hộ Vệ Rừng Sâu",
+          "chancePct": 50,
           "amount": 1
         }
       ],
+      "questRewards": [],
       "shop": null
     },
     {
@@ -1753,17 +1782,22 @@ window.ET_WIKI_DATA = {
       "material": "DIAMOND_SWORD",
       "lore": [
         "Rèn từ nanh Xà Vương và huyết ngọc rừng hoàng hôn.",
-        "Chương II: Rừng Mộ Quang",
+        "Bậc T2 · Rơi độc quyền: Xà Vương Mộ Quang",
         "✦ Model 3D Cao Cấp",
         "▸ Chuột phải: Trảm Mộ Quang (25 Mana | 4s)",
-        "Phóng sóng kiếm bóng tối gây sát thương & làm chậm."
+        "Phóng sóng kiếm gây 8 ST cung 3 block & Chậm I 1s."
       ],
       "icon": "assets/icons/et_blade_twilight.png",
       "is3d": true,
       "attributes": [
         {
           "attribute": "ATTACK_DAMAGE",
-          "amount": 10.0,
+          "amount": 6.0,
+          "slot": "HAND"
+        },
+        {
+          "attribute": "ATTACK_SPEED",
+          "amount": -2.4,
           "slot": "HAND"
         }
       ],
@@ -1771,26 +1805,21 @@ window.ET_WIKI_DATA = {
         "key": "twilight_slash",
         "mana": 25,
         "cooldown": 4,
-        "effect": "Phóng 10 đợt sóng kiếm bóng tối tầm 9 block, gây 9.0 ST phép + Chậm II (3s)."
+        "effect": "Phóng sóng kiếm gây 8.0 ST phép trong cung 3 block + Chậm I (1s)."
       },
       "accessory": null,
       "recipe": null,
       "soulbound": false,
-      "droppedBy": [],
-      "questRewards": [
+      "droppedBy": [
         {
-          "chapterId": "ch2_twilight",
-          "chapterTitle": "Chương II: 《Rừng Mộ Quang》",
-          "questTitle": "Boss: Xà Vương Mộ Quang",
+          "bossId": "ET_TwilightNaga",
+          "bossName": "Xà Vương Mộ Quang",
+          "chancePct": 35,
           "amount": 1
         }
       ],
-      "shop": {
-        "amount": 1,
-        "buyVault": 2500.0,
-        "buyCoins": 8,
-        "sellVault": 500.0
-      }
+      "questRewards": [],
+      "shop": null
     },
     {
       "id": "et_staff_lich",
@@ -1798,39 +1827,45 @@ window.ET_WIKI_DATA = {
       "category": "Vũ Khí & Khiên 3D",
       "material": "BLAZE_ROD",
       "lore": [
-        "Cây trượng tà thuật của Pháp Sư Bất Tử.",
-        "Chương II: Rừng Mộ Quang",
+        "Cây trượng tà thuật duy nhất của Pháp Sư Bất Tử.",
+        "Bậc T2 · Rơi độc quyền: Pháp Sư Bất Tử",
         "✦ Model 3D Cao Cấp",
-        "▸ Chuột phải: Hỏa Cầu Tử Linh (30 Mana | 3s)",
-        "Bắn cầu lửa linh hồn phát nổ khi chạm mục tiêu."
+        "▸ Chuột phải: Cầu Tử Linh (20 Mana | 3s)",
+        "Bắn cầu tử linh gây 9 ST & Héo I 3s."
       ],
       "icon": "assets/icons/et_staff_lich.png",
       "is3d": true,
-      "attributes": [],
+      "attributes": [
+        {
+          "attribute": "ATTACK_DAMAGE",
+          "amount": 2.0,
+          "slot": "HAND"
+        },
+        {
+          "attribute": "ATTACK_SPEED",
+          "amount": -2.8,
+          "slot": "HAND"
+        }
+      ],
       "weaponSkill": {
         "key": "lich_firebolt",
-        "mana": 30,
+        "mana": 20,
         "cooldown": 3,
-        "effect": "Bắn Hỏa Cầu Tử Linh tầm xa gây nổ nhẹ (không phá block)."
+        "effect": "Bắn cầu tử linh gây 9.0 ST phép + Héo I (3s)."
       },
       "accessory": null,
       "recipe": null,
       "soulbound": false,
-      "droppedBy": [],
-      "questRewards": [
+      "droppedBy": [
         {
-          "chapterId": "ch2_twilight",
-          "chapterTitle": "Chương II: 《Rừng Mộ Quang》",
-          "questTitle": "Boss: Pháp Sư Bất Tử",
+          "bossId": "ET_TwilightLich",
+          "bossName": "Pháp Sư Bất Tử",
+          "chancePct": 35,
           "amount": 1
         }
       ],
-      "shop": {
-        "amount": 1,
-        "buyVault": 3200.0,
-        "buyCoins": 10,
-        "sellVault": 600.0
-      }
+      "questRewards": [],
+      "shop": null
     },
     {
       "id": "et_staff_frost",
@@ -1839,14 +1874,25 @@ window.ET_WIKI_DATA = {
       "material": "DIAMOND_HOE",
       "lore": [
         "Ngưng tụ giá rét vĩnh cửu của Cung Điện Băng.",
-        "Chương II: Rừng Mộ Quang",
+        "⚠ Trang bị Cổ Điển (Ngừng rơi mới — giới hạn chỉ số)",
         "✦ Model 3D Phát Sáng",
         "▸ Chuột phải: Bão Tuyết Đóng Băng (35 Mana | 5s)",
         "Đóng băng và gây sát thương mọi kẻ địch xung quanh."
       ],
       "icon": "assets/icons/et_staff_frost.png",
       "is3d": true,
-      "attributes": [],
+      "attributes": [
+        {
+          "attribute": "ATTACK_DAMAGE",
+          "amount": 2.0,
+          "slot": "HAND"
+        },
+        {
+          "attribute": "ATTACK_SPEED",
+          "amount": -2.8,
+          "slot": "HAND"
+        }
+      ],
       "weaponSkill": {
         "key": "frost_nova",
         "mana": 35,
@@ -1856,21 +1902,9 @@ window.ET_WIKI_DATA = {
       "accessory": null,
       "recipe": null,
       "soulbound": false,
-      "droppedBy": [
-        {
-          "bossId": "ET_SnowQueen",
-          "bossName": "Nữ Hoàng Băng Tuyết",
-          "chancePct": 25,
-          "amount": 1
-        }
-      ],
+      "droppedBy": [],
       "questRewards": [],
-      "shop": {
-        "amount": 1,
-        "buyVault": 3500.0,
-        "buyCoins": 10,
-        "sellVault": 650.0
-      }
+      "shop": null
     },
     {
       "id": "et_blade_echo",
@@ -1879,7 +1913,7 @@ window.ET_WIKI_DATA = {
       "material": "NETHERITE_SWORD",
       "lore": [
         "Rung động bởi tiếng vọng từ Vườn Địa Hạ.",
-        "Chương III: Vườn Địa Hạ & Viễn Cổ",
+        "⚠ Trang bị Cổ Điển (Ngừng rơi mới — giới hạn chỉ số ≤ 9 ST)",
         "✦ Model 3D Phát Sáng",
         "▸ Chuột phải: Sóng Âm Hủy Diệt (40 Mana | 5s)",
         "Phóng xung kích sculk xuyên qua mục tiêu."
@@ -1889,7 +1923,12 @@ window.ET_WIKI_DATA = {
       "attributes": [
         {
           "attribute": "ATTACK_DAMAGE",
-          "amount": 12.5,
+          "amount": 8.0,
+          "slot": "HAND"
+        },
+        {
+          "attribute": "ATTACK_SPEED",
+          "amount": -2.4,
           "slot": "HAND"
         }
       ],
@@ -1903,20 +1942,8 @@ window.ET_WIKI_DATA = {
       "recipe": null,
       "soulbound": false,
       "droppedBy": [],
-      "questRewards": [
-        {
-          "chapterId": "ch3_undergarden",
-          "chapterTitle": "Chương III: 《Vườn Địa Hạ & Viễn Cổ》",
-          "questTitle": "Boss: Tiếng Vọng Viễn Cổ",
-          "amount": 1
-        }
-      ],
-      "shop": {
-        "amount": 1,
-        "buyVault": 5500.0,
-        "buyCoins": 15,
-        "sellVault": 1000.0
-      }
+      "questRewards": [],
+      "shop": null
     },
     {
       "id": "et_spear_valkyrie",
@@ -1924,45 +1951,45 @@ window.ET_WIKI_DATA = {
       "category": "Vũ Khí & Khiên 3D",
       "material": "TRIDENT",
       "lore": [
-        "Ngọn thương thánh giáng sét từ đỉnh Thiên Cảnh.",
-        "Chương IV: Không Vực Thiên Cảnh",
+        "Ngọn thương thánh giáng phạt từ đỉnh Thiên Cảnh.",
+        "Bậc T4 · Rơi độc quyền: Nữ Thần Valkyrie",
         "✦ Model 3D Cao Cấp",
-        "▸ Chuột phải: Thiên Lôi Giáng Thế (45 Mana | 6s)",
-        "Triệu hồi sét đánh xuống điểm nhìn."
+        "▸ Chuột phải: Phóng Thương (40 Mana | 5s)",
+        "Phóng luồng thương gây 12 ST theo đường thẳng 8 block."
       ],
       "icon": "assets/icons/et_spear_valkyrie.png",
       "is3d": true,
       "attributes": [
         {
           "attribute": "ATTACK_DAMAGE",
-          "amount": 14.0,
+          "amount": 7.0,
+          "slot": "HAND"
+        },
+        {
+          "attribute": "ATTACK_SPEED",
+          "amount": -2.7,
           "slot": "HAND"
         }
       ],
       "weaponSkill": {
         "key": "valkyrie_lightning",
-        "mana": 45,
-        "cooldown": 6,
-        "effect": "Giáng Thiên Lôi tại điểm nhìn (tầm 28 block), gây 16.0 ST phép AOE 4.5 block."
+        "mana": 40,
+        "cooldown": 5,
+        "effect": "Phóng thương đường thẳng 8 block gây 12.0 ST phép."
       },
       "accessory": null,
       "recipe": null,
       "soulbound": false,
-      "droppedBy": [],
-      "questRewards": [
+      "droppedBy": [
         {
-          "chapterId": "ch4_aether",
-          "chapterTitle": "Chương IV: 《Không Vực Thiên Cảnh》",
-          "questTitle": "Boss: Nữ Thần Valkyrie",
+          "bossId": "ET_ValkyrieQueen",
+          "bossName": "Nữ Thần Chiến Tranh Valkyrie",
+          "chancePct": 35,
           "amount": 1
         }
       ],
-      "shop": {
-        "amount": 1,
-        "buyVault": 7500.0,
-        "buyCoins": 20,
-        "sellVault": 1400.0
-      }
+      "questRewards": [],
+      "shop": null
     },
     {
       "id": "et_greatsword_endless",
@@ -1970,39 +1997,44 @@ window.ET_WIKI_DATA = {
       "category": "Vũ Khí & Khiên 3D",
       "material": "NETHERITE_SWORD",
       "lore": [
-        "Thánh kiếm tối thượng kết tinh từ 5 Dị Giới.",
-        "Chương V: Hư Vô Chi Địa",
+        "Thánh kiếm tối thượng rèn từ tinh hoa Hư Vô Chi Địa.",
+        "Bậc T5 · Rơi độc quyền: Chúa Tể Vô Tận",
         "✦ Model 3D Cao Cấp",
-        "▸ Chuột phải: Vô Tận Tinh Vân (60 Mana | 8s)",
-        "Bùng nổ tinh cầu xung quanh, hồi máu & thiêu đốt kẻ thù."
+        "▸ Chuột phải: Vô Tận Trảm (50 Mana | 7s)",
+        "18 ST AOE bán kính 6 & hồi 1 máu cho mỗi mục tiêu trúng."
       ],
       "icon": "assets/icons/et_greatsword_endless.png",
       "is3d": true,
       "attributes": [
         {
           "attribute": "ATTACK_DAMAGE",
-          "amount": 17.0,
+          "amount": 11.0,
+          "slot": "HAND"
+        },
+        {
+          "attribute": "ATTACK_SPEED",
+          "amount": -3.0,
           "slot": "HAND"
         }
       ],
       "weaponSkill": {
         "key": "endless_cataclysm",
-        "mana": 60,
-        "cooldown": 8,
-        "effect": "Bùng nổ tinh vân bán kính 7.5 block gây 22.0 ST phép + Héo Mòn II (4s) + tự Hồi Phục II (5s)."
+        "mana": 50,
+        "cooldown": 7,
+        "effect": "Vô Tận Trảm AOE bán kính 6 gây 18.0 ST phép & hồi 1 HP/mục tiêu trúng."
       },
       "accessory": null,
       "recipe": null,
       "soulbound": false,
-      "droppedBy": [],
-      "questRewards": [
+      "droppedBy": [
         {
-          "chapterId": "ch5_cataclysm",
-          "chapterTitle": "Chương V: 《Hư Vô Chi Địa》",
-          "questTitle": "Trùm Cuối: Chúa Tể Vô Tận",
+          "bossId": "ET_EndlessOverlord",
+          "bossName": "Chúa Tể Vô Tận",
+          "chancePct": 40,
           "amount": 1
         }
       ],
+      "questRewards": [],
       "shop": null
     },
     {
@@ -2012,8 +2044,9 @@ window.ET_WIKI_DATA = {
       "material": "SHIELD",
       "lore": [
         "Bảo vật phòng ngự của Chiến Binh Thiên Giới.",
-        "Chương IV: Không Vực Thiên Cảnh",
-        "✦ Model 3D Cao Cấp"
+        "Bậc T4 · Rơi độc quyền: Thái Dương Thần",
+        "✦ Model 3D Cao Cấp",
+        "▸ Phản đòn khiên: Giảm 85% ST, +20 Mana & phản 6 ST!"
       ],
       "icon": "assets/icons/et_shield_aether.png",
       "is3d": true,
@@ -2022,15 +2055,15 @@ window.ET_WIKI_DATA = {
       "accessory": null,
       "recipe": null,
       "soulbound": false,
-      "droppedBy": [],
-      "questRewards": [
+      "droppedBy": [
         {
-          "chapterId": "ch4_aether",
-          "chapterTitle": "Chương IV: 《Không Vực Thiên Cảnh》",
-          "questTitle": "Boss: Thái Dương Thần",
+          "bossId": "ET_SunSpirit",
+          "bossName": "Thái Dương Thần",
+          "chancePct": 35,
           "amount": 1
         }
       ],
+      "questRewards": [],
       "shop": null
     },
     {
@@ -2040,16 +2073,22 @@ window.ET_WIKI_DATA = {
       "material": "NETHERITE_HOE",
       "lore": [
         "Vũ khí gặt linh hồn từ Hầm Ngục Tế Bào.",
+        "Bậc T2 · Rơi độc quyền: Cai Ngục Tế Bào",
         "✦ Model 3D Cao Cấp",
-        "▸ Chuột phải: Huyết Trảm Xoáy (35 Mana | 5s)",
-        "Quét vòng xoáy héo mòn AOE và hồi +4 HP."
+        "▸ Chuột phải: Huyết Trảm (35 Mana | 5s)",
+        "Gây 10 ST AOE & hồi 25% lượng sát thương gây ra."
       ],
       "icon": "assets/icons/et_scythe_reaper.png",
       "is3d": true,
       "attributes": [
         {
           "attribute": "ATTACK_DAMAGE",
-          "amount": 14.5,
+          "amount": 7.0,
+          "slot": "HAND"
+        },
+        {
+          "attribute": "ATTACK_SPEED",
+          "amount": -3.0,
           "slot": "HAND"
         }
       ],
@@ -2057,7 +2096,7 @@ window.ET_WIKI_DATA = {
         "key": "reaper_whirl",
         "mana": 35,
         "cooldown": 5,
-        "effect": "Chém xoáy tử thần bán kính 5 block gây 14.0 ST phép + Héo Mòn II (4s) + hồi +4.0 HP."
+        "effect": "Chém xoáy AOE gây 10.0 ST phép & hồi 25% sát thương gây ra."
       },
       "accessory": null,
       "recipe": null,
@@ -2068,21 +2107,10 @@ window.ET_WIKI_DATA = {
           "bossName": "Cai Ngục Tế Bào",
           "chancePct": 35,
           "amount": 1
-        },
-        {
-          "bossId": "ET_PumpkinLord",
-          "bossName": "Lãnh Chúa Bí Ngô",
-          "chancePct": 40,
-          "amount": 1
         }
       ],
       "questRewards": [],
-      "shop": {
-        "amount": 1,
-        "buyVault": 4800.0,
-        "buyCoins": 14,
-        "sellVault": 950.0
-      }
+      "shop": null
     },
     {
       "id": "et_greatsword_surtr",
@@ -2091,16 +2119,22 @@ window.ET_WIKI_DATA = {
       "material": "NETHERITE_SWORD",
       "lore": [
         "Đại kiếm rực lửa của Hỏa Long Luyện Ngục.",
+        "Bậc T4 · Rơi độc quyền: Hỏa Long Luyện Ngục",
         "✦ Model 3D Cao Cấp",
-        "▸ Chuột phải: Liệt Hỏa Phần Thiên (45 Mana | 6s)",
-        "Phóng sóng lửa nổ tung và thiêu đốt kẻ địch."
+        "▸ Chuột phải: Sóng Lửa (45 Mana | 6s)",
+        "Phóng sóng lửa gây 12 ST & thiêu đốt kẻ địch 3s."
       ],
       "icon": "assets/icons/et_greatsword_surtr.png",
       "is3d": true,
       "attributes": [
         {
           "attribute": "ATTACK_DAMAGE",
-          "amount": 16.0,
+          "amount": 9.0,
+          "slot": "HAND"
+        },
+        {
+          "attribute": "ATTACK_SPEED",
+          "amount": -3.0,
           "slot": "HAND"
         }
       ],
@@ -2108,7 +2142,7 @@ window.ET_WIKI_DATA = {
         "key": "surtr_inferno",
         "mana": 45,
         "cooldown": 6,
-        "effect": "Phóng cột lửa 11 đợt gây 14.5 ST phép + thiêu đốt mục tiêu 4s."
+        "effect": "Phóng sóng lửa gây 12.0 ST phép + thiêu đốt 3s."
       },
       "accessory": null,
       "recipe": null,
@@ -2122,12 +2156,7 @@ window.ET_WIKI_DATA = {
         }
       ],
       "questRewards": [],
-      "shop": {
-        "amount": 1,
-        "buyVault": 6200.0,
-        "buyCoins": 17,
-        "sellVault": 1200.0
-      }
+      "shop": null
     },
     {
       "id": "et_trident_aegir",
@@ -2136,16 +2165,22 @@ window.ET_WIKI_DATA = {
       "material": "TRIDENT",
       "lore": [
         "Thần khí băng giá của Băng Long Viễn Cổ.",
+        "Bậc T4 · Rơi độc quyền: Băng Long Viễn Cổ",
         "✦ Model 3D Cao Cấp",
-        "▸ Chuột phải: Băng Hải Cuồng Lưu (40 Mana | 5s)",
-        "Kéo kẻ thù lại gần và đóng băng nặng."
+        "▸ Chuột phải: Xoáy Nước (40 Mana | 5s)",
+        "Kéo mục tiêu lại gần, gây 8 ST & Chậm II 3s (r4)."
       ],
       "icon": "assets/icons/et_trident_aegir.png",
       "is3d": true,
       "attributes": [
         {
           "attribute": "ATTACK_DAMAGE",
-          "amount": 14.5,
+          "amount": 8.0,
+          "slot": "HAND"
+        },
+        {
+          "attribute": "ATTACK_SPEED",
+          "amount": -2.9,
           "slot": "HAND"
         }
       ],
@@ -2153,7 +2188,7 @@ window.ET_WIKI_DATA = {
         "key": "aegir_maelstrom",
         "mana": 40,
         "cooldown": 5,
-        "effect": "Tạo xoáy nước bán kính 6.5 block hút quái lại tâm, gây 13.5 ST phép + Chậm III (5s)."
+        "effect": "Kéo mục tiêu & gây 8.0 ST phép + Chậm II (3s) bán kính 4."
       },
       "accessory": null,
       "recipe": null,
@@ -2167,12 +2202,7 @@ window.ET_WIKI_DATA = {
         }
       ],
       "questRewards": [],
-      "shop": {
-        "amount": 1,
-        "buyVault": 5200.0,
-        "buyCoins": 15,
-        "sellVault": 1000.0
-      }
+      "shop": null
     },
     {
       "id": "et_hammer_mjolnir",
@@ -2181,16 +2211,22 @@ window.ET_WIKI_DATA = {
       "material": "MACE",
       "lore": [
         "Cây búa sấm sét của Vệ Binh Tinh Tú.",
+        "Bậc T4 · Rơi độc quyền: Vệ Binh Tinh Tú",
         "✦ Model 3D Cao Cấp",
-        "▸ Chuột phải: Lôi Thần Phán Quyết (45 Mana | 6s)",
-        "Giáng sấm sét liên hoàn AOE và hất văng kẻ địch."
+        "▸ Chuột phải: Sấm Sét (45 Mana | 6s)",
+        "Giáng sét AOE bán kính 5 gây 12 ST & làm choáng 1s."
       ],
       "icon": "assets/icons/et_hammer_mjolnir.png",
       "is3d": true,
       "attributes": [
         {
           "attribute": "ATTACK_DAMAGE",
-          "amount": 15.0,
+          "amount": 10.0,
+          "slot": "HAND"
+        },
+        {
+          "attribute": "ATTACK_SPEED",
+          "amount": -3.2,
           "slot": "HAND"
         }
       ],
@@ -2198,7 +2234,7 @@ window.ET_WIKI_DATA = {
         "key": "mjolnir_thunder",
         "mana": 45,
         "cooldown": 6,
-        "effect": "Đánh sét liên hoàn mọi kẻ địch trong bán kính 7.5 block, gây 16.0 ST phép + hất văng."
+        "effect": "Giáng sét AOE bán kính 5 gây 12.0 ST phép + choáng 1s."
       },
       "accessory": null,
       "recipe": null,
@@ -2212,12 +2248,7 @@ window.ET_WIKI_DATA = {
         }
       ],
       "questRewards": [],
-      "shop": {
-        "amount": 1,
-        "buyVault": 5800.0,
-        "buyCoins": 16,
-        "sellVault": 1100.0
-      }
+      "shop": null
     },
     {
       "id": "et_dagger_shadow",
@@ -2225,17 +2256,23 @@ window.ET_WIKI_DATA = {
       "category": "Vũ Khí & Khiên 3D",
       "material": "DIAMOND_SWORD",
       "lore": [
-        "Lưỡi dao của thích khách bóng đêm.",
+        "Lưỡi dao siêu tốc của Tiếng Vọng Viễn Cổ.",
+        "Bậc T3 · Rơi độc quyền: Tiếng Vọng Viễn Cổ",
         "✦ Model 3D Cao Cấp",
         "▸ Chuột phải: Ảnh Bộ Đột Kích (25 Mana | 4s)",
-        "Lướt tới trước, ẩn thân 2s và chém chí mạng."
+        "Lướt 6 block, tàng hình 3s & đòn đánh kế +50% ST."
       ],
       "icon": "assets/icons/et_dagger_shadow.png",
       "is3d": true,
       "attributes": [
         {
           "attribute": "ATTACK_DAMAGE",
-          "amount": 9.5,
+          "amount": 4.0,
+          "slot": "HAND"
+        },
+        {
+          "attribute": "ATTACK_SPEED",
+          "amount": -1.6,
           "slot": "HAND"
         }
       ],
@@ -2243,18 +2280,12 @@ window.ET_WIKI_DATA = {
         "key": "shadow_ambush",
         "mana": 25,
         "cooldown": 4,
-        "effect": "Lướt tốc độ cao về trước, tàng hình 2s và chém 12.0 ST phép xung quanh."
+        "effect": "Lướt 6 block, tàng hình 3s & đòn đánh kế tiếp +50% sát thương."
       },
       "accessory": null,
       "recipe": null,
       "soulbound": false,
       "droppedBy": [
-        {
-          "bossId": "ET_TwilightLich",
-          "bossName": "Pháp Sư Bất Tử",
-          "chancePct": 25,
-          "amount": 1
-        },
         {
           "bossId": "ET_AncientEcho",
           "bossName": "Tiếng Vọng Viễn Cổ",
@@ -2263,12 +2294,7 @@ window.ET_WIKI_DATA = {
         }
       ],
       "questRewards": [],
-      "shop": {
-        "amount": 1,
-        "buyVault": 2400.0,
-        "buyCoins": 7,
-        "sellVault": 450.0
-      }
+      "shop": null
     },
     {
       "id": "et_staff_snake",
@@ -2277,13 +2303,25 @@ window.ET_WIKI_DATA = {
       "material": "BLAZE_ROD",
       "lore": [
         "Trượng độc xà chạm khắc từ Xà Vương Mộ Quang.",
+        "⚠ Trang bị Cổ Điển (Ngừng rơi mới — giới hạn chỉ số)",
         "✦ Model 3D Cao Cấp",
         "▸ Chuột phải: Độc Xà Phun Trào (30 Mana | 4s)",
         "Phóng sóng độc gây Trúng Độc II trên đường thẳng."
       ],
       "icon": "assets/icons/et_staff_snake.png",
       "is3d": true,
-      "attributes": [],
+      "attributes": [
+        {
+          "attribute": "ATTACK_DAMAGE",
+          "amount": 2.0,
+          "slot": "HAND"
+        },
+        {
+          "attribute": "ATTACK_SPEED",
+          "amount": -2.8,
+          "slot": "HAND"
+        }
+      ],
       "weaponSkill": {
         "key": "snake_venom",
         "mana": 30,
@@ -2293,21 +2331,9 @@ window.ET_WIKI_DATA = {
       "accessory": null,
       "recipe": null,
       "soulbound": false,
-      "droppedBy": [
-        {
-          "bossId": "ET_TwilightNaga",
-          "bossName": "Xà Vương Mộ Quang",
-          "chancePct": 30,
-          "amount": 1
-        }
-      ],
+      "droppedBy": [],
       "questRewards": [],
-      "shop": {
-        "amount": 1,
-        "buyVault": 3000.0,
-        "buyCoins": 9,
-        "sellVault": 580.0
-      }
+      "shop": null
     },
     {
       "id": "et_gauntlet_titan",
@@ -2316,6 +2342,7 @@ window.ET_WIKI_DATA = {
       "material": "NETHERITE_AXE",
       "lore": [
         "Găng tay khổng lồ của Thiết Giáp Cổ Đại.",
+        "⚠ Trang bị Cổ Điển (Ngừng rơi mới — giới hạn chỉ số ≤ 9 ST)",
         "✦ Model 3D Cao Cấp",
         "▸ Chuột phải: Địa Chấn Khổng Lồ (35 Mana | 5s)",
         "Giậm đất tung hất mọi kẻ địch xung quanh."
@@ -2325,7 +2352,12 @@ window.ET_WIKI_DATA = {
       "attributes": [
         {
           "attribute": "ATTACK_DAMAGE",
-          "amount": 13.0,
+          "amount": 8.0,
+          "slot": "HAND"
+        },
+        {
+          "attribute": "ATTACK_SPEED",
+          "amount": -3.0,
           "slot": "HAND"
         }
       ],
@@ -2338,34 +2370,9 @@ window.ET_WIKI_DATA = {
       "accessory": null,
       "recipe": null,
       "soulbound": false,
-      "droppedBy": [
-        {
-          "bossId": "ET_ForestGuardian",
-          "bossName": "Hộ Vệ Rừng Sâu",
-          "chancePct": 25,
-          "amount": 1
-        },
-        {
-          "bossId": "ET_Wroughtnaut",
-          "bossName": "Thiết Giáp Cổ Đại",
-          "chancePct": 45,
-          "amount": 1
-        }
-      ],
-      "questRewards": [
-        {
-          "chapterId": "combat_confluence",
-          "chapterTitle": "Hội Lưu Lai Thế: Tam Vương",
-          "questTitle": "Boss: Thiết Giáp Cổ Đại",
-          "amount": 1
-        }
-      ],
-      "shop": {
-        "amount": 1,
-        "buyVault": 4500.0,
-        "buyCoins": 12,
-        "sellVault": 850.0
-      }
+      "droppedBy": [],
+      "questRewards": [],
+      "shop": null
     },
     {
       "id": "et_staff_anubis",
@@ -2374,13 +2381,25 @@ window.ET_WIKI_DATA = {
       "material": "BLAZE_ROD",
       "lore": [
         "Thánh trượng sa mạc của Thái Dương Thần.",
+        "⚠ Trang bị Cổ Điển (Ngừng rơi mới — giới hạn chỉ số)",
         "✦ Model 3D Cao Cấp",
         "▸ Chuột phải: Ánh Sáng Sa Mạc (40 Mana | 6s)",
         "Chiếu tia năng lượng vàng hút sinh lực kẻ thù."
       ],
       "icon": "assets/icons/et_staff_anubis.png",
       "is3d": true,
-      "attributes": [],
+      "attributes": [
+        {
+          "attribute": "ATTACK_DAMAGE",
+          "amount": 2.0,
+          "slot": "HAND"
+        },
+        {
+          "attribute": "ATTACK_SPEED",
+          "amount": -2.8,
+          "slot": "HAND"
+        }
+      ],
       "weaponSkill": {
         "key": "anubis_beam",
         "mana": 40,
@@ -2390,21 +2409,9 @@ window.ET_WIKI_DATA = {
       "accessory": null,
       "recipe": null,
       "soulbound": false,
-      "droppedBy": [
-        {
-          "bossId": "ET_SunSpirit",
-          "bossName": "Thái Dương Thần",
-          "chancePct": 35,
-          "amount": 1
-        }
-      ],
+      "droppedBy": [],
       "questRewards": [],
-      "shop": {
-        "amount": 1,
-        "buyVault": 4600.0,
-        "buyCoins": 13,
-        "sellVault": 900.0
-      }
+      "shop": null
     },
     {
       "id": "et_shield_medusa",
@@ -2413,108 +2420,27 @@ window.ET_WIKI_DATA = {
       "material": "SHIELD",
       "lore": [
         "Chiếc khiên mang ánh nhìn hóa đá kẻ tấn công.",
+        "Bậc T3 · Rơi độc quyền: Thiết Giáp Cổ Đại",
         "✦ Model 3D Phát Sáng",
-        "▸ Phản đòn khiên: Làm chậm cực nặng kẻ địch 4s!"
+        "▸ Phản đòn khiên: Giảm 85% ST, +15 Mana, phản 4 ST & Chậm III 1.5s!"
       ],
       "icon": "assets/icons/et_shield_medusa.png",
       "is3d": true,
       "attributes": [],
       "weaponSkill": null,
       "accessory": null,
-      "recipe": {
-        "itemId": "et_shield_medusa",
-        "outputAmount": 1,
-        "unlockQuestId": "q2_naga",
-        "unlockQuestTitle": "Boss: Xà Vương Mộ Quang",
-        "unlockChapterTitle": "Chương II: 《Rừng Mộ Quang》",
-        "grid": [
-          {
-            "material": "EMERALD",
-            "name": "Ngọc Lục Bảo",
-            "short": "Lục Bảo",
-            "color": "#10b981",
-            "icon": "assets/mc/emerald.png"
-          },
-          {
-            "material": "OBSIDIAN",
-            "name": "Hắc Diện Thạch",
-            "short": "Obsidian",
-            "color": "#6b21a8",
-            "icon": "assets/mc/obsidian.png"
-          },
-          {
-            "material": "EMERALD",
-            "name": "Ngọc Lục Bảo",
-            "short": "Lục Bảo",
-            "color": "#10b981",
-            "icon": "assets/mc/emerald.png"
-          },
-          {
-            "material": "FERMENTED_SPIDER_EYE",
-            "name": "Mắt Nhện Lên Men",
-            "short": "Mắt Nhện",
-            "color": "#fb7185",
-            "icon": "assets/mc/fermented_spider_eye.png"
-          },
-          {
-            "material": "SHIELD",
-            "name": "Khiên Sắt Thường",
-            "short": "Khiên",
-            "color": "#94a3b8",
-            "icon": "assets/mc/shield.png"
-          },
-          {
-            "material": "FERMENTED_SPIDER_EYE",
-            "name": "Mắt Nhện Lên Men",
-            "short": "Mắt Nhện",
-            "color": "#fb7185",
-            "icon": "assets/mc/fermented_spider_eye.png"
-          },
-          {
-            "material": "EMERALD",
-            "name": "Ngọc Lục Bảo",
-            "short": "Lục Bảo",
-            "color": "#10b981",
-            "icon": "assets/mc/emerald.png"
-          },
-          {
-            "material": "OBSIDIAN",
-            "name": "Hắc Diện Thạch",
-            "short": "Obsidian",
-            "color": "#6b21a8",
-            "icon": "assets/mc/obsidian.png"
-          },
-          {
-            "material": "EMERALD",
-            "name": "Ngọc Lục Bảo",
-            "short": "Lục Bảo",
-            "color": "#10b981",
-            "icon": "assets/mc/emerald.png"
-          }
-        ],
-        "summary": [
-          "4× Ngọc Lục Bảo",
-          "2× Hắc Diện Thạch",
-          "2× Mắt Nhện Lên Men",
-          "1× Khiên Sắt Thường"
-        ]
-      },
+      "recipe": null,
       "soulbound": false,
       "droppedBy": [
         {
-          "bossId": "ET_TwilightNaga",
-          "bossName": "Xà Vương Mộ Quang",
-          "chancePct": 20,
+          "bossId": "ET_Wroughtnaut",
+          "bossName": "Thiết Giáp Cổ Đại",
+          "chancePct": 35,
           "amount": 1
         }
       ],
       "questRewards": [],
-      "shop": {
-        "amount": 1,
-        "buyVault": 3600.0,
-        "buyCoins": 10,
-        "sellVault": 700.0
-      }
+      "shop": null
     },
     {
       "id": "et_spellbook_fire",
@@ -2614,9 +2540,15 @@ window.ET_WIKI_DATA = {
       "soulbound": false,
       "droppedBy": [
         {
+          "bossId": "ET_FrostfireLord",
+          "bossName": "Hỏa Băng Song Đế",
+          "chancePct": 30,
+          "amount": 1
+        },
+        {
           "bossId": "ET_FireDragon",
           "bossName": "Hỏa Long Luyện Ngục",
-          "chancePct": 30,
+          "chancePct": 25,
           "amount": 1
         }
       ],
@@ -2628,12 +2560,7 @@ window.ET_WIKI_DATA = {
           "amount": 1
         }
       ],
-      "shop": {
-        "amount": 1,
-        "buyVault": 2800.0,
-        "buyCoins": 8,
-        "sellVault": 500.0
-      },
+      "shop": null,
       "spells": [
         {
           "id": "fire_barrage",
@@ -2756,9 +2683,15 @@ window.ET_WIKI_DATA = {
       "soulbound": false,
       "droppedBy": [
         {
+          "bossId": "ET_SnowQueen",
+          "bossName": "Nữ Hoàng Băng Tuyết",
+          "chancePct": 30,
+          "amount": 1
+        },
+        {
           "bossId": "ET_FrostDragon",
           "bossName": "Băng Long Viễn Cổ",
-          "chancePct": 30,
+          "chancePct": 25,
           "amount": 1
         }
       ],
@@ -2770,12 +2703,7 @@ window.ET_WIKI_DATA = {
           "amount": 1
         }
       ],
-      "shop": {
-        "amount": 1,
-        "buyVault": 2800.0,
-        "buyCoins": 8,
-        "sellVault": 500.0
-      },
+      "shop": null,
       "spells": [
         {
           "id": "frost_lance",
@@ -2896,7 +2824,14 @@ window.ET_WIKI_DATA = {
         ]
       },
       "soulbound": false,
-      "droppedBy": [],
+      "droppedBy": [
+        {
+          "bossId": "ET_ValkyrieQueen",
+          "bossName": "Nữ Thần Chiến Tranh Valkyrie",
+          "chancePct": 25,
+          "amount": 1
+        }
+      ],
       "questRewards": [
         {
           "chapterId": "ch4_aether",
@@ -2905,12 +2840,7 @@ window.ET_WIKI_DATA = {
           "amount": 1
         }
       ],
-      "shop": {
-        "amount": 1,
-        "buyVault": 3400.0,
-        "buyCoins": 10,
-        "sellVault": 650.0
-      },
+      "shop": null,
       "spells": [
         {
           "id": "thunder_bolt",
@@ -3048,12 +2978,7 @@ window.ET_WIKI_DATA = {
           "amount": 1
         }
       ],
-      "shop": {
-        "amount": 1,
-        "buyVault": 4200.0,
-        "buyCoins": 12,
-        "sellVault": 800.0
-      },
+      "shop": null,
       "spells": [
         {
           "id": "void_blink",
@@ -3190,12 +3115,7 @@ window.ET_WIKI_DATA = {
           "amount": 1
         }
       ],
-      "shop": {
-        "amount": 1,
-        "buyVault": 4200.0,
-        "buyCoins": 12,
-        "sellVault": 800.0
-      },
+      "shop": null,
       "spells": [
         {
           "id": "holy_heal",
@@ -3227,8 +3147,8 @@ window.ET_WIKI_DATA = {
       "material": "PAPER",
       "lore": [
         "Phụ kiện ô [Nhẫn] — Trang bị qua /et acc.",
-        "• +35 Mana Tối Đa",
-        "• +2.0 Hồi Mana/giây"
+        "• +30 Mana Tối Đa",
+        "• +1.5 Hồi Mana/giây"
       ],
       "icon": "assets/icons/et_ring_mana.png",
       "is3d": false,
@@ -3236,11 +3156,11 @@ window.ET_WIKI_DATA = {
       "weaponSkill": null,
       "accessory": {
         "slot": "RING",
-        "maxHp": 0.0,
-        "attackDmg": 0.0,
+        "maxHp": 0,
+        "attackDmg": 0,
         "moveSpeedPct": 0,
-        "maxMana": 35.0,
-        "manaRegen": 2.0,
+        "maxMana": 30,
+        "manaRegen": 1.5,
         "spellPowerPct": 0,
         "xpBonusPct": 0,
         "dynamicLight": false,
@@ -3341,7 +3261,7 @@ window.ET_WIKI_DATA = {
       "material": "PAPER",
       "lore": [
         "Phụ kiện ô [Nhẫn] — Trang bị qua /et acc.",
-        "• +3.0 Sát Thương Cận Chiến",
+        "• +2.0 Sát Thương Cận Chiến",
         "• +10% Sát Thương Phép Thuật"
       ],
       "icon": "assets/icons/et_ring_power.png",
@@ -3350,11 +3270,11 @@ window.ET_WIKI_DATA = {
       "weaponSkill": null,
       "accessory": {
         "slot": "RING",
-        "maxHp": 0.0,
-        "attackDmg": 3.0,
+        "maxHp": 0,
+        "attackDmg": 2.0,
         "moveSpeedPct": 0,
-        "maxMana": 0.0,
-        "manaRegen": 0.0,
+        "maxMana": 0,
+        "manaRegen": 0,
         "spellPowerPct": 10,
         "xpBonusPct": 0,
         "dynamicLight": false,
@@ -3441,12 +3361,7 @@ window.ET_WIKI_DATA = {
           "amount": 1
         }
       ],
-      "shop": {
-        "amount": 1,
-        "buyVault": 2600.0,
-        "buyCoins": 8,
-        "sellVault": 500.0
-      }
+      "shop": null
     },
     {
       "id": "et_ring_vampiric",
@@ -3455,8 +3370,8 @@ window.ET_WIKI_DATA = {
       "material": "PAPER",
       "lore": [
         "Phụ kiện ô [Nhẫn] — Trang bị qua /et acc.",
-        "• Hút 8% máu khi tấn công kẻ địch",
-        "• +1.5 Sát Thương Cận Chiến"
+        "• Hút 5% máu khi tấn công kẻ địch",
+        "• +1.0 Sát Thương Cận Chiến"
       ],
       "icon": "assets/icons/et_ring_vampiric.png",
       "is3d": false,
@@ -3464,11 +3379,11 @@ window.ET_WIKI_DATA = {
       "weaponSkill": null,
       "accessory": {
         "slot": "RING",
-        "maxHp": 0.0,
-        "attackDmg": 1.5,
+        "maxHp": 0,
+        "attackDmg": 1.0,
         "moveSpeedPct": 0,
-        "maxMana": 0.0,
-        "manaRegen": 0.0,
+        "maxMana": 0,
+        "manaRegen": 0,
         "spellPowerPct": 0,
         "xpBonusPct": 0,
         "dynamicLight": false,
@@ -3562,12 +3477,7 @@ window.ET_WIKI_DATA = {
           "amount": 1
         }
       ],
-      "shop": {
-        "amount": 1,
-        "buyVault": 3500.0,
-        "buyCoins": 10,
-        "sellVault": 700.0
-      }
+      "shop": null
     },
     {
       "id": "et_amulet_vitality",
@@ -3576,7 +3486,7 @@ window.ET_WIKI_DATA = {
       "material": "PAPER",
       "lore": [
         "Phụ kiện ô [Dây Chuyền] — Trang bị qua /et acc.",
-        "• +6.0 Máu Tối Đa (3 Tim)"
+        "• +4.0 Máu Tối Đa (2 Tim)"
       ],
       "icon": "assets/icons/et_amulet_vitality.png",
       "is3d": false,
@@ -3584,11 +3494,11 @@ window.ET_WIKI_DATA = {
       "weaponSkill": null,
       "accessory": {
         "slot": "NECKLACE",
-        "maxHp": 6.0,
-        "attackDmg": 0.0,
+        "maxHp": 4.0,
+        "attackDmg": 0,
         "moveSpeedPct": 0,
-        "maxMana": 0.0,
-        "manaRegen": 0.0,
+        "maxMana": 0,
+        "manaRegen": 0,
         "spellPowerPct": 0,
         "xpBonusPct": 0,
         "dynamicLight": false,
@@ -3670,12 +3580,7 @@ window.ET_WIKI_DATA = {
           "amount": 1
         }
       ],
-      "shop": {
-        "amount": 1,
-        "buyVault": 2400.0,
-        "buyCoins": 7,
-        "sellVault": 450.0
-      }
+      "shop": null
     },
     {
       "id": "et_amulet_wind",
@@ -3684,7 +3589,7 @@ window.ET_WIKI_DATA = {
       "material": "PAPER",
       "lore": [
         "Phụ kiện ô [Dây Chuyền] — Trang bị qua /et acc.",
-        "• +15% Tốc Độ Di Chuyển",
+        "• +12% Tốc Độ Di Chuyển",
         "• +1.0 Hồi Mana/giây"
       ],
       "icon": "assets/icons/et_amulet_wind.png",
@@ -3693,10 +3598,10 @@ window.ET_WIKI_DATA = {
       "weaponSkill": null,
       "accessory": {
         "slot": "NECKLACE",
-        "maxHp": 0.0,
-        "attackDmg": 0.0,
-        "moveSpeedPct": 15,
-        "maxMana": 0.0,
+        "maxHp": 0,
+        "attackDmg": 0,
+        "moveSpeedPct": 12,
+        "maxMana": 0,
         "manaRegen": 1.0,
         "spellPowerPct": 0,
         "xpBonusPct": 0,
@@ -3772,12 +3677,7 @@ window.ET_WIKI_DATA = {
           "amount": 1
         }
       ],
-      "shop": {
-        "amount": 1,
-        "buyVault": 2400.0,
-        "buyCoins": 7,
-        "sellVault": 450.0
-      }
+      "shop": null
     },
     {
       "id": "et_belt_lantern",
@@ -3795,11 +3695,11 @@ window.ET_WIKI_DATA = {
       "weaponSkill": null,
       "accessory": {
         "slot": "LANTERN",
-        "maxHp": 0.0,
-        "attackDmg": 0.0,
+        "maxHp": 0,
+        "attackDmg": 0,
         "moveSpeedPct": 0,
-        "maxMana": 10.0,
-        "manaRegen": 0.0,
+        "maxMana": 10,
+        "manaRegen": 0,
         "spellPowerPct": 0,
         "xpBonusPct": 0,
         "dynamicLight": true,
@@ -3915,10 +3815,10 @@ window.ET_WIKI_DATA = {
       "weaponSkill": null,
       "accessory": {
         "slot": "EMBLEM",
-        "maxHp": 0.0,
-        "attackDmg": 0.0,
+        "maxHp": 0,
+        "attackDmg": 0,
         "moveSpeedPct": 0,
-        "maxMana": 25.0,
+        "maxMana": 25,
         "manaRegen": 1.5,
         "spellPowerPct": 0,
         "xpBonusPct": 25,
@@ -4013,12 +3913,7 @@ window.ET_WIKI_DATA = {
           "amount": 1
         }
       ],
-      "shop": {
-        "amount": 1,
-        "buyVault": 3000.0,
-        "buyCoins": 9,
-        "sellVault": 600.0
-      }
+      "shop": null
     },
     {
       "id": "et_emblem_endless",
@@ -4027,8 +3922,8 @@ window.ET_WIKI_DATA = {
       "material": "PAPER",
       "lore": [
         "Phụ kiện ô [Huy Hiệu] — Thánh vật tối thượng.",
-        "• +8.0 Máu Tối Đa & +4.0 Sát Thương",
-        "• +50 Mana Tối Đa & +25% Sát Thương Phép"
+        "• +4.0 Máu Tối Đa & +2.0 Sát Thương",
+        "• +30 Mana Tối Đa, +1.5/s & +15% Sát Thương Phép"
       ],
       "icon": "assets/icons/et_emblem_endless.png",
       "is3d": false,
@@ -4036,12 +3931,12 @@ window.ET_WIKI_DATA = {
       "weaponSkill": null,
       "accessory": {
         "slot": "EMBLEM",
-        "maxHp": 8.0,
-        "attackDmg": 4.0,
+        "maxHp": 4.0,
+        "attackDmg": 2.0,
         "moveSpeedPct": 0,
-        "maxMana": 50.0,
-        "manaRegen": 2.5,
-        "spellPowerPct": 25,
+        "maxMana": 30,
+        "manaRegen": 1.5,
+        "spellPowerPct": 15,
         "xpBonusPct": 0,
         "dynamicLight": false,
         "vampiric": false
@@ -4056,14 +3951,7 @@ window.ET_WIKI_DATA = {
           "amount": 1
         }
       ],
-      "questRewards": [
-        {
-          "chapterId": "ch5_cataclysm",
-          "chapterTitle": "Chương V: 《Hư Vô Chi Địa》",
-          "questTitle": "Trùm Cuối: Chúa Tể Vô Tận",
-          "amount": 1
-        }
-      ],
+      "questRewards": [],
       "shop": null
     },
     {
@@ -4120,7 +4008,14 @@ window.ET_WIKI_DATA = {
       "accessory": null,
       "recipe": null,
       "soulbound": false,
-      "droppedBy": [],
+      "droppedBy": [
+        {
+          "bossId": "ET_SnowQueen",
+          "bossName": "Nữ Hoàng Băng Tuyết",
+          "chancePct": 30,
+          "amount": 1
+        }
+      ],
       "questRewards": [],
       "shop": null
     },
@@ -4139,7 +4034,14 @@ window.ET_WIKI_DATA = {
       "accessory": null,
       "recipe": null,
       "soulbound": false,
-      "droppedBy": [],
+      "droppedBy": [
+        {
+          "bossId": "ET_ForgottenGuardian",
+          "bossName": "Kẻ Quên Lãng",
+          "chancePct": 25,
+          "amount": 1
+        }
+      ],
       "questRewards": [],
       "shop": null
     },
@@ -4203,7 +4105,14 @@ window.ET_WIKI_DATA = {
       "accessory": null,
       "recipe": null,
       "soulbound": false,
-      "droppedBy": [],
+      "droppedBy": [
+        {
+          "bossId": "ET_HoneyQueen",
+          "bossName": "Ong Chúa Mật Ngọt",
+          "chancePct": 30,
+          "amount": 1
+        }
+      ],
       "questRewards": [
         {
           "chapterId": "ch2b_bumblezone",
@@ -4292,7 +4201,13 @@ window.ET_WIKI_DATA = {
         {
           "bossId": "ET_EndlessOverlord",
           "bossName": "Chúa Tể Vô Tận",
-          "chancePct": 50,
+          "chancePct": 40,
+          "amount": 1
+        },
+        {
+          "bossId": "ET_PumpkinLord",
+          "bossName": "Lãnh Chúa Bí Ngô",
+          "chancePct": 25,
           "amount": 1
         }
       ],
@@ -4357,7 +4272,7 @@ window.ET_WIKI_DATA = {
       "category": "Đá Triệu Hồi & Thánh Vật",
       "material": "BOOK",
       "lore": [
-        "Cuốn sổ ghi chép hành trình qua các Dị Giới.",
+        "Cuốn sổ ghi chép hành trình chinh phục Vô Tận Giới.",
         "▸ Chuột phải để mở Giao Diện Nhiệm Vụ!",
         "✦ Linh Hồn Gắn Kết: Không bị rơi khi chết"
       ],
@@ -4378,13 +4293,40 @@ window.ET_WIKI_DATA = {
       }
     },
     {
+      "id": "et_boss_map",
+      "name": "Bản Đồ Du Hành Thủ Lĩnh",
+      "category": "Chìa Khóa & Ấn Ký",
+      "material": "FILLED_MAP",
+      "lore": [
+        "Bản đồ cổ dẫn đường tới Công Trình Thủ Lĩnh theo đúng cốt truyện.",
+        "▸ Chuột phải (ngoài công trình): Dò tọa độ Boss kế tiếp",
+        "▸ Shift + Chuột phải: Đổi Boss đã mở khóa để định vị",
+        "▸ Chuột phải (trong công trình): Dâng lễ vật & Mana thức tỉnh Boss!"
+      ],
+      "icon": "assets/icons/et_boss_map.png",
+      "is3d": false,
+      "attributes": [],
+      "weaponSkill": null,
+      "accessory": null,
+      "recipe": null,
+      "soulbound": false,
+      "droppedBy": [],
+      "questRewards": [],
+      "shop": {
+        "amount": 1,
+        "buyVault": 150.0,
+        "buyCoins": 0,
+        "sellVault": 0.0
+      }
+    },
+    {
       "id": "et_coin",
       "name": "Xu Lữ Khách",
       "category": "Đá Triệu Hồi & Thánh Vật",
       "material": "GOLD_NUGGET",
       "lore": [
         "Tiền tệ cổ xưa lưu hành trong Vô Tận Lữ Quán.",
-        "Dùng để trao đổi vật phẩm hiếm tại Cửa Hàng."
+        "Dùng để trao đổi vật phẩm & bạn đồng hành."
       ],
       "icon": "assets/icons/et_coin.png",
       "is3d": false,
@@ -4416,7 +4358,8 @@ window.ET_WIKI_DATA = {
       "category": "Đá Triệu Hồi & Thánh Vật",
       "material": "TRIPWIRE_HOOK",
       "lore": [
-        "Kỷ vật chứng nhận hoàn thành Chương I cốt truyện.",
+        "Chứng nhận hoàn thành Chương I cốt truyện.",
+        "✦ Tụ tập đủ 5 Chứng Nhận Chương I–V tại /et acc hoặc Bàn Chế Tạo để hợp thành Thánh Ấn Biên Niên!",
         "✦ Linh Hồn Gắn Kết: Không bị rơi khi chết"
       ],
       "icon": "assets/icons/et_key_twilight.png",
@@ -4426,14 +4369,7 @@ window.ET_WIKI_DATA = {
       "accessory": null,
       "recipe": null,
       "soulbound": true,
-      "droppedBy": [
-        {
-          "bossId": "ET_ForestGuardian",
-          "bossName": "Hộ Vệ Rừng Sâu",
-          "chancePct": 100,
-          "amount": 1
-        }
-      ],
+      "droppedBy": [],
       "questRewards": [
         {
           "chapterId": "ch1_origin",
@@ -4450,7 +4386,8 @@ window.ET_WIKI_DATA = {
       "category": "Đá Triệu Hồi & Thánh Vật",
       "material": "TRIPWIRE_HOOK",
       "lore": [
-        "Kỷ vật chứng nhận hoàn thành Chương II cốt truyện.",
+        "Chứng nhận hoàn thành Chương II cốt truyện.",
+        "✦ Tụ tập đủ 5 Chứng Nhận Chương I–V tại /et acc hoặc Bàn Chế Tạo để hợp thành Thánh Ấn Biên Niên!",
         "✦ Linh Hồn Gắn Kết: Không bị rơi khi chết"
       ],
       "icon": "assets/icons/et_key_undergarden.png",
@@ -4460,14 +4397,7 @@ window.ET_WIKI_DATA = {
       "accessory": null,
       "recipe": null,
       "soulbound": true,
-      "droppedBy": [
-        {
-          "bossId": "ET_SnowQueen",
-          "bossName": "Nữ Hoàng Băng Tuyết",
-          "chancePct": 100,
-          "amount": 1
-        }
-      ],
+      "droppedBy": [],
       "questRewards": [
         {
           "chapterId": "ch2_twilight",
@@ -4484,7 +4414,8 @@ window.ET_WIKI_DATA = {
       "category": "Đá Triệu Hồi & Thánh Vật",
       "material": "TRIPWIRE_HOOK",
       "lore": [
-        "Kỷ vật chứng nhận hoàn thành Chương III cốt truyện.",
+        "Chứng nhận hoàn thành Chương III cốt truyện.",
+        "✦ Tụ tập đủ 5 Chứng Nhận Chương I–V tại /et acc hoặc Bàn Chế Tạo để hợp thành Thánh Ấn Biên Niên!",
         "✦ Linh Hồn Gắn Kết: Không bị rơi khi chết"
       ],
       "icon": "assets/icons/et_key_aether.png",
@@ -4494,14 +4425,7 @@ window.ET_WIKI_DATA = {
       "accessory": null,
       "recipe": null,
       "soulbound": true,
-      "droppedBy": [
-        {
-          "bossId": "ET_AncientEcho",
-          "bossName": "Tiếng Vọng Viễn Cổ",
-          "chancePct": 100,
-          "amount": 1
-        }
-      ],
+      "droppedBy": [],
       "questRewards": [
         {
           "chapterId": "ch3_undergarden",
@@ -4518,7 +4442,8 @@ window.ET_WIKI_DATA = {
       "category": "Đá Triệu Hồi & Thánh Vật",
       "material": "TRIPWIRE_HOOK",
       "lore": [
-        "Kỷ vật chứng nhận hoàn thành Chương IV cốt truyện.",
+        "Chứng nhận hoàn thành Chương IV cốt truyện.",
+        "✦ Tụ tập đủ 5 Chứng Nhận Chương I–V tại /et acc hoặc Bàn Chế Tạo để hợp thành Thánh Ấn Biên Niên!",
         "✦ Linh Hồn Gắn Kết: Không bị rơi khi chết"
       ],
       "icon": "assets/icons/et_key_cataclysm.png",
@@ -4528,14 +4453,7 @@ window.ET_WIKI_DATA = {
       "accessory": null,
       "recipe": null,
       "soulbound": true,
-      "droppedBy": [
-        {
-          "bossId": "ET_SunSpirit",
-          "bossName": "Thái Dương Thần",
-          "chancePct": 100,
-          "amount": 1
-        }
-      ],
+      "droppedBy": [],
       "questRewards": [
         {
           "chapterId": "ch4_aether",
@@ -4552,7 +4470,7 @@ window.ET_WIKI_DATA = {
       "category": "Đá Triệu Hồi & Thánh Vật",
       "material": "EMERALD",
       "lore": [
-        "Chuột phải xuống đất thoáng để triệu hồi Boss Chương I."
+        "Chuột phải bên trong công trình tương ứng để triệu hồi Boss."
       ],
       "icon": "assets/icons/et_summon_guardian.png",
       "is3d": false,
@@ -4562,20 +4480,8 @@ window.ET_WIKI_DATA = {
       "recipe": null,
       "soulbound": false,
       "droppedBy": [],
-      "questRewards": [
-        {
-          "chapterId": "ch1_origin",
-          "chapterTitle": "Chương I: 《Bước Chân Khởi Đầu》",
-          "questTitle": "Rèn Giũa Tinh Thần",
-          "amount": 1
-        }
-      ],
-      "shop": {
-        "amount": 1,
-        "buyVault": 400.0,
-        "buyCoins": 1,
-        "sellVault": 0.0
-      }
+      "questRewards": [],
+      "shop": null
     },
     {
       "id": "et_summon_naga",
@@ -4583,7 +4489,7 @@ window.ET_WIKI_DATA = {
       "category": "Đá Triệu Hồi & Thánh Vật",
       "material": "EMERALD",
       "lore": [
-        "Chuột phải để triệu hồi Boss Xà Vương Mộ Quang."
+        "Chuột phải bên trong công trình tương ứng để triệu hồi Boss."
       ],
       "icon": "assets/icons/et_summon_naga.png",
       "is3d": false,
@@ -4593,20 +4499,8 @@ window.ET_WIKI_DATA = {
       "recipe": null,
       "soulbound": false,
       "droppedBy": [],
-      "questRewards": [
-        {
-          "chapterId": "ch1_origin",
-          "chapterTitle": "Chương I: 《Bước Chân Khởi Đầu》",
-          "questTitle": "Boss Chương I: Hộ Vệ Rừng Sâu",
-          "amount": 1
-        }
-      ],
-      "shop": {
-        "amount": 1,
-        "buyVault": 800.0,
-        "buyCoins": 2,
-        "sellVault": 0.0
-      }
+      "questRewards": [],
+      "shop": null
     },
     {
       "id": "et_summon_lich",
@@ -4614,7 +4508,7 @@ window.ET_WIKI_DATA = {
       "category": "Đá Triệu Hồi & Thánh Vật",
       "material": "AMETHYST_SHARD",
       "lore": [
-        "Chuột phải để triệu hồi Boss Pháp Sư Bất Tử."
+        "Chuột phải bên trong công trình tương ứng để triệu hồi Boss."
       ],
       "icon": "assets/icons/et_summon_lich.png",
       "is3d": false,
@@ -4624,20 +4518,8 @@ window.ET_WIKI_DATA = {
       "recipe": null,
       "soulbound": false,
       "droppedBy": [],
-      "questRewards": [
-        {
-          "chapterId": "ch2_twilight",
-          "chapterTitle": "Chương II: 《Rừng Mộ Quang》",
-          "questTitle": "Boss: Xà Vương Mộ Quang",
-          "amount": 1
-        }
-      ],
-      "shop": {
-        "amount": 1,
-        "buyVault": 1000.0,
-        "buyCoins": 3,
-        "sellVault": 0.0
-      }
+      "questRewards": [],
+      "shop": null
     },
     {
       "id": "et_summon_snowqueen",
@@ -4645,7 +4527,7 @@ window.ET_WIKI_DATA = {
       "category": "Đá Triệu Hồi & Thánh Vật",
       "material": "PRISMARINE_CRYSTALS",
       "lore": [
-        "Chuột phải để triệu hồi Boss Nữ Hoàng Băng Tuyết."
+        "Chuột phải bên trong công trình tương ứng để triệu hồi Boss."
       ],
       "icon": "assets/icons/et_summon_snowqueen.png",
       "is3d": false,
@@ -4655,20 +4537,8 @@ window.ET_WIKI_DATA = {
       "recipe": null,
       "soulbound": false,
       "droppedBy": [],
-      "questRewards": [
-        {
-          "chapterId": "ch2_twilight",
-          "chapterTitle": "Chương II: 《Rừng Mộ Quang》",
-          "questTitle": "Boss: Pháp Sư Bất Tử",
-          "amount": 1
-        }
-      ],
-      "shop": {
-        "amount": 1,
-        "buyVault": 1200.0,
-        "buyCoins": 3,
-        "sellVault": 0.0
-      }
+      "questRewards": [],
+      "shop": null
     },
     {
       "id": "et_summon_forgotten",
@@ -4676,7 +4546,7 @@ window.ET_WIKI_DATA = {
       "category": "Đá Triệu Hồi & Thánh Vật",
       "material": "ECHO_SHARD",
       "lore": [
-        "Chuột phải để triệu hồi Boss Kẻ Quên Lãng."
+        "Chuột phải bên trong công trình tương ứng để triệu hồi Boss."
       ],
       "icon": "assets/icons/et_summon_forgotten.png",
       "is3d": false,
@@ -4686,20 +4556,8 @@ window.ET_WIKI_DATA = {
       "recipe": null,
       "soulbound": false,
       "droppedBy": [],
-      "questRewards": [
-        {
-          "chapterId": "ch2_twilight",
-          "chapterTitle": "Chương II: 《Rừng Mộ Quang》",
-          "questTitle": "Boss: Nữ Hoàng Băng Tuyết",
-          "amount": 1
-        }
-      ],
-      "shop": {
-        "amount": 1,
-        "buyVault": 1600.0,
-        "buyCoins": 4,
-        "sellVault": 0.0
-      }
+      "questRewards": [],
+      "shop": null
     },
     {
       "id": "et_summon_echo",
@@ -4707,7 +4565,7 @@ window.ET_WIKI_DATA = {
       "category": "Đá Triệu Hồi & Thánh Vật",
       "material": "ECHO_SHARD",
       "lore": [
-        "Chuột phải để triệu hồi Boss Tiếng Vọng Viễn Cổ."
+        "Chuột phải bên trong công trình tương ứng để triệu hồi Boss."
       ],
       "icon": "assets/icons/et_summon_echo.png",
       "is3d": false,
@@ -4717,20 +4575,8 @@ window.ET_WIKI_DATA = {
       "recipe": null,
       "soulbound": false,
       "droppedBy": [],
-      "questRewards": [
-        {
-          "chapterId": "ch3_undergarden",
-          "chapterTitle": "Chương III: 《Vườn Địa Hạ & Viễn Cổ》",
-          "questTitle": "Boss: Kẻ Quên Lãng",
-          "amount": 1
-        }
-      ],
-      "shop": {
-        "amount": 1,
-        "buyVault": 2000.0,
-        "buyCoins": 5,
-        "sellVault": 0.0
-      }
+      "questRewards": [],
+      "shop": null
     },
     {
       "id": "et_summon_valkyrie",
@@ -4738,7 +4584,7 @@ window.ET_WIKI_DATA = {
       "category": "Đá Triệu Hồi & Thánh Vật",
       "material": "NETHER_STAR",
       "lore": [
-        "Chuột phải để triệu hồi Boss Nữ Thần Valkyrie."
+        "Chuột phải bên trong công trình tương ứng để triệu hồi Boss."
       ],
       "icon": "assets/icons/et_summon_valkyrie.png",
       "is3d": false,
@@ -4748,20 +4594,8 @@ window.ET_WIKI_DATA = {
       "recipe": null,
       "soulbound": false,
       "droppedBy": [],
-      "questRewards": [
-        {
-          "chapterId": "ch3_undergarden",
-          "chapterTitle": "Chương III: 《Vườn Địa Hạ & Viễn Cổ》",
-          "questTitle": "Boss: Tiếng Vọng Viễn Cổ",
-          "amount": 1
-        }
-      ],
-      "shop": {
-        "amount": 1,
-        "buyVault": 2600.0,
-        "buyCoins": 6,
-        "sellVault": 0.0
-      }
+      "questRewards": [],
+      "shop": null
     },
     {
       "id": "et_summon_sunspirit",
@@ -4769,7 +4603,7 @@ window.ET_WIKI_DATA = {
       "category": "Đá Triệu Hồi & Thánh Vật",
       "material": "FIRE_CHARGE",
       "lore": [
-        "Chuột phải để triệu hồi Boss Thái Dương Thần."
+        "Chuột phải bên trong công trình tương ứng để triệu hồi Boss."
       ],
       "icon": "assets/icons/et_summon_sunspirit.png",
       "is3d": false,
@@ -4779,20 +4613,8 @@ window.ET_WIKI_DATA = {
       "recipe": null,
       "soulbound": false,
       "droppedBy": [],
-      "questRewards": [
-        {
-          "chapterId": "ch4_aether",
-          "chapterTitle": "Chương IV: 《Không Vực Thiên Cảnh》",
-          "questTitle": "Boss: Nữ Thần Valkyrie",
-          "amount": 1
-        }
-      ],
-      "shop": {
-        "amount": 1,
-        "buyVault": 3000.0,
-        "buyCoins": 7,
-        "sellVault": 0.0
-      }
+      "questRewards": [],
+      "shop": null
     },
     {
       "id": "et_summon_frostfire",
@@ -4800,7 +4622,7 @@ window.ET_WIKI_DATA = {
       "category": "Đá Triệu Hồi & Thánh Vật",
       "material": "NETHER_STAR",
       "lore": [
-        "Chuột phải để triệu hồi Boss Hỏa Băng Song Đế."
+        "Chuột phải bên trong công trình tương ứng để triệu hồi Boss."
       ],
       "icon": "assets/icons/et_summon_frostfire.png",
       "is3d": false,
@@ -4810,20 +4632,8 @@ window.ET_WIKI_DATA = {
       "recipe": null,
       "soulbound": false,
       "droppedBy": [],
-      "questRewards": [
-        {
-          "chapterId": "ch4_aether",
-          "chapterTitle": "Chương IV: 《Không Vực Thiên Cảnh》",
-          "questTitle": "Boss: Thái Dương Thần",
-          "amount": 1
-        }
-      ],
-      "shop": {
-        "amount": 1,
-        "buyVault": 3800.0,
-        "buyCoins": 8,
-        "sellVault": 0.0
-      }
+      "questRewards": [],
+      "shop": null
     },
     {
       "id": "et_summon_overlord",
@@ -4832,7 +4642,7 @@ window.ET_WIKI_DATA = {
       "material": "NETHER_STAR",
       "lore": [
         "CẢNH BÁO: Triệu hồi Trùm Cuối 3 Giai Đoạn!",
-        "Chuột phải tại đấu trường rộng rãi."
+        "Chuột phải bên trong công trình End (End Castle / End City)."
       ],
       "icon": "assets/icons/et_summon_overlord.png",
       "is3d": false,
@@ -4842,20 +4652,8 @@ window.ET_WIKI_DATA = {
       "recipe": null,
       "soulbound": false,
       "droppedBy": [],
-      "questRewards": [
-        {
-          "chapterId": "ch5_cataclysm",
-          "chapterTitle": "Chương V: 《Hư Vô Chi Địa》",
-          "questTitle": "Mở Cổng The End (Stellarity)",
-          "amount": 1
-        }
-      ],
-      "shop": {
-        "amount": 1,
-        "buyVault": 5000.0,
-        "buyCoins": 12,
-        "sellVault": 0.0
-      }
+      "questRewards": [],
+      "shop": null
     },
     {
       "id": "et_mana_elixir",
@@ -4936,6 +4734,12 @@ window.ET_WIKI_DATA = {
         {
           "chapterId": "ch1_origin",
           "chapterTitle": "Chương I: 《Bước Chân Khởi Đầu》",
+          "questTitle": "Thu Thập Gỗ Khởi Đầu",
+          "amount": 1
+        },
+        {
+          "chapterId": "ch1_origin",
+          "chapterTitle": "Chương I: 《Bước Chân Khởi Đầu》",
           "questTitle": "Rèn Giũa Tinh Thần",
           "amount": 2
         },
@@ -4965,7 +4769,7 @@ window.ET_WIKI_DATA = {
       "category": "Đá Triệu Hồi & Thánh Vật",
       "material": "QUARTZ",
       "lore": [
-        "Nguyên liệu hiếm rơi ra từ các Boss Dị Giới.",
+        "Nguyên liệu hiếm rơi ra từ các Boss & nhiệm vụ.",
         "Dùng tại Lò Rèn (/et forge) để cường hóa vũ khí +1 đến +10."
       ],
       "icon": "assets/icons/et_upgrade_stone.png",
@@ -4973,83 +4777,7 @@ window.ET_WIKI_DATA = {
       "attributes": [],
       "weaponSkill": null,
       "accessory": null,
-      "recipe": {
-        "itemId": "et_upgrade_stone",
-        "outputAmount": 1,
-        "unlockQuestId": "q1_level",
-        "unlockQuestTitle": "Trưởng Thành Qua Thử Thách",
-        "unlockChapterTitle": "Chương I: 《Bước Chân Khởi Đầu》",
-        "grid": [
-          {
-            "material": "QUARTZ",
-            "name": "Thạch Anh Nether",
-            "short": "Quartz",
-            "color": "#f1f5f9",
-            "icon": "assets/mc/quartz.png"
-          },
-          {
-            "material": "AMETHYST_SHARD",
-            "name": "Mảnh Thạch Anh",
-            "short": "Thạch Anh",
-            "color": "#c084fc",
-            "icon": "assets/mc/amethyst_shard.png"
-          },
-          {
-            "material": "QUARTZ",
-            "name": "Thạch Anh Nether",
-            "short": "Quartz",
-            "color": "#f1f5f9",
-            "icon": "assets/mc/quartz.png"
-          },
-          {
-            "material": "AMETHYST_SHARD",
-            "name": "Mảnh Thạch Anh",
-            "short": "Thạch Anh",
-            "color": "#c084fc",
-            "icon": "assets/mc/amethyst_shard.png"
-          },
-          {
-            "material": "DIAMOND",
-            "name": "Kim Cương",
-            "short": "Kim Cương",
-            "color": "#22d3ee",
-            "icon": "assets/mc/diamond.png"
-          },
-          {
-            "material": "AMETHYST_SHARD",
-            "name": "Mảnh Thạch Anh",
-            "short": "Thạch Anh",
-            "color": "#c084fc",
-            "icon": "assets/mc/amethyst_shard.png"
-          },
-          {
-            "material": "QUARTZ",
-            "name": "Thạch Anh Nether",
-            "short": "Quartz",
-            "color": "#f1f5f9",
-            "icon": "assets/mc/quartz.png"
-          },
-          {
-            "material": "AMETHYST_SHARD",
-            "name": "Mảnh Thạch Anh",
-            "short": "Thạch Anh",
-            "color": "#c084fc",
-            "icon": "assets/mc/amethyst_shard.png"
-          },
-          {
-            "material": "QUARTZ",
-            "name": "Thạch Anh Nether",
-            "short": "Quartz",
-            "color": "#f1f5f9",
-            "icon": "assets/mc/quartz.png"
-          }
-        ],
-        "summary": [
-          "4× Thạch Anh Nether",
-          "4× Mảnh Thạch Anh",
-          "1× Kim Cương"
-        ]
-      },
+      "recipe": null,
       "soulbound": false,
       "droppedBy": [
         {
@@ -5074,13 +4802,13 @@ window.ET_WIKI_DATA = {
           "bossId": "ET_SnowQueen",
           "bossName": "Nữ Hoàng Băng Tuyết",
           "chancePct": 100,
-          "amount": 4
+          "amount": 5
         },
         {
           "bossId": "ET_ForgottenGuardian",
           "bossName": "Kẻ Quên Lãng",
           "chancePct": 100,
-          "amount": 5
+          "amount": 7
         },
         {
           "bossId": "ET_AncientEcho",
@@ -5104,7 +4832,7 @@ window.ET_WIKI_DATA = {
           "bossId": "ET_FrostfireLord",
           "bossName": "Hỏa Băng Song Đế",
           "chancePct": 100,
-          "amount": 10
+          "amount": 12
         },
         {
           "bossId": "ET_EndlessOverlord",
@@ -5158,7 +4886,7 @@ window.ET_WIKI_DATA = {
           "bossId": "ET_PumpkinLord",
           "bossName": "Lãnh Chúa Bí Ngô",
           "chancePct": 100,
-          "amount": 6
+          "amount": 7
         }
       ],
       "questRewards": [
@@ -5169,16 +4897,52 @@ window.ET_WIKI_DATA = {
           "amount": 2
         },
         {
+          "chapterId": "ch2_twilight",
+          "chapterTitle": "Chương II: 《Rừng Mộ Quang》",
+          "questTitle": "Boss: Xà Vương Mộ Quang",
+          "amount": 3
+        },
+        {
+          "chapterId": "ch2_twilight",
+          "chapterTitle": "Chương II: 《Rừng Mộ Quang》",
+          "questTitle": "Boss: Pháp Sư Bất Tử",
+          "amount": 3
+        },
+        {
           "chapterId": "ch2c_minecells",
           "chapterTitle": "Chương II-C: 《Hầm Ngục Tế Bào》",
           "questTitle": "Rèn Sắc Lưỡi Kiếm",
           "amount": 3
         },
         {
+          "chapterId": "ch3_undergarden",
+          "chapterTitle": "Chương III: 《Vườn Địa Hạ & Viễn Cổ》",
+          "questTitle": "Boss: Tiếng Vọng Viễn Cổ",
+          "amount": 4
+        },
+        {
+          "chapterId": "ch4_aether",
+          "chapterTitle": "Chương IV: 《Không Vực Thiên Cảnh》",
+          "questTitle": "Boss: Nữ Thần Valkyrie",
+          "amount": 4
+        },
+        {
+          "chapterId": "ch4_aether",
+          "chapterTitle": "Chương IV: 《Không Vực Thiên Cảnh》",
+          "questTitle": "Boss: Thái Dương Thần",
+          "amount": 5
+        },
+        {
           "chapterId": "ch5_cataclysm",
           "chapterTitle": "Chương V: 《Hư Vô Chi Địa》",
           "questTitle": "Boss: Hỏa Băng Song Đế",
           "amount": 10
+        },
+        {
+          "chapterId": "ch5_cataclysm",
+          "chapterTitle": "Chương V: 《Hư Vô Chi Địa》",
+          "questTitle": "Trùm Cuối: Chúa Tể Vô Tận",
+          "amount": 12
         },
         {
           "chapterId": "combat_trials",
@@ -5188,17 +4952,18 @@ window.ET_WIKI_DATA = {
         },
         {
           "chapterId": "combat_suppression",
-          "chapterTitle": "Trấn Áp Dị Giới (World Boss)",
+          "chapterTitle": "Trấn Áp Thủ Lĩnh Công Trình",
           "questTitle": "Chiến Công Trấn Áp",
+          "amount": 5
+        },
+        {
+          "chapterId": "combat_confluence",
+          "chapterTitle": "Hội Lưu Lai Thế: Tam Vương",
+          "questTitle": "Boss: Thiết Giáp Cổ Đại",
           "amount": 5
         }
       ],
-      "shop": {
-        "amount": 1,
-        "buyVault": 450.0,
-        "buyCoins": 2,
-        "sellVault": 120.0
-      }
+      "shop": null
     },
     {
       "id": "et_summon_honeyqueen",
@@ -5206,7 +4971,7 @@ window.ET_WIKI_DATA = {
       "category": "Đá Triệu Hồi & Thánh Vật",
       "material": "HONEYCOMB",
       "lore": [
-        "Chuột phải xuống đất thoáng để triệu hồi Boss Thế Giới Mật Ngọt."
+        "Chuột phải bên trong công trình tương ứng để triệu hồi Boss."
       ],
       "icon": "assets/icons/et_summon_honeyqueen.png",
       "is3d": false,
@@ -5216,20 +4981,8 @@ window.ET_WIKI_DATA = {
       "recipe": null,
       "soulbound": false,
       "droppedBy": [],
-      "questRewards": [
-        {
-          "chapterId": "ch1_origin",
-          "chapterTitle": "Chương I: 《Bước Chân Khởi Đầu》",
-          "questTitle": "Boss Chương I: Hộ Vệ Rừng Sâu",
-          "amount": 1
-        }
-      ],
-      "shop": {
-        "amount": 1,
-        "buyVault": 900.0,
-        "buyCoins": 2,
-        "sellVault": 0.0
-      }
+      "questRewards": [],
+      "shop": null
     },
     {
       "id": "et_summon_cellwarden",
@@ -5237,7 +4990,7 @@ window.ET_WIKI_DATA = {
       "category": "Đá Triệu Hồi & Thánh Vật",
       "material": "IRON_NUGGET",
       "lore": [
-        "Chuột phải để triệu hồi Boss Hầm Ngục Tế Bào."
+        "Chuột phải bên trong công trình tương ứng để triệu hồi Boss."
       ],
       "icon": "assets/icons/et_summon_cellwarden.png",
       "is3d": false,
@@ -5247,20 +5000,8 @@ window.ET_WIKI_DATA = {
       "recipe": null,
       "soulbound": false,
       "droppedBy": [],
-      "questRewards": [
-        {
-          "chapterId": "ch2_twilight",
-          "chapterTitle": "Chương II: 《Rừng Mộ Quang》",
-          "questTitle": "Boss: Nữ Hoàng Băng Tuyết",
-          "amount": 1
-        }
-      ],
-      "shop": {
-        "amount": 1,
-        "buyVault": 1400.0,
-        "buyCoins": 3,
-        "sellVault": 0.0
-      }
+      "questRewards": [],
+      "shop": null
     },
     {
       "id": "et_summon_starlight",
@@ -5268,7 +5009,7 @@ window.ET_WIKI_DATA = {
       "category": "Đá Triệu Hồi & Thánh Vật",
       "material": "AMETHYST_SHARD",
       "lore": [
-        "Chuột phải để triệu hồi Boss Tháp Ánh Sao."
+        "Chuột phải bên trong công trình tương ứng để triệu hồi Boss."
       ],
       "icon": "assets/icons/et_summon_starlight.png",
       "is3d": false,
@@ -5278,20 +5019,8 @@ window.ET_WIKI_DATA = {
       "recipe": null,
       "soulbound": false,
       "droppedBy": [],
-      "questRewards": [
-        {
-          "chapterId": "ch4_aether",
-          "chapterTitle": "Chương IV: 《Không Vực Thiên Cảnh》",
-          "questTitle": "Boss: Thái Dương Thần",
-          "amount": 1
-        }
-      ],
-      "shop": {
-        "amount": 1,
-        "buyVault": 3600.0,
-        "buyCoins": 8,
-        "sellVault": 0.0
-      }
+      "questRewards": [],
+      "shop": null
     },
     {
       "id": "et_summon_frostdragon",
@@ -5299,7 +5028,7 @@ window.ET_WIKI_DATA = {
       "category": "Đá Triệu Hồi & Thánh Vật",
       "material": "BLUE_ICE",
       "lore": [
-        "Chuột phải để triệu hồi Boss Băng Long trong Khúc Ca Băng Hỏa."
+        "Chuột phải bên trong công trình tương ứng để triệu hồi Boss."
       ],
       "icon": "assets/icons/et_summon_frostdragon.png",
       "is3d": false,
@@ -5310,12 +5039,7 @@ window.ET_WIKI_DATA = {
       "soulbound": false,
       "droppedBy": [],
       "questRewards": [],
-      "shop": {
-        "amount": 1,
-        "buyVault": 3200.0,
-        "buyCoins": 7,
-        "sellVault": 0.0
-      }
+      "shop": null
     },
     {
       "id": "et_summon_firedragon",
@@ -5323,7 +5047,7 @@ window.ET_WIKI_DATA = {
       "category": "Đá Triệu Hồi & Thánh Vật",
       "material": "BLAZE_POWDER",
       "lore": [
-        "Chuột phải để triệu hồi Boss Hỏa Long trong Khúc Ca Băng Hỏa."
+        "Chuột phải bên trong công trình tương ứng để triệu hồi Boss."
       ],
       "icon": "assets/icons/et_summon_firedragon.png",
       "is3d": false,
@@ -5334,12 +5058,7 @@ window.ET_WIKI_DATA = {
       "soulbound": false,
       "droppedBy": [],
       "questRewards": [],
-      "shop": {
-        "amount": 1,
-        "buyVault": 3400.0,
-        "buyCoins": 8,
-        "sellVault": 0.0
-      }
+      "shop": null
     },
     {
       "id": "et_summon_kingslime",
@@ -5347,7 +5066,7 @@ window.ET_WIKI_DATA = {
       "category": "Đá Triệu Hồi & Thánh Vật",
       "material": "SLIME_BALL",
       "lore": [
-        "Chuột phải để triệu hồi Boss Vua Slime Hội Lưu."
+        "Chuột phải bên trong công trình tương ứng để triệu hồi Boss."
       ],
       "icon": "assets/icons/et_summon_kingslime.png",
       "is3d": false,
@@ -5358,12 +5077,7 @@ window.ET_WIKI_DATA = {
       "soulbound": false,
       "droppedBy": [],
       "questRewards": [],
-      "shop": {
-        "amount": 1,
-        "buyVault": 1300.0,
-        "buyCoins": 3,
-        "sellVault": 0.0
-      }
+      "shop": null
     },
     {
       "id": "et_summon_wroughtnaut",
@@ -5371,7 +5085,7 @@ window.ET_WIKI_DATA = {
       "category": "Đá Triệu Hồi & Thánh Vật",
       "material": "IRON_INGOT",
       "lore": [
-        "Chuột phải để triệu hồi Boss Thiết Giáp Cổ Đại."
+        "Chuột phải bên trong công trình tương ứng để triệu hồi Boss."
       ],
       "icon": "assets/icons/et_summon_wroughtnaut.png",
       "is3d": false,
@@ -5382,12 +5096,7 @@ window.ET_WIKI_DATA = {
       "soulbound": false,
       "droppedBy": [],
       "questRewards": [],
-      "shop": {
-        "amount": 1,
-        "buyVault": 2400.0,
-        "buyCoins": 6,
-        "sellVault": 0.0
-      }
+      "shop": null
     },
     {
       "id": "et_summon_pumpkinlord",
@@ -5395,7 +5104,7 @@ window.ET_WIKI_DATA = {
       "category": "Đá Triệu Hồi & Thánh Vật",
       "material": "CARVED_PUMPKIN",
       "lore": [
-        "Chuột phải để triệu hồi Boss Lãnh Chúa Bí Ngô."
+        "Chuột phải bên trong công trình tương ứng để triệu hồi Boss."
       ],
       "icon": "assets/icons/et_summon_pumpkinlord.png",
       "is3d": false,
@@ -5406,12 +5115,7 @@ window.ET_WIKI_DATA = {
       "soulbound": false,
       "droppedBy": [],
       "questRewards": [],
-      "shop": {
-        "amount": 1,
-        "buyVault": 2200.0,
-        "buyCoins": 5,
-        "sellVault": 0.0
-      }
+      "shop": null
     },
     {
       "id": "et_backpack",
@@ -5510,7 +5214,7 @@ window.ET_WIKI_DATA = {
         {
           "bossId": "ET_KingSlime",
           "bossName": "Vua Slime Hội Lưu",
-          "chancePct": 35,
+          "chancePct": 30,
           "amount": 1
         }
       ],
@@ -5597,7 +5301,14 @@ window.ET_WIKI_DATA = {
         ]
       },
       "soulbound": false,
-      "droppedBy": [],
+      "droppedBy": [
+        {
+          "bossId": "ET_PumpkinLord",
+          "bossName": "Lãnh Chúa Bí Ngô",
+          "chancePct": 30,
+          "amount": 1
+        }
+      ],
       "questRewards": [
         {
           "chapterId": "combat_confluence",
@@ -5838,7 +5549,7 @@ window.ET_WIKI_DATA = {
       "category": "Ẩm Thực, Cá & Huân Chương",
       "material": "PUMPKIN_PIE",
       "lore": [
-        "Nhánh Sinh Tồn: Đặc sản Thế Giới Mật Ngọt."
+        "Nhánh Sinh Tồn: Đặc sản Vương Quốc Mật Ngọt."
       ],
       "icon": "assets/icons/et_honey_cake.png",
       "is3d": false,
@@ -5973,7 +5684,8 @@ window.ET_WIKI_DATA = {
       "category": "Ẩm Thực, Cá & Huân Chương",
       "material": "PAPER",
       "lore": [
-        "Chứng nhận đã đánh bại các Boss Rừng Mộ Quang."
+        "Kỷ vật vinh danh đã đánh bại các Boss Rừng Mộ Quang.",
+        "✦ Linh Hồn Gắn Kết: Không bị rơi khi chết"
       ],
       "icon": "assets/icons/et_trophy_twilight.png",
       "is3d": false,
@@ -5981,7 +5693,7 @@ window.ET_WIKI_DATA = {
       "weaponSkill": null,
       "accessory": null,
       "recipe": null,
-      "soulbound": false,
+      "soulbound": true,
       "droppedBy": [],
       "questRewards": [
         {
@@ -5999,7 +5711,8 @@ window.ET_WIKI_DATA = {
       "category": "Ẩm Thực, Cá & Huân Chương",
       "material": "PAPER",
       "lore": [
-        "Chứng nhận đã vượt qua Vườn Địa Hạ."
+        "Kỷ vật vinh danh đã vượt qua Vườn Địa Hạ.",
+        "✦ Linh Hồn Gắn Kết: Không bị rơi khi chết"
       ],
       "icon": "assets/icons/et_trophy_abyss.png",
       "is3d": false,
@@ -6007,7 +5720,7 @@ window.ET_WIKI_DATA = {
       "weaponSkill": null,
       "accessory": null,
       "recipe": null,
-      "soulbound": false,
+      "soulbound": true,
       "droppedBy": [],
       "questRewards": [
         {
@@ -6025,7 +5738,8 @@ window.ET_WIKI_DATA = {
       "category": "Ẩm Thực, Cá & Huân Chương",
       "material": "PAPER",
       "lore": [
-        "Chứng nhận đã chinh phục Không Vực Thiên Cảnh."
+        "Kỷ vật vinh danh đã chinh phục Không Vực Thiên Cảnh.",
+        "✦ Linh Hồn Gắn Kết: Không bị rơi khi chết"
       ],
       "icon": "assets/icons/et_trophy_aether.png",
       "is3d": false,
@@ -6033,7 +5747,7 @@ window.ET_WIKI_DATA = {
       "weaponSkill": null,
       "accessory": null,
       "recipe": null,
-      "soulbound": false,
+      "soulbound": true,
       "droppedBy": [],
       "questRewards": [
         {
@@ -6051,7 +5765,9 @@ window.ET_WIKI_DATA = {
       "category": "Ẩm Thực, Cá & Huân Chương",
       "material": "PAPER",
       "lore": [
-        "Vinh quang tối cao dành cho người hạ Chúa Tể Vô Tận."
+        "Chứng nhận hoàn thành Chương V — hạ Chúa Tể Vô Tận.",
+        "✦ Tụ tập đủ 5 Chứng Nhận Chương I–V tại /et acc hoặc Bàn Chế Tạo để hợp thành Thánh Ấn Biên Niên!",
+        "✦ Linh Hồn Gắn Kết: Không bị rơi khi chết"
       ],
       "icon": "assets/icons/et_trophy_endless.png",
       "is3d": false,
@@ -6059,7 +5775,7 @@ window.ET_WIKI_DATA = {
       "weaponSkill": null,
       "accessory": null,
       "recipe": null,
-      "soulbound": false,
+      "soulbound": true,
       "droppedBy": [],
       "questRewards": [
         {
@@ -6096,7 +5812,7 @@ window.ET_WIKI_DATA = {
       "category": "Ẩm Thực, Cá & Huân Chương",
       "material": "CHEST",
       "lore": [
-        "Rương cổ vớt lên từ đáy biển hoặc vùng dị giới.",
+        "Rương cổ vớt lên từ đáy biển sâu hoặc vùng thám hiểm.",
         "▸ Chuột phải để mở kho báu!"
       ],
       "icon": "assets/icons/et_abyss_chest.png",
@@ -6193,6 +5909,96 @@ window.ET_WIKI_DATA = {
       "weaponSkill": null,
       "accessory": null,
       "recipe": null,
+      "soulbound": true,
+      "droppedBy": [],
+      "questRewards": [],
+      "shop": null
+    },
+    {
+      "id": "et_emblem_chronicle",
+      "name": "Thánh Ấn Biên Niên Lữ Khách",
+      "category": "Phụ Kiện Curios",
+      "material": "PAPER",
+      "lore": [
+        "Phụ kiện ô [Huy Hiệu] — Hợp thành từ 5 Chứng Nhận Chương I–V.",
+        "• +4.0 Máu Tối Đa, +1.5 Sát Thương & +15% Kinh Nghiệm",
+        "• +30 Mana Tối Đa, +2.0 Mana/giây & +15% Sát Thương Phép",
+        "✦ Hào Quang Lữ Khách: Tỏa hạt tinh tú hộ thể",
+        "✦ Bất Diệt Biên Niên (90s): Chặn đòn chí tử, hồi +6 HP & +40 Mana, Hấp Thụ II + Kháng Cự I & đẩy lùi địch",
+        "✦ Hòa Hợp Ngũ Hành: Miễn bị khắc chế Ngũ Hành khi nhận sát thương từ Boss",
+        "✦ Linh Hồn Gắn Kết: Không bị rơi khi chết"
+      ],
+      "icon": "assets/icons/et_emblem_chronicle.png",
+      "is3d": false,
+      "attributes": [],
+      "weaponSkill": null,
+      "accessory": {
+        "slot": "EMBLEM",
+        "maxHp": 4.0,
+        "attackDmg": 1.5,
+        "moveSpeedPct": 0,
+        "maxMana": 30,
+        "manaRegen": 2.0,
+        "spellPowerPct": 15,
+        "xpBonusPct": 15,
+        "dynamicLight": false,
+        "vampiric": false
+      },
+      "recipe": {
+        "itemId": "et_emblem_chronicle",
+        "outputAmount": 1,
+        "unlockQuestId": "q5_overlord",
+        "unlockQuestTitle": "Trùm Cuối: Chúa Tể Vô Tận",
+        "unlockChapterTitle": "Chương V: 《Hư Vô Chi Địa》",
+        "grid": [
+          null,
+          {
+            "material": "TRIPWIRE_HOOK",
+            "name": "Ấn Ký Rừng Mộ Quang",
+            "short": "Ấn Ký Rừng",
+            "color": "#38bdf8",
+            "icon": "assets/icons/et_key_twilight.png"
+          },
+          null,
+          {
+            "material": "TRIPWIRE_HOOK",
+            "name": "Ấn Ký Vườn Địa Hạ",
+            "short": "Ấn Ký Vườn",
+            "color": "#38bdf8",
+            "icon": "assets/icons/et_key_undergarden.png"
+          },
+          {
+            "material": "PAPER",
+            "name": "Huân Chương: Vô Tận Lữ Khách",
+            "short": "Huân Chươn",
+            "color": "#38bdf8",
+            "icon": "assets/icons/et_trophy_endless.png"
+          },
+          {
+            "material": "TRIPWIRE_HOOK",
+            "name": "Ấn Ký Không Vực Thiên Cảnh",
+            "short": "Ấn Ký Khôn",
+            "color": "#38bdf8",
+            "icon": "assets/icons/et_key_aether.png"
+          },
+          null,
+          {
+            "material": "TRIPWIRE_HOOK",
+            "name": "Ấn Ký Hư Vô Chi Địa",
+            "short": "Ấn Ký Hư V",
+            "color": "#38bdf8",
+            "icon": "assets/icons/et_key_cataclysm.png"
+          },
+          null
+        ],
+        "summary": [
+          "1× Chứng Nhận Chương I (et_key_twilight)",
+          "1× Chứng Nhận Chương II (et_key_undergarden)",
+          "1× Chứng Nhận Chương III (et_key_aether)",
+          "1× Chứng Nhận Chương IV (et_key_cataclysm)",
+          "1× Chứng Nhận Chương V (et_trophy_endless)"
+        ]
+      },
       "soulbound": true,
       "droppedBy": [],
       "questRewards": [],
@@ -6329,83 +6135,6 @@ window.ET_WIKI_DATA = {
         "1× Mảnh Thạch Anh",
         "3× Ngọc Lưu Ly (Lapis)",
         "1× Chai Thủy Tinh"
-      ]
-    },
-    {
-      "itemId": "et_upgrade_stone",
-      "outputAmount": 1,
-      "unlockQuestId": "q1_level",
-      "unlockQuestTitle": "Trưởng Thành Qua Thử Thách",
-      "unlockChapterTitle": "Chương I: 《Bước Chân Khởi Đầu》",
-      "grid": [
-        {
-          "material": "QUARTZ",
-          "name": "Thạch Anh Nether",
-          "short": "Quartz",
-          "color": "#f1f5f9",
-          "icon": "assets/mc/quartz.png"
-        },
-        {
-          "material": "AMETHYST_SHARD",
-          "name": "Mảnh Thạch Anh",
-          "short": "Thạch Anh",
-          "color": "#c084fc",
-          "icon": "assets/mc/amethyst_shard.png"
-        },
-        {
-          "material": "QUARTZ",
-          "name": "Thạch Anh Nether",
-          "short": "Quartz",
-          "color": "#f1f5f9",
-          "icon": "assets/mc/quartz.png"
-        },
-        {
-          "material": "AMETHYST_SHARD",
-          "name": "Mảnh Thạch Anh",
-          "short": "Thạch Anh",
-          "color": "#c084fc",
-          "icon": "assets/mc/amethyst_shard.png"
-        },
-        {
-          "material": "DIAMOND",
-          "name": "Kim Cương",
-          "short": "Kim Cương",
-          "color": "#22d3ee",
-          "icon": "assets/mc/diamond.png"
-        },
-        {
-          "material": "AMETHYST_SHARD",
-          "name": "Mảnh Thạch Anh",
-          "short": "Thạch Anh",
-          "color": "#c084fc",
-          "icon": "assets/mc/amethyst_shard.png"
-        },
-        {
-          "material": "QUARTZ",
-          "name": "Thạch Anh Nether",
-          "short": "Quartz",
-          "color": "#f1f5f9",
-          "icon": "assets/mc/quartz.png"
-        },
-        {
-          "material": "AMETHYST_SHARD",
-          "name": "Mảnh Thạch Anh",
-          "short": "Thạch Anh",
-          "color": "#c084fc",
-          "icon": "assets/mc/amethyst_shard.png"
-        },
-        {
-          "material": "QUARTZ",
-          "name": "Thạch Anh Nether",
-          "short": "Quartz",
-          "color": "#f1f5f9",
-          "icon": "assets/mc/quartz.png"
-        }
-      ],
-      "summary": [
-        "4× Thạch Anh Nether",
-        "4× Mảnh Thạch Anh",
-        "1× Kim Cương"
       ]
     },
     {
@@ -7541,134 +7270,58 @@ window.ET_WIKI_DATA = {
       ]
     },
     {
-      "itemId": "et_blade_origin",
+      "itemId": "et_emblem_chronicle",
       "outputAmount": 1,
-      "unlockQuestId": "q1_wood",
-      "unlockQuestTitle": "Thu Thập Gỗ Khởi Đầu",
-      "unlockChapterTitle": "Chương I: 《Bước Chân Khởi Đầu》",
+      "unlockQuestId": "q5_overlord",
+      "unlockQuestTitle": "Trùm Cuối: Chúa Tể Vô Tận",
+      "unlockChapterTitle": "Chương V: 《Hư Vô Chi Địa》",
       "grid": [
         null,
         {
-          "material": "IRON_INGOT",
-          "name": "Phôi Sắt",
-          "short": "Sắt",
-          "color": "#e2e8f0",
-          "icon": "assets/mc/iron_ingot.png"
+          "material": "TRIPWIRE_HOOK",
+          "name": "Ấn Ký Rừng Mộ Quang",
+          "short": "Ấn Ký Rừng",
+          "color": "#38bdf8",
+          "icon": "assets/icons/et_key_twilight.png"
         },
         null,
         {
-          "material": "AMETHYST_SHARD",
-          "name": "Mảnh Thạch Anh",
-          "short": "Thạch Anh",
-          "color": "#c084fc",
-          "icon": "assets/mc/amethyst_shard.png"
+          "material": "TRIPWIRE_HOOK",
+          "name": "Ấn Ký Vườn Địa Hạ",
+          "short": "Ấn Ký Vườn",
+          "color": "#38bdf8",
+          "icon": "assets/icons/et_key_undergarden.png"
         },
         {
-          "material": "IRON_INGOT",
-          "name": "Phôi Sắt",
-          "short": "Sắt",
-          "color": "#e2e8f0",
-          "icon": "assets/mc/iron_ingot.png"
+          "material": "PAPER",
+          "name": "Huân Chương: Vô Tận Lữ Khách",
+          "short": "Huân Chươn",
+          "color": "#38bdf8",
+          "icon": "assets/icons/et_trophy_endless.png"
         },
         {
-          "material": "AMETHYST_SHARD",
-          "name": "Mảnh Thạch Anh",
-          "short": "Thạch Anh",
-          "color": "#c084fc",
-          "icon": "assets/mc/amethyst_shard.png"
+          "material": "TRIPWIRE_HOOK",
+          "name": "Ấn Ký Không Vực Thiên Cảnh",
+          "short": "Ấn Ký Khôn",
+          "color": "#38bdf8",
+          "icon": "assets/icons/et_key_aether.png"
         },
         null,
         {
-          "material": "STICK",
-          "name": "Que Gỗ",
-          "short": "Que Gỗ",
-          "color": "#a16207",
-          "icon": "assets/mc/stick.png"
+          "material": "TRIPWIRE_HOOK",
+          "name": "Ấn Ký Hư Vô Chi Địa",
+          "short": "Ấn Ký Hư V",
+          "color": "#38bdf8",
+          "icon": "assets/icons/et_key_cataclysm.png"
         },
         null
       ],
       "summary": [
-        "2× Phôi Sắt",
-        "2× Mảnh Thạch Anh",
-        "1× Que Gỗ"
-      ]
-    },
-    {
-      "itemId": "et_shield_medusa",
-      "outputAmount": 1,
-      "unlockQuestId": "q2_naga",
-      "unlockQuestTitle": "Boss: Xà Vương Mộ Quang",
-      "unlockChapterTitle": "Chương II: 《Rừng Mộ Quang》",
-      "grid": [
-        {
-          "material": "EMERALD",
-          "name": "Ngọc Lục Bảo",
-          "short": "Lục Bảo",
-          "color": "#10b981",
-          "icon": "assets/mc/emerald.png"
-        },
-        {
-          "material": "OBSIDIAN",
-          "name": "Hắc Diện Thạch",
-          "short": "Obsidian",
-          "color": "#6b21a8",
-          "icon": "assets/mc/obsidian.png"
-        },
-        {
-          "material": "EMERALD",
-          "name": "Ngọc Lục Bảo",
-          "short": "Lục Bảo",
-          "color": "#10b981",
-          "icon": "assets/mc/emerald.png"
-        },
-        {
-          "material": "FERMENTED_SPIDER_EYE",
-          "name": "Mắt Nhện Lên Men",
-          "short": "Mắt Nhện",
-          "color": "#fb7185",
-          "icon": "assets/mc/fermented_spider_eye.png"
-        },
-        {
-          "material": "SHIELD",
-          "name": "Khiên Sắt Thường",
-          "short": "Khiên",
-          "color": "#94a3b8",
-          "icon": "assets/mc/shield.png"
-        },
-        {
-          "material": "FERMENTED_SPIDER_EYE",
-          "name": "Mắt Nhện Lên Men",
-          "short": "Mắt Nhện",
-          "color": "#fb7185",
-          "icon": "assets/mc/fermented_spider_eye.png"
-        },
-        {
-          "material": "EMERALD",
-          "name": "Ngọc Lục Bảo",
-          "short": "Lục Bảo",
-          "color": "#10b981",
-          "icon": "assets/mc/emerald.png"
-        },
-        {
-          "material": "OBSIDIAN",
-          "name": "Hắc Diện Thạch",
-          "short": "Obsidian",
-          "color": "#6b21a8",
-          "icon": "assets/mc/obsidian.png"
-        },
-        {
-          "material": "EMERALD",
-          "name": "Ngọc Lục Bảo",
-          "short": "Lục Bảo",
-          "color": "#10b981",
-          "icon": "assets/mc/emerald.png"
-        }
-      ],
-      "summary": [
-        "4× Ngọc Lục Bảo",
-        "2× Hắc Diện Thạch",
-        "2× Mắt Nhện Lên Men",
-        "1× Khiên Sắt Thường"
+        "1× Chứng Nhận Chương I (et_key_twilight)",
+        "1× Chứng Nhận Chương II (et_key_undergarden)",
+        "1× Chứng Nhận Chương III (et_key_aether)",
+        "1× Chứng Nhận Chương IV (et_key_cataclysm)",
+        "1× Chứng Nhận Chương V (et_trophy_endless)"
       ]
     }
   ],
@@ -7679,23 +7332,23 @@ window.ET_WIKI_DATA = {
         {
           "id": "fire_barrage",
           "name": "Hỏa Cầu Liên Hoàn",
-          "mana": 22,
+          "mana": 20,
           "cooldown": 3,
-          "desc": "Bắn 3 quả cầu lửa tỏa hình quạt về phía trước."
+          "desc": "Bắn 3 quả cầu lửa tỏa hình quạt, mỗi cầu 3.0 ST phép."
         },
         {
           "id": "fire_ring",
           "name": "Vòng Lửa Hủy Diệt",
           "mana": 35,
           "cooldown": 5,
-          "desc": "Vòng lửa bán kính 5.5 block gây 11.0 ST phép + thiêu đốt."
+          "desc": "Vòng lửa bán kính 4 block gây 10.0 ST phép + thiêu đốt 3s."
         },
         {
           "id": "fire_meteor",
           "name": "Thiên Thạch Rực Cháy",
-          "mana": 55,
-          "cooldown": 8,
-          "desc": "Thiên thạch rơi xuống điểm nhìn (tầm 26 block), gây 18.0 ST phép AOE 5 block + thiêu đốt."
+          "mana": 60,
+          "cooldown": 15,
+          "desc": "Thiên thạch rơi xuống điểm nhìn, gây 18.0 ST phép AOE 6 block + thiêu đốt."
         }
       ]
     },
@@ -7707,21 +7360,21 @@ window.ET_WIKI_DATA = {
           "name": "Băng Thương",
           "mana": 20,
           "cooldown": 3,
-          "desc": "Ngọn giáo băng dài 10.8 block gây 9.5 ST phép + Chậm II (4s)."
+          "desc": "Phóng tia băng tầm 11 block gây 8.0 ST phép + Chậm I (3s)."
         },
         {
           "id": "frost_nova_book",
           "name": "Bão Tuyết Cực Hàn",
-          "mana": 38,
+          "mana": 40,
           "cooldown": 6,
-          "desc": "Bão tuyết bán kính 6.5 block gây 13.5 ST phép + Chậm III (6s)."
+          "desc": "Nổ băng bán kính 5 block gây 12.0 ST phép + Chậm II (5s)."
         },
         {
           "id": "frost_aegis",
           "name": "Giáp Băng Hộ Thân",
-          "mana": 40,
+          "mana": 30,
           "cooldown": 9,
-          "desc": "Tạo giáp băng bản thân: Hấp Thụ II/III (12s) + Kháng Cự I (10s)."
+          "desc": "Tạo +6 máu Hấp Thụ trong 8 giây."
         }
       ]
     },
@@ -7731,23 +7384,23 @@ window.ET_WIKI_DATA = {
         {
           "id": "thunder_bolt",
           "name": "Tia Sét Nhanh",
-          "mana": 24,
+          "mana": 15,
           "cooldown": 3,
-          "desc": "Giáng tia sét tầm 26 block gây 13.0 ST phép AOE 3.8 block."
+          "desc": "Giáng sét tại điểm nhìn gây 7.0 ST phép."
         },
         {
           "id": "thunder_step",
           "name": "Lôi Bộ Xung Kích",
-          "mana": 28,
+          "mana": 35,
           "cooldown": 4,
-          "desc": "Lướt điện về phía trước, gây 10.0 ST phép lên quái gần."
+          "desc": "Lướt nhanh về trước gây 10.0 ST phép trên đường đi."
         },
         {
           "id": "thunder_storm",
           "name": "Thiên Lôi Cuồng Bạo",
-          "mana": 55,
+          "mana": 60,
           "cooldown": 8,
-          "desc": "Triệu hồi thiên lôi đánh tất cả kẻ địch trong bán kính 9 block (16.5 ST phép/mục tiêu)."
+          "desc": "Giáng thiên lôi nảy tối đa 3 mục tiêu, mỗi mục tiêu 20.0 ST phép."
         }
       ]
     },
@@ -7757,23 +7410,23 @@ window.ET_WIKI_DATA = {
         {
           "id": "void_blink",
           "name": "Dịch Chuyển Bóng Tối",
-          "mana": 22,
+          "mana": 20,
           "cooldown": 4,
-          "desc": "Dịch chuyển tức thời xuyên không lên tới 8 block (miễn sát thương rơi)."
+          "desc": "Dịch chuyển tức thời tới trước tối đa 8 block."
         },
         {
           "id": "void_hole",
           "name": "Hố Đen Hư Vô",
           "mana": 45,
           "cooldown": 7,
-          "desc": "Tạo Hố Đen tầm 22 block hút quái bán kính 7.5 block về tâm, gây 13.0 ST phép + Héo Mòn II."
+          "desc": "Hút quái trong 3 giây, gây tổng 8.0 ST phép + Héo I."
         },
         {
           "id": "void_slash",
           "name": "Sóng Âm Viễn Cổ",
-          "mana": 40,
+          "mana": 50,
           "cooldown": 5,
-          "desc": "Bắn Sóng Âm Viễn Cổ 14 block gây 14.0 ST phép + Yếu I."
+          "desc": "Bắn sóng âm 14 block gây 14.0 ST phép (có giảm giáp, không xuyên giáp)."
         }
       ]
     },
@@ -7783,23 +7436,23 @@ window.ET_WIKI_DATA = {
         {
           "id": "holy_heal",
           "name": "Thánh Quang Chữa Lành",
-          "mana": 25,
+          "mana": 35,
           "cooldown": 4,
-          "desc": "Chữa lành ngay lập tức +7.0 HP (nhân theo Sức Mạnh Phép)."
+          "desc": "Hồi ngay 6.0 HP cho bản thân."
         },
         {
           "id": "holy_circle",
           "name": "Vòng Tròn Ban Phước",
-          "mana": 42,
+          "mana": 50,
           "cooldown": 7,
-          "desc": "Vòng thánh bán kính 6 block: hồi máu + Hấp Thụ cho đồng minh & gây 10.0 ST lên quái."
+          "desc": "Ban Hồi Máu II trong 8 giây cho đồng minh & 8.0 ST lên địch."
         },
         {
           "id": "holy_judgement",
           "name": "Ánh Sáng Phán Quyết",
-          "mana": 52,
+          "mana": 60,
           "cooldown": 8,
-          "desc": "Gọi cột thánh quang tầm 24 block gây 17.5 ST phép AOE 5.5 block + Phát Sáng."
+          "desc": "Giáng thánh quang gây 16.0 ST phép (×1.5 với quái Undead)."
         }
       ]
     }
@@ -7810,10 +7463,10 @@ window.ET_WIKI_DATA = {
       "branch": "MAIN",
       "order": 1,
       "title": "Chương I: 《Bước Chân Khởi Đầu》",
-      "subtitle": "Khám phá thế giới, rèn trang bị và hạ Hộ Vệ Rừng Sâu",
+      "subtitle": "Khám phá thế giới, rèn luyện bản thân và hạ Hộ Vệ Rừng Sâu",
       "lore": [
         "Bạn tỉnh dậy giữa đại lục Vô Tận Giới rộng lớn.",
-        "Hãy dựng trại, rèn vũ khí đầu tiên và chứng minh bản thân trước Hộ Vệ Rừng Sâu."
+        "Hãy dựng trại, rèn luyện thực lực và vượt qua Hộ Vệ Rừng Sâu để nhận Chứng Nhận Chương I."
       ],
       "unlockedByDefault": true,
       "prerequisiteChapter": "",
@@ -7836,16 +7489,14 @@ window.ET_WIKI_DATA = {
             "title": "",
             "items": [
               {
-                "itemId": "et_blade_origin",
-                "name": "Kiếm Khởi Nguyên Lữ Khách",
-                "icon": "assets/icons/et_blade_origin.png",
-                "amount": 1
-              },
-              {
                 "itemId": "et_stew_traveler",
                 "name": "Món Hầm Lữ Khách",
-                "icon": "assets/icons/et_stew_traveler.png",
                 "amount": 2
+              },
+              {
+                "itemId": "et_mana_elixir",
+                "name": "Linh Dịch Mana",
+                "amount": 1
               }
             ]
           }
@@ -7869,21 +7520,13 @@ window.ET_WIKI_DATA = {
             "title": "",
             "items": [
               {
-                "itemId": "et_summon_guardian",
-                "name": "Đá Triệu Hồi: Hộ Vệ Rừng Sâu",
-                "icon": "assets/icons/et_summon_guardian.png",
-                "amount": 1
-              },
-              {
                 "itemId": "et_mana_elixir",
                 "name": "Linh Dịch Mana",
-                "icon": "assets/icons/et_mana_elixir.png",
                 "amount": 2
               },
               {
                 "itemId": "et_belt_lantern",
                 "name": "Đai Đèn Thắt Lưng",
-                "icon": "assets/icons/et_belt_lantern.png",
                 "amount": 1
               }
             ]
@@ -7910,7 +7553,6 @@ window.ET_WIKI_DATA = {
               {
                 "itemId": "et_upgrade_stone",
                 "name": "Đá Tinh Luyện Dị Giới",
-                "icon": "assets/icons/et_upgrade_stone.png",
                 "amount": 2
               }
             ]
@@ -7920,7 +7562,7 @@ window.ET_WIKI_DATA = {
           "id": "q1_guardian",
           "title": "Boss Chương I: Hộ Vệ Rừng Sâu",
           "description": [
-            "Dùng Đá Triệu Hồi: Hộ Vệ Rừng Sâu và hạ gục nó!"
+            "Tìm công trình Pillager Outpost / Illager Hideout và hạ Hộ Vệ Rừng Sâu!"
           ],
           "type": "KILL_MYTHIC_BOSS",
           "target": "ET_ForestGuardian",
@@ -7930,7 +7572,7 @@ window.ET_WIKI_DATA = {
             "q1_level"
           ],
           "rewards": {
-            "vault": 600.0,
+            "vault": 500.0,
             "coins": 5,
             "xp": 250,
             "title": "[Lữ Khách Khởi Nguyên]",
@@ -7938,19 +7580,6 @@ window.ET_WIKI_DATA = {
               {
                 "itemId": "et_key_twilight",
                 "name": "Ấn Ký Rừng Mộ Quang",
-                "icon": "assets/icons/et_key_twilight.png",
-                "amount": 1
-              },
-              {
-                "itemId": "et_summon_naga",
-                "name": "Đá Triệu Hồi: Xà Vương Mộ Quang",
-                "icon": "assets/icons/et_summon_naga.png",
-                "amount": 1
-              },
-              {
-                "itemId": "et_summon_honeyqueen",
-                "name": "Đá Triệu Hồi: Ong Chúa Mật Ngọt",
-                "icon": "assets/icons/et_summon_honeyqueen.png",
                 "amount": 1
               }
             ]
@@ -7966,7 +7595,7 @@ window.ET_WIKI_DATA = {
       "subtitle": "Đặt chân vào Rừng Hoàng Hôn và đánh bại 3 Đại Thủ Lĩnh",
       "lore": [
         "Màn sương tím phủ kín cánh rừng cổ đại không bao giờ thấy mặt trời.",
-        "Xà Vương, Pháp Sư Bất Tử và Nữ Hoàng Băng Tuyết đang canh giữ bí mật của nơi đây."
+        "Xà Vương, Pháp Sư Bất Tử và Nữ Hoàng Băng Tuyết đang canh giữ Chứng Nhận Chương II."
       ],
       "unlockedByDefault": false,
       "prerequisiteChapter": "ch1_origin",
@@ -7993,7 +7622,7 @@ window.ET_WIKI_DATA = {
           "id": "q2_naga",
           "title": "Boss: Xà Vương Mộ Quang",
           "description": [
-            "Hạ gục Xà Vương Mộ Quang (ET_TwilightNaga)."
+            "Tìm Ocean Monument và hạ gục Xà Vương Mộ Quang (ET_TwilightNaga)."
           ],
           "type": "KILL_MYTHIC_BOSS",
           "target": "ET_TwilightNaga",
@@ -8002,22 +7631,15 @@ window.ET_WIKI_DATA = {
             "q2_visit"
           ],
           "rewards": {
-            "vault": 900.0,
+            "vault": 750.0,
             "coins": 6,
             "xp": 350,
             "title": "",
             "items": [
               {
-                "itemId": "et_blade_twilight",
-                "name": "Kiếm Huyết Nguyệt Mộ Quang",
-                "icon": "assets/icons/et_blade_twilight.png",
-                "amount": 1
-              },
-              {
-                "itemId": "et_summon_lich",
-                "name": "Đá Triệu Hồi: Pháp Sư Bất Tử",
-                "icon": "assets/icons/et_summon_lich.png",
-                "amount": 1
+                "itemId": "et_upgrade_stone",
+                "name": "Đá Tinh Luyện Dị Giới",
+                "amount": 3
               }
             ]
           }
@@ -8026,7 +7648,7 @@ window.ET_WIKI_DATA = {
           "id": "q2_lich",
           "title": "Boss: Pháp Sư Bất Tử",
           "description": [
-            "Hạ gục Pháp Sư Bất Tử (ET_TwilightLich)."
+            "Tìm Illager Manor và hạ gục Pháp Sư Bất Tử (ET_TwilightLich)."
           ],
           "type": "KILL_MYTHIC_BOSS",
           "target": "ET_TwilightLich",
@@ -8035,27 +7657,19 @@ window.ET_WIKI_DATA = {
             "q2_naga"
           ],
           "rewards": {
-            "vault": 1200.0,
+            "vault": 950.0,
             "coins": 8,
             "xp": 450,
             "title": "",
             "items": [
               {
-                "itemId": "et_staff_lich",
-                "name": "Quyền Trượng Bất Tử",
-                "icon": "assets/icons/et_staff_lich.png",
-                "amount": 1
-              },
-              {
-                "itemId": "et_summon_snowqueen",
-                "name": "Đá Triệu Hồi: Nữ Hoàng Băng Tuyết",
-                "icon": "assets/icons/et_summon_snowqueen.png",
-                "amount": 1
+                "itemId": "et_upgrade_stone",
+                "name": "Đá Tinh Luyện Dị Giới",
+                "amount": 3
               },
               {
                 "itemId": "et_spellbook_fire",
                 "name": "Sách Phép: Hỏa Ngục",
-                "icon": "assets/icons/et_spellbook_fire.png",
                 "amount": 1
               }
             ]
@@ -8065,7 +7679,7 @@ window.ET_WIKI_DATA = {
           "id": "q2_snowqueen",
           "title": "Boss: Nữ Hoàng Băng Tuyết",
           "description": [
-            "Chinh phục Cung Điện Băng và hạ Nữ Hoàng Băng Tuyết."
+            "Chinh phục Lone Citadel và hạ Nữ Hoàng Băng Tuyết."
           ],
           "type": "KILL_MYTHIC_BOSS",
           "target": "ET_SnowQueen",
@@ -8074,7 +7688,7 @@ window.ET_WIKI_DATA = {
             "q2_lich"
           ],
           "rewards": {
-            "vault": 1500.0,
+            "vault": 1200.0,
             "coins": 10,
             "xp": 600,
             "title": "[Kẻ Chinh Phục Mộ Quang]",
@@ -8082,25 +7696,11 @@ window.ET_WIKI_DATA = {
               {
                 "itemId": "et_key_undergarden",
                 "name": "Ấn Ký Vườn Địa Hạ",
-                "icon": "assets/icons/et_key_undergarden.png",
                 "amount": 1
               },
               {
                 "itemId": "et_trophy_twilight",
                 "name": "Huân Chương: Chinh Phục Mộ Quang",
-                "icon": "assets/icons/et_trophy_twilight.png",
-                "amount": 1
-              },
-              {
-                "itemId": "et_summon_forgotten",
-                "name": "Đá Triệu Hồi: Kẻ Quên Lãng",
-                "icon": "assets/icons/et_summon_forgotten.png",
-                "amount": 1
-              },
-              {
-                "itemId": "et_summon_cellwarden",
-                "name": "Đá Triệu Hồi: Cai Ngục Tế Bào",
-                "icon": "assets/icons/et_summon_cellwarden.png",
                 "amount": 1
               }
             ]
@@ -8132,7 +7732,7 @@ window.ET_WIKI_DATA = {
           "amount": 12,
           "prerequisites": [],
           "rewards": {
-            "vault": 400.0,
+            "vault": 350.0,
             "coins": 4,
             "xp": 150,
             "title": "",
@@ -8140,7 +7740,6 @@ window.ET_WIKI_DATA = {
               {
                 "itemId": "et_honey_cake",
                 "name": "Bánh Mật Ngọt",
-                "icon": "assets/icons/et_honey_cake.png",
                 "amount": 3
               }
             ]
@@ -8150,7 +7749,7 @@ window.ET_WIKI_DATA = {
           "id": "q2b_queen",
           "title": "Boss: Ong Chúa Mật Ngọt",
           "description": [
-            "Dùng Đá Triệu Hồi: Ong Chúa Mật Ngọt và đánh bại nó."
+            "Tìm Giant Bee Hive hoặc Desert Pyramid và đánh bại Ong Chúa Mật Ngọt."
           ],
           "type": "KILL_MYTHIC_BOSS",
           "target": "ET_HoneyQueen",
@@ -8159,7 +7758,7 @@ window.ET_WIKI_DATA = {
             "q2b_honey"
           ],
           "rewards": {
-            "vault": 1100.0,
+            "vault": 900.0,
             "coins": 7,
             "xp": 400,
             "title": "[Vệ Sĩ Mật Ngọt]",
@@ -8167,13 +7766,11 @@ window.ET_WIKI_DATA = {
               {
                 "itemId": "et_amulet_vitality",
                 "name": "Dây Chuyền Sinh Lực",
-                "icon": "assets/icons/et_amulet_vitality.png",
                 "amount": 1
               },
               {
                 "itemId": "et_crown_honey",
                 "name": "Vương Miện Ong Chúa",
-                "icon": "assets/icons/et_crown_honey.png",
                 "amount": 1
               }
             ]
@@ -8205,7 +7802,7 @@ window.ET_WIKI_DATA = {
           "amount": 2,
           "prerequisites": [],
           "rewards": {
-            "vault": 600.0,
+            "vault": 500.0,
             "coins": 5,
             "xp": 220,
             "title": "",
@@ -8213,7 +7810,6 @@ window.ET_WIKI_DATA = {
               {
                 "itemId": "et_upgrade_stone",
                 "name": "Đá Tinh Luyện Dị Giới",
-                "icon": "assets/icons/et_upgrade_stone.png",
                 "amount": 3
               }
             ]
@@ -8223,7 +7819,7 @@ window.ET_WIKI_DATA = {
           "id": "q2c_warden",
           "title": "Boss: Cai Ngục Tế Bào",
           "description": [
-            "Đánh bại Cai Ngục Tế Bào (ET_CellWarden)."
+            "Đột kích Woodland Mansion và đánh bại Cai Ngục Tế Bào (ET_CellWarden)."
           ],
           "type": "KILL_MYTHIC_BOSS",
           "target": "ET_CellWarden",
@@ -8232,7 +7828,7 @@ window.ET_WIKI_DATA = {
             "q2c_forge"
           ],
           "rewards": {
-            "vault": 1600.0,
+            "vault": 1200.0,
             "coins": 9,
             "xp": 550,
             "title": "[Kẻ Phá Ngục]",
@@ -8240,13 +7836,11 @@ window.ET_WIKI_DATA = {
               {
                 "itemId": "et_ring_vampiric",
                 "name": "Nhẫn Huyết Nguyệt",
-                "icon": "assets/icons/et_ring_vampiric.png",
                 "amount": 1
               },
               {
                 "itemId": "et_spellbook_void",
                 "name": "Sách Phép: Hư Không",
-                "icon": "assets/icons/et_spellbook_void.png",
                 "amount": 1
               }
             ]
@@ -8262,7 +7856,7 @@ window.ET_WIKI_DATA = {
       "subtitle": "Lặn sâu xuống vực thẳm nơi Tiếng Vọng Viễn Cổ ngủ yên",
       "lore": [
         "Dưới lòng đất sâu thẳm, những khối Sculk cổ xưa đang thì thầm.",
-        "Kẻ Quên Lãng và Tiếng Vọng Viễn Cổ đang chờ thử thách bản lĩnh của bạn."
+        "Kẻ Quên Lãng và Tiếng Vọng Viễn Cổ đang canh giữ Chứng Nhận Chương III."
       ],
       "unlockedByDefault": false,
       "prerequisiteChapter": "ch2_twilight",
@@ -8289,7 +7883,7 @@ window.ET_WIKI_DATA = {
           "id": "q3_forgotten",
           "title": "Boss: Kẻ Quên Lãng",
           "description": [
-            "Hạ gục Kẻ Quên Lãng (ET_ForgottenGuardian)."
+            "Tìm Catacomb hoặc Undead Crypt và hạ gục Kẻ Quên Lãng (ET_ForgottenGuardian)."
           ],
           "type": "KILL_MYTHIC_BOSS",
           "target": "ET_ForgottenGuardian",
@@ -8298,21 +7892,14 @@ window.ET_WIKI_DATA = {
             "q3_visit"
           ],
           "rewards": {
-            "vault": 1800.0,
+            "vault": 1400.0,
             "coins": 10,
             "xp": 700,
             "title": "",
             "items": [
               {
-                "itemId": "et_summon_echo",
-                "name": "Đá Triệu Hồi: Tiếng Vọng Viễn Cổ",
-                "icon": "assets/icons/et_summon_echo.png",
-                "amount": 1
-              },
-              {
                 "itemId": "et_mana_elixir",
                 "name": "Linh Dịch Mana",
-                "icon": "assets/icons/et_mana_elixir.png",
                 "amount": 3
               }
             ]
@@ -8322,7 +7909,7 @@ window.ET_WIKI_DATA = {
           "id": "q3_echo",
           "title": "Boss: Tiếng Vọng Viễn Cổ",
           "description": [
-            "Đánh bại Tiếng Vọng Viễn Cổ (ET_AncientEcho)."
+            "Tìm Ancient City (hoặc quay lại Catacomb) và đánh bại Tiếng Vọng Viễn Cổ (ET_AncientEcho)."
           ],
           "type": "KILL_MYTHIC_BOSS",
           "target": "ET_AncientEcho",
@@ -8331,34 +7918,25 @@ window.ET_WIKI_DATA = {
             "q3_forgotten"
           ],
           "rewards": {
-            "vault": 2400.0,
+            "vault": 1800.0,
             "coins": 12,
             "xp": 900,
             "title": "[Thủ Hộ Viễn Cổ]",
             "items": [
               {
-                "itemId": "et_blade_echo",
-                "name": "Đại Kiếm Vực Thẳm Viễn Cổ",
-                "icon": "assets/icons/et_blade_echo.png",
-                "amount": 1
-              },
-              {
                 "itemId": "et_key_aether",
                 "name": "Ấn Ký Không Vực Thiên Cảnh",
-                "icon": "assets/icons/et_key_aether.png",
                 "amount": 1
               },
               {
                 "itemId": "et_trophy_abyss",
                 "name": "Huân Chương: Tiếng Vọng Địa Hạ",
-                "icon": "assets/icons/et_trophy_abyss.png",
                 "amount": 1
               },
               {
-                "itemId": "et_summon_valkyrie",
-                "name": "Đá Triệu Hồi: Nữ Thần Valkyrie",
-                "icon": "assets/icons/et_summon_valkyrie.png",
-                "amount": 1
+                "itemId": "et_upgrade_stone",
+                "name": "Đá Tinh Luyện Dị Giới",
+                "amount": 4
               }
             ]
           }
@@ -8373,7 +7951,7 @@ window.ET_WIKI_DATA = {
       "subtitle": "Chạm tới tầng mây và đối đầu các Chiến Thần Ánh Sáng",
       "lore": [
         "Vượt lên trên những tầng mây là thiên giới rực rỡ ánh vàng.",
-        "Chỉ những chiến binh vượt qua Nữ Thần Valkyrie và Thái Dương Thần mới chạm được đỉnh cao."
+        "Vượt qua Nữ Thần Valkyrie và Thái Dương Thần để nhận Chứng Nhận Chương IV."
       ],
       "unlockedByDefault": false,
       "prerequisiteChapter": "ch3_undergarden",
@@ -8400,7 +7978,7 @@ window.ET_WIKI_DATA = {
           "id": "q4_valkyrie",
           "title": "Boss: Nữ Thần Valkyrie",
           "description": [
-            "Hạ gục Nữ Thần Chiến Tranh Valkyrie (ET_ValkyrieQueen)."
+            "Tìm End Tower và hạ gục Nữ Thần Chiến Tranh Valkyrie (ET_ValkyrieQueen)."
           ],
           "type": "KILL_MYTHIC_BOSS",
           "target": "ET_ValkyrieQueen",
@@ -8409,27 +7987,19 @@ window.ET_WIKI_DATA = {
             "q4_visit"
           ],
           "rewards": {
-            "vault": 3000.0,
+            "vault": 2200.0,
             "coins": 15,
             "xp": 1100,
             "title": "",
             "items": [
               {
-                "itemId": "et_spear_valkyrie",
-                "name": "Thương Thần Valkyrie",
-                "icon": "assets/icons/et_spear_valkyrie.png",
-                "amount": 1
-              },
-              {
-                "itemId": "et_summon_sunspirit",
-                "name": "Đá Triệu Hồi: Thái Dương Thần",
-                "icon": "assets/icons/et_summon_sunspirit.png",
-                "amount": 1
+                "itemId": "et_upgrade_stone",
+                "name": "Đá Tinh Luyện Dị Giới",
+                "amount": 4
               },
               {
                 "itemId": "et_spellbook_lightning",
                 "name": "Sách Phép: Thiên Lôi",
-                "icon": "assets/icons/et_spellbook_lightning.png",
                 "amount": 1
               }
             ]
@@ -8439,7 +8009,7 @@ window.ET_WIKI_DATA = {
           "id": "q4_sunspirit",
           "title": "Boss: Thái Dương Thần",
           "description": [
-            "Đánh bại Thái Dương Thần (ET_SunSpirit)."
+            "Tìm Ancient Temple hoặc Chapel of Light và đánh bại Thái Dương Thần (ET_SunSpirit)."
           ],
           "type": "KILL_MYTHIC_BOSS",
           "target": "ET_SunSpirit",
@@ -8448,40 +8018,25 @@ window.ET_WIKI_DATA = {
             "q4_valkyrie"
           ],
           "rewards": {
-            "vault": 3800.0,
+            "vault": 2600.0,
             "coins": 18,
             "xp": 1400,
             "title": "[Chiến Binh Thiên Giới]",
             "items": [
               {
-                "itemId": "et_shield_aether",
-                "name": "Khiên Thánh Thiên Cảnh",
-                "icon": "assets/icons/et_shield_aether.png",
-                "amount": 1
-              },
-              {
                 "itemId": "et_key_cataclysm",
                 "name": "Ấn Ký Hư Vô Chi Địa",
-                "icon": "assets/icons/et_key_cataclysm.png",
                 "amount": 1
               },
               {
                 "itemId": "et_trophy_aether",
                 "name": "Huân Chương: Đỉnh Cao Thiên Cảnh",
-                "icon": "assets/icons/et_trophy_aether.png",
                 "amount": 1
               },
               {
-                "itemId": "et_summon_frostfire",
-                "name": "Đá Triệu Hồi: Hỏa Băng Song Đế",
-                "icon": "assets/icons/et_summon_frostfire.png",
-                "amount": 1
-              },
-              {
-                "itemId": "et_summon_starlight",
-                "name": "Đá Triệu Hồi: Vệ Binh Tinh Tú",
-                "icon": "assets/icons/et_summon_starlight.png",
-                "amount": 1
+                "itemId": "et_upgrade_stone",
+                "name": "Đá Tinh Luyện Dị Giới",
+                "amount": 5
               }
             ]
           }
@@ -8495,7 +8050,7 @@ window.ET_WIKI_DATA = {
       "title": "Chương IV-B: 《Phồn Tinh Điểm Đăng》",
       "subtitle": "Thắp sáng tinh tú và đánh bại Vệ Binh Tinh Tú",
       "lore": [
-        "Giữa bầu trời sao bất tận, Tháp Ánh Sao lưu giữ nguồn ma lực cổ xưa.",
+        "Giữa bầu trời sao bất tận, Lâu Đài End lưu giữ nguồn ma lực cổ xưa.",
         "Đánh bại Vệ Binh Tinh Tú để nhận Thánh Vật Ánh Sao và Sách Phép Thánh Quang."
       ],
       "unlockedByDefault": false,
@@ -8520,7 +8075,6 @@ window.ET_WIKI_DATA = {
               {
                 "itemId": "et_emblem_scholar",
                 "name": "Huy Hiệu Học Giả",
-                "icon": "assets/icons/et_emblem_scholar.png",
                 "amount": 1
               }
             ]
@@ -8530,7 +8084,7 @@ window.ET_WIKI_DATA = {
           "id": "q4b_starlight",
           "title": "Boss: Vệ Binh Tinh Tú",
           "description": [
-            "Hạ gục Vệ Binh Tinh Tú (ET_StarlightGolem)."
+            "Đột kích End Castle và hạ gục Vệ Binh Tinh Tú (ET_StarlightGolem)."
           ],
           "type": "KILL_MYTHIC_BOSS",
           "target": "ET_StarlightGolem",
@@ -8539,7 +8093,7 @@ window.ET_WIKI_DATA = {
             "q4b_explore"
           ],
           "rewards": {
-            "vault": 4200.0,
+            "vault": 3000.0,
             "coins": 18,
             "xp": 1500,
             "title": "[Người Thắp Sao]",
@@ -8547,13 +8101,11 @@ window.ET_WIKI_DATA = {
               {
                 "itemId": "et_spellbook_holy",
                 "name": "Sách Phép: Thánh Quang",
-                "icon": "assets/icons/et_spellbook_holy.png",
                 "amount": 1
               },
               {
                 "itemId": "et_crown_starlight",
                 "name": "Vương Miện Tinh Tú",
-                "icon": "assets/icons/et_crown_starlight.png",
                 "amount": 1
               }
             ]
@@ -8569,7 +8121,7 @@ window.ET_WIKI_DATA = {
       "subtitle": "Chương cuối của hành trình Vô Tận Lữ Khách",
       "lore": [
         "Mọi con đường đều hội tụ tại Hư Vô Chi Địa — nơi tận cùng của không gian và thời gian.",
-        "Hạ gục Hỏa Băng Song Đế và Chúa Tể Vô Tận để viết nên truyền thuyết!"
+        "Hạ gục Chúa Tể Vô Tận để nhận Chứng Nhận Chương V và hợp thành Thánh Ấn Biên Niên!"
       ],
       "unlockedByDefault": false,
       "prerequisiteChapter": "ch4_aether",
@@ -8591,10 +8143,9 @@ window.ET_WIKI_DATA = {
             "title": "",
             "items": [
               {
-                "itemId": "et_summon_overlord",
-                "name": "Ấn Ký Triệu Hồi: Chúa Tể Vô Tận",
-                "icon": "assets/icons/et_summon_overlord.png",
-                "amount": 1
+                "itemId": "et_mana_elixir",
+                "name": "Linh Dịch Mana",
+                "amount": 3
               }
             ]
           }
@@ -8603,7 +8154,7 @@ window.ET_WIKI_DATA = {
           "id": "q5_frostfire",
           "title": "Boss: Hỏa Băng Song Đế",
           "description": [
-            "Hạ gục Hỏa Băng Song Đế (ET_FrostfireLord)."
+            "Tìm Nether Fortress hoặc Nether Reactor và hạ gục Hỏa Băng Song Đế (ET_FrostfireLord)."
           ],
           "type": "KILL_MYTHIC_BOSS",
           "target": "ET_FrostfireLord",
@@ -8612,7 +8163,7 @@ window.ET_WIKI_DATA = {
             "q5_visit"
           ],
           "rewards": {
-            "vault": 4500.0,
+            "vault": 3500.0,
             "coins": 20,
             "xp": 1800,
             "title": "",
@@ -8620,7 +8171,6 @@ window.ET_WIKI_DATA = {
               {
                 "itemId": "et_upgrade_stone",
                 "name": "Đá Tinh Luyện Dị Giới",
-                "icon": "assets/icons/et_upgrade_stone.png",
                 "amount": 10
               }
             ]
@@ -8630,7 +8180,7 @@ window.ET_WIKI_DATA = {
           "id": "q5_overlord",
           "title": "Trùm Cuối: Chúa Tể Vô Tận",
           "description": [
-            "Đánh bại Chúa Tể Vô Tận (ET_EndlessOverlord)!"
+            "Đánh bại Chúa Tể Vô Tận (ET_EndlessOverlord) tại End Castle / End City!"
           ],
           "type": "KILL_MYTHIC_BOSS",
           "target": "ET_EndlessOverlord",
@@ -8639,34 +8189,25 @@ window.ET_WIKI_DATA = {
             "q5_frostfire"
           ],
           "rewards": {
-            "vault": 10000.0,
+            "vault": 6000.0,
             "coins": 50,
             "xp": 3500,
             "title": "[Vô Tận Lữ Khách]",
             "items": [
               {
-                "itemId": "et_greatsword_endless",
-                "name": "Đại Kiếm Vô Tận Lữ Khách",
-                "icon": "assets/icons/et_greatsword_endless.png",
-                "amount": 1
-              },
-              {
                 "itemId": "et_crown_overlord",
                 "name": "Vương Miện Chúa Tể Vô Tận",
-                "icon": "assets/icons/et_crown_overlord.png",
                 "amount": 1
               },
               {
                 "itemId": "et_trophy_endless",
                 "name": "Huân Chương: Vô Tận Lữ Khách",
-                "icon": "assets/icons/et_trophy_endless.png",
                 "amount": 1
               },
               {
-                "itemId": "et_emblem_endless",
-                "name": "Huy Hiệu Vô Tận",
-                "icon": "assets/icons/et_emblem_endless.png",
-                "amount": 1
+                "itemId": "et_upgrade_stone",
+                "name": "Đá Tinh Luyện Dị Giới",
+                "amount": 12
               }
             ]
           }
@@ -8682,8 +8223,8 @@ window.ET_WIKI_DATA = {
       "lore": [
         "Thanh tẩy lũ quái vật bóng tối đang hoành hành trên đại lục."
       ],
-      "unlockedByDefault": true,
-      "prerequisiteChapter": "",
+      "unlockedByDefault": false,
+      "prerequisiteChapter": "ch1_origin",
       "quests": [
         {
           "id": "qc_undead",
@@ -8696,7 +8237,7 @@ window.ET_WIKI_DATA = {
           "amount": 25,
           "prerequisites": [],
           "rewards": {
-            "vault": 400.0,
+            "vault": 300.0,
             "coins": 4,
             "xp": 150,
             "title": "",
@@ -8704,7 +8245,6 @@ window.ET_WIKI_DATA = {
               {
                 "itemId": "et_mana_elixir",
                 "name": "Linh Dịch Mana",
-                "icon": "assets/icons/et_mana_elixir.png",
                 "amount": 2
               }
             ]
@@ -8721,7 +8261,7 @@ window.ET_WIKI_DATA = {
           "amount": 25,
           "prerequisites": [],
           "rewards": {
-            "vault": 450.0,
+            "vault": 350.0,
             "coins": 4,
             "xp": 160,
             "title": "",
@@ -8729,7 +8269,6 @@ window.ET_WIKI_DATA = {
               {
                 "itemId": "et_upgrade_stone",
                 "name": "Đá Tinh Luyện Dị Giới",
-                "icon": "assets/icons/et_upgrade_stone.png",
                 "amount": 3
               }
             ]
@@ -8746,10 +8285,10 @@ window.ET_WIKI_DATA = {
           "amount": 12,
           "prerequisites": [],
           "rewards": {
-            "vault": 800.0,
+            "vault": 600.0,
             "coins": 8,
             "xp": 300,
-            "title": "[Thợ Săn Dị Giới]",
+            "title": "[Thợ Săn Vô Tận]",
             "items": []
           }
         }
@@ -8762,23 +8301,23 @@ window.ET_WIKI_DATA = {
       "title": "Khúc Ca Băng Hỏa",
       "subtitle": "Săn lùng Băng Long và Hỏa Long huyền thoại",
       "lore": [
-        "Hai loài cự long đối lập giữa băng hàn và lửa ngục đang trỗi dậy."
+        "Hai loài cự long đối lập giữa băng hàn và lửa ngục đang trỗi dậy tại các công trình."
       ],
-      "unlockedByDefault": true,
-      "prerequisiteChapter": "",
+      "unlockedByDefault": false,
+      "prerequisiteChapter": "ch3_undergarden",
       "quests": [
         {
           "id": "qci_frost",
           "title": "Săn Băng Long Viễn Cổ",
           "description": [
-            "Hạ gục Băng Long Viễn Cổ (ET_FrostDragon)."
+            "Tìm Frosted Dungeon hoặc Stray Fort và hạ Băng Long Viễn Cổ (ET_FrostDragon)."
           ],
           "type": "KILL_MYTHIC_BOSS",
           "target": "ET_FrostDragon",
           "amount": 1,
           "prerequisites": [],
           "rewards": {
-            "vault": 2800.0,
+            "vault": 1500.0,
             "coins": 12,
             "xp": 1000,
             "title": "",
@@ -8786,7 +8325,6 @@ window.ET_WIKI_DATA = {
               {
                 "itemId": "et_spellbook_frost",
                 "name": "Sách Phép: Băng Hàn",
-                "icon": "assets/icons/et_spellbook_frost.png",
                 "amount": 1
               }
             ]
@@ -8796,14 +8334,14 @@ window.ET_WIKI_DATA = {
           "id": "qci_fire",
           "title": "Săn Hỏa Long Luyện Ngục",
           "description": [
-            "Hạ gục Hỏa Long Luyện Ngục (ET_FireDragon)."
+            "Tìm Forbidden Castle và hạ Hỏa Long Luyện Ngục (ET_FireDragon)."
           ],
           "type": "KILL_MYTHIC_BOSS",
           "target": "ET_FireDragon",
           "amount": 1,
           "prerequisites": [],
           "rewards": {
-            "vault": 3000.0,
+            "vault": 1600.0,
             "coins": 14,
             "xp": 1100,
             "title": "[Kỵ Sĩ Diệt Long]",
@@ -8811,7 +8349,6 @@ window.ET_WIKI_DATA = {
               {
                 "itemId": "et_ring_power",
                 "name": "Nhẫn Sức Mạnh",
-                "icon": "assets/icons/et_ring_power.png",
                 "amount": 1
               }
             ]
@@ -8823,26 +8360,26 @@ window.ET_WIKI_DATA = {
       "id": "combat_suppression",
       "branch": "COMBAT",
       "order": 3,
-      "title": "Trấn Áp Dị Giới (World Boss)",
-      "subtitle": "Tham gia sự kiện World Boss toàn server",
+      "title": "Trấn Áp Thủ Lĩnh Công Trình",
+      "subtitle": "Chinh phạt các Thủ Lĩnh canh giữ công trình lớn",
       "lore": [
-        "Mỗi khi World Boss xuất hiện, các Lữ Khách hãy hợp sức tiêu diệt!"
+        "Hãy đột kích các pháo đài và hầm ngục để trấn áp các Thủ Lĩnh hùng mạnh!"
       ],
-      "unlockedByDefault": true,
-      "prerequisiteChapter": "",
+      "unlockedByDefault": false,
+      "prerequisiteChapter": "ch2_twilight",
       "quests": [
         {
           "id": "qcs_worldboss",
           "title": "Chiến Công Trấn Áp",
           "description": [
-            "Hạ gục thành công 1 World Boss bất kỳ."
+            "Hạ gục thành công 3 Boss Thủ Lĩnh bất kỳ tại công trình."
           ],
-          "type": "KILL_WORLD_BOSS",
+          "type": "KILL_MYTHIC_BOSS",
           "target": "ANY",
-          "amount": 1,
+          "amount": 3,
           "prerequisites": [],
           "rewards": {
-            "vault": 2500.0,
+            "vault": 1200.0,
             "coins": 15,
             "xp": 900,
             "title": "[Thủ Hộ Lục Địa]",
@@ -8850,7 +8387,6 @@ window.ET_WIKI_DATA = {
               {
                 "itemId": "et_upgrade_stone",
                 "name": "Đá Tinh Luyện Dị Giới",
-                "icon": "assets/icons/et_upgrade_stone.png",
                 "amount": 5
               }
             ]
@@ -8865,37 +8401,35 @@ window.ET_WIKI_DATA = {
       "title": "Hội Lưu Lai Thế: Tam Vương",
       "subtitle": "Khiêu chiến Vua Slime, Thiết Giáp Cổ Đại & Lãnh Chúa Bí Ngô",
       "lore": [
-        "Ba thủ lĩnh dị giới bước ra từ vết nứt Hội Lưu đang ẩn nấp trong các hầm ngục."
+        "Ba thủ lĩnh cổ xưa đang ẩn nấp trong Mage Complex, Sacred Relic Temple & Sanctum."
       ],
-      "unlockedByDefault": true,
-      "prerequisiteChapter": "",
+      "unlockedByDefault": false,
+      "prerequisiteChapter": "ch2_twilight",
       "quests": [
         {
           "id": "qcf_slime",
           "title": "Boss: Vua Slime Hội Lưu",
           "description": [
-            "Hạ gục Vua Slime Hội Lưu (ET_KingSlime)."
+            "Hạ gục Vua Slime Hội Lưu (ET_KingSlime) tại Mage Complex."
           ],
           "type": "KILL_MYTHIC_BOSS",
           "target": "ET_KingSlime",
           "amount": 1,
           "prerequisites": [],
           "rewards": {
-            "vault": 1800.0,
+            "vault": 800.0,
             "coins": 8,
             "xp": 600,
             "title": "",
             "items": [
               {
                 "itemId": "et_backpack",
-                "name": "Ba Lô Vô Tận Lữ Khách",
-                "icon": "assets/icons/et_backpack.png",
+                "name": "Ba Lô Lữ Khách",
                 "amount": 1
               },
               {
                 "itemId": "et_crown_slime",
                 "name": "Vương Miện Vua Slime",
-                "icon": "assets/icons/et_crown_slime.png",
                 "amount": 1
               }
             ]
@@ -8905,23 +8439,22 @@ window.ET_WIKI_DATA = {
           "id": "qcf_wroughtnaut",
           "title": "Boss: Thiết Giáp Cổ Đại",
           "description": [
-            "Hạ gục Thiết Giáp Cổ Đại (ET_Wroughtnaut)."
+            "Hạ gục Thiết Giáp Cổ Đại (ET_Wroughtnaut) tại Sacred Relic Temple."
           ],
           "type": "KILL_MYTHIC_BOSS",
           "target": "ET_Wroughtnaut",
           "amount": 1,
           "prerequisites": [],
           "rewards": {
-            "vault": 3000.0,
+            "vault": 1200.0,
             "coins": 12,
             "xp": 1000,
             "title": "",
             "items": [
               {
-                "itemId": "et_gauntlet_titan",
-                "name": "Thiết Quyền Titan",
-                "icon": "assets/icons/et_gauntlet_titan.png",
-                "amount": 1
+                "itemId": "et_upgrade_stone",
+                "name": "Đá Tinh Luyện Dị Giới",
+                "amount": 5
               }
             ]
           }
@@ -8930,22 +8463,21 @@ window.ET_WIKI_DATA = {
           "id": "qcf_pumpkin",
           "title": "Boss: Lãnh Chúa Bí Ngô",
           "description": [
-            "Hạ gục Lãnh Chúa Bí Ngô (ET_PumpkinLord)."
+            "Hạ gục Lãnh Chúa Bí Ngô (ET_PumpkinLord) tại Incendium Sanctum."
           ],
           "type": "KILL_MYTHIC_BOSS",
           "target": "ET_PumpkinLord",
           "amount": 1,
           "prerequisites": [],
           "rewards": {
-            "vault": 2800.0,
+            "vault": 1200.0,
             "coins": 12,
             "xp": 950,
             "title": "[Kẻ Phá Hội Lưu]",
             "items": [
               {
                 "itemId": "et_waystone_scroll",
-                "name": "Cuộn Đá Dịch Chuyển (Waystone)",
-                "icon": "assets/icons/et_waystone_scroll.png",
+                "name": "Cuộn Giấy Dịch Chuyển",
                 "amount": 1
               }
             ]
@@ -8976,7 +8508,7 @@ window.ET_WIKI_DATA = {
           "amount": 12,
           "prerequisites": [],
           "rewards": {
-            "vault": 250.0,
+            "vault": 200.0,
             "coins": 3,
             "xp": 90,
             "title": "",
@@ -8984,13 +8516,11 @@ window.ET_WIKI_DATA = {
               {
                 "itemId": "et_honey_cake",
                 "name": "Bánh Mật Ngọt",
-                "icon": "assets/icons/et_honey_cake.png",
                 "amount": 2
               },
               {
                 "itemId": "et_herb_vital",
                 "name": "Thảo Dược Sinh Mệnh",
-                "icon": "assets/icons/et_herb_vital.png",
                 "amount": 3
               }
             ]
@@ -9007,7 +8537,7 @@ window.ET_WIKI_DATA = {
           "amount": 10,
           "prerequisites": [],
           "rewards": {
-            "vault": 300.0,
+            "vault": 250.0,
             "coins": 3,
             "xp": 100,
             "title": "[Lữ Khách Thảnh Thơi]",
@@ -9015,7 +8545,6 @@ window.ET_WIKI_DATA = {
               {
                 "itemId": "et_stew_traveler",
                 "name": "Món Hầm Lữ Khách",
-                "icon": "assets/icons/et_stew_traveler.png",
                 "amount": 3
               }
             ]
@@ -9032,8 +8561,8 @@ window.ET_WIKI_DATA = {
       "lore": [
         "Những loài cá ánh sao và rương kho báu cổ chỉ lộ diện với người kiên nhẫn."
       ],
-      "unlockedByDefault": true,
-      "prerequisiteChapter": "",
+      "unlockedByDefault": false,
+      "prerequisiteChapter": "ch1_origin",
       "quests": [
         {
           "id": "ql_fish",
@@ -9046,7 +8575,7 @@ window.ET_WIKI_DATA = {
           "amount": 10,
           "prerequisites": [],
           "rewards": {
-            "vault": 350.0,
+            "vault": 300.0,
             "coins": 4,
             "xp": 120,
             "title": "",
@@ -9054,7 +8583,6 @@ window.ET_WIKI_DATA = {
               {
                 "itemId": "et_star_fish",
                 "name": "Cá Ánh Sao",
-                "icon": "assets/icons/et_star_fish.png",
                 "amount": 3
               }
             ]
@@ -9073,7 +8601,7 @@ window.ET_WIKI_DATA = {
             "ql_fish"
           ],
           "rewards": {
-            "vault": 900.0,
+            "vault": 700.0,
             "coins": 8,
             "xp": 350,
             "title": "[Ngư Phủ Huyền Thoại]",
@@ -9081,7 +8609,6 @@ window.ET_WIKI_DATA = {
               {
                 "itemId": "et_abyss_chest",
                 "name": "Rương Kho Báu Vực Sâu",
-                "icon": "assets/icons/et_abyss_chest.png",
                 "amount": 2
               }
             ]
@@ -9098,8 +8625,8 @@ window.ET_WIKI_DATA = {
       "lore": [
         "Phá cỏ dại hoặc lá cây để hái Thảo Dược Sinh Mệnh, rồi nấu món ăn tăng Mana!"
       ],
-      "unlockedByDefault": true,
-      "prerequisiteChapter": "",
+      "unlockedByDefault": false,
+      "prerequisiteChapter": "ch1_origin",
       "quests": [
         {
           "id": "ql_cook_soup",
@@ -9112,7 +8639,7 @@ window.ET_WIKI_DATA = {
           "amount": 2,
           "prerequisites": [],
           "rewards": {
-            "vault": 500.0,
+            "vault": 450.0,
             "coins": 5,
             "xp": 200,
             "title": "",
@@ -9120,7 +8647,6 @@ window.ET_WIKI_DATA = {
               {
                 "itemId": "et_ring_mana",
                 "name": "Nhẫn Ma Lực",
-                "icon": "assets/icons/et_ring_mana.png",
                 "amount": 1
               }
             ]
@@ -9139,7 +8665,7 @@ window.ET_WIKI_DATA = {
             "ql_cook_soup"
           ],
           "rewards": {
-            "vault": 800.0,
+            "vault": 700.0,
             "coins": 7,
             "xp": 300,
             "title": "[Thần Nông Mỹ Thực]",
@@ -9147,7 +8673,6 @@ window.ET_WIKI_DATA = {
               {
                 "itemId": "et_hat_chef",
                 "name": "Mũ Đầu Bếp Hoàng Gia",
-                "icon": "assets/icons/et_hat_chef.png",
                 "amount": 1
               }
             ]
@@ -9164,8 +8689,8 @@ window.ET_WIKI_DATA = {
       "lore": [
         "Một người bạn đồng hành trung thành sẽ giúp bạn nhặt đồ, chiến đấu và hồi Mana."
       ],
-      "unlockedByDefault": true,
-      "prerequisiteChapter": "",
+      "unlockedByDefault": false,
+      "prerequisiteChapter": "ch1_origin",
       "quests": [
         {
           "id": "ql_upgrade_pet",
@@ -9178,7 +8703,7 @@ window.ET_WIKI_DATA = {
           "amount": 1,
           "prerequisites": [],
           "rewards": {
-            "vault": 600.0,
+            "vault": 500.0,
             "coins": 6,
             "xp": 250,
             "title": "[Tri Kỷ Lữ Khách]",
@@ -9186,7 +8711,6 @@ window.ET_WIKI_DATA = {
               {
                 "itemId": "et_amulet_wind",
                 "name": "Dây Chuyền Phong Thần",
-                "icon": "assets/icons/et_amulet_wind.png",
                 "amount": 1
               }
             ]
@@ -9208,6 +8732,17 @@ window.ET_WIKI_DATA = {
       "sellVault": 0.0
     },
     {
+      "key": "boss_map",
+      "itemId": "et_boss_map",
+      "name": "Bản Đồ Du Hành Thủ Lĩnh",
+      "category": "Chìa Khóa & Ấn Ký",
+      "icon": "assets/icons/et_boss_map.png",
+      "amount": 1,
+      "buyVault": 150.0,
+      "buyCoins": 0,
+      "sellVault": 0.0
+    },
+    {
       "key": "mana_elixir",
       "itemId": "et_mana_elixir",
       "name": "Linh Dịch Mana",
@@ -9217,17 +8752,6 @@ window.ET_WIKI_DATA = {
       "buyVault": 250.0,
       "buyCoins": 1,
       "sellVault": 40.0
-    },
-    {
-      "key": "upgrade_stone",
-      "itemId": "et_upgrade_stone",
-      "name": "Đá Tinh Luyện Dị Giới",
-      "category": "Đá Triệu Hồi & Thánh Vật",
-      "icon": "assets/icons/et_upgrade_stone.png",
-      "amount": 1,
-      "buyVault": 450.0,
-      "buyCoins": 2,
-      "sellVault": 120.0
     },
     {
       "key": "herb_vital",
@@ -9263,281 +8787,6 @@ window.ET_WIKI_DATA = {
       "sellVault": 25.0
     },
     {
-      "key": "summon_guardian",
-      "itemId": "et_summon_guardian",
-      "name": "Đá Triệu Hồi: Hộ Vệ Rừng Sâu",
-      "category": "Đá Triệu Hồi & Thánh Vật",
-      "icon": "assets/icons/et_summon_guardian.png",
-      "amount": 1,
-      "buyVault": 400.0,
-      "buyCoins": 1,
-      "sellVault": 0.0
-    },
-    {
-      "key": "summon_naga",
-      "itemId": "et_summon_naga",
-      "name": "Đá Triệu Hồi: Xà Vương Mộ Quang",
-      "category": "Đá Triệu Hồi & Thánh Vật",
-      "icon": "assets/icons/et_summon_naga.png",
-      "amount": 1,
-      "buyVault": 800.0,
-      "buyCoins": 2,
-      "sellVault": 0.0
-    },
-    {
-      "key": "summon_honeyqueen",
-      "itemId": "et_summon_honeyqueen",
-      "name": "Đá Triệu Hồi: Ong Chúa Mật Ngọt",
-      "category": "Đá Triệu Hồi & Thánh Vật",
-      "icon": "assets/icons/et_summon_honeyqueen.png",
-      "amount": 1,
-      "buyVault": 900.0,
-      "buyCoins": 2,
-      "sellVault": 0.0
-    },
-    {
-      "key": "summon_lich",
-      "itemId": "et_summon_lich",
-      "name": "Đá Triệu Hồi: Pháp Sư Bất Tử",
-      "category": "Đá Triệu Hồi & Thánh Vật",
-      "icon": "assets/icons/et_summon_lich.png",
-      "amount": 1,
-      "buyVault": 1000.0,
-      "buyCoins": 3,
-      "sellVault": 0.0
-    },
-    {
-      "key": "summon_snowqueen",
-      "itemId": "et_summon_snowqueen",
-      "name": "Đá Triệu Hồi: Nữ Hoàng Băng Tuyết",
-      "category": "Đá Triệu Hồi & Thánh Vật",
-      "icon": "assets/icons/et_summon_snowqueen.png",
-      "amount": 1,
-      "buyVault": 1200.0,
-      "buyCoins": 3,
-      "sellVault": 0.0
-    },
-    {
-      "key": "summon_cellwarden",
-      "itemId": "et_summon_cellwarden",
-      "name": "Đá Triệu Hồi: Cai Ngục Tế Bào",
-      "category": "Đá Triệu Hồi & Thánh Vật",
-      "icon": "assets/icons/et_summon_cellwarden.png",
-      "amount": 1,
-      "buyVault": 1400.0,
-      "buyCoins": 3,
-      "sellVault": 0.0
-    },
-    {
-      "key": "summon_forgotten",
-      "itemId": "et_summon_forgotten",
-      "name": "Đá Triệu Hồi: Kẻ Quên Lãng",
-      "category": "Đá Triệu Hồi & Thánh Vật",
-      "icon": "assets/icons/et_summon_forgotten.png",
-      "amount": 1,
-      "buyVault": 1600.0,
-      "buyCoins": 4,
-      "sellVault": 0.0
-    },
-    {
-      "key": "summon_echo",
-      "itemId": "et_summon_echo",
-      "name": "Đá Triệu Hồi: Tiếng Vọng Viễn Cổ",
-      "category": "Đá Triệu Hồi & Thánh Vật",
-      "icon": "assets/icons/et_summon_echo.png",
-      "amount": 1,
-      "buyVault": 2000.0,
-      "buyCoins": 5,
-      "sellVault": 0.0
-    },
-    {
-      "key": "summon_valkyrie",
-      "itemId": "et_summon_valkyrie",
-      "name": "Đá Triệu Hồi: Nữ Thần Valkyrie",
-      "category": "Đá Triệu Hồi & Thánh Vật",
-      "icon": "assets/icons/et_summon_valkyrie.png",
-      "amount": 1,
-      "buyVault": 2600.0,
-      "buyCoins": 6,
-      "sellVault": 0.0
-    },
-    {
-      "key": "summon_sunspirit",
-      "itemId": "et_summon_sunspirit",
-      "name": "Đá Triệu Hồi: Thái Dương Thần",
-      "category": "Đá Triệu Hồi & Thánh Vật",
-      "icon": "assets/icons/et_summon_sunspirit.png",
-      "amount": 1,
-      "buyVault": 3000.0,
-      "buyCoins": 7,
-      "sellVault": 0.0
-    },
-    {
-      "key": "summon_frostdragon",
-      "itemId": "et_summon_frostdragon",
-      "name": "Đá Triệu Hồi: Băng Long Viễn Cổ",
-      "category": "Đá Triệu Hồi & Thánh Vật",
-      "icon": "assets/icons/et_summon_frostdragon.png",
-      "amount": 1,
-      "buyVault": 3200.0,
-      "buyCoins": 7,
-      "sellVault": 0.0
-    },
-    {
-      "key": "summon_firedragon",
-      "itemId": "et_summon_firedragon",
-      "name": "Đá Triệu Hồi: Hỏa Long Luyện Ngục",
-      "category": "Đá Triệu Hồi & Thánh Vật",
-      "icon": "assets/icons/et_summon_firedragon.png",
-      "amount": 1,
-      "buyVault": 3400.0,
-      "buyCoins": 8,
-      "sellVault": 0.0
-    },
-    {
-      "key": "summon_starlight",
-      "itemId": "et_summon_starlight",
-      "name": "Đá Triệu Hồi: Vệ Binh Tinh Tú",
-      "category": "Đá Triệu Hồi & Thánh Vật",
-      "icon": "assets/icons/et_summon_starlight.png",
-      "amount": 1,
-      "buyVault": 3600.0,
-      "buyCoins": 8,
-      "sellVault": 0.0
-    },
-    {
-      "key": "summon_frostfire",
-      "itemId": "et_summon_frostfire",
-      "name": "Đá Triệu Hồi: Hỏa Băng Song Đế",
-      "category": "Đá Triệu Hồi & Thánh Vật",
-      "icon": "assets/icons/et_summon_frostfire.png",
-      "amount": 1,
-      "buyVault": 3800.0,
-      "buyCoins": 8,
-      "sellVault": 0.0
-    },
-    {
-      "key": "summon_overlord",
-      "itemId": "et_summon_overlord",
-      "name": "Ấn Ký Triệu Hồi: Chúa Tể Vô Tận",
-      "category": "Đá Triệu Hồi & Thánh Vật",
-      "icon": "assets/icons/et_summon_overlord.png",
-      "amount": 1,
-      "buyVault": 5000.0,
-      "buyCoins": 12,
-      "sellVault": 0.0
-    },
-    {
-      "key": "blade_twilight",
-      "itemId": "et_blade_twilight",
-      "name": "Kiếm Huyết Nguyệt Mộ Quang",
-      "category": "Vũ Khí & Khiên 3D",
-      "icon": "assets/icons/et_blade_twilight.png",
-      "amount": 1,
-      "buyVault": 2500.0,
-      "buyCoins": 8,
-      "sellVault": 500.0
-    },
-    {
-      "key": "staff_lich",
-      "itemId": "et_staff_lich",
-      "name": "Quyền Trượng Bất Tử",
-      "category": "Vũ Khí & Khiên 3D",
-      "icon": "assets/icons/et_staff_lich.png",
-      "amount": 1,
-      "buyVault": 3200.0,
-      "buyCoins": 10,
-      "sellVault": 600.0
-    },
-    {
-      "key": "staff_frost",
-      "itemId": "et_staff_frost",
-      "name": "Trượng Băng Tuyết Nữ Hoàng",
-      "category": "Vũ Khí & Khiên 3D",
-      "icon": "assets/icons/et_staff_frost.png",
-      "amount": 1,
-      "buyVault": 3500.0,
-      "buyCoins": 10,
-      "sellVault": 650.0
-    },
-    {
-      "key": "blade_echo",
-      "itemId": "et_blade_echo",
-      "name": "Đại Kiếm Vực Thẳm Viễn Cổ",
-      "category": "Vũ Khí & Khiên 3D",
-      "icon": "assets/icons/et_blade_echo.png",
-      "amount": 1,
-      "buyVault": 5500.0,
-      "buyCoins": 15,
-      "sellVault": 1000.0
-    },
-    {
-      "key": "spear_valkyrie",
-      "itemId": "et_spear_valkyrie",
-      "name": "Thương Thần Valkyrie",
-      "category": "Vũ Khí & Khiên 3D",
-      "icon": "assets/icons/et_spear_valkyrie.png",
-      "amount": 1,
-      "buyVault": 7500.0,
-      "buyCoins": 20,
-      "sellVault": 1400.0
-    },
-    {
-      "key": "spellbook_fire",
-      "itemId": "et_spellbook_fire",
-      "name": "Sách Phép: Hỏa Ngục",
-      "category": "Sách Phép Cổ Đại",
-      "icon": "assets/icons/et_spellbook_fire.png",
-      "amount": 1,
-      "buyVault": 2800.0,
-      "buyCoins": 8,
-      "sellVault": 500.0
-    },
-    {
-      "key": "spellbook_frost",
-      "itemId": "et_spellbook_frost",
-      "name": "Sách Phép: Băng Hàn",
-      "category": "Sách Phép Cổ Đại",
-      "icon": "assets/icons/et_spellbook_frost.png",
-      "amount": 1,
-      "buyVault": 2800.0,
-      "buyCoins": 8,
-      "sellVault": 500.0
-    },
-    {
-      "key": "spellbook_lightning",
-      "itemId": "et_spellbook_lightning",
-      "name": "Sách Phép: Thiên Lôi",
-      "category": "Sách Phép Cổ Đại",
-      "icon": "assets/icons/et_spellbook_lightning.png",
-      "amount": 1,
-      "buyVault": 3400.0,
-      "buyCoins": 10,
-      "sellVault": 650.0
-    },
-    {
-      "key": "spellbook_void",
-      "itemId": "et_spellbook_void",
-      "name": "Sách Phép: Hư Không",
-      "category": "Sách Phép Cổ Đại",
-      "icon": "assets/icons/et_spellbook_void.png",
-      "amount": 1,
-      "buyVault": 4200.0,
-      "buyCoins": 12,
-      "sellVault": 800.0
-    },
-    {
-      "key": "spellbook_holy",
-      "itemId": "et_spellbook_holy",
-      "name": "Sách Phép: Thánh Quang",
-      "category": "Sách Phép Cổ Đại",
-      "icon": "assets/icons/et_spellbook_holy.png",
-      "amount": 1,
-      "buyVault": 4200.0,
-      "buyCoins": 12,
-      "sellVault": 800.0
-    },
-    {
       "key": "ring_mana",
       "itemId": "et_ring_mana",
       "name": "Nhẫn Ma Lực",
@@ -9547,50 +8796,6 @@ window.ET_WIKI_DATA = {
       "buyVault": 2200.0,
       "buyCoins": 6,
       "sellVault": 400.0
-    },
-    {
-      "key": "ring_power",
-      "itemId": "et_ring_power",
-      "name": "Nhẫn Sức Mạnh",
-      "category": "Phụ Kiện Curios",
-      "icon": "assets/icons/et_ring_power.png",
-      "amount": 1,
-      "buyVault": 2600.0,
-      "buyCoins": 8,
-      "sellVault": 500.0
-    },
-    {
-      "key": "ring_vampiric",
-      "itemId": "et_ring_vampiric",
-      "name": "Nhẫn Huyết Nguyệt",
-      "category": "Phụ Kiện Curios",
-      "icon": "assets/icons/et_ring_vampiric.png",
-      "amount": 1,
-      "buyVault": 3500.0,
-      "buyCoins": 10,
-      "sellVault": 700.0
-    },
-    {
-      "key": "amulet_vitality",
-      "itemId": "et_amulet_vitality",
-      "name": "Dây Chuyền Sinh Lực",
-      "category": "Phụ Kiện Curios",
-      "icon": "assets/icons/et_amulet_vitality.png",
-      "amount": 1,
-      "buyVault": 2400.0,
-      "buyCoins": 7,
-      "sellVault": 450.0
-    },
-    {
-      "key": "amulet_wind",
-      "itemId": "et_amulet_wind",
-      "name": "Dây Chuyền Phong Thần",
-      "category": "Phụ Kiện Curios",
-      "icon": "assets/icons/et_amulet_wind.png",
-      "amount": 1,
-      "buyVault": 2400.0,
-      "buyCoins": 7,
-      "sellVault": 450.0
     },
     {
       "key": "belt_lantern",
@@ -9604,20 +8809,9 @@ window.ET_WIKI_DATA = {
       "sellVault": 350.0
     },
     {
-      "key": "emblem_scholar",
-      "itemId": "et_emblem_scholar",
-      "name": "Huy Hiệu Học Giả",
-      "category": "Phụ Kiện Curios",
-      "icon": "assets/icons/et_emblem_scholar.png",
-      "amount": 1,
-      "buyVault": 3000.0,
-      "buyCoins": 9,
-      "sellVault": 600.0
-    },
-    {
       "key": "backpack",
       "itemId": "et_backpack",
-      "name": "Ba Lô Vô Tận Lữ Khách",
+      "name": "Ba Lô Lữ Khách",
       "category": "Đá Triệu Hồi & Thánh Vật",
       "icon": "assets/icons/et_backpack.png",
       "amount": 1,
@@ -9628,7 +8822,7 @@ window.ET_WIKI_DATA = {
     {
       "key": "waystone_scroll",
       "itemId": "et_waystone_scroll",
-      "name": "Cuộn Đá Dịch Chuyển (Waystone)",
+      "name": "Cuộn Giấy Dịch Chuyển",
       "category": "Đá Triệu Hồi & Thánh Vật",
       "icon": "assets/icons/et_waystone_scroll.png",
       "amount": 1,
@@ -9637,136 +8831,125 @@ window.ET_WIKI_DATA = {
       "sellVault": 0.0
     },
     {
-      "key": "summon_kingslime",
-      "itemId": "et_summon_kingslime",
-      "name": "Đá Triệu Hồi: Vua Slime Hội Lưu",
-      "category": "Đá Triệu Hồi & Thánh Vật",
-      "icon": "assets/icons/et_summon_kingslime.png",
-      "amount": 1,
-      "buyVault": 1300.0,
-      "buyCoins": 3,
-      "sellVault": 0.0
+      "key": "ing_carrot",
+      "itemId": "CARROT",
+      "name": "Cà Rốt",
+      "category": "Nguyên Liệu Nấu Ăn",
+      "icon": null,
+      "amount": 4,
+      "buyVault": 40.0,
+      "buyCoins": 0,
+      "sellVault": 5.0
     },
     {
-      "key": "summon_wroughtnaut",
-      "itemId": "et_summon_wroughtnaut",
-      "name": "Đá Triệu Hồi: Thiết Giáp Cổ Đại",
-      "category": "Đá Triệu Hồi & Thánh Vật",
-      "icon": "assets/icons/et_summon_wroughtnaut.png",
-      "amount": 1,
-      "buyVault": 2400.0,
-      "buyCoins": 6,
-      "sellVault": 0.0
+      "key": "ing_potato",
+      "itemId": "POTATO",
+      "name": "Khoai Tây",
+      "category": "Nguyên Liệu Nấu Ăn",
+      "icon": null,
+      "amount": 4,
+      "buyVault": 40.0,
+      "buyCoins": 0,
+      "sellVault": 5.0
     },
     {
-      "key": "summon_pumpkinlord",
-      "itemId": "et_summon_pumpkinlord",
-      "name": "Đá Triệu Hồi: Lãnh Chúa Bí Ngô",
-      "category": "Đá Triệu Hồi & Thánh Vật",
-      "icon": "assets/icons/et_summon_pumpkinlord.png",
-      "amount": 1,
-      "buyVault": 2200.0,
-      "buyCoins": 5,
-      "sellVault": 0.0
+      "key": "ing_wheat",
+      "itemId": "WHEAT",
+      "name": "Lúa Mì",
+      "category": "Nguyên Liệu Nấu Ăn",
+      "icon": null,
+      "amount": 6,
+      "buyVault": 50.0,
+      "buyCoins": 0,
+      "sellVault": 5.0
     },
     {
-      "key": "scythe_reaper",
-      "itemId": "et_scythe_reaper",
-      "name": "Lưỡi Hái Tử Thần Hel",
-      "category": "Vũ Khí & Khiên 3D",
-      "icon": "assets/icons/et_scythe_reaper.png",
-      "amount": 1,
-      "buyVault": 4800.0,
-      "buyCoins": 14,
-      "sellVault": 950.0
+      "key": "ing_sugar",
+      "itemId": "SUGAR",
+      "name": "Đường",
+      "category": "Nguyên Liệu Nấu Ăn",
+      "icon": null,
+      "amount": 4,
+      "buyVault": 45.0,
+      "buyCoins": 0,
+      "sellVault": 5.0
     },
     {
-      "key": "greatsword_surtr",
-      "itemId": "et_greatsword_surtr",
-      "name": "Hỏa Kiếm Surtr Luyện Ngục",
-      "category": "Vũ Khí & Khiên 3D",
-      "icon": "assets/icons/et_greatsword_surtr.png",
-      "amount": 1,
-      "buyVault": 6200.0,
-      "buyCoins": 17,
-      "sellVault": 1200.0
+      "key": "ing_bread",
+      "itemId": "BREAD",
+      "name": "Bánh Mì",
+      "category": "Nguyên Liệu Nấu Ăn",
+      "icon": null,
+      "amount": 4,
+      "buyVault": 60.0,
+      "buyCoins": 0,
+      "sellVault": 8.0
     },
     {
-      "key": "trident_aegir",
-      "itemId": "et_trident_aegir",
-      "name": "Đinh Ba Hải Thần Aegir",
-      "category": "Vũ Khí & Khiên 3D",
-      "icon": "assets/icons/et_trident_aegir.png",
-      "amount": 1,
-      "buyVault": 5200.0,
-      "buyCoins": 15,
-      "sellVault": 1000.0
+      "key": "ing_mushroom",
+      "itemId": "BROWN_MUSHROOM",
+      "name": "Nấm Nâu",
+      "category": "Nguyên Liệu Nấu Ăn",
+      "icon": null,
+      "amount": 4,
+      "buyVault": 60.0,
+      "buyCoins": 0,
+      "sellVault": 8.0
     },
     {
-      "key": "hammer_mjolnir",
-      "itemId": "et_hammer_mjolnir",
-      "name": "Thần Chùy Mjolnir",
-      "category": "Vũ Khí & Khiên 3D",
-      "icon": "assets/icons/et_hammer_mjolnir.png",
-      "amount": 1,
-      "buyVault": 5800.0,
-      "buyCoins": 16,
-      "sellVault": 1100.0
+      "key": "ing_honey",
+      "itemId": "HONEY_BOTTLE",
+      "name": "Chai Mật Ong",
+      "category": "Nguyên Liệu Nấu Ăn",
+      "icon": null,
+      "amount": 2,
+      "buyVault": 90.0,
+      "buyCoins": 0,
+      "sellVault": 15.0
     },
     {
-      "key": "dagger_shadow",
-      "itemId": "et_dagger_shadow",
-      "name": "Đoản Đao Hắc Ám",
-      "category": "Vũ Khí & Khiên 3D",
-      "icon": "assets/icons/et_dagger_shadow.png",
-      "amount": 1,
-      "buyVault": 2400.0,
-      "buyCoins": 7,
-      "sellVault": 450.0
+      "key": "ing_beef",
+      "itemId": "COOKED_BEEF",
+      "name": "Thịt Bò Chín",
+      "category": "Nguyên Liệu Nấu Ăn",
+      "icon": null,
+      "amount": 3,
+      "buyVault": 110.0,
+      "buyCoins": 0,
+      "sellVault": 18.0
     },
     {
-      "key": "staff_snake",
-      "itemId": "et_staff_snake",
-      "name": "Trượng Hắc Xà Jormungandr",
-      "category": "Vũ Khí & Khiên 3D",
-      "icon": "assets/icons/et_staff_snake.png",
-      "amount": 1,
-      "buyVault": 3000.0,
-      "buyCoins": 9,
-      "sellVault": 580.0
+      "key": "ing_blaze_powder",
+      "itemId": "BLAZE_POWDER",
+      "name": "Bột Quỷ Lửa",
+      "category": "Nguyên Liệu Nấu Ăn",
+      "icon": null,
+      "amount": 2,
+      "buyVault": 180.0,
+      "buyCoins": 0,
+      "sellVault": 25.0
     },
     {
-      "key": "gauntlet_titan",
-      "itemId": "et_gauntlet_titan",
-      "name": "Thiết Quyền Titan",
-      "category": "Vũ Khí & Khiên 3D",
-      "icon": "assets/icons/et_gauntlet_titan.png",
+      "key": "fish_star",
+      "itemId": "et_star_fish",
+      "name": "Cá Ánh Sao",
+      "category": "Hải Sản & Câu Cá",
+      "icon": "assets/icons/et_star_fish.png",
       "amount": 1,
-      "buyVault": 4500.0,
-      "buyCoins": 12,
-      "sellVault": 850.0
+      "buyVault": 220.0,
+      "buyCoins": 0,
+      "sellVault": 95.0
     },
     {
-      "key": "staff_anubis",
-      "itemId": "et_staff_anubis",
-      "name": "Quyền Trượng Thần Anubis",
-      "category": "Vũ Khí & Khiên 3D",
-      "icon": "assets/icons/et_staff_anubis.png",
+      "key": "fish_carp",
+      "itemId": "et_twilight_carp",
+      "name": "Cá Chép Mộ Quang",
+      "category": "Hải Sản & Câu Cá",
+      "icon": "assets/icons/et_twilight_carp.png",
       "amount": 1,
-      "buyVault": 4600.0,
-      "buyCoins": 13,
-      "sellVault": 900.0
-    },
-    {
-      "key": "shield_medusa",
-      "itemId": "et_shield_medusa",
-      "name": "Khiên Hóa Đá Medusa",
-      "category": "Vũ Khí & Khiên 3D",
-      "icon": "assets/icons/et_shield_medusa.png",
-      "amount": 1,
-      "buyVault": 3600.0,
-      "buyCoins": 10,
-      "sellVault": 700.0
+      "buyVault": 0.0,
+      "buyCoins": 0,
+      "sellVault": 160.0
     }
   ],
   "mechanics": {
@@ -9791,22 +8974,22 @@ window.ET_WIKI_DATA = {
       "parry": {
         "window": "≤ 1.0 giây đầu tiên sau khi giơ khiên đỡ đòn",
         "damageReduction": "Giảm 85% sát thương nhận vào (chỉ chịu 15%)",
-        "manaGain": "+15 Mana mỗi lần Parry thành công",
+        "manaGain": "+10 / +15 / +20 Mana tùy loại khiên",
         "shields": [
           {
             "name": "Khiên Thường (Vanilla)",
-            "reflect": "5.5 ST",
-            "bonus": "Hất văng kẻ địch lùi lại"
+            "reflect": "3.0 ST",
+            "bonus": "Hồi +10 Mana & hất văng kẻ địch"
           },
           {
             "name": "Khiên Hóa Đá Medusa",
-            "reflect": "8.0 ST",
-            "bonus": "Hóa đá: Chậm IV + Yếu II trong 4 giây"
+            "reflect": "4.0 ST",
+            "bonus": "Hồi +15 Mana & hóa đá Chậm III trong 1.5s"
           },
           {
             "name": "Khiên Thánh Thiên Cảnh",
-            "reflect": "10.0 ST",
-            "bonus": "Phản sát thương cao nhất + hất văng mạnh"
+            "reflect": "6.0 ST",
+            "bonus": "Hồi +20 Mana & phản sát thương cao nhất"
           }
         ]
       }
@@ -9818,8 +9001,8 @@ window.ET_WIKI_DATA = {
         "vault": 300,
         "coins": 0,
         "chancePct": 100,
-        "bonusMeleeDmg": 1.2,
-        "bonusSpellPct": 8
+        "bonusMeleeDmg": 4.0,
+        "bonusSpellPct": 4
       },
       {
         "targetLevel": 2,
@@ -9827,80 +9010,80 @@ window.ET_WIKI_DATA = {
         "vault": 600,
         "coins": 0,
         "chancePct": 100,
-        "bonusMeleeDmg": 2.4,
-        "bonusSpellPct": 16
+        "bonusMeleeDmg": 8.0,
+        "bonusSpellPct": 8
       },
       {
         "targetLevel": 3,
         "stones": 2,
         "vault": 900,
         "coins": 0,
-        "chancePct": 100,
-        "bonusMeleeDmg": 3.6,
-        "bonusSpellPct": 24
+        "chancePct": 90,
+        "bonusMeleeDmg": 12.0,
+        "bonusSpellPct": 12
       },
       {
         "targetLevel": 4,
-        "stones": 2,
+        "stones": 3,
         "vault": 1200,
         "coins": 0,
-        "chancePct": 100,
-        "bonusMeleeDmg": 4.8,
-        "bonusSpellPct": 32
+        "chancePct": 80,
+        "bonusMeleeDmg": 16.0,
+        "bonusSpellPct": 16
       },
       {
         "targetLevel": 5,
-        "stones": 3,
+        "stones": 4,
         "vault": 1500,
         "coins": 0,
-        "chancePct": 100,
-        "bonusMeleeDmg": 6.0,
-        "bonusSpellPct": 40
+        "chancePct": 70,
+        "bonusMeleeDmg": 20.0,
+        "bonusSpellPct": 20
       },
       {
         "targetLevel": 6,
-        "stones": 3,
+        "stones": 6,
         "vault": 1800,
         "coins": 2,
-        "chancePct": 85,
-        "bonusMeleeDmg": 7.2,
-        "bonusSpellPct": 48
+        "chancePct": 60,
+        "bonusMeleeDmg": 24.0,
+        "bonusSpellPct": 24
       },
       {
         "targetLevel": 7,
-        "stones": 4,
+        "stones": 8,
         "vault": 2100,
         "coins": 3,
-        "chancePct": 75,
-        "bonusMeleeDmg": 8.4,
-        "bonusSpellPct": 56
+        "chancePct": 50,
+        "bonusMeleeDmg": 28.0,
+        "bonusSpellPct": 28
       },
       {
         "targetLevel": 8,
-        "stones": 4,
+        "stones": 10,
         "vault": 2400,
         "coins": 4,
-        "chancePct": 65,
-        "bonusMeleeDmg": 9.6,
-        "bonusSpellPct": 64
+        "chancePct": 40,
+        "bonusMeleeDmg": 32.0,
+        "bonusSpellPct": 32
       },
       {
         "targetLevel": 9,
-        "stones": 5,
+        "stones": 14,
         "vault": 2700,
         "coins": 5,
-        "chancePct": 55,
-        "bonusMeleeDmg": 10.8,
-        "bonusSpellPct": 72
+        "chancePct": 30,
+        "bonusMeleeDmg": 36.0,
+        "bonusSpellPct": 36
       },
       {
         "targetLevel": 10,
-        "stones": 5,
+        "stones": 20,
         "vault": 3000,
         "coins": 6,
-        "chancePct": 45,
-        "bonusMeleeDmg": 12.0,
-        "bonusSpellPct": 80
+        "chancePct": 25,
+        "bonusMeleeDmg": 40.0,
+        "bonusSpellPct": 40
       }
     ],
     "cooking": [
@@ -10101,34 +9284,34 @@ window.ET_WIKI_DATA = {
       "rates": [
         {
           "itemId": "et_star_fish",
-          "name": "Cá Ánh Sao",
+          "name": "Cá Ánh Sao (1.2–5.8 kg · Hiếm)",
           "icon": "assets/icons/et_star_fish.png",
-          "chance": "22%",
-          "condition": "Câu cá ở bất kỳ vùng nước nào"
+          "chance": "22% gốc (+tối đa 60%)",
+          "condition": "Mọi vùng nước · +10 Mana khi câu trúng · Mua/bán tại /et shop"
         },
         {
           "itemId": "et_twilight_carp",
-          "name": "Cá Chép Mộ Quang",
+          "name": "Cá Chép Mộ Quang (3.5–12.0 kg · Sử Thi)",
           "icon": "assets/icons/et_twilight_carp.png",
-          "chance": "15%",
-          "condition": "Câu cá ở bất kỳ vùng nước nào"
+          "chance": "15% gốc (×1.5 ban đêm)",
+          "condition": "Thưởng ngay +15 Mana & +40 Vault · Bán giá cao $160 ở /et shop"
         },
         {
           "itemId": "et_abyss_chest",
-          "name": "Rương Kho Báu Vực Sâu",
+          "name": "Rương Kho Báu Vực Sâu (Huyền Thoại)",
           "icon": "assets/icons/et_abyss_chest.png",
-          "chance": "8%",
-          "condition": "Vùng nước Biển/Deep, độ cao Y < 55, Nether hoặc The End"
+          "chance": "8% gốc (+tối đa 60%)",
+          "condition": "Biển/Deep/Y < 55/Nether/The End (hoặc Chuỗi câu ≥ 6 ở mọi vùng nước) · +25 Mana"
         },
         {
           "itemId": "et_herb_vital",
-          "name": "Thảo Dược Sinh Mệnh",
+          "name": "Chuỗi Câu & Phần Thưởng Phụ",
           "icon": "assets/icons/et_herb_vital.png",
-          "chance": "8%",
-          "condition": "Phá cỏ, dương xỉ, hoa (Bồ Công Anh/Anh Túc/Ngô) hoặc lá cây"
+          "chance": "Chuỗi ×3/×5/×8 (+10%/+20%/+30%) + Trời Mưa (+15%) + May Mắn (+5%/cấp)",
+          "condition": "Trời mưa hoặc Chuỗi ≥ 3 cắn câu nhanh hơn 20%; câu trượt/thường có cơ hội rớt Thảo Dược (10%) hoặc +1 Xu Lữ Khách (8%)"
         }
       ],
-      "abyssChestLoot": "Chuột phải mở Rương Kho Báu Vực Sâu nhận ngay: 2–5 Xu Lữ Khách + 1–2x Đá Tinh Luyện / Linh Dịch Mana / Cá Ánh Sao + 25% cơ hội rơi thẳng 1 Phụ Kiện Curios hiếm!"
+      "abyssChestLoot": "Chuột phải mở Rương Kho Báu Vực Sâu nhận ngay: 2–5 Xu Lữ Khách + 1–2x Đá Tinh Luyện / Linh Dịch Mana / Cá Ánh Sao / Bản Đồ Du Hành Thủ Lĩnh + 25% cơ hội rơi thẳng 1 Phụ Kiện Curios hiếm!"
     },
     "utilities": [
       {
@@ -11296,6 +10479,10 @@ window.ET_WIKI_DATA = {
   "gameplayGuide": {
     "controls": [
       {
+        "action": "Chuột phải vào Bản Đồ Du Hành Thủ Lĩnh (/et shop)",
+        "desc": "Ngoài công trình: dò & đánh dấu tọa độ Boss kế tiếp theo cốt truyện (Shift+Chuột phải để đổi mục tiêu). Trong công trình: dâng lễ vật + Mana (hoặc /et ritual) để thức tỉnh Boss!"
+      },
+      {
         "action": "Chuột phải vào Sổ Tay Lữ Khách",
         "desc": "Mở Menu trung tâm để xem Nhiệm Vụ, Cửa Hàng, Phụ Kiện, Lò Rèn, Nồi Nấu, Pet, Ba Lô và Waystones."
       },
@@ -11321,10 +10508,13 @@ window.ET_WIKI_DATA = {
       }
     ],
     "tips": [
-      "Thanh Mana ActionBar sẽ tự hiện nhỏ gọn phía trên thanh máu/đói; bạn có thể bật/tắt gọn bằng /et hud nếu muốn.",
-      "Thông báo tên vùng Biome mới chỉ hiển thị 1 lần duy nhất (chữ nhỏ gọn) khi bạn đặt chân tới quần xã đó lần đầu.",
-      "Cả 7 vật phẩm Linh Hồn Gắn Kết (Sổ Tay, Cẩm Nang 10 Trang, Ba Lô, 4 Ấn Ký Chương I–IV) tuyệt đối không bị rơi khi tử vong.",
-      "Lệnh tiện ích tùy chọn cho người chơi: /et (Sổ Tay), /et guide (Cẩm Nang), /et progress (Tiến Trình), /et hud (Ẩn/hiện Mana)."
+      "Mua Bản Đồ Du Hành Thủ Lĩnh (150 Vault tại /et shop) để tìm tọa độ Boss tiếp theo đúng cốt truyện; đứng trong công trình + đủ lễ vật & Mana rồi chuột phải Bản Đồ (hoặc /et ritual) để đánh thức Boss.",
+      "Nhiệm vụ không còn phát Đá Triệu Hồi và toàn bộ Đá Triệu Hồi cũ còn tồn được tự động thu hồi đổi sang Bản Đồ Du Hành Thủ Lĩnh + 150 Vault khi vào game.",
+      "Vô Tận Lữ Quán (/et shop) đã mở bán đủ Nguyên Liệu Nấu Ăn (/et cook) và thu mua Hải Sản (Cá Ánh Sao, Cá Chép Mộ Quang).",
+      "Chế độ Câu Cá hỗ trợ Chuỗi Combo (×3/×5/×8), Trời Mưa & May Mắn Của Biển tăng tới +60% tỉ lệ cá hiếm, Ban Đêm ×1.5 Cá Chép Mộ Quang (+40 Vault + cân nặng kg).",
+      "12 Vũ khí & Khiên 3D chỉ rơi độc quyền từ 12 Boss riêng biệt (1 Boss = 1 món), không bán ở Shop.",
+      "Thu thập đủ 5 Chứng Nhận hoàn thành Chương I–V hợp thành Thánh Ấn Biên Niên Lữ Khách (et_emblem_chronicle) tại /et acc hoặc Bàn Chế Tạo.",
+      "Vũ khí Boss & Sách Phép bị khóa theo Chương cốt truyện; 5 vũ khí retire cũ tự động thu hồi + bồi hoàn khi đăng nhập; chuột phải không Shift luôn ưu tiên Rương/Bàn Chế Tạo."
     ]
   },
   "sources": [

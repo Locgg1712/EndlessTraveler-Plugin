@@ -60,5 +60,4 @@ ET_Gear_OverlordChest:
   Options:
     Unbreakable: true
   Enchantments:
-  - PROTECTION:5
-  - THORNS:3
+  - PROTECTION:4

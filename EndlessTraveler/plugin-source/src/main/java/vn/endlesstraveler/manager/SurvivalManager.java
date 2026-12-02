@@ -1,15 +1,19 @@
 package vn.endlesstraveler.manager;
 
+import net.kyori.adventure.text.Component;
 import org.bukkit.Material;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
 import org.bukkit.World;
 import org.bukkit.block.Block;
+import org.bukkit.enchantments.Enchantment;
+import org.bukkit.entity.FishHook;
 import org.bukkit.entity.Player;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.player.PlayerFishEvent;
 import org.bukkit.event.player.PlayerItemConsumeEvent;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import vn.endlesstraveler.EndlessTravelerPlugin;
@@ -33,10 +37,27 @@ public class SurvivalManager {
 
     private final EndlessTravelerPlugin plugin;
     private final List<CookRecipe> recipes = new ArrayList<>();
+    private final Map<UUID, Integer> fishStreak = new HashMap<>();
+    private final Map<UUID, Long> lastFishMs = new HashMap<>();
 
     public SurvivalManager(EndlessTravelerPlugin plugin) {
         this.plugin = plugin;
         registerRecipes();
+    }
+
+    public void cleanup(UUID uuid) {
+        fishStreak.remove(uuid);
+        lastFishMs.remove(uuid);
+    }
+
+    public static double computeRareChanceBonus(int streak, boolean storming, int luckLevel) {
+        double bonus = 0.0;
+        if (streak >= 8) bonus += 0.30;
+        else if (streak >= 5) bonus += 0.20;
+        else if (streak >= 3) bonus += 0.10;
+        if (storming) bonus += 0.15;
+        if (luckLevel > 0) bonus += 0.05 * luckLevel;
+        return Math.min(0.60, bonus);
     }
 
     private void registerRecipes() {
@@ -82,34 +103,132 @@ public class SurvivalManager {
     }
 
     public void handleFish(PlayerFishEvent event) {
-        if (event.getState() != PlayerFishEvent.State.CAUGHT_FISH) return;
         Player player = event.getPlayer();
+        if (event.getState() == PlayerFishEvent.State.FISHING) {
+            int streak = fishStreak.getOrDefault(player.getUniqueId(), 0);
+            if (player.getWorld().hasStorm() || streak >= 3) {
+                FishHook hook = event.getHook();
+                int newMin = Math.max(20, (int) Math.round(hook.getMinWaitTime() * 0.80));
+                int newMax = Math.max(newMin, (int) Math.round(hook.getMaxWaitTime() * 0.80));
+                hook.setMinWaitTime(newMin);
+                hook.setMaxWaitTime(newMax);
+            }
+            return;
+        }
+        if (event.getState() != PlayerFishEvent.State.CAUGHT_FISH) return;
+
         plugin.getQuestManager().handleProgress(player, QuestType.FISH_COUNT, "ANY", 1);
 
-        double starChance = plugin.getConfigManager().getConfig().getDouble("survival.fish-star-chance", 0.22);
-        double carpChance = plugin.getConfigManager().getConfig().getDouble("survival.fish-carp-chance", 0.15);
-        double chestChance = plugin.getConfigManager().getConfig().getDouble("survival.fish-chest-chance", 0.08);
+        long now = System.currentTimeMillis();
+        long prev = lastFishMs.getOrDefault(player.getUniqueId(), 0L);
+        int streak = (now - prev <= 90_000L) ? fishStreak.getOrDefault(player.getUniqueId(), 0) + 1 : 1;
+        fishStreak.put(player.getUniqueId(), streak);
+        lastFishMs.put(player.getUniqueId(), now);
 
-        double roll = ThreadLocalRandom.current().nextDouble();
-        String bonusId = null;
-        if (roll < chestChance && (isDeepOrSpecialRealm(player))) {
-            bonusId = "et_abyss_chest";
-        } else if (roll < chestChance + carpChance) {
-            bonusId = "et_twilight_carp";
-        } else if (roll < chestChance + carpChance + starChance) {
-            bonusId = "et_star_fish";
+        ItemStack rod = getActiveRod(player);
+        int luckLevel = rod != null ? rod.getEnchantmentLevel(Enchantment.LUCK_OF_THE_SEA) : 0;
+        boolean storming = player.getWorld().hasStorm();
+        long time = player.getWorld().getTime();
+        boolean isNight = time >= 13000L && time <= 23000L;
+        boolean deepOrRealm = isDeepOrSpecialRealm(player);
+
+        double bonusMult = 1.0 + computeRareChanceBonus(streak, storming, luckLevel);
+        double starChance = plugin.getConfigManager().getConfig().getDouble("survival.fish-star-chance", 0.22) * bonusMult;
+        double carpChance = plugin.getConfigManager().getConfig().getDouble("survival.fish-carp-chance", 0.15) * bonusMult * (isNight ? 1.50 : 1.0);
+        double chestChance = plugin.getConfigManager().getConfig().getDouble("survival.fish-chest-chance", 0.08) * bonusMult;
+        if (!deepOrRealm) {
+            chestChance = (streak >= 6) ? chestChance * 0.50 : 0.0;
         }
 
-        if (bonusId != null) {
-            ItemStack item = plugin.getOraxenHook().createItem(bonusId, 1);
-            if (item != null) {
-                Map<Integer, ItemStack> left = player.getInventory().addItem(item);
-                for (ItemStack drop : left.values()) {
-                    player.getWorld().dropItemNaturally(player.getLocation(), drop);
-                }
-                player.playSound(player.getLocation(), Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 0.8f, 1.4f);
-                plugin.getMessages().send(player, "fish-bonus", Map.of("item", plugin.getOraxenHook().friendlyName(bonusId)));
+        PlayerProfile profile = plugin.getDatabaseManager().getOrLoad(player.getUniqueId(), player.getName());
+        double manaGain = streak >= 5 ? 10.0 : 5.0;
+        if (streak >= 5) {
+            player.giveExp(15);
+        }
+
+        double roll = ThreadLocalRandom.current().nextDouble();
+        if (roll < chestChance) {
+            ItemStack chest = plugin.getOraxenHook().createItem("et_abyss_chest", 1);
+            if (chest != null) {
+                giveItemStack(player, chest);
+                manaGain = 25.0;
+                player.playSound(player.getLocation(), Sound.UI_TOAST_CHALLENGE_COMPLETE, 0.9f, 1.3f);
+                player.getWorld().spawnParticle(Particle.TOTEM_OF_UNDYING, player.getLocation().add(0, 1.0, 0), 18, 0.4, 0.4, 0.4, 0.08);
+                plugin.getMessages().send(player, "fish-legendary", Map.of(
+                        "item", plugin.getOraxenHook().friendlyName("et_abyss_chest")
+                ));
             }
+        } else if (roll < chestChance + carpChance) {
+            ItemStack carp = plugin.getOraxenHook().createItem("et_twilight_carp", 1);
+            if (carp != null) {
+                double kg = ThreadLocalRandom.current().nextDouble(3.5, 12.0);
+                applyFishCatchLore(carp, kg, "<light_purple>Sử Thi</light_purple>");
+                giveItemStack(player, carp);
+                manaGain = 15.0;
+                double vaultBonus = 40.0;
+                if (plugin.getVaultHook().isAvailable()) {
+                    plugin.getVaultHook().deposit(player, vaultBonus);
+                }
+                String vStr = plugin.getVaultHook().isAvailable() ? plugin.getVaultHook().format(vaultBonus) : "40 Vault";
+                player.playSound(player.getLocation(), Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 0.9f, 1.35f);
+                player.getWorld().spawnParticle(Particle.END_ROD, player.getLocation().add(0, 1.0, 0), 14, 0.4, 0.3, 0.4, 0.03);
+                plugin.getMessages().send(player, "fish-epic", Map.of(
+                        "item", String.format(Locale.US, "%s (%.1f kg)", plugin.getOraxenHook().friendlyName("et_twilight_carp"), kg),
+                        "vault", vStr
+                ));
+            }
+        } else if (roll < chestChance + carpChance + starChance) {
+            ItemStack starFish = plugin.getOraxenHook().createItem("et_star_fish", 1);
+            if (starFish != null) {
+                double kg = ThreadLocalRandom.current().nextDouble(1.2, 5.8);
+                applyFishCatchLore(starFish, kg, "<aqua>Hiếm</aqua>");
+                giveItemStack(player, starFish);
+                manaGain = 10.0;
+                player.playSound(player.getLocation(), Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 0.8f, 1.4f);
+                player.getWorld().spawnParticle(Particle.HAPPY_VILLAGER, player.getLocation().add(0, 1.0, 0), 10, 0.3, 0.3, 0.3, 0.02);
+                plugin.getMessages().send(player, "fish-bonus", Map.of(
+                        "item", String.format(Locale.US, "%s (%.1f kg)", plugin.getOraxenHook().friendlyName("et_star_fish"), kg)
+                ));
+            }
+        } else {
+            double extraRoll = ThreadLocalRandom.current().nextDouble();
+            if (extraRoll < 0.10) {
+                giveItem(player, "et_herb_vital", 1);
+            } else if (extraRoll < 0.18) {
+                profile.addCoins(1);
+            }
+        }
+
+        profile.setMana(profile.getMana() + manaGain);
+        profile.markDirty();
+        int bonusPct = (int) Math.round((bonusMult - 1.0) * 100);
+        player.sendActionBar(plugin.getMessages().parse(
+                "<aqua>🎣 Chuỗi câu: <gold>×" + streak + "</gold> <gray>(+" + bonusPct + "% tỉ lệ"
+                        + (isNight ? " · Đêm ×1.5" : "") + (storming ? " · Mưa" : "") + ")</gray> <aqua>+" + (int) manaGain + " Mana</aqua>"
+        ));
+    }
+
+    private ItemStack getActiveRod(Player player) {
+        ItemStack main = player.getInventory().getItemInMainHand();
+        if (main.getType() == Material.FISHING_ROD) return main;
+        ItemStack off = player.getInventory().getItemInOffHand();
+        return off.getType() == Material.FISHING_ROD ? off : null;
+    }
+
+    private void applyFishCatchLore(ItemStack stack, double weightKg, String rarityTag) {
+        ItemMeta meta = stack.getItemMeta();
+        if (meta == null) return;
+        List<Component> lore = meta.lore() != null ? new ArrayList<>(meta.lore()) : new ArrayList<>();
+        lore.add(plugin.getMessages().parse("<gray>• Phẩm chất: " + rarityTag));
+        lore.add(plugin.getMessages().parse(String.format(Locale.US, "<gray>• Trọng lượng: <yellow>%.1f kg</yellow>", weightKg)));
+        meta.lore(lore);
+        stack.setItemMeta(meta);
+    }
+
+    private void giveItemStack(Player player, ItemStack item) {
+        Map<Integer, ItemStack> left = player.getInventory().addItem(item);
+        for (ItemStack drop : left.values()) {
+            player.getWorld().dropItemNaturally(player.getLocation(), drop);
         }
     }
 
@@ -211,7 +330,7 @@ public class SurvivalManager {
         PlayerProfile profile = plugin.getDatabaseManager().getOrLoad(player.getUniqueId(), player.getName());
         profile.addCoins(coins);
 
-        List<String> lootPool = List.of("et_upgrade_stone", "et_mana_elixir", "et_star_fish");
+        List<String> lootPool = List.of("et_upgrade_stone", "et_mana_elixir", "et_star_fish", "et_boss_map");
         String picked = lootPool.get(rnd.nextInt(lootPool.size()));
         int amt = rnd.nextInt(1, 3);
         giveItem(player, picked, amt);

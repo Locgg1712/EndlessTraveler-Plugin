@@ -345,7 +345,13 @@ if ($bad) { exit 1 } else { Write-Host "Đồng bộ OK" }
 ```
 Xem console sau mỗi lệnh. Dừng ngay nếu có `ERROR` hoặc `Configuration Error`.
 
-### 7.3. Checklist in-game đầy đủ
+### 7.3. Checklist in-game đầy đủ (Cập nhật v2.2.1)
+
+**Bổ sung nghiệm thu Cân Bằng v2.2.1:**
+- [ ] **Chặn chế tạo item `et_*`:** Bỏ từng item `et_*` vào bàn 3×3, 2×2, lò nung, anvil sacrifice, smithing, ủ thuốc, composter, dân làng → đều bị chặn; công thức plugin/Oraxen (gồm `et_orb_rebirth` và `et_emblem_chronicle`) vẫn chạy chuẩn.
+- [ ] **1 Boss = 1 Vũ Khí & Chứng Nhận Chương:** Không có vũ khí hay Đá Tinh Luyện trong `/et shop` hoặc phần thưởng quest; 12 Boss rơi 12 vũ khí riêng biệt; 5 Chứng Nhận Chương I–V hợp thành `et_emblem_chronicle` hoạt động tại `/et acc` và Bàn Chế Tạo.
+- [ ] **Boss công trình & Chống One-Hit:** `world-boss.enabled: false`; Boss chỉ xuất hiện tại công trình đúng Chương (hồi 360 phút, max 3/server); không còn `ignoreArmor=true` / `SONIC_BOOM`; không đòn nào vượt trần 35%/50%.
+- [ ] **Lò Rèn & Phụ Kiện:** Trần Lò Rèn theo Chương (`+2/+3/+5/+7/+10`), `+4%/cấp`; Phụ Kiện bị ép trần tổng 4 ô (`+8 HP`, `+3 ST`, `+80 Mana`, `+20% Phép`).
 
 Chuẩn bị: server test có backup, người test dùng client vanilla sạch (offline), ít nhất 2 tài khoản test (một OP, một người thường).
 

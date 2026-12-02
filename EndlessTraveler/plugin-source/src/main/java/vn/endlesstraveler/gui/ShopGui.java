@@ -49,18 +49,24 @@ public class ShopGui {
         for (int i = 0; i < pageSize && (start + i) < all.size(); i++) {
             ShopItem item = all.get(start + i);
             List<String> lore = new ArrayList<>();
-            lore.add("<gray>Số lượng mỗi lần mua: <white>" + item.amount() + "x</white>");
-            if (item.vaultPrice() > 0) {
-                lore.add("<gray>Giá Tiền Vault: <yellow>" + plugin.getVaultHook().format(item.vaultPrice()) + "</yellow>");
-            }
-            if (item.coinsPrice() > 0) {
-                lore.add("<gray>Giá Xu Lữ Khách: <gold>" + item.coinsPrice() + " Xu</gold>");
+            if (item.buyable() && (item.vaultPrice() > 0 || item.coinsPrice() > 0)) {
+                lore.add("<gray>Số lượng mỗi lần mua: <white>" + item.amount() + "x</white>");
+                if (item.vaultPrice() > 0) {
+                    lore.add("<gray>Giá Tiền Vault: <yellow>" + plugin.getVaultHook().format(item.vaultPrice()) + "</yellow>");
+                }
+                if (item.coinsPrice() > 0) {
+                    lore.add("<gray>Giá Xu Lữ Khách: <gold>" + item.coinsPrice() + " Xu</gold>");
+                }
+            } else {
+                lore.add("<dark_gray>Chỉ thu mua (không mở bán)</dark_gray>");
             }
             if (item.sellVault() > 0) {
                 lore.add("<gray>Bán lại (1x): <green>" + plugin.getVaultHook().format(item.sellVault()) + "</green>");
             }
             lore.add("");
-            lore.add("<green>▸ Chuột trái: Mua</green>");
+            if (item.buyable() && (item.vaultPrice() > 0 || item.coinsPrice() > 0)) {
+                lore.add("<green>▸ Chuột trái: Mua</green>");
+            }
             if (item.sellVault() > 0) {
                 lore.add("<aqua>▸ Chuột phải: Bán 1x</aqua>");
             }

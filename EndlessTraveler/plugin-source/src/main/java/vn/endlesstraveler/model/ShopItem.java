@@ -6,6 +6,7 @@ public record ShopItem(
         String id,
         String itemId,
         int amount,
+        boolean buyable,
         double vaultPrice,
         int coinsPrice,
         double sellVault,

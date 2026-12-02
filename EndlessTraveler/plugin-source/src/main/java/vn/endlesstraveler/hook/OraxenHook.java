@@ -72,7 +72,7 @@ public class OraxenHook {
         return createFallbackItem(id, amount);
     }
 
-    public String getItemId(ItemStack stack) {
+    public String getCustomItemId(ItemStack stack) {
         if (stack == null || stack.getType() == Material.AIR) return null;
 
         if (isAvailable()) {
@@ -92,7 +92,13 @@ public class OraxenHook {
                 return pdc;
             }
         }
-        return stack.getType().name();
+        return null;
+    }
+
+    public String getItemId(ItemStack stack) {
+        if (stack == null || stack.getType() == Material.AIR) return null;
+        String custom = getCustomItemId(stack);
+        return custom != null ? custom : stack.getType().name();
     }
 
     public boolean matchesId(ItemStack stack, String targetId) {
@@ -112,6 +118,7 @@ public class OraxenHook {
     private ItemStack createFallbackItem(String id, int amount) {
         Material mat = switch (id) {
             case "et_handbook" -> Material.BOOK;
+            case "et_boss_map" -> Material.FILLED_MAP;
             case "et_coin" -> Material.GOLD_NUGGET;
             case "et_blade_origin" -> Material.IRON_SWORD;
             case "et_blade_twilight" -> Material.DIAMOND_SWORD;
@@ -140,6 +147,7 @@ public class OraxenHook {
             case "et_dish_star_feast" -> Material.COOKED_SALMON;
             case "et_dish_dragon_steak" -> Material.COOKED_BEEF;
             case "et_belt_lantern" -> Material.LANTERN;
+            case "et_emblem_chronicle" -> Material.PAPER;
             case "et_spellbook_fire", "et_spellbook_frost", "et_spellbook_lightning",
                     "et_spellbook_void", "et_spellbook_holy" -> Material.ENCHANTED_BOOK;
             case "et_crown_twilight", "et_crown_lich", "et_crown_frost", "et_mask_echo",
@@ -201,10 +209,14 @@ public class OraxenHook {
             case "et_hat_demon_horns" -> "Sừng Ác Quỷ Vô Tận";
             case "et_hat_witch" -> "Mũ Phù Thủy Hắc Ám";
             case "et_hat_chef" -> "Mũ Đầu Bếp Hoàng Gia";
-            case "et_key_twilight" -> "Chìa Khóa Rừng Mộ Quang";
-            case "et_key_undergarden" -> "Chìa Khóa Vườn Địa Hạ";
-            case "et_key_aether" -> "Chìa Khóa Không Vực Thiên Cảnh";
-            case "et_key_cataclysm" -> "Chìa Khóa Hư Vô Chi Địa";
+            case "et_key_twilight" -> "Ấn Ký Rừng Mộ Quang";
+            case "et_key_undergarden" -> "Ấn Ký Vườn Địa Hạ";
+            case "et_key_aether" -> "Ấn Ký Không Vực Thiên Cảnh";
+            case "et_key_cataclysm" -> "Ấn Ký Hư Vô Chi Địa";
+            case "et_trophy_twilight" -> "Huân Chương: Chinh Phục Mộ Quang";
+            case "et_trophy_abyss" -> "Huân Chương: Tiếng Vọng Địa Hạ";
+            case "et_trophy_aether" -> "Huân Chương: Đỉnh Cao Thiên Cảnh";
+            case "et_trophy_endless" -> "Huân Chương: Vô Tận Lữ Khách";
             case "et_mana_elixir" -> "Linh Dịch Mana";
             case "et_upgrade_stone" -> "Đá Tinh Luyện Dị Giới";
             case "et_herb_vital" -> "Thảo Dược Sinh Mệnh";
@@ -229,6 +241,7 @@ public class OraxenHook {
             case "et_belt_lantern" -> "Đai Đèn Thắt Lưng";
             case "et_emblem_scholar" -> "Huy Hiệu Học Giả";
             case "et_emblem_endless" -> "Huy Hiệu Vô Tận";
+            case "et_emblem_chronicle" -> "Thánh Ấn Biên Niên Lữ Khách";
             case "et_summon_guardian" -> "Đá Triệu Hồi: Hộ Vệ Rừng Sâu";
             case "et_summon_naga" -> "Đá Triệu Hồi: Xà Vương Mộ Quang";
             case "et_summon_lich" -> "Đá Triệu Hồi: Pháp Sư Bất Tử";
@@ -247,6 +260,7 @@ public class OraxenHook {
             case "et_summon_kingslime" -> "Đá Triệu Hồi: Vua Slime Hội Lưu";
             case "et_summon_wroughtnaut" -> "Đá Triệu Hồi: Thiết Giáp Cổ Đại";
             case "et_summon_pumpkinlord" -> "Đá Triệu Hồi: Lãnh Chúa Bí Ngô";
+            case "et_boss_map" -> "Bản Đồ Du Hành Thủ Lĩnh";
             case "CARROT" -> "Cà Rốt";
             case "POTATO" -> "Khoai Tây";
             case "COOKED_BEEF" -> "Thịt Bò Chín";
@@ -257,6 +271,26 @@ public class OraxenHook {
             case "BOWL" -> "Bát Gỗ";
             case "BREAD" -> "Bánh Mì";
             case "BLAZE_POWDER" -> "Bột Quỷ Lửa";
+            case "IRON_INGOT" -> "Phôi Sắt";
+            case "HONEYCOMB" -> "Sáp Ong";
+            case "SLIME_BALL" -> "Bóng Slime";
+            case "PRISMARINE_SHARD" -> "Mảnh Lăng Kính";
+            case "BONE" -> "Xương";
+            case "ENDER_PEARL" -> "Ngọc Ender";
+            case "PACKED_ICE" -> "Băng Nén";
+            case "IRON_BARS" -> "Song Sắt";
+            case "DIAMOND" -> "Kim Cương";
+            case "ECHO_SHARD" -> "Mảnh Vọng Âm";
+            case "CARVED_PUMPKIN" -> "Bí Ngô Khắc";
+            case "BLAZE_ROD" -> "Que Quỷ Lửa";
+            case "IRON_BLOCK" -> "Khối Sắt";
+            case "BLUE_ICE" -> "Băng Xanh";
+            case "MAGMA_CREAM" -> "Kem Dung Nham";
+            case "FEATHER" -> "Lông Vũ";
+            case "GOLDEN_APPLE" -> "Táo Vàng";
+            case "GLOWSTONE_DUST" -> "Bụi Đá Phát Sáng";
+            case "AMETHYST_SHARD" -> "Mảnh Thạch Anh";
+            case "ENDER_EYE" -> "Mắt Ender";
             default -> id;
         };
     }

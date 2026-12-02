@@ -59,6 +59,7 @@ public class EndlessTravelerCommand implements CommandExecutor, TabCompleter {
             case "progress", "stats", "tientrinh" -> ProgressGui.open(plugin, player, 0);
             case "backpack", "bp" -> plugin.getBackpackManager().open(player);
             case "waystone", "ws" -> WaystoneGui.open(plugin, player);
+            case "ritual", "nghithuc" -> plugin.getDungeonBossManager().tryPerformRitualFromCommand(player);
             case "origin", "toc", "element", "he" -> OriginGui.openProfile(plugin, player);
             case "power", "skill" -> plugin.getOriginManager().triggerActivePower(player);
             case "rebirth", "luanhoi" -> RebirthGui.open(plugin, player);
@@ -109,7 +110,7 @@ public class EndlessTravelerCommand implements CommandExecutor, TabCompleter {
             return true;
         }
         if (args.length < 2) {
-            plugin.getMessages().sendRaw(sender, "<yellow>/et admin <reload|give|summon|unlock|coins|worldboss|setorigin|setelement>");
+            plugin.getMessages().sendRaw(sender, "<yellow>/et admin <reload|give|summon|unlock|coins|worldboss|setorigin|setelement|fixend>");
             return true;
         }
 
@@ -165,7 +166,7 @@ public class EndlessTravelerCommand implements CommandExecutor, TabCompleter {
                     }
                     return true;
                 }
-                plugin.getSpellManager().trySummonBoss(player, spec);
+                plugin.getSpellManager().trySummonBoss(player, spec, true);
             }
             case "worldboss" -> {
                 Player initiator = sender instanceof Player p ? p : null;
@@ -257,7 +258,11 @@ public class EndlessTravelerCommand implements CommandExecutor, TabCompleter {
                     plugin.getMessages().sendRaw(sender, "<green>Đã đặt Hệ " + el.plainName() + " cho " + target.getName());
                 }
             }
-            default -> plugin.getMessages().sendRaw(sender, "<yellow>/et admin <reload|give|summon|unlock|coins|worldboss|setorigin|setelement>");
+            case "fixend" -> {
+                boolean awaken = args.length >= 3 && args[2].equalsIgnoreCase("awaken");
+                plugin.getEndDragonFixManager().forceFixEnd(sender, awaken);
+            }
+            default -> plugin.getMessages().sendRaw(sender, "<yellow>/et admin <reload|give|summon|unlock|coins|worldboss|setorigin|setelement|fixend>");
         }
         return true;
     }
@@ -266,13 +271,13 @@ public class EndlessTravelerCommand implements CommandExecutor, TabCompleter {
     public @Nullable List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command, @NotNull String alias, @NotNull String[] args) {
         if (args.length == 1) {
             List<String> list = new ArrayList<>(List.of("quests", "shop", "titles",
-                    "accessories", "forge", "cook", "pet", "top", "progress", "backpack", "waystone",
+                    "accessories", "forge", "cook", "pet", "top", "progress", "backpack", "waystone", "ritual",
                     "origin", "element", "power", "rebirth", "guide", "hud", "regiontitle", "handbook"));
             if (sender.hasPermission("endlesstraveler.admin")) list.add("admin");
             return filter(list, args[0]);
         }
         if (args.length == 2 && args[0].equalsIgnoreCase("admin") && sender.hasPermission("endlesstraveler.admin")) {
-            return filter(List.of("reload", "give", "summon", "worldboss", "unlock", "coins", "setorigin", "setelement"), args[1]);
+            return filter(List.of("reload", "give", "summon", "worldboss", "unlock", "coins", "setorigin", "setelement", "fixend"), args[1]);
         }
         if (args[0].equalsIgnoreCase("admin") && sender.hasPermission("endlesstraveler.admin")) {
             String sub = args[1].toLowerCase(Locale.ROOT);
@@ -280,13 +285,14 @@ public class EndlessTravelerCommand implements CommandExecutor, TabCompleter {
                 return switch (sub) {
                     case "give", "unlock", "coins", "setorigin", "setelement" -> filter(Bukkit.getOnlinePlayers().stream().map(Player::getName).toList(), args[2]);
                     case "summon", "worldboss" -> filter(new ArrayList<>(plugin.getBossVisualManager().getBossIds()), args[2]);
+                    case "fixend" -> filter(List.of("awaken"), args[2]);
                     default -> List.of();
                 };
             }
             if (args.length == 4) {
                 return switch (sub) {
                     case "give" -> filter(List.of(
-                            "et_handbook", "et_guide_book", "et_coin", "et_mana_elixir", "et_upgrade_stone", "et_orb_rebirth",
+                            "et_handbook", "et_guide_book", "et_boss_map", "et_coin", "et_mana_elixir", "et_upgrade_stone", "et_orb_rebirth",
                             "et_herb_vital", "et_stew_traveler", "et_honey_cake", "et_star_fish",
                             "et_twilight_carp", "et_abyss_chest", "et_dish_herb_soup", "et_dish_star_feast", "et_dish_dragon_steak",
                             "et_blade_origin", "et_blade_twilight", "et_staff_lich", "et_staff_frost",
@@ -297,7 +303,8 @@ public class EndlessTravelerCommand implements CommandExecutor, TabCompleter {
                             "et_spellbook_fire", "et_spellbook_frost", "et_spellbook_lightning", "et_spellbook_void", "et_spellbook_holy",
                             "et_ring_mana", "et_ring_power", "et_ring_vampiric",
                             "et_amulet_vitality", "et_amulet_wind", "et_belt_lantern",
-                            "et_emblem_scholar", "et_emblem_endless",
+                            "et_emblem_scholar", "et_emblem_endless", "et_emblem_chronicle",
+                            "et_trophy_twilight", "et_trophy_abyss", "et_trophy_aether", "et_trophy_endless",
                             "et_key_twilight", "et_key_undergarden", "et_key_aether", "et_key_cataclysm",
                             "et_summon_guardian", "et_summon_naga", "et_summon_lich", "et_summon_snowqueen",
                             "et_summon_forgotten", "et_summon_echo", "et_summon_valkyrie",

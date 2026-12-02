@@ -1,6 +1,7 @@
 # ==============================================================================
-# EndlessTraveler - Cấu hình các Dị Giới (Realms)
-# Hỗ trợ Multiverse-Core hoặc fallback sang world mặc định nếu chưa tạo world riêng.
+# [DEPRECATED từ v2.2.0] Hệ thống Dịch Chuyển Dị Giới (/et realms) đã ngừng sử dụng.
+# Các ấn ký et_key_* hiện là Chứng Nhận hoàn thành Chương I–IV để hợp thành
+# Thánh Ấn Biên Niên Lữ Khách (et_emblem_chronicle). File giữ lại để tương thích.
 # ==============================================================================
 
 realms:

@@ -1,5 +1,5 @@
 # ==============================================================================
-# EndlessTraveler - Ngoại Hình Boss Offline-Mode Safe & Đá Triệu Hồi (v2.0.0)
+# EndlessTraveler - Ngoại Hình Boss Offline-Mode Safe & Đá Triệu Hồi (v2.2.1)
 # ==============================================================================
 
 bosses:
@@ -34,7 +34,7 @@ bosses:
     display-name: "<aqua><bold>Nữ Hoàng Băng Tuyết</bold></aqua>"
     scale: 1.45
     helmet-oraxen-id: "et_crown_frost"
-    mainhand-oraxen-id: "et_staff_frost"
+    mainhand-oraxen-id: ""
     glowing: true
     aura-particle: "SNOWFLAKE"
     summon-item-id: "et_summon_snowqueen"
@@ -43,7 +43,7 @@ bosses:
     display-name: "<dark_aqua><bold>Kẻ Quên Lãng</bold></dark_aqua>"
     scale: 1.55
     helmet-oraxen-id: "et_mask_echo"
-    mainhand-oraxen-id: "et_blade_echo"
+    mainhand-oraxen-id: ""
     glowing: false
     aura-particle: "SOUL_FIRE_FLAME"
     summon-item-id: "et_summon_forgotten"
@@ -52,7 +52,7 @@ bosses:
     display-name: "<blue><bold>Tiếng Vọng Viễn Cổ</bold></blue>"
     scale: 1.25
     helmet-oraxen-id: "et_mask_echo"
-    mainhand-oraxen-id: "et_blade_echo"
+    mainhand-oraxen-id: "et_dagger_shadow"
     glowing: true
     aura-particle: "SCULK_SOUL"
     summon-item-id: "et_summon_echo"
@@ -70,7 +70,7 @@ bosses:
     display-name: "<gold><bold>Thái Dương Thần</bold></gold>"
     scale: 1.55
     helmet-oraxen-id: "et_halo_valkyrie"
-    mainhand-oraxen-id: "et_spear_valkyrie"
+    mainhand-oraxen-id: ""
     glowing: true
     aura-particle: "FLAME"
     summon-item-id: "et_summon_sunspirit"
@@ -79,7 +79,7 @@ bosses:
     display-name: "<red><bold>Hỏa Băng Song Đế</bold></red>"
     scale: 1.60
     helmet-oraxen-id: "et_crown_frost"
-    mainhand-oraxen-id: "et_greatsword_endless"
+    mainhand-oraxen-id: ""
     glowing: true
     aura-particle: "FLAME"
     summon-item-id: "et_summon_frostfire"
@@ -151,7 +151,7 @@ bosses:
     display-name: "<gray><bold>Thiết Giáp Cổ Đại</bold></gray>"
     scale: 1.60
     helmet-oraxen-id: "et_mask_echo"
-    mainhand-oraxen-id: "et_gauntlet_titan"
+    mainhand-oraxen-id: ""
     glowing: false
     aura-particle: "CRIT"
     summon-item-id: "et_summon_wroughtnaut"
@@ -160,7 +160,7 @@ bosses:
     display-name: "<gold><bold>Lãnh Chúa Bí Ngô</bold></gold>"
     scale: 1.50
     helmet-oraxen-id: "et_hat_demon_horns"
-    mainhand-oraxen-id: "et_scythe_reaper"
+    mainhand-oraxen-id: ""
     glowing: true
     aura-particle: "FLAME"
     summon-item-id: "et_summon_pumpkinlord"

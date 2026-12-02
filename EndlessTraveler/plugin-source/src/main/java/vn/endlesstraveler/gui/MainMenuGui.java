@@ -131,8 +131,8 @@ public class MainMenuGui {
         menu.setItem(28, MenuHolder.makeIcon(plugin, Material.GOLD_INGOT,
                 "<gold><bold>🪙 Vô Tận Lữ Quán (Cửa Hàng)</bold></gold>",
                 List.of(
-                        "<gray>Mua Đá Triệu Hồi, Sách Phép, Phụ Kiện,",
-                        "<gray>Linh Dịch Mana và nguyên liệu quý.",
+                        "<gray>Mua Linh Dịch Mana, Ẩm thực, Ba Lô,",
+                        "<gray>Waystone & phụ kiện khởi đầu (Nhẫn Ma Lực, Đai Đèn).",
                         "",
                         "<yellow>▸ Click để mở Cửa Hàng"
                 ), false), (p, c) -> {

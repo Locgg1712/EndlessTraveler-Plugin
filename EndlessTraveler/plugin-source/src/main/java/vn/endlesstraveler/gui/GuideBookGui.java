@@ -68,24 +68,20 @@ public class GuideBookGui {
                                 + "<black>Bóng Tối > Thổ/Phong"
                 ),
                 page(plugin,
-                        "<dark_purple><bold>4. NGỌC LUÂN HỒI</bold></dark_purple>\n"
+                        "<dark_purple><bold>4. NGỌC LUÂN HỒI & THÁNH ẤN</bold></dark_purple>\n"
                                 + "<dark_gray>------------------</dark_gray>\n"
-                                + "<black>Chế tạo <dark_purple>Ngọc Luân Hồi</dark_purple> trên Bàn Chế Tạo 3x3 để đổi Tộc & Hệ:\n\n"
-                                + "<dark_blue>  A  -  D  -  A\n"
-                                + "  B  -  E  -  B\n"
-                                + "  A  -  D  -  A</dark_blue>\n\n"
-                                + "<dark_gray>A: Mảnh Thạch Anh\n"
-                                + "D: Kim Cương | B: Bột Blaze\n"
-                                + "E: Mắt Ender\n"
-                                + "<black>Chuột phải vào Ngọc để đổi!"
+                                + "<black>Chế tạo <dark_purple>Ngọc Luân Hồi</dark_purple> trên Bàn 3x3 để đổi Tộc & Hệ:\n"
+                                + "<dark_blue>A-D-A / B-E-B / A-D-A</dark_blue>\n"
+                                + "<dark_gray>(A=Thạch Anh, D=Kim Cương, B=Bột Blaze, E=Mắt Ender)\n\n"
+                                + "<dark_green><bold>Chứng Nhận Chương:</bold></dark_green>\n"
+                                + "<black>Tụ tập đủ 5 Chứng Nhận Chương I–V hợp thành <dark_blue>Thánh Ấn Biên Niên</dark_blue> tại /et acc!"
                 ),
                 page(plugin,
-                        "<dark_red><bold>5. CHIẾN ĐẤU & PHẢN ĐÒN</bold></dark_red>\n"
+                        "<dark_red><bold>5. CHIẾN ĐẤU & VŨ KHÍ BOSS</bold></dark_red>\n"
                                 + "<dark_gray>------------------</dark_gray>\n"
-                                + "<black><bold>Combo 3 Đòn:</bold> Chém đủ nhịp 3 nhát liên tiếp sẽ gây <dark_red>115%</dark_red> → <dark_red>135% + Quét AOE</dark_red>.\n\n"
-                                + "<dark_blue><bold>Phản Đòn Khiên (Parry):</bold></dark_blue>\n"
-                                + "<black>Giơ khiên đúng lúc kẻ địch vừa chém trúng để giảm 85% ST, hất văng & hồi <dark_aqua>+15 Mana</dark_aqua>!\n"
-                                + "<dark_gray>Khiên Medusa: Hóa đá quái."
+                                + "<black><bold>1 Boss = 1 Vũ Khí:</bold> 12 Vũ khí & Khiên 3D chỉ rơi độc quyền từ Boss (không bán Shop).\n\n"
+                                + "<black><bold>Combo 3 Đòn:</bold> 115% → 135% + Quét AOE.\n"
+                                + "<dark_blue><bold>Phản Đòn (Parry):</bold></dark_blue> Giơ khiên đúng lúc giảm 85% ST, phản ST & hồi <dark_aqua>+15~20 Mana</dark_aqua>!"
                 ),
                 page(plugin,
                         "<dark_aqua><bold>6. MANA & PHÉP THUẬT</bold></dark_aqua>\n"
@@ -102,10 +98,10 @@ public class GuideBookGui {
                         "<dark_green><bold>7. PHỤ KIỆN, RÈN & PET</bold></dark_green>\n"
                                 + "<dark_gray>------------------</dark_gray>\n"
                                 + "<dark_purple>▸ Phụ Kiện (/et acc):</dark_purple>\n"
-                                + "<black>4 ô Nhẫn, Dây Chuyền, Đai Đèn (tự phát sáng), Huy Hiệu. Đeo trực tiếp không cần cầm!\n\n"
+                                + "<black>4 ô + hợp thành <dark_blue>Thánh Ấn Biên Niên</dark_blue> từ 5 Chứng Nhận Chương!\n\n"
                                 + "<gold>▸ Lò Rèn (/et forge):</gold>\n"
-                                + "<black>Nâng cấp vũ khí/sách <dark_red>+1~+10</dark_red>.\n\n"
-                                + "<dark_aqua>▸ Pet (/et pet):</dark_aqua> Mua bằng Tiền+Xu; có Máu riêng (chết chờ 120s hồi sinh)."
+                                + "<black>Mỗi cấp +4% ST/Phép. Trần theo Chương: I(+2) · II(+3) · III(+5) · IV(+7) · V(+10).\n\n"
+                                + "<dark_aqua>▸ Pet (/et pet):</dark_aqua> Có Máu riêng (chết chờ 120s)."
                 ),
                 page(plugin,
                         "<gold><bold>8. SINH TỒN & TIỆN ÍCH</bold></gold>\n"
@@ -116,13 +112,13 @@ public class GuideBookGui {
                                 + "<black>• <dark_blue>Câu Cá:</dark_blue> Rớt Cá Ánh Sao & Rương Vực Sâu."
                 ),
                 page(plugin,
-                        "<dark_red><bold>9. CỐT TRUYỆN & SĂN RỒNG</bold></dark_red>\n"
+                        "<dark_red><bold>9. CỐT TRUYỆN & SĂN BOSS</bold></dark_red>\n"
                                 + "<dark_gray>------------------</dark_gray>\n"
-                                + "<black>Chinh phục Chương I → V qua Overworld, Địa Ngục (Incendium) & The End (Stellarity).\n\n"
-                                + "<dark_red><bold>Cách Triệu Hồi Rồng/Boss:</bold></dark_red>\n"
-                                + "<black>1. Mua Đá Triệu Hồi ở <dark_blue>/et shop</dark_blue> rồi chuột phải xuống đất.\n"
-                                + "<black>2. Bước vào Lâu Đài / Hầm Ngục lớn Boss tự thức tỉnh!\n"
-                                + "<black>3. Săn Ender Dragon tại The End."
+                                + "<black>Chinh phục Chương I → V qua Overworld, Nether (Incendium) & The End (Stellarity).\n\n"
+                                + "<dark_red><bold>Luật Boss Công Trình:</bold></dark_red>\n"
+                                + "<black>1. Boss chỉ xuất hiện tại công trình đúng Chương (hồi 6h).\n"
+                                + "<black>2. Đá Triệu Hồi (từ Quest) chỉ dùng trong công trình đúng loại.\n"
+                                + "<black>3. Hạ Boss nhận Vũ Khí độc quyền & Đá Tinh Luyện!"
                 ),
                 page(plugin,
                         "<dark_blue><bold>10. LỆNH HỮU ÍCH</bold></dark_blue>\n"

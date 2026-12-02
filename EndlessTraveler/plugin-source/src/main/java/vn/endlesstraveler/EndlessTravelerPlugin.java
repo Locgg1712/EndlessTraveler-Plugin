@@ -11,6 +11,7 @@ import vn.endlesstraveler.hook.MythicMobsHook;
 import vn.endlesstraveler.hook.OraxenHook;
 import vn.endlesstraveler.hook.PapiExpansion;
 import vn.endlesstraveler.hook.VaultHook;
+import vn.endlesstraveler.listener.CustomItemProtectionListener;
 import vn.endlesstraveler.listener.MythicMobsListener;
 import vn.endlesstraveler.listener.PlayerActivityListener;
 import vn.endlesstraveler.manager.*;
@@ -41,6 +42,8 @@ public class EndlessTravelerPlugin extends JavaPlugin {
     private OriginManager originManager;
     private RecipeManager recipeManager;
     private ShopManager shopManager;
+    private EndDragonFixManager endDragonFixManager;
+    private RetiredItemRecallManager retiredItemRecallManager;
 
     @Override
     public void onEnable() {
@@ -74,6 +77,8 @@ public class EndlessTravelerPlugin extends JavaPlugin {
             Bukkit.getScheduler().runTaskLater(this, () -> this.recipeManager.registerAll(), 40L);
         }
         this.shopManager = new ShopManager(this);
+        this.endDragonFixManager = new EndDragonFixManager(this);
+        this.retiredItemRecallManager = new RetiredItemRecallManager(this);
 
         var pm = getServer().getPluginManager();
         pm.registerEvents(new GuiListener(), this);
@@ -83,6 +88,9 @@ public class EndlessTravelerPlugin extends JavaPlugin {
         pm.registerEvents(elementManager, this);
         pm.registerEvents(originManager, this);
         pm.registerEvents(recipeManager, this);
+        pm.registerEvents(new CustomItemProtectionListener(this), this);
+        pm.registerEvents(endDragonFixManager, this);
+        pm.registerEvents(retiredItemRecallManager, this);
         pm.registerEvents(new PlayerActivityListener(this), this);
         if (mythicMobsHook.isAvailable()) {
             pm.registerEvents(new MythicMobsListener(this), this);
@@ -114,6 +122,7 @@ public class EndlessTravelerPlugin extends JavaPlugin {
         if (worldBossManager != null) worldBossManager.shutdown();
         if (dungeonBossManager != null) dungeonBossManager.shutdown();
         if (originManager != null) originManager.shutdown();
+        if (endDragonFixManager != null) endDragonFixManager.shutdown();
         if (recipeManager != null) recipeManager.clearRegistered();
         if (databaseManager != null) {
             databaseManager.close();
@@ -130,6 +139,7 @@ public class EndlessTravelerPlugin extends JavaPlugin {
         spellManager.restartTask();
         worldBossManager.restartTimer();
         dungeonBossManager.restartTask();
+        if (endDragonFixManager != null) endDragonFixManager.restartTask();
         recipeManager.registerAll();
         vaultHook.setup();
     }
@@ -158,4 +168,6 @@ public class EndlessTravelerPlugin extends JavaPlugin {
     public OriginManager getOriginManager() { return originManager; }
     public RecipeManager getRecipeManager() { return recipeManager; }
     public ShopManager getShopManager() { return shopManager; }
+    public EndDragonFixManager getEndDragonFixManager() { return endDragonFixManager; }
+    public RetiredItemRecallManager getRetiredItemRecallManager() { return retiredItemRecallManager; }
 }

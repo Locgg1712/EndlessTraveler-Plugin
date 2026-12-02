@@ -36,6 +36,7 @@ public class ShopManager {
                     id,
                     s.getString("item-id", id),
                     Math.max(1, s.getInt("amount", 1)),
+                    s.getBoolean("buyable", true),
                     Math.max(0.0, s.getDouble("vault-price", 0.0)),
                     Math.max(0, s.getInt("coins-price", 0)),
                     Math.max(0.0, s.getDouble("sell-vault", 0.0)),
@@ -53,6 +54,11 @@ public class ShopManager {
     }
 
     public void buy(Player player, ShopItem shopItem) {
+        if (!shopItem.buyable() || (shopItem.vaultPrice() <= 0.0 && shopItem.coinsPrice() <= 0)) {
+            plugin.getMessages().send(player, "shop-not-buyable");
+            player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 0.8f, 1.0f);
+            return;
+        }
         PlayerProfile profile = plugin.getDatabaseManager().getOrLoad(player.getUniqueId(), player.getName());
         if (shopItem.coinsPrice() > 0 && profile.getCoins() < shopItem.coinsPrice()) {
             plugin.getMessages().send(player, "shop-not-enough-coins", Map.of("coins", String.valueOf(shopItem.coinsPrice())));
@@ -91,21 +97,28 @@ public class ShopManager {
             plugin.getMessages().send(player, "shop-not-sellable");
             return;
         }
-        int has = plugin.getQuestManager().countMatchingItems(player, shopItem.itemId());
-        if (has < 1) {
+        boolean expectCustom = shopItem.itemId().toLowerCase(Locale.ROOT).startsWith("et_");
+        ItemStack[] contents = player.getInventory().getContents();
+        int soldIndex = -1;
+        for (int i = 0; i < contents.length; i++) {
+            ItemStack item = contents[i];
+            if (item == null || item.getType() == Material.AIR) continue;
+            if (!expectCustom && plugin.getOraxenHook().getCustomItemId(item) != null) {
+                continue; // Never sell custom et_* items as vanilla ingredients
+            }
+            if (plugin.getOraxenHook().matchesId(item, shopItem.itemId())) {
+                soldIndex = i;
+                break;
+            }
+        }
+        if (soldIndex < 0) {
             plugin.getMessages().send(player, "shop-missing-item");
             return;
         }
-        ItemStack[] contents = player.getInventory().getContents();
-        for (int i = 0; i < contents.length; i++) {
-            ItemStack item = contents[i];
-            if (plugin.getOraxenHook().matchesId(item, shopItem.itemId())) {
-                item.setAmount(item.getAmount() - 1);
-                if (item.getAmount() <= 0) {
-                    player.getInventory().setItem(i, null);
-                }
-                break;
-            }
+        ItemStack sold = contents[soldIndex];
+        sold.setAmount(sold.getAmount() - 1);
+        if (sold.getAmount() <= 0) {
+            player.getInventory().setItem(soldIndex, null);
         }
         plugin.getVaultHook().deposit(player, shopItem.sellVault());
         plugin.getMessages().send(player, "shop-sold", Map.of(

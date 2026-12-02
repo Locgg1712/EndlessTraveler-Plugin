@@ -1,35 +1,40 @@
 # ==============================================================================
-# EndlessTraveler - Cửa Hàng Lữ Khách (无际旅铺) v2.0.0
+# EndlessTraveler - Cửa Hàng Lữ Khách (无际旅铺) v2.2.1
+# Chi ban vat pham tien ich, thuc an, phu kien co ban; khong ban vu khi/da/trieu hoi.
 # ==============================================================================
 
 shop:
   handbook:
     item-id: "et_handbook"
     amount: 1
+    buyable: true
     vault-price: 50.0
     coins-price: 0
     sell-vault: 0.0
     icon-material: "BOOK"
 
+  boss_map:
+    item-id: "et_boss_map"
+    amount: 1
+    buyable: true
+    vault-price: 150.0
+    coins-price: 0
+    sell-vault: 0.0
+    icon-material: "FILLED_MAP"
+
   mana_elixir:
     item-id: "et_mana_elixir"
     amount: 2
+    buyable: true
     vault-price: 250.0
     coins-price: 1
     sell-vault: 40.0
     icon-material: "POTION"
 
-  upgrade_stone:
-    item-id: "et_upgrade_stone"
-    amount: 1
-    vault-price: 450.0
-    coins-price: 2
-    sell-vault: 120.0
-    icon-material: "QUARTZ"
-
   herb_vital:
     item-id: "et_herb_vital"
     amount: 2
+    buyable: true
     vault-price: 160.0
     coins-price: 0
     sell-vault: 20.0
@@ -38,6 +43,7 @@ shop:
   stew_traveler:
     item-id: "et_stew_traveler"
     amount: 3
+    buyable: true
     vault-price: 180.0
     coins-price: 0
     sell-vault: 20.0
@@ -46,270 +52,34 @@ shop:
   honey_cake:
     item-id: "et_honey_cake"
     amount: 2
+    buyable: true
     vault-price: 220.0
     coins-price: 0
     sell-vault: 25.0
     icon-material: "PUMPKIN_PIE"
 
-  summon_guardian:
-    item-id: "et_summon_guardian"
-    amount: 1
-    vault-price: 400.0
-    coins-price: 1
-    sell-vault: 0.0
-    icon-material: "EMERALD"
-
-  summon_naga:
-    item-id: "et_summon_naga"
-    amount: 1
-    vault-price: 800.0
-    coins-price: 2
-    sell-vault: 0.0
-    icon-material: "EMERALD"
-
-  summon_honeyqueen:
-    item-id: "et_summon_honeyqueen"
-    amount: 1
-    vault-price: 900.0
-    coins-price: 2
-    sell-vault: 0.0
-    icon-material: "HONEYCOMB"
-
-  summon_lich:
-    item-id: "et_summon_lich"
-    amount: 1
-    vault-price: 1000.0
-    coins-price: 3
-    sell-vault: 0.0
-    icon-material: "AMETHYST_SHARD"
-
-  summon_snowqueen:
-    item-id: "et_summon_snowqueen"
-    amount: 1
-    vault-price: 1200.0
-    coins-price: 3
-    sell-vault: 0.0
-    icon-material: "PRISMARINE_CRYSTALS"
-
-  summon_cellwarden:
-    item-id: "et_summon_cellwarden"
-    amount: 1
-    vault-price: 1400.0
-    coins-price: 3
-    sell-vault: 0.0
-    icon-material: "IRON_NUGGET"
-
-  summon_forgotten:
-    item-id: "et_summon_forgotten"
-    amount: 1
-    vault-price: 1600.0
-    coins-price: 4
-    sell-vault: 0.0
-    icon-material: "ECHO_SHARD"
-
-  summon_echo:
-    item-id: "et_summon_echo"
-    amount: 1
-    vault-price: 2000.0
-    coins-price: 5
-    sell-vault: 0.0
-    icon-material: "ECHO_SHARD"
-
-  summon_valkyrie:
-    item-id: "et_summon_valkyrie"
-    amount: 1
-    vault-price: 2600.0
-    coins-price: 6
-    sell-vault: 0.0
-    icon-material: "NETHER_STAR"
-
-  summon_sunspirit:
-    item-id: "et_summon_sunspirit"
-    amount: 1
-    vault-price: 3000.0
-    coins-price: 7
-    sell-vault: 0.0
-    icon-material: "FIRE_CHARGE"
-
-  summon_frostdragon:
-    item-id: "et_summon_frostdragon"
-    amount: 1
-    vault-price: 3200.0
-    coins-price: 7
-    sell-vault: 0.0
-    icon-material: "BLUE_ICE"
-
-  summon_firedragon:
-    item-id: "et_summon_firedragon"
-    amount: 1
-    vault-price: 3400.0
-    coins-price: 8
-    sell-vault: 0.0
-    icon-material: "BLAZE_POWDER"
-
-  summon_starlight:
-    item-id: "et_summon_starlight"
-    amount: 1
-    vault-price: 3600.0
-    coins-price: 8
-    sell-vault: 0.0
-    icon-material: "AMETHYST_SHARD"
-
-  summon_frostfire:
-    item-id: "et_summon_frostfire"
-    amount: 1
-    vault-price: 3800.0
-    coins-price: 8
-    sell-vault: 0.0
-    icon-material: "NETHER_STAR"
-
-  summon_overlord:
-    item-id: "et_summon_overlord"
-    amount: 1
-    vault-price: 5000.0
-    coins-price: 12
-    sell-vault: 0.0
-    icon-material: "NETHER_STAR"
-
-  blade_twilight:
-    item-id: "et_blade_twilight"
-    amount: 1
-    vault-price: 2500.0
-    coins-price: 8
-    sell-vault: 500.0
-    icon-material: "DIAMOND_SWORD"
-
-  staff_lich:
-    item-id: "et_staff_lich"
-    amount: 1
-    vault-price: 3200.0
-    coins-price: 10
-    sell-vault: 600.0
-    icon-material: "BLAZE_ROD"
-
-  staff_frost:
-    item-id: "et_staff_frost"
-    amount: 1
-    vault-price: 3500.0
-    coins-price: 10
-    sell-vault: 650.0
-    icon-material: "DIAMOND_HOE"
-
-  blade_echo:
-    item-id: "et_blade_echo"
-    amount: 1
-    vault-price: 5500.0
-    coins-price: 15
-    sell-vault: 1000.0
-    icon-material: "NETHERITE_SWORD"
-
-  spear_valkyrie:
-    item-id: "et_spear_valkyrie"
-    amount: 1
-    vault-price: 7500.0
-    coins-price: 20
-    sell-vault: 1400.0
-    icon-material: "TRIDENT"
-
-  spellbook_fire:
-    item-id: "et_spellbook_fire"
-    amount: 1
-    vault-price: 2800.0
-    coins-price: 8
-    sell-vault: 500.0
-    icon-material: "ENCHANTED_BOOK"
-
-  spellbook_frost:
-    item-id: "et_spellbook_frost"
-    amount: 1
-    vault-price: 2800.0
-    coins-price: 8
-    sell-vault: 500.0
-    icon-material: "ENCHANTED_BOOK"
-
-  spellbook_lightning:
-    item-id: "et_spellbook_lightning"
-    amount: 1
-    vault-price: 3400.0
-    coins-price: 10
-    sell-vault: 650.0
-    icon-material: "ENCHANTED_BOOK"
-
-  spellbook_void:
-    item-id: "et_spellbook_void"
-    amount: 1
-    vault-price: 4200.0
-    coins-price: 12
-    sell-vault: 800.0
-    icon-material: "ENCHANTED_BOOK"
-
-  spellbook_holy:
-    item-id: "et_spellbook_holy"
-    amount: 1
-    vault-price: 4200.0
-    coins-price: 12
-    sell-vault: 800.0
-    icon-material: "ENCHANTED_BOOK"
-
   ring_mana:
     item-id: "et_ring_mana"
     amount: 1
+    buyable: true
     vault-price: 2200.0
     coins-price: 6
     sell-vault: 400.0
     icon-material: "PAPER"
 
-  ring_power:
-    item-id: "et_ring_power"
-    amount: 1
-    vault-price: 2600.0
-    coins-price: 8
-    sell-vault: 500.0
-    icon-material: "PAPER"
-
-  ring_vampiric:
-    item-id: "et_ring_vampiric"
-    amount: 1
-    vault-price: 3500.0
-    coins-price: 10
-    sell-vault: 700.0
-    icon-material: "PAPER"
-
-  amulet_vitality:
-    item-id: "et_amulet_vitality"
-    amount: 1
-    vault-price: 2400.0
-    coins-price: 7
-    sell-vault: 450.0
-    icon-material: "PAPER"
-
-  amulet_wind:
-    item-id: "et_amulet_wind"
-    amount: 1
-    vault-price: 2400.0
-    coins-price: 7
-    sell-vault: 450.0
-    icon-material: "PAPER"
-
   belt_lantern:
     item-id: "et_belt_lantern"
     amount: 1
+    buyable: true
     vault-price: 1800.0
     coins-price: 5
     sell-vault: 350.0
     icon-material: "LANTERN"
 
-  emblem_scholar:
-    item-id: "et_emblem_scholar"
-    amount: 1
-    vault-price: 3000.0
-    coins-price: 9
-    sell-vault: 600.0
-    icon-material: "PAPER"
-
   backpack:
     item-id: "et_backpack"
     amount: 1
+    buyable: true
     vault-price: 1500.0
     coins-price: 4
     sell-vault: 0.0
@@ -318,103 +88,109 @@ shop:
   waystone_scroll:
     item-id: "et_waystone_scroll"
     amount: 1
+    buyable: true
     vault-price: 900.0
     coins-price: 2
     sell-vault: 0.0
     icon-material: "PAPER"
 
-  summon_kingslime:
-    item-id: "et_summon_kingslime"
-    amount: 1
-    vault-price: 1300.0
-    coins-price: 3
-    sell-vault: 0.0
-    icon-material: "SLIME_BALL"
+  # --- Nguyên Liệu Nấu Ăn (/et cook) ---
+  ing_carrot:
+    item-id: "CARROT"
+    amount: 4
+    buyable: true
+    vault-price: 40.0
+    coins-price: 0
+    sell-vault: 5.0
+    icon-material: "CARROT"
 
-  summon_wroughtnaut:
-    item-id: "et_summon_wroughtnaut"
-    amount: 1
-    vault-price: 2400.0
-    coins-price: 6
-    sell-vault: 0.0
-    icon-material: "IRON_INGOT"
+  ing_potato:
+    item-id: "POTATO"
+    amount: 4
+    buyable: true
+    vault-price: 40.0
+    coins-price: 0
+    sell-vault: 5.0
+    icon-material: "POTATO"
 
-  summon_pumpkinlord:
-    item-id: "et_summon_pumpkinlord"
-    amount: 1
-    vault-price: 2200.0
-    coins-price: 5
-    sell-vault: 0.0
-    icon-material: "CARVED_PUMPKIN"
+  ing_wheat:
+    item-id: "WHEAT"
+    amount: 6
+    buyable: true
+    vault-price: 50.0
+    coins-price: 0
+    sell-vault: 5.0
+    icon-material: "WHEAT"
 
-  scythe_reaper:
-    item-id: "et_scythe_reaper"
-    amount: 1
-    vault-price: 4800.0
-    coins-price: 14
-    sell-vault: 950.0
-    icon-material: "NETHERITE_HOE"
+  ing_sugar:
+    item-id: "SUGAR"
+    amount: 4
+    buyable: true
+    vault-price: 45.0
+    coins-price: 0
+    sell-vault: 5.0
+    icon-material: "SUGAR"
 
-  greatsword_surtr:
-    item-id: "et_greatsword_surtr"
-    amount: 1
-    vault-price: 6200.0
-    coins-price: 17
-    sell-vault: 1200.0
-    icon-material: "NETHERITE_SWORD"
+  ing_bread:
+    item-id: "BREAD"
+    amount: 4
+    buyable: true
+    vault-price: 60.0
+    coins-price: 0
+    sell-vault: 8.0
+    icon-material: "BREAD"
 
-  trident_aegir:
-    item-id: "et_trident_aegir"
-    amount: 1
-    vault-price: 5200.0
-    coins-price: 15
-    sell-vault: 1000.0
-    icon-material: "TRIDENT"
+  ing_mushroom:
+    item-id: "BROWN_MUSHROOM"
+    amount: 4
+    buyable: true
+    vault-price: 60.0
+    coins-price: 0
+    sell-vault: 8.0
+    icon-material: "BROWN_MUSHROOM"
 
-  hammer_mjolnir:
-    item-id: "et_hammer_mjolnir"
-    amount: 1
-    vault-price: 5800.0
-    coins-price: 16
-    sell-vault: 1100.0
-    icon-material: "MACE"
+  ing_honey:
+    item-id: "HONEY_BOTTLE"
+    amount: 2
+    buyable: true
+    vault-price: 90.0
+    coins-price: 0
+    sell-vault: 15.0
+    icon-material: "HONEY_BOTTLE"
 
-  dagger_shadow:
-    item-id: "et_dagger_shadow"
-    amount: 1
-    vault-price: 2400.0
-    coins-price: 7
-    sell-vault: 450.0
-    icon-material: "DIAMOND_SWORD"
+  ing_beef:
+    item-id: "COOKED_BEEF"
+    amount: 3
+    buyable: true
+    vault-price: 110.0
+    coins-price: 0
+    sell-vault: 18.0
+    icon-material: "COOKED_BEEF"
 
-  staff_snake:
-    item-id: "et_staff_snake"
-    amount: 1
-    vault-price: 3000.0
-    coins-price: 9
-    sell-vault: 580.0
-    icon-material: "BLAZE_ROD"
+  ing_blaze_powder:
+    item-id: "BLAZE_POWDER"
+    amount: 2
+    buyable: true
+    vault-price: 180.0
+    coins-price: 0
+    sell-vault: 25.0
+    icon-material: "BLAZE_POWDER"
 
-  gauntlet_titan:
-    item-id: "et_gauntlet_titan"
+  # --- Hải Sản & Câu Cá ---
+  fish_star:
+    item-id: "et_star_fish"
     amount: 1
-    vault-price: 4500.0
-    coins-price: 12
-    sell-vault: 850.0
-    icon-material: "NETHERITE_AXE"
+    buyable: true
+    vault-price: 220.0
+    coins-price: 0
+    sell-vault: 95.0
+    icon-material: "TROPICAL_FISH"
 
-  staff_anubis:
-    item-id: "et_staff_anubis"
+  fish_carp:
+    item-id: "et_twilight_carp"
     amount: 1
-    vault-price: 4600.0
-    coins-price: 13
-    sell-vault: 900.0
-    icon-material: "BLAZE_ROD"
-
-  shield_medusa:
-    item-id: "et_shield_medusa"
-    amount: 1
-    vault-price: 3600.0
-    coins-price: 10
-    sell-vault: 700.0
-    icon-material: "SHIELD"
+    buyable: false
+    vault-price: 0.0
+    coins-price: 0
+    sell-vault: 160.0
+    icon-material: "COD"

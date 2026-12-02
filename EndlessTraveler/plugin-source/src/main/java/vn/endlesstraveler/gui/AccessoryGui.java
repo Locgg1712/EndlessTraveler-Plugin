@@ -5,6 +5,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import vn.endlesstraveler.EndlessTravelerPlugin;
 import vn.endlesstraveler.manager.AccessoryManager;
+import vn.endlesstraveler.manager.RecipeManager;
 import vn.endlesstraveler.model.PlayerProfile;
 
 import java.util.ArrayList;
@@ -21,7 +22,8 @@ public class AccessoryGui {
                 List.of(
                         "<gray>Click trực tiếp vào Phụ Kiện trong túi đồ",
                         "<gray>bên dưới để gắn nhanh vào ô tương ứng!",
-                        "<gray>Click vào ô đã gắn phía trên để tháo ra."
+                        "<gray>Click vào ô đã gắn phía trên để tháo ra.",
+                        "<dark_gray>Trần tổng 4 ô: +8 HP | +3 ST | +80 Mana | +20% Phép"
                 ), true), null);
 
         AccessoryManager.SlotType[] types = {
@@ -48,7 +50,12 @@ public class AccessoryGui {
                     if (spec.spellPowerBonus() > 0) lore.add("<light_purple>• +" + (int) (spec.spellPowerBonus() * 100) + "% Phép Thuật</light_purple>");
                     if (spec.xpBonus() > 0) lore.add("<green>• +" + (int) (spec.xpBonus() * 100) + "% Kinh Nghiệm</green>");
                     if (spec.dynamicLight()) lore.add("<yellow>• Phát sáng quanh người chơi</yellow>");
-                    if (spec.vampiric()) lore.add("<red>• Hút 8% HP khi đánh</red>");
+                    if (spec.vampiric()) lore.add("<red>• Hút 5% HP khi đánh</red>");
+                    if (spec.chronicleRelic()) {
+                        lore.add("<gold>✦ Hào Quang Lữ Khách: <gray>Tỏa hạt tinh tú hộ thể</gold>");
+                        lore.add("<gold>✦ Bất Diệt Biên Niên (90s): <gray>Chặn đòn chí tử (+6 HP, +40 Mana, Hấp Thụ II)</gold>");
+                        lore.add("<gold>✦ Hòa Hợp Ngũ Hành: <gray>Miễn bị khắc chế Ngũ Hành từ Boss</gold>");
+                    }
                 }
                 lore.add("");
                 lore.add("<red>▸ Click để tháo phụ kiện</red>");
@@ -65,6 +72,30 @@ public class AccessoryGui {
                                 "<gray>trong túi đồ bên dưới để trang bị."), false), null);
             }
         }
+
+        // Chapter Certificate Fusion button (slot 22)
+        List<String> certLore = new ArrayList<>();
+        certLore.add("<gray>Tụ tập đủ 5 Chứng Nhận hoàn thành Chương I–V");
+        certLore.add("<gray>để hợp thành <aqua>Thánh Ấn Biên Niên Lữ Khách</aqua>:");
+        int ownedCerts = 0;
+        for (String certId : RecipeManager.CHRONICLE_CERTIFICATES) {
+            boolean has = plugin.getQuestManager().countMatchingItems(player, certId) >= 1;
+            if (has) ownedCerts++;
+            certLore.add((has ? "  <green>✔ " : "  <red>✘ ") + plugin.getOraxenHook().friendlyName(certId));
+        }
+        certLore.add("");
+        if (ownedCerts == RecipeManager.CHRONICLE_CERTIFICATES.size()) {
+            certLore.add("<gold><bold>★ Đủ 5/5 Chứng Nhận — Click để Hợp Thành!</bold></gold>");
+        } else {
+            certLore.add("<yellow>Tiến độ: " + ownedCerts + "/5 Chứng Nhận</yellow>");
+        }
+        ItemStack chronicleIcon = plugin.getOraxenHook().createGuiIcon("et_emblem_chronicle", Material.NETHER_STAR);
+        menu.setItem(22, MenuHolder.makeIcon(plugin, chronicleIcon,
+                "<gradient:#00F5D4:#FFD700><bold>✦ Hợp Thành Thánh Ấn Biên Niên</bold></gradient>",
+                certLore, ownedCerts == RecipeManager.CHRONICLE_CERTIFICATES.size()), (p, c) -> {
+            plugin.getAccessoryManager().tryCraftChronicleEmblem(p);
+            open(plugin, p);
+        });
 
         menu.setBottomClickHandler((p, clicked) -> {
             if (plugin.getAccessoryManager().equipFromInventory(p, clicked)) {

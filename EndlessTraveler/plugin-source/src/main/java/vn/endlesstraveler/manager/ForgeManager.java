@@ -21,6 +21,9 @@ import java.util.concurrent.ThreadLocalRandom;
 
 public class ForgeManager {
     public static final int MAX_LEVEL = 10;
+    private static final int[] STONE_COSTS = {1, 1, 2, 3, 4, 6, 8, 10, 14, 20};
+    private static final int[] SUCCESS_CHANCES = {100, 100, 90, 80, 70, 60, 50, 40, 30, 25};
+
     private final EndlessTravelerPlugin plugin;
     private final NamespacedKey enhanceKey;
 
@@ -32,6 +35,7 @@ public class ForgeManager {
     public boolean isEnhanceable(ItemStack item) {
         if (item == null || item.getType() == Material.AIR) return false;
         String id = plugin.getOraxenHook().getItemId(item);
+        if (CombatManager.isRetiredWeapon(id)) return false;
         if (id != null && (id.startsWith("et_blade_") || id.startsWith("et_staff_")
                 || id.startsWith("et_spear_") || id.startsWith("et_greatsword_")
                 || id.startsWith("et_scythe_") || id.startsWith("et_trident_")
@@ -56,7 +60,8 @@ public class ForgeManager {
     }
 
     public int getStoneCost(int currentLevel) {
-        return 1 + (currentLevel / 2);
+        if (currentLevel < 0 || currentLevel >= STONE_COSTS.length) return 20;
+        return STONE_COSTS[currentLevel];
     }
 
     public double getVaultCost(int currentLevel) {
@@ -68,19 +73,26 @@ public class ForgeManager {
     }
 
     public int getSuccessChancePercent(int currentLevel) {
-        return switch (currentLevel) {
-            case 0, 1, 2, 3, 4 -> 100;
-            case 5 -> 85;
-            case 6 -> 75;
-            case 7 -> 65;
-            case 8 -> 55;
-            case 9 -> 45;
-            default -> 0;
-        };
+        if (currentLevel < 0 || currentLevel >= SUCCESS_CHANCES.length) return 0;
+        return SUCCESS_CHANCES[currentLevel];
     }
 
-    public double getBonusMeleeDamage(int level) {
-        return level * 1.2;
+    public int getBonusDamagePercent(int level) {
+        return Math.max(0, level) * 4;
+    }
+
+    public double getDamageMultiplier(int level) {
+        return 1.0 + (Math.max(0, level) * 0.04);
+    }
+
+    public static int getMaxEnhanceForProfile(PlayerProfile profile) {
+        if (profile == null) return 2;
+        var unlocked = profile.getUnlockedChapters();
+        if (unlocked.contains("ch5_cataclysm")) return 10;
+        if (unlocked.contains("ch4_aether")) return 7;
+        if (unlocked.contains("ch3_undergarden")) return 5;
+        if (unlocked.contains("ch2_twilight")) return 3;
+        return 2;
     }
 
     public boolean attemptEnhance(Player player) {
@@ -89,16 +101,31 @@ public class ForgeManager {
             plugin.getMessages().send(player, "forge-invalid-item");
             return false;
         }
+        String customId = plugin.getOraxenHook().getCustomItemId(hand);
+        if (customId != null && !plugin.getCombatManager().checkWeaponChapterUnlocked(player, customId, true)) {
+            return false;
+        }
         int cur = getEnhanceLevel(hand);
         if (cur >= MAX_LEVEL) {
             plugin.getMessages().send(player, "forge-max-level");
             return false;
         }
 
+        PlayerProfile profile = plugin.getDatabaseManager().getOrLoad(player.getUniqueId(), player.getName());
+        plugin.getQuestManager().ensureDefaultUnlocked(profile);
+        int chapterCap = getMaxEnhanceForProfile(profile);
+        if (cur >= chapterCap) {
+            plugin.getMessages().send(player, "forge-chapter-cap", Map.of(
+                    "cap", String.valueOf(chapterCap),
+                    "chapter", plugin.getQuestManager().getHighestUnlockedChapterTitle(profile)
+            ));
+            player.playSound(player.getLocation(), Sound.BLOCK_CHEST_LOCKED, 0.8f, 1.0f);
+            return false;
+        }
+
         int stones = getStoneCost(cur);
         double vault = getVaultCost(cur);
         int coins = getCoinsCost(cur);
-        PlayerProfile profile = plugin.getDatabaseManager().getOrLoad(player.getUniqueId(), player.getName());
 
         if (plugin.getQuestManager().countMatchingItems(player, "et_upgrade_stone") < stones) {
             plugin.getMessages().send(player, "forge-need-stones", Map.of("amount", String.valueOf(stones)));
@@ -116,7 +143,6 @@ public class ForgeManager {
             return false;
         }
 
-        // Consume materials
         consumeItems(player, "et_upgrade_stone", stones);
         if (vault > 0 && plugin.getVaultHook().isAvailable()) {
             plugin.getVaultHook().withdraw(player, vault);
@@ -156,10 +182,9 @@ public class ForgeManager {
         meta.displayName(plugin.getMessages().parse(colorPrefix + "<bold>" + stripped + "</bold> <gold>[+" + newLevel + "]</gold>"));
 
         List<Component> lore = meta.lore() != null ? new ArrayList<>(meta.lore()) : new ArrayList<>();
-        String dmgStr = String.format("%.1f", getBonusMeleeDamage(newLevel));
-        int spellPct = newLevel * 8;
+        int bonusPct = getBonusDamagePercent(newLevel);
         Component line = plugin.getMessages().parse("<gold>⚔ Cường hóa: <yellow>+" + newLevel
-                + "</yellow> <gray>(+" + dmgStr + " ST | +" + spellPct + "% Phép)</gray>");
+                + "</yellow> <gray>(+" + bonusPct + "% ST & Phép)</gray>");
         boolean updated = false;
         for (int i = 0; i < lore.size(); i++) {
             String p = PlainTextComponentSerializer.plainText().serialize(lore.get(i));

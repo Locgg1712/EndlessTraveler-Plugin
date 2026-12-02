@@ -1,5 +1,5 @@
 # ==============================================================================
-# EndlessTraveler - Cấu hình chính (Paper 26.3) v2.0.0
+# EndlessTraveler - Cấu hình chính (Paper 26.3) v2.2.1
 # ==============================================================================
 
 plugin:
@@ -15,6 +15,11 @@ plugin:
     - "et_key_undergarden"
     - "et_key_aether"
     - "et_key_cataclysm"
+    - "et_trophy_twilight"
+    - "et_trophy_abyss"
+    - "et_trophy_aether"
+    - "et_trophy_endless"
+    - "et_emblem_chronicle"
   starting-coins: 5
   actionbar-hud-default: true
 
@@ -44,7 +49,7 @@ region-titles:
   cooldown-seconds: 15
 
 world-boss:
-  enabled: true
+  enabled: false
   interval-minutes: 120
   min-players: 1
   boss-pool:
@@ -61,12 +66,41 @@ world-boss:
 
 dungeon-boss:
   enabled: true
-  respawn-minutes: 30
+  auto-spawn-on-enter: false
+  respawn-minutes: 360
+  one-boss-per-structure: true
+  max-active-bosses-per-player: 1
+  max-active-bosses-server: 3
+  require-chapter: true
+  trigger-radius-block: 40
+  despawn-no-player-seconds: 120
+  reset-on-despawn: true
+  summon-stone-only-inside-structure: true
+
+boss-damage-cap:
+  enabled: true
+  melee-max-percent: 0.35
+  skill-max-percent: 0.50
+  global-hit-gap-ticks: 10
+  debug-log: false
 
 companion:
   respawn-cooldown-seconds: 120
+
+end-dragon-fix:
+  enabled: true
+  auto-repair-altar: true
+  auto-awaken-first-dragon: true
 
 storage:
   type: sqlite
   file: "data.db"
   autosave-interval-seconds: 120
+
+retired-item-recall:
+  enabled: true
+  compensate-upgrade-stones: 3
+  compensate-vault: 500.0
+  recall-summon-stones: true
+  summon-stone-compensate-maps: 1
+  summon-stone-compensate-vault: 150.0

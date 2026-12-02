@@ -1,4 +1,4 @@
-# 📖 CẨM NANG HƯỚNG DẪN CHƠI — VÔ TẬN LỮ KHÁCH (ENDLESS TRAVELER v2.2.0)
+# 📖 CẨM NANG HƯỚNG DẪN CHƠI — VÔ TẬN LỮ KHÁCH (ENDLESS TRAVELER v2.2.1)
 
 > Chào mừng bạn đến với **EndlessTraveler** — thế giới sinh tồn RPG lấy cảm hứng từ modpack *Vô Tận Lữ Khách* dành cho **100% Minecraft Vanilla Client** (không cần cài mod nặng).
 
@@ -14,7 +14,7 @@
 Khi mới vào thế giới, bạn sẽ nhận ngay:
 - **Sổ Tay Vô Tận Lữ Khách (`et_handbook`):** Chuột phải (hoặc gõ `/et`) để mở toàn bộ menu nhiệm vụ, cửa hàng, phụ kiện, lò rèn, pet, ba lô...
 - **Cẩm Nang Hướng Dẫn Chơi (`et_guide_book`):** Sách 10 trang đọc trực tiếp trong game (hoặc gõ `/et guide`).
-- **Bảo vệ chống mất đồ:** `Sổ Tay`, `Cẩm Nang`, `Ba Lô Lữ Khách` và `Ấn Ký` đều **không bị rơi khi chết**.
+- **Bảo vệ chống mất đồ:** `Sổ Tay`, `Cẩm Nang`, `Ba Lô Lữ Khách`, **5 Chứng Nhận Chương** và **`Thánh Ấn Biên Niên Lữ Khách`** đều **không bị rơi khi chết**.
 - **Hệ Ngũ Hành ngẫu nhiên:** Hệ thống tự quay ngẫu nhiên cho bạn 1 trong 5 Hệ nguyên tố (Hỏa / Thủy / Thổ / Phong / Bóng Tối).
 - **Chọn Chủng Tộc (Origins):** Bảng chọn 9 Chủng Tộc tự bật lên sau ~1 giây — hãy đọc kỹ **Điểm Mạnh**, **Điểm Yếu** và **Chiêu thức (`Shift + F`)** trước khi chọn!
 
@@ -37,41 +37,52 @@ Dùng **`Shift + F`** (hoặc `/et power`) để kích hoạt kỹ năng chủ �
 
 ---
 
-## 4. Hệ Thống Ngũ Hành MU Online & Ngọc Luân Hồi
+## 4. Hệ Thống Ngũ Hành MU, Ngọc Luân Hồi & Thánh Ấn Biên Niên
 - **5 Hệ Ngũ Hành:** `Hỏa` · `Thủy` · `Thổ` · `Phong` · `Bóng Tối`.
-- **Vòng Khắc Chế (80% – 120% sát thương):**
+- **Vòng Khắc Chế (80% – 120% sát thương; Boss lên người chơi tối đa 110%):**
   - `Hỏa` khắc `Bóng Tối (120%)`, yếu trước `Thủy (80%)`
   - `Thủy` khắc `Hỏa (120%)`, `Bóng Tối (110%)`, yếu trước `Thổ/Phong (80%)`
   - `Thổ` khắc `Thủy (120%)`, `Hỏa (110%)`, yếu trước `Phong (80%)`
   - `Phong` khắc `Thổ (120%)`, `Thủy (110%)`, yếu trước `Bóng Tối (80%)`
   - `Bóng Tối` khắc `Thổ/Phong (110%)`, yếu trước `Hỏa (80%)`
-  - Mục tiêu **Vô Hệ** nhận **120% ST nguyên tố**.
 - **Đổi Tộc / Đổi Hệ bằng Ngọc Luân Hồi (`et_orb_rebirth`):**
-  - Công thức chế tạo trên **Bàn Chế Tạo (3x3)**:
-    - Hàng 1: `Mảnh Thạch Anh` – `Kim Cương` – `Mảnh Thạch Anh`
-    - Hàng 2: `Bột Quỷ Lửa` – `Mắt Ender` – `Bột Quỷ Lửa`
-    - Hàng 3: `Mảnh Thạch Anh` – `Kim Cương` – `Mảnh Thạch Anh`
-  - **Chuột phải vào Ngọc** (hoặc gõ `/et rebirth`) để chọn đổi Chủng Tộc, đổi Hệ Ngũ Hành hoặc Tái Sinh cả hai!
+  - Công thức 3×3 (mở khóa sau khi hạ `ET_ForestGuardian`): `A-D-A / B-E-B / A-D-A` (`A` = Mảnh Thạch Anh, `D` = Kim Cương, `B` = Bột Quỷ Lửa, `E` = Mắt Ender).
+- **Hợp Thành Chứng Nhận Chương → `Thánh Ấn Biên Niên Lữ Khách` (`et_emblem_chronicle`):**
+  - Khi hoàn thành Chương I → V, bạn nhận đủ **5 Chứng Nhận Chương**: `Ấn Ký Rừng Mộ Quang`, `Ấn Ký Vườn Địa Hạ`, `Ấn Ký Không Vực Thiên Cảnh`, `Ấn Ký Hư Vô Chi Địa`, `Huân Chương: Vô Tận Lữ Khách`.
+  - Vào **`/et acc`** (bấm nút *Hợp Thành Thánh Ấn Biên Niên* ở giữa) hoặc ghép hình chữ thập trên **Bàn Chế Tạo** để tạo thành **`Thánh Ấn Biên Niên Lữ Khách`** đeo ở ô `[Huy Hiệu]`:
+    - **Chỉ số:** `+4.0 Máu`, `+1.5 ST`, `+30 Mana`, `+2.0 Mana/s`, `+15% Phép`, `+15% XP`.
+    - **3 Hiệu Ứng Đặc Biệt:** *Hào Quang Lữ Khách* (tỏa hạt tinh tú), *Bất Diệt Biên Niên (90s)* (chặn đòn chí tử, hồi `+6 HP` & `+40 Mana`, Hấp Thụ II + Kháng Cự I & đẩy lùi địch) và *Hòa Hợp Ngũ Hành* (miễn bị khắc chế Ngũ Hành từ Boss).
 
 ---
 
-## 5. Chiến Đấu, Mana, Trang Bị & Sinh Tồn
-- **Combo 3 Đòn:** Đánh đủ nhịp 3 lần liên tiếp bằng kiếm/rìu/vũ khí 3D: đòn 2 gây **115% ST**, đòn 3 gây **135% ST + quét AOE**.
-- **Phản Đòn Khiên (Parry):** Giơ khiên đúng lúc kẻ địch chém trong ~1 giây đầu để giảm 85% sát thương, phản lại ST, hất văng quái và hồi **+15 Mana** (*Khiên Medusa* gây hóa đá Chậm IV).
-- **Sách Phép & Vũ Khí 3D:** Với 5 Sách Phép, bấm **`Shift + Chuột Phải`** để đổi chiêu, **`Chuột Phải`** để thi triển. Nhiều vũ khí 3D Boss cũng có chiêu kích hoạt bằng Chuột Phải!
-- **Khoang Phụ Kiện (`/et acc`):** Đeo Nhẫn, Dây Chuyền, Đai Đèn (phát sáng quanh người không cần đuốc), Huy Hiệu trong GUI riêng — không chiếm tay!
-- **Lò Rèn (`/et forge`):** Dùng **Đá Tinh Luyện Dị Giới** để nâng cấp vũ khí / sách phép từ `+1` lên `+10`.
-- **Ba Lô (`/et bp`) & Waystones (`/et ws`):** Kho di động 27 ô an toàn + tối đa 6 điểm dịch chuyển cá nhân (`-20 Mana`).
-- **Bạn Đồng Hành (`/et pet`):** Cần dùng **Tiền Vault + Xu** để mở khóa từng Pet; mỗi Pet có **thanh Máu riêng (`30–93 HP`)** — nếu bị quái/boss đánh hết máu sẽ phải đợi **120 giây** mới triệu hồi lại được!
+## 5. Chiến Đấu, Mana, Vũ Khí Boss & Sinh Tồn
+- **1 Boss = 1 Vũ Khí Độc Quyền:** Toàn bộ **12 Vũ khí & Khiên 3D** chỉ rơi trực tiếp từ **12 Boss riêng biệt** (không bán ở `/et shop`, không chế tạo, không nhận từ quest):
+  - `Hộ Vệ Rừng Sâu` → *Kiếm Khởi Nguyên* (`6.0 ST`) · `Xà Vương Mộ Quang` → *Kiếm Huyết Nguyệt Mộ Quang* (`7.0 ST`)
+  - `Pháp Sư Bất Tử` → *Quyền Trượng Bất Tử* (`3.0 ST`, bắn cầu tử linh) · `Cai Ngục Tế Bào` → *Lưỡi Hái Hel* (`8.0 ST`, hút máu)
+  - `Tiếng Vọng Viễn Cổ` → *Đoản Đao Hắc Ám* (`5.0 ST`, tốc độ 2.4, tàng hình +50% đòn kế) · `Thiết Giáp Cổ Đại` → *Khiên Medusa*
+  - `Băng Long` → *Đinh Ba Aegir* (`9.0 ST`) · `Nữ Thần Valkyrie` → *Thương Valkyrie* (`8.0 ST`) · `Hỏa Long` → *Hỏa Kiếm Surtr* (`10.0 ST`)
+  - `Thái Dương Thần` → *Khiên Thánh Thiên Cảnh* · `Vệ Binh Tinh Tú` → *Thần Chùy Mjolnir* (`11.0 ST`) · `Chúa Tể Vô Tận` → *Đại Kiếm Vô Tận* (`12.0 ST`)
+- **Combo 3 Đòn:** Đánh đủ nhịp 3 lần liên tiếp: đòn 2 gây **115% ST**, đòn 3 gây **135% ST + quét AOE**.
+- **Phản Đòn Khiên (Parry):** Giơ khiên đúng lúc kẻ địch chém trong ~1 giây đầu để giảm 85% sát thương:
+  - *Khiên thường*: phản `3 ST`, `+10 Mana` · *Khiên Medusa*: phản `4 ST`, `+15 Mana`, Chậm III `1.5s` · *Khiên Thánh Thiên Cảnh*: phản `6 ST`, `+20 Mana`.
+- **Sách Phép (`Shift + Chuột Phải` đổi chiêu, `Chuột Phải` thi triển):** 5 Sách Phép (Hỏa / Băng / Lôi / Hư Vô / Thánh) nhận từ Quest & Boss.
+- **Khóa Tiến Trình Cốt Truyện:** Toàn bộ Vũ khí Boss, Sách Phép, Lò Rèn, Boss Công Trình và các Chương nhánh phụ đều mở khóa tuần tự theo cốt truyện; khi cầm vũ khí/Sách Phép vượt cấp chưa mở khóa Chương tương ứng sẽ bị giới hạn sát thương & không thể thi triển kỹ năng.
+- **Thu Hồi & Bồi Hoàn Đồ Cũ:** Các vũ khí cũ ngừng lưu hành (`et_blade_echo`, `et_staff_frost`, `et_staff_snake`, `et_staff_anubis`, `et_gauntlet_titan`) và toàn bộ **Đá Triệu Hồi cũ (`et_summon_*`)** được tự động thu hồi ngay lần đầu đăng nhập (kể cả trong Ender Chest / Ba Lô / Rương) để bồi hoàn **`Đá Tinh Luyện + Vault`** hoặc đổi sang **`Bản Đồ Du Hành Thủ Lĩnh + 150 Vault`**.
+- **Ưu Tiên Rương & Bàn Chế Tạo Khi Chuột Phải:** Khi cầm vũ khí kỹ năng, Sách Phép hay Sổ Tay và chuột phải (không bấm `Shift`) vào Rương, Bàn Chế Tạo, Lò Nung, Đe, Cửa, Dân Làng..., hệ thống luôn ưu tiên mở/dùng khối đó trước, không phóng nhầm kỹ năng.
+- **Khoang Phụ Kiện (`/et acc`):** 4 ô Nhẫn, Dây Chuyền, Đai Đèn (phát sáng quanh người), Huy Hiệu (trần tổng: `+8 HP`, `+3 ST`, `+80 Mana`, `+20% Phép`, `5% hút máu`).
+- **Lò Rèn (`/et forge`):** Dùng **Đá Tinh Luyện Dị Giới** (chỉ rơi từ Boss & Quest) để cường hóa `+1 ~ +10` (`+4% ST & Phép` mỗi cấp). Trần cấp mở theo Chương: **Ch I (+2) · Ch II (+3) · Ch III (+5) · Ch IV (+7) · Ch V (+10)**.
+- **Ba Lô (`/et bp`), Waystones (`/et ws`), Pet (`/et pet`):** Kho 27 ô Soulbound, 6 điểm dịch chuyển (`-20 Mana`), Pet có Máu riêng (chết chờ 120s).
+- **Câu Cá Nâng Cấp & Nồi Nấu (`/et cook`, `/et shop`):**
+  - Câu liên tiếp trong 90 giây tạo **Chuỗi Câu (`×3`, `×5`, `×8`)**, kết hợp **Trời Mưa** và phù phép **May Mắn Của Biển** tăng tối đa **+60%** tỉ lệ rớt đồ hiếm và giảm **20%** thời gian cắn câu; ban đêm **×1.5 Cá Chép Mộ Quang** (kèm cân nặng `kg`, `+15 Mana`, `+40 Vault`); **Rương Vực Sâu** có cơ hội rớt `Bản Đồ Du Hành Thủ Lĩnh`.
+  - **Vô Tận Lữ Quán (`/et shop`):** Mở bán thêm đầy đủ **Nguyên Liệu Nấu Ăn** cho `/et cook` và **thu mua Hải Sản** giá cao.
 
 ---
 
-## 6. Săn Boss, Công Trình Khổng Lồ & Triệu Hồi Rồng
-- **Lộ trình cốt truyện (`/et quests`):** Đi theo Chương I → V qua **Overworld (Terralith + Dungeons & Taverns + Structory Towers)** → **Nether (Incendium)** → **The End (Stellarity)**.
-- **Cách triệu hồi Boss & Rồng (`ET_FrostDragon`, `ET_FireDragon`):**
-  1. Mua **Đá Triệu Hồi** tại `/et shop` rồi **chuột phải xuống đất thoáng** để mở trận pháp (3 giây).
-  2. Tiến vào các Lâu Đài / Pháo Đài / Hầm Ngục lớn trên map — **Thủ lĩnh Boss 3D sẽ tự động thức tỉnh** nghênh chiến!
-  3. Chờ sự kiện **World Boss** toàn server hoặc vào The End đánh **Ender Dragon (Stellarity)**: lấy 4 End Crystal trong rương ở `(7, 60, 0)` đặt lên **4 điểm Bedrock phát sáng tại `(4, 62, 0)`, `(-4, 62, 0)`, `(0, 62, 4)`, `(0, 62, -4)`** (khoảng cách ±4 ô tính từ tâm `(0, 61, 0)`, khác với ±3 vanilla). Nếu map cũ bị cổng đè lên, Admin gõ `/function stellarity:_cmd/fix_dragon_altar` để dựng lại bàn thờ.
+## 6. Săn Boss Tại Công Trình, Bản Đồ Du Hành & Triệu Hồi Rồng
+- **Bản Đồ Du Hành Thủ Lĩnh (`/et shop` — `150 Vault`):** Nhiệm vụ không còn phát Đá Triệu Hồi và Boss không tự bật ra khi đi ngang (`auto-spawn-on-enter: false`).
+  - **Ngoài công trình:** Chuột phải vào **`Bản Đồ Du Hành Thủ Lĩnh` (`et_boss_map`)** để dò đường và đánh dấu tọa độ công trình Boss tiếp theo đúng Chương cốt truyện (`Shift + Chuột phải` để đổi giữa các Boss đã mở khóa).
+  - **Trong công trình:** Chuẩn bị đủ **Lễ vật + Mana** theo gợi ý rồi **Chuột phải vào Bản Đồ** (hoặc gõ `/et ritual`) để kích hoạt trận pháp triệu hồi Boss (hồi lại sau **6 giờ**; tối đa 3 Boss sống cùng lúc trên server).
+- **Ender Dragon (Stellarity 6.0.1):** Lấy 4 End Crystal trong rương ở `(7, 60, 0)` đặt lên **4 trụ Bedrock phát sáng tại `(4, 62, 0)`, `(-4, 62, 0)`, `(0, 62, 4)`, `(0, 62, -4)`** (khoảng cách ±4 ô từ tâm `(0, 61, 0)`).
 
 ---
 
@@ -82,14 +93,15 @@ Dùng **`Shift + F`** (hoặc `/et power`) để kích hoạt kỹ năng chủ �
 /et origin      Xem Chủng Tộc & Hệ Ngũ Hành hiện tại
 /et power       Kích hoạt Kỹ Năng Chủng Tộc (hoặc bấm Shift + F)
 /et rebirth     Dùng Ngọc Luân Hồi để đổi Tộc / Hệ
-/et progress    Xem % Tiến Trình, Boss đã hạ & trang bị
-/et acc         Mở Khoang Phụ Kiện 4 ô (Curios)
-/et forge       Mở Lò Rèn Cường Hóa (+1 ~ +10)
+/et progress    Xem % Tiến Trình, 18 Boss đã hạ & trang bị
+/et acc         Mở Khoang Phụ Kiện 4 ô & Hợp Thành Thánh Ấn Biên Niên
+/et forge       Mở Lò Rèn Cường Hóa (+1 ~ +10, khóa theo Chương)
 /et cook        Mở Nồi Nấu Lữ Khách
 /et pet         Quản lý Bạn Đồng Hành
 /et bp          Mở Ba Lô 27 ô
 /et ws          Mở Đá Dịch Chuyển (Waystones)
-/et shop        Mở Vô Tận Lữ Quán (Cửa Hàng)
+/et ritual      Thực hiện Nghi Thức thức tỉnh Boss ngay tại công trình (mang Bản Đồ + Lễ vật)
+/et shop        Mở Vô Tận Lữ Quán (Cửa Hàng 10 món tiện ích & Bản Đồ Thủ Lĩnh)
 /et top         Xem Bảng Xếp Hạng
 /et hud         Bật / Tắt thanh Mana trên màn hình
 ```

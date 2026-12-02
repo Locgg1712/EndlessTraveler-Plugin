@@ -4,9 +4,41 @@ Mọi thay đổi đáng chú ý của plugin và server-pack **EndlessTraveler*
 
 ---
 
+## [2.2.1] - 2026-12-02
+
+### Thay Đổi Cân Bằng Lớn (Balance & Progression Overhaul)
+- **Vũ Khí 100% Rơi Độc Quyền Từ Boss (1 Boss = 1 Món Duy Nhất):**
+  - Gỡ toàn bộ vũ khí, khiên, Sách Phép, Đá Triệu Hồi và Đá Tinh Luyện khỏi `shop.yml` (chỉ giữ 9 mặt hàng tiêu hao/tiện ích/phụ kiện cơ bản) và gỡ toàn bộ vũ khí/khiên khỏi phần thưởng nhiệm vụ `quests.yml`.
+  - Phân bổ lại `EndlessTraveler_Drops.yml` sao cho **12 Vũ khí & Khiên 3D hoạt động** rơi độc quyền từ **12 Boss riêng biệt** (mỗi Boss tối đa 1 vũ khí, không trùng lặp nguồn).
+  - Cân chỉnh lại `ATTACK_DAMAGE` & `ATTACK_SPEED` trong `endlesstraveler_weapons.yml` theo 5 bậc T1–T5 (`6.0 → 12.0 ST`), đồng thời đồng bộ lại toàn bộ chỉ số 15 phép của 5 Sách Phép và 10 kỹ năng vũ khí trong `SpellManager.java`.
+  - **Retire 5 vũ khí dư thừa** (`et_blade_echo`, `et_staff_frost`, `et_staff_snake`, `et_staff_anubis`, `et_gauntlet_titan`): giữ nguyên định nghĩa Oraxen để đồ cũ trong túi người chơi không bị lỗi mồ côi, đồng thời **tự động thu hồi khi người chơi đăng nhập lần đầu / mở rương / nhặt vật phẩm** (`RetiredItemRecallManager`) kèm bồi hoàn `Đá Tinh Luyện Dị Giới` (3 + cấp cường hóa) + `500 Vault` mỗi món.
+  - **Khóa trang bị & tiến trình chặt theo Chương cốt truyện:** Siết `ET_HoneyQueen` (`ch2b_bumblezone`) & `ET_KingSlime` (`ch2_twilight`), khóa tự động lại các chương phụ v2.2.0 nếu chưa xong chương tiên quyết, và khóa sát thương/kỹ năng/cường hóa của toàn bộ 12 vũ khí + 5 Sách Phép khi người chơi chưa mở khóa Chương tương ứng.
+  - **Ưu tiên Chuột Phải cho khối & thực thể tương tác:** Khi giữ vũ khí kỹ năng, Sách Phép, Sổ Tay, Ba Lô... và chuột phải (không Shift) vào Rương, Bàn Chế Tạo, Lò Nung, Đe, Thùng, Cửa, Dân Làng..., plugin ưu tiên mở giao diện/tương tác vanilla mà không phóng nhầm kỹ năng.
+  - **Thu nhỏ phông chữ thông báo Chương & Vùng Đất:** Thêm bộ font tiếng Việt thu gọn trong Oraxen (`endlesstraveler:chapter_title` & `endlesstraveler:region_title`, dùng `compact_title.png` `512×512`) và chuyển thông báo mở khóa Chương trong `QuestManager.java` sang banner gọn (1 banner Chương chính đại diện, mô tả chi tiết hiển thị ở Chat).
+  - **Bản Đồ Du Hành Thủ Lĩnh (`et_boss_map`) & Nghi Thức Triệu Hồi tại Công Trình:** Thêm `et_boss_map` vào `shop.yml` (`150 Vault`), dò & ghim tọa độ công trình Boss kế tiếp đúng cốt truyện (`Shift+Chuột phải` đổi mục tiêu); tắt tự động spawn khi đi ngang (`auto-spawn-on-enter: false`), thay bằng nghi thức dâng lễ vật + Mana ngay tại công trình khi chuột phải Bản Đồ (hoặc `/et ritual`). Gỡ toàn bộ `et_summon_*` khỏi phần thưởng `quests.yml`, bổ sung **tự động thu hồi toàn bộ Đá Triệu Hồi cũ (`et_summon_*`)** trong `RetiredItemRecallManager` (đổi sang `1x Bản Đồ Du Hành Thủ Lĩnh + 150 Vault`/viên), và vá `MythicMobsListener.java` / `QuestManager.java` (`syncCompletedBossQuests`) để luôn ghi nhận thành tựu & nhiệm vụ diệt Boss chính xác (bỏ qua minion).
+  - **Mở rộng Cửa Hàng (`/et shop`) & Nâng Cấp Câu Cá (`SurvivalManager.java`):** Thêm 9 nguyên liệu nấu ăn (`/et cook`) và giao dịch hải sản (`et_star_fish`, thu mua `et_twilight_carp`) vào `shop.yml` (21 mặt hàng); nâng cấp Câu Cá với **Chuỗi Combo** (`×3/+10%`, `×5/+20%`, `×8/+30%`), bonus **Trời Mưa (`+15%`)** & **May Mắn Của Biển (`+5%/cấp`)** (tổng tối đa `+60%` & giảm `20%` thời gian chờ cắn câu), **Ban Đêm ×1.5 Cá Chép Mộ Quang**, hệ thống **Cân nặng (kg) + Phẩm chất**, thưởng **+Mana / +Vault / +EXP**, và thêm `et_boss_map` vào kho báu Rương Vực Sâu.
+- **Chứng Nhận Hoàn Thành Chương → Trang Sức Đặc Biệt (`et_emblem_chronicle`):**
+  - Thu thập đủ 5 Chứng Nhận hoàn thành Chương I–V (`et_key_twilight`, `et_key_undergarden`, `et_key_aether`, `et_key_cataclysm`, `et_trophy_endless`) cho phép hợp thành **`Thánh Ấn Biên Niên Lữ Khách` (`et_emblem_chronicle`)** qua Bàn Chế Tạo 3×3 (`q5_overlord`) hoặc trực tiếp trong `/et acc`.
+  - Trang bị vào ô Huy Hiệu mang lại 3 hiệu ứng đặc biệt: **Hào Quang Lữ Khách** (hạt tinh tú hộ thể), **Bất Diệt Biên Niên** (90s hồi chiêu chặn đòn chí tử, hồi `+6 HP` & `+40 Mana`, Hấp Thụ II, Kháng Cự I, đẩy lùi địch) và **Hòa Hợp Ngũ Hành** (miễn bị khắc chế Ngũ Hành khi nhận ST từ Boss).
+- **Chống One-Hit & Boss Chỉ Xuất Hiện Ở Công Trình:**
+  - Tắt hoàn toàn World Boss ngẫu nhiên (`world-boss.enabled: false`) và chuyển `qcs_worldboss` sang `KILL_MYTHIC_BOSS` (hạ 3 Thủ Lĩnh công trình).
+  - `DungeonBossManager.java` dùng bảng ánh xạ **18 Boss ↔ Công trình đã xác minh ↔ Chương yêu cầu**, hỗ trợ spawn tuần tự, hồi sinh `360 phút` (6 giờ), khóa 1 Boss/công trình, tối đa 1 Boss/người chơi & 3 Boss/server, tự despawn sau `120s` khi không có người, và khóa **Đá Triệu Hồi** chỉ kích hoạt được bên trong công trình tương ứng.
+  - Sửa toàn bộ `EndlessTraveler_Bosses.yml`, `EndlessTraveler_Skills.yml` và `EndlessTraveler_Items.yml`: bỏ 100% `ignoreArmor=true`, đổi `lightning` thành `effect:lightning`, đặt `delay >= 15 tick` báo hiệu, gỡ `THORNS:3` khỏi giáp Overlord, gỡ `ATTACK_DAMAGE`/`ATTACK_SPEED` khỏi vũ khí cầm tay của Boss trong `BossVisualManager.java`, chặn Vanilla Warden Sonic Boom, giới hạn **Minion ≤ 4**, giới hạn hệ số Ngũ Hành Boss ≤ `110%`, và áp trần sát thương `35%` (đánh thường) / `50%` (skill) với `10 tick` giãn cách giữa các đòn.
+- **Lò Rèn, Phụ Kiện & Bảo Vệ Vật Phẩm Custom:**
+  - `ForgeManager.java`: đổi cộng thẳng thành `+4%/cấp` (`+40%` ở `+10`), áp bảng đá `1..20` & tỉ lệ `100%..25%`, khóa trần cấp theo Chương (`Ch I +2 · Ch II +3 · Ch III +5 · Ch IV +7 · Ch V +10`).
+  - `AccessoryManager.java`: áp trần cứng tổng 4 ô Phụ Kiện (`+8 HP`, `+3 ST`, `+80 Mana`, `+20% Phép`, `5% Hút máu`).
+  - Thêm `CustomItemProtectionListener.java`: chặn triệt để việc dùng item `et_*` vào bàn chế tạo vanilla, lò nung/lò cao/lò xông/lửa trại, bàn rèn, anvil sacrifice, đá mài, ủ thuốc, composter và giao dịch dân làng.
+
+---
+
 ## [2.2.0] - 2026-12-01
 
 ### Đã Sửa (Fixed)
+- **Sửa triệt để lỗi Đảo Rồng bị đẩy cao chồng khối, mất Rồng & Watchdog đơ 10s/15s khi thức dậy từ Hibernation:**
+  - Vá `Incendium_Legacy_v5.5.4+26.3.zip`: hoãn `forceload add 0 0` trong `technical/load.mcfunction` sang `schedule ... 100t` (`technical/deferred_forceload.mcfunction`), loại bỏ lỗi đơ main thread 10s tại `(0,0)` Overworld lúc người chơi kết nối.
+  - Vá `Stellarity-6.0.1.zip`: chỉ chạy kiểm tra `the_end` & `exit_portal/replace` khi thực sự có người chơi trong `minecraft:the_end` và cả 4 chunk `(-1,-1)..(0,0)` đã nạp; giữ nguyên khối chặn `(0, 255, 0) dirt` trong `butcher/kill.mcfunction` để `EndDragonFight` của Paper không bao giờ đóng cổng đè lên bàn thờ; nâng cấp `_cmd/fix_dragon_altar` và thêm `_cmd/awaken_first_dragon`.
+  - Thêm `EndDragonFixManager.java` và lệnh `/et admin fixend [awaken]`: nạp chunk bất đồng bộ qua Paper `getChunkAtAsync`, tự phát hiện & dọn cổng Vanilla bị đẩy lên `Y = 65+` và tự thức tỉnh Hắc Long Stellarity ở lần đặt chân vào End đầu tiên.
+- **Tối ưu CPU & Packet cho server host yếu (FMCS):** Giảm tải các vòng lặp trong `SpellManager` (cache ActionBar khi Mana đầy), `AccessoryManager` (Đai Đèn `10L`), `CompanionManager` (chỉ cập nhật tên Pet khi đổi HP/cấp) và `DungeonBossManager` (`60L` + kiểm tra `isChunkLoaded`).
 - **Sửa lỗi không thể triệu hồi & đánh Rồng Ender trong `Stellarity-6.0.1.zip`:**
   - Vá lỗi dấu cách thừa sau `\` ở dòng 6 của `data/stellarity/function/entity/dragon/spawn/conditions.mcfunction` khiến hàm kiểm tra 4 End Crystal không nạp được.
   - Cập nhật `deactivated/generate.mcfunction` và `activated/generate.mcfunction` dọn sạch khu vực cổng cũ (`fill ... air`) rồi dùng `place template` tránh cổng vanilla đè lên bàn thờ.

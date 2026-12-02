@@ -156,7 +156,7 @@ public class ElementManager implements Listener {
         };
     }
 
-    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    @EventHandler(priority = EventPriority.NORMAL, ignoreCancelled = true)
     public void onDamage(EntityDamageByEntityEvent event) {
         if (!(event.getEntity() instanceof LivingEntity defender)) return;
         if (plugin.getCompanionManager().isCompanionEntity(defender)) return;
@@ -179,6 +179,14 @@ public class ElementManager implements Listener {
                 mult *= 1.06;
             } else if (atkElem == ElementType.DARKNESS && player.getLocation().getBlock().getLightLevel() <= 7) {
                 mult *= 1.10;
+            }
+        }
+
+        if (defender instanceof Player defPlayer && plugin.getBossVisualManager().getBossId(attacker) != null) {
+            mult = Math.min(mult, 1.10);
+            PlayerProfile defProfile = plugin.getDatabaseManager().getOrLoad(defPlayer.getUniqueId(), defPlayer.getName());
+            if (plugin.getAccessoryManager().hasChronicleRelic(defProfile)) {
+                mult = Math.min(mult, 1.00);
             }
         }
 

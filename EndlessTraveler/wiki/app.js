@@ -159,7 +159,7 @@
         <div class="wiki-navbox-row">
           <div class="wiki-navbox-key">EndlessTraveler RPG</div>
           <div class="wiki-navbox-val">
-            <a href="#items" data-nav="items">Kho Trang Bị &amp; 21 Công Thức</a>
+            <a href="#items" data-nav="items">Kho Trang Bị &amp; 19 Công Thức</a>
             <a href="#bosses" data-nav="bosses">18 Đại Thủ Lĩnh</a>
             <a href="#origins" data-nav="origins">9 Chủng Tộc Origins</a>
             <a href="#elements" data-nav="elements">Ngũ Hành MU</a>
@@ -448,7 +448,7 @@
       <div class="wiki-title-bar">
         <div>
           <h1>Bách Khoa ${DATA.meta.counts.bosses} Đại Thủ Lĩnh</h1>
-          <p class="wiki-subtitle">Triệu hồi bằng <strong>Đá Triệu Hồi</strong>, săn Boss tự nhiên tại các <strong>Hầm Ngục &amp; Lâu Đài</strong>, hoặc tham gia sự kiện <strong>World Boss</strong> toàn máy chủ.</p>
+          <p class="wiki-subtitle">Mua <strong>Bản Đồ Du Hành Thủ Lĩnh</strong> tại <strong>Vô Tận Lữ Quán (/et shop)</strong> để dò tọa độ công trình đúng cốt truyện, sau đó dâng lễ vật &amp; Mana (chuột phải Bản Đồ hoặc <code>/et ritual</code>) ngay tại công trình để thức tỉnh Boss.</p>
         </div>
       </div>
 
@@ -480,6 +480,7 @@
             </div>
             <div class="lore-box"><strong>Chiêu thức:</strong><ul class="clean">${b.skills.map((s) => `<li>${esc(s)}</li>`).join("")}</ul></div>
             <div style="margin-top:8px;font-size:0.81rem;color:var(--text-muted)"><strong>Xuất hiện tại:</strong> ${b.dungeonStructures.map(esc).join(" · ")}</div>
+            ${b.ritual ? `<div style="margin-top:5px;font-size:0.81rem;color:var(--gold-bright)"><strong>Nghi thức triệu hồi:</strong> ${esc(b.ritual)}</div>` : ""}
             <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:5px">
               ${b.drops
                 .filter((d) => d.type === "custom")
@@ -770,7 +771,7 @@
                 <td><div style="display:flex;align-items:center;gap:9px">${itemSlot(s.icon, s.name, "sm")}<strong>${esc(s.name)}</strong></div></td>
                 <td><span class="badge">${esc(s.category)}</span></td>
                 <td>×${s.amount}</td>
-                <td style="color:var(--emerald);font-weight:700">$${fmt(s.buyVault)}</td>
+                <td style="color:var(--emerald);font-weight:700">${s.buyVault > 0 ? "$" + fmt(s.buyVault) : '<span style="color:var(--text-muted);font-weight:400">Chỉ thu mua</span>'}</td>
                 <td style="color:var(--gold-bright);font-weight:700">${s.buyCoins > 0 ? s.buyCoins + " Xu" : "—"}</td>
                 <td style="color:var(--steel)">${s.sellVault > 0 ? "$" + fmt(s.sellVault) : "—"}</td>
               </tr>`
@@ -1064,7 +1065,7 @@
         <h4>Vừa Vào Game Có Gì?</h4>
         <ul class="clean">
           <li>Nhận ngay <strong>Sổ Tay Vô Tận Lữ Khách</strong> &amp; <strong>Cẩm Nang 10 Trang</strong> (cả 2 đều gắn kết linh hồn — chết không rơi).</li>
-          <li><strong>21 công thức chế tạo EndlessTraveler mở khóa dần theo cốt truyện</strong> vào Sách Công Thức ngay sau khi bạn nhận thưởng nhiệm vụ tương ứng!</li>
+          <li><strong>19 công thức chế tạo EndlessTraveler mở khóa dần theo cốt truyện</strong> vào Sách Công Thức ngay sau khi bạn nhận thưởng nhiệm vụ tương ứng!</li>
           <li>Hệ thống tự quay 1 Hệ Ngũ Hành MU và mở bảng chọn 1 trong 9 Chủng Tộc Origins.</li>
         </ul>
       </div>
@@ -1150,7 +1151,8 @@
       </div>
       <div class="lore-box"><strong>Chiêu thức:</strong><ul class="clean">${b.skills.map((s) => `<li>${esc(s)}</li>`).join("")}</ul></div>
       <div style="margin-top:10px"><strong>Khu vực canh giữ:</strong> ${b.dungeonStructures.map(esc).join(" · ")}</div>
-      ${b.summonName ? `<div style="margin-top:8px"><strong>Đá triệu hồi:</strong> ${esc(b.summonName)}</div>` : ""}
+      ${b.ritual ? `<div style="margin-top:8px"><strong>Nghi thức triệu hồi (tại công trình):</strong> <span style="color:var(--gold-bright)">${esc(b.ritual)}</span></div>` : ""}
+      ${b.summonName ? `<div style="margin-top:6px;font-size:0.85rem;color:var(--text-muted)"><strong>Đá triệu hồi cổ (Admin/cũ):</strong> ${esc(b.summonName)}</div>` : ""}
       <div style="margin-top:12px"><strong>Toàn Bộ Vật Phẩm Rơi (+${fmt(b.expDrop)} EXP):</strong>
         <ul class="clean">${b.drops.map((d) => `<li>${d.amount}× ${esc(d.name)} (${d.chancePct}%)</li>`).join("")}</ul>
       </div>`;
@@ -1685,7 +1687,7 @@
     if (!q) {
       const quickExamples = [
         { type: "Vũ khí", title: "Xem tất cả Vũ Khí & Khiên 3D", sub: "EndlessTraveler · Stellarity · Incendium", quick: "Vũ khí", icon: "assets/icons/et_greatsword_endless.png" },
-        { type: "Chế tạo", title: "Xem 21 Công Thức Bàn Chế Tạo", sub: "Tự động mở khóa trong Sách Công Thức", nav: "items", icon: "assets/icons/et_orb_rebirth.png" },
+        { type: "Chế tạo", title: "Xem 19 Công Thức Bàn Chế Tạo", sub: "Tự động mở khóa trong Sách Công Thức", nav: "items", icon: "assets/icons/et_orb_rebirth.png" },
         { type: "Boss", title: "Tất cả Đại Thủ Lĩnh (Boss)", sub: "18 Boss RPG + Rồng Stellarity + Hovering Inferno", quick: "Boss", icon: "assets/icons/et_summon_firedragon.png" },
       ];
       liveDropdown.innerHTML = chipsHtml + quickExamples.map((r) => `

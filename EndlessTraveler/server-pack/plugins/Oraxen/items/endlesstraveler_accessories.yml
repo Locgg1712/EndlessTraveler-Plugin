@@ -3,8 +3,8 @@ et_ring_mana:
   material: PAPER
   lore:
     - "<gray>Phụ kiện ô <aqua>[Nhẫn]</aqua> — Trang bị qua <yellow>/et acc</yellow>."
-    - "<aqua>• +35 Mana Tối Đa"
-    - "<aqua>• +2.0 Hồi Mana/giây"
+    - "<aqua>• +30 Mana Tối Đa"
+    - "<aqua>• +1.5 Hồi Mana/giây"
   Pack:
     generate_model: true
     parent_model: "item/generated"
@@ -16,7 +16,7 @@ et_ring_power:
   material: PAPER
   lore:
     - "<gray>Phụ kiện ô <aqua>[Nhẫn]</aqua> — Trang bị qua <yellow>/et acc</yellow>."
-    - "<red>• +3.0 Sát Thương Cận Chiến"
+    - "<red>• +2.0 Sát Thương Cận Chiến"
     - "<light_purple>• +10% Sát Thương Phép Thuật"
   Pack:
     generate_model: true
@@ -29,8 +29,8 @@ et_ring_vampiric:
   material: PAPER
   lore:
     - "<gray>Phụ kiện ô <aqua>[Nhẫn]</aqua> — Trang bị qua <yellow>/et acc</yellow>."
-    - "<red>• Hút 8% máu khi tấn công kẻ địch"
-    - "<red>• +1.5 Sát Thương Cận Chiến"
+    - "<red>• Hút 5% máu khi tấn công kẻ địch"
+    - "<red>• +1.0 Sát Thương Cận Chiến"
   Pack:
     generate_model: true
     parent_model: "item/generated"
@@ -42,7 +42,7 @@ et_amulet_vitality:
   material: PAPER
   lore:
     - "<gray>Phụ kiện ô <green>[Dây Chuyền]</green> — Trang bị qua <yellow>/et acc</yellow>."
-    - "<green>• +6.0 Máu Tối Đa (3 Tim)"
+    - "<green>• +4.0 Máu Tối Đa (2 Tim)"
   Pack:
     generate_model: true
     parent_model: "item/generated"
@@ -54,7 +54,7 @@ et_amulet_wind:
   material: PAPER
   lore:
     - "<gray>Phụ kiện ô <green>[Dây Chuyền]</green> — Trang bị qua <yellow>/et acc</yellow>."
-    - "<aqua>• +15% Tốc Độ Di Chuyển"
+    - "<aqua>• +12% Tốc Độ Di Chuyển"
     - "<aqua>• +1.0 Hồi Mana/giây"
   Pack:
     generate_model: true
@@ -93,10 +93,27 @@ et_emblem_endless:
   material: PAPER
   lore:
     - "<gray>Phụ kiện ô <light_purple>[Huy Hiệu]</light_purple> — Thánh vật tối thượng."
-    - "<green>• +8.0 Máu Tối Đa & +4.0 Sát Thương"
-    - "<aqua>• +50 Mana Tối Đa & +25% Sát Thương Phép"
+    - "<green>• +4.0 Máu Tối Đa & +2.0 Sát Thương"
+    - "<aqua>• +30 Mana Tối Đa, +1.5/s & +15% Sát Thương Phép"
   Pack:
     generate_model: true
     parent_model: "item/generated"
     textures:
       - endlesstraveler/accessories/emblem_endless.png
+
+et_emblem_chronicle:
+  displayname: "<gradient:#00F5D4:#FFD700><bold>Thánh Ấn Biên Niên Lữ Khách</bold></gradient>"
+  material: PAPER
+  lore:
+    - "<gray>Phụ kiện ô <light_purple>[Huy Hiệu]</light_purple> — Hợp thành từ <gold>5 Chứng Nhận Chương I–V</gold>."
+    - "<green>• +4.0 Máu Tối Đa, +1.5 Sát Thương & +15% Kinh Nghiệm"
+    - "<aqua>• +30 Mana Tối Đa, +2.0 Mana/giây & +15% Sát Thương Phép"
+    - "<gold>✦ Hào Quang Lữ Khách: <gray>Tỏa hạt tinh tú hộ thể"
+    - "<gold>✦ Bất Diệt Biên Niên (90s): <gray>Chặn đòn chí tử, hồi +6 HP & +40 Mana, Hấp Thụ II + Kháng Cự I & đẩy lùi địch"
+    - "<gold>✦ Hòa Hợp Ngũ Hành: <gray>Miễn bị khắc chế Ngũ Hành khi nhận sát thương từ Boss"
+    - "<aqua>✦ Linh Hồn Gắn Kết: <gray>Không bị rơi khi chết"
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/accessories/emblem_chronicle.png

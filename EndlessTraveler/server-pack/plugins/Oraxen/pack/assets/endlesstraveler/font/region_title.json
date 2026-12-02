@@ -1,0 +1,38 @@
+{
+  "providers": [
+    {
+      "type": "space",
+      "advances": {
+        " ": 3
+      }
+    },
+    {
+      "type": "bitmap",
+      "file": "endlesstraveler:font/compact_title.png",
+      "height": 5,
+      "ascent": 4,
+      "chars": [
+        "!\"#$%&'()*+,-./0",
+        "123456789:;<=>?@",
+        "ABCDEFGHIJKLMNOP",
+        "QRSTUVWXYZ[\\]^_`",
+        "abcdefghijklmnop",
+        "qrstuvwxyz{|}~ÀÁ",
+        "ÂÃÈÉÊÌÍÒÓÔÕÙÚÝàá",
+        "âãèéêìíòóôõùúýĂă",
+        "ĐđĨĩŨũƠơƯưẠạẢảẤấ",
+        "ẦầẨẩẪẫẬậẮắẰằẲẳẴẵ",
+        "ẶặẸẹẺẻẼẽẾếỀềỂểỄễ",
+        "ỆệỈỉỊịỌọỎỏỐốỒồỔổ",
+        "ỖỗỘộỚớỜờỞởỠỡỢợỤụ",
+        "ỦủỨứỪừỬửỮữỰựỲỳỴỵ",
+        "ỶỷỸỹ✦★⚔·•▸«»—–…《",
+        "》\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000"
+      ]
+    },
+    {
+      "type": "reference",
+      "id": "minecraft:uniform"
+    }
+  ]
+}

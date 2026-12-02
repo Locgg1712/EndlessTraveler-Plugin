@@ -97,7 +97,7 @@ public class ProgressGui {
                 List.of(
                         "<gray>Đang cầm: <white>" + handName + "</white>",
                         "<gray>Cường hóa: <yellow>+" + enh + "/10</yellow>",
-                        "<gray>Tăng ST: <red>+" + String.format("%.1f", plugin.getForgeManager().getBonusMeleeDamage(enh)) + "</red> | Phép: <aqua>+" + (enh * 8) + "%</aqua>"
+                        "<gray>Hiệu lực cường hóa: <red>+" + plugin.getForgeManager().getBonusDamagePercent(enh) + "% ST & Phép</red>"
                 ), enh > 0), (p, c) -> ForgeGui.open(plugin, p));
 
         String petInfo = profile.getPetType().isEmpty()

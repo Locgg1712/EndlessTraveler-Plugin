@@ -4,6 +4,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
+import org.bukkit.Particle;
 import org.bukkit.Sound;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
@@ -19,6 +20,12 @@ import vn.endlesstraveler.model.PlayerProfile;
 import java.util.*;
 
 public class AccessoryManager {
+    public static final double MAX_HP_CAP = 8.0;
+    public static final double MAX_DMG_CAP = 3.0;
+    public static final double MAX_MANA_CAP = 80.0;
+    public static final double MAX_SPELL_POWER_CAP = 0.20;
+    public static final double VAMPIRIC_LIFESTEAL = 0.05;
+
     public enum SlotType {
         RING("Nhẫn", "<aqua>Ô Nhẫn</aqua>"),
         NECKLACE("Dây Chuyền", "<green>Ô Dây Chuyền</green>"),
@@ -48,7 +55,18 @@ public class AccessoryManager {
             double spellPowerBonus,
             double xpBonus,
             boolean dynamicLight,
-            boolean vampiric
+            boolean vampiric,
+            boolean chronicleRelic
+    ) {}
+
+    public record CappedAccessoryTotals(
+            double maxHealth,
+            double attackDamage,
+            double moveSpeedPercent,
+            double maxMana,
+            double manaRegen,
+            double spellPowerBonus,
+            double xpBonus
     ) {}
 
     private final EndlessTravelerPlugin plugin;
@@ -58,29 +76,66 @@ public class AccessoryManager {
     private final NamespacedKey dmgKey;
     private final NamespacedKey spdKey;
     private BukkitTask lanternTask;
+    private int auraCycle = 0;
 
     public AccessoryManager(EndlessTravelerPlugin plugin) {
         this.plugin = plugin;
         this.hpKey = new NamespacedKey(plugin, "et_acc_hp");
         this.dmgKey = new NamespacedKey(plugin, "et_acc_dmg");
         this.spdKey = new NamespacedKey(plugin, "et_acc_spd");
-        registerSpecs();
+        registerDefaultSpecs(this.specs);
         startLanternTask();
     }
 
-    private void registerSpecs() {
-        specs.put("et_ring_mana", new AccessorySpec("et_ring_mana", SlotType.RING, 0, 0, 0, 35, 2.0, 0, 0, false, false));
-        specs.put("et_ring_power", new AccessorySpec("et_ring_power", SlotType.RING, 0, 3.0, 0, 0, 0, 0.10, 0, false, false));
-        specs.put("et_ring_vampiric", new AccessorySpec("et_ring_vampiric", SlotType.RING, 0, 1.5, 0, 0, 0, 0, 0, false, true));
-        specs.put("et_amulet_vitality", new AccessorySpec("et_amulet_vitality", SlotType.NECKLACE, 6.0, 0, 0, 0, 0, 0, 0, false, false));
-        specs.put("et_amulet_wind", new AccessorySpec("et_amulet_wind", SlotType.NECKLACE, 0, 0, 0.15, 0, 1.0, 0, 0, false, false));
-        specs.put("et_belt_lantern", new AccessorySpec("et_belt_lantern", SlotType.LANTERN, 0, 0, 0, 10, 0, 0, 0, true, false));
-        specs.put("et_emblem_scholar", new AccessorySpec("et_emblem_scholar", SlotType.EMBLEM, 0, 0, 0, 25, 1.5, 0, 0.25, false, false));
-        specs.put("et_emblem_endless", new AccessorySpec("et_emblem_endless", SlotType.EMBLEM, 8.0, 4.0, 0, 50, 2.5, 0.25, 0, false, false));
+    public static void registerDefaultSpecs(Map<String, AccessorySpec> target) {
+        target.put("et_ring_mana", new AccessorySpec("et_ring_mana", SlotType.RING, 0, 0, 0, 30, 1.5, 0, 0, false, false, false));
+        target.put("et_ring_power", new AccessorySpec("et_ring_power", SlotType.RING, 0, 2.0, 0, 0, 0, 0.10, 0, false, false, false));
+        target.put("et_ring_vampiric", new AccessorySpec("et_ring_vampiric", SlotType.RING, 0, 1.0, 0, 0, 0, 0, 0, false, true, false));
+        target.put("et_amulet_vitality", new AccessorySpec("et_amulet_vitality", SlotType.NECKLACE, 4.0, 0, 0, 0, 0, 0, 0, false, false, false));
+        target.put("et_amulet_wind", new AccessorySpec("et_amulet_wind", SlotType.NECKLACE, 0, 0, 0.12, 0, 1.0, 0, 0, false, false, false));
+        target.put("et_belt_lantern", new AccessorySpec("et_belt_lantern", SlotType.LANTERN, 0, 0, 0, 10, 0, 0, 0, true, false, false));
+        target.put("et_emblem_scholar", new AccessorySpec("et_emblem_scholar", SlotType.EMBLEM, 0, 0, 0, 25, 1.5, 0, 0.25, false, false, false));
+        target.put("et_emblem_endless", new AccessorySpec("et_emblem_endless", SlotType.EMBLEM, 4.0, 2.0, 0, 30, 1.5, 0.15, 0, false, false, false));
+        target.put("et_emblem_chronicle", new AccessorySpec("et_emblem_chronicle", SlotType.EMBLEM, 4.0, 1.5, 0, 30, 2.0, 0.15, 0.15, false, false, true));
+    }
+
+    public static CappedAccessoryTotals computeCappedStats(Collection<AccessorySpec> equipped) {
+        double hp = 0;
+        double dmg = 0;
+        double spd = 0;
+        double mana = 0;
+        double regen = 0;
+        double spell = 0;
+        double xp = 0;
+        if (equipped != null) {
+            for (AccessorySpec s : equipped) {
+                if (s == null) continue;
+                hp += s.maxHealthBonus();
+                dmg += s.attackDamageBonus();
+                spd += s.moveSpeedPercent();
+                mana += s.maxManaBonus();
+                regen += s.manaRegenBonus();
+                spell += s.spellPowerBonus();
+                xp += s.xpBonus();
+            }
+        }
+        return new CappedAccessoryTotals(
+                Math.min(MAX_HP_CAP, hp),
+                Math.min(MAX_DMG_CAP, dmg),
+                spd,
+                Math.min(MAX_MANA_CAP, mana),
+                regen,
+                Math.min(MAX_SPELL_POWER_CAP, spell),
+                xp
+        );
     }
 
     public AccessorySpec getSpec(String itemId) {
         return itemId == null ? null : specs.get(itemId);
+    }
+
+    public Collection<AccessorySpec> getAllSpecs() {
+        return Collections.unmodifiableCollection(specs.values());
     }
 
     public boolean equipFromInventory(Player player, ItemStack clickedStack) {
@@ -96,10 +151,8 @@ public class AccessoryManager {
         String previous = profile.getEquippedAccessories().put(spec.slot().name(), spec.itemId());
         profile.markDirty();
 
-        // Take 1 from clicked stack
         clickedStack.setAmount(clickedStack.getAmount() - 1);
 
-        // Return previous accessory if any
         if (previous != null && !previous.isEmpty()) {
             ItemStack oldItem = plugin.getOraxenHook().createItem(previous, 1);
             if (oldItem != null) {
@@ -143,24 +196,65 @@ public class AccessoryManager {
         return true;
     }
 
-    public void applyStats(Player player, PlayerProfile profile) {
-        double hpBonus = 0;
-        double dmgBonus = 0;
-        double spdBonus = 0;
-        double manaBonus = 0;
-
-        for (String itemId : profile.getEquippedAccessories().values()) {
-            AccessorySpec s = specs.get(itemId);
-            if (s == null) continue;
-            hpBonus += s.maxHealthBonus();
-            dmgBonus += s.attackDamageBonus();
-            spdBonus += s.moveSpeedPercent();
-            manaBonus += s.maxManaBonus();
+    public boolean tryCraftChronicleEmblem(Player player) {
+        List<String> missing = new ArrayList<>();
+        for (String certId : RecipeManager.CHRONICLE_CERTIFICATES) {
+            if (plugin.getQuestManager().countMatchingItems(player, certId) < 1) {
+                missing.add(plugin.getOraxenHook().friendlyName(certId));
+            }
+        }
+        if (!missing.isEmpty()) {
+            plugin.getMessages().send(player, "chronicle-missing-certs", Map.of("missing", String.join(", ", missing)));
+            player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 0.8f, 1.0f);
+            return false;
         }
 
-        applyAttribute(player.getAttribute(Attribute.MAX_HEALTH), hpKey, hpBonus, AttributeModifier.Operation.ADD_NUMBER);
-        applyAttribute(player.getAttribute(Attribute.ATTACK_DAMAGE), dmgKey, dmgBonus, AttributeModifier.Operation.ADD_NUMBER);
-        applyAttribute(player.getAttribute(Attribute.MOVEMENT_SPEED), spdKey, spdBonus, AttributeModifier.Operation.ADD_SCALAR);
+        for (String certId : RecipeManager.CHRONICLE_CERTIFICATES) {
+            consumeOne(player, certId);
+        }
+
+        ItemStack emblem = plugin.getOraxenHook().createItem("et_emblem_chronicle", 1);
+        if (emblem != null) {
+            Map<Integer, ItemStack> left = player.getInventory().addItem(emblem);
+            for (ItemStack drop : left.values()) {
+                player.getWorld().dropItemNaturally(player.getLocation(), drop);
+            }
+        }
+        player.playSound(player.getLocation(), Sound.UI_TOAST_CHALLENGE_COMPLETE, 1.0f, 1.2f);
+        player.getWorld().spawnParticle(Particle.TOTEM_OF_UNDYING, player.getLocation().add(0, 1.2, 0), 36, 0.6, 0.6, 0.6, 0.12);
+        plugin.getMessages().send(player, "chronicle-crafted");
+        return true;
+    }
+
+    private void consumeOne(Player player, String itemId) {
+        ItemStack[] contents = player.getInventory().getContents();
+        for (int i = 0; i < contents.length; i++) {
+            ItemStack st = contents[i];
+            if (plugin.getOraxenHook().matchesId(st, itemId)) {
+                st.setAmount(st.getAmount() - 1);
+                if (st.getAmount() <= 0) {
+                    player.getInventory().setItem(i, null);
+                }
+                return;
+            }
+        }
+    }
+
+    private List<AccessorySpec> getEquippedSpecs(PlayerProfile profile) {
+        List<AccessorySpec> list = new ArrayList<>();
+        for (String itemId : profile.getEquippedAccessories().values()) {
+            AccessorySpec s = specs.get(itemId);
+            if (s != null) list.add(s);
+        }
+        return list;
+    }
+
+    public void applyStats(Player player, PlayerProfile profile) {
+        CappedAccessoryTotals totals = computeCappedStats(getEquippedSpecs(profile));
+
+        applyAttribute(player.getAttribute(Attribute.MAX_HEALTH), hpKey, totals.maxHealth(), AttributeModifier.Operation.ADD_NUMBER);
+        applyAttribute(player.getAttribute(Attribute.ATTACK_DAMAGE), dmgKey, totals.attackDamage(), AttributeModifier.Operation.ADD_NUMBER);
+        applyAttribute(player.getAttribute(Attribute.MOVEMENT_SPEED), spdKey, totals.moveSpeedPercent(), AttributeModifier.Operation.ADD_SCALAR);
 
         AttributeInstance maxHpAttr = player.getAttribute(Attribute.MAX_HEALTH);
         if (maxHpAttr != null && player.getHealth() > maxHpAttr.getValue()) {
@@ -168,7 +262,7 @@ public class AccessoryManager {
         }
 
         double baseMana = plugin.getConfigManager().getConfig().getDouble("mana.max-mana", 100.0);
-        profile.setMaxMana(baseMana + manaBonus);
+        profile.setMaxMana(baseMana + totals.maxMana());
     }
 
     private void applyAttribute(AttributeInstance attr, NamespacedKey key, double amount, AttributeModifier.Operation op) {
@@ -180,49 +274,53 @@ public class AccessoryManager {
     }
 
     public double getBonusManaRegen(PlayerProfile profile) {
-        double sum = 0;
-        for (String id : profile.getEquippedAccessories().values()) {
-            AccessorySpec s = specs.get(id);
-            if (s != null) sum += s.manaRegenBonus();
-        }
-        return sum;
+        return computeCappedStats(getEquippedSpecs(profile)).manaRegen();
     }
 
     public double getSpellPowerMultiplier(PlayerProfile profile) {
-        double bonus = 0;
-        for (String id : profile.getEquippedAccessories().values()) {
-            AccessorySpec s = specs.get(id);
-            if (s != null) bonus += s.spellPowerBonus();
-        }
-        return 1.0 + bonus;
+        return 1.0 + computeCappedStats(getEquippedSpecs(profile)).spellPowerBonus();
     }
 
     public double getXpMultiplier(PlayerProfile profile) {
-        double bonus = 0;
-        for (String id : profile.getEquippedAccessories().values()) {
-            AccessorySpec s = specs.get(id);
-            if (s != null) bonus += s.xpBonus();
-        }
-        return 1.0 + bonus;
+        return 1.0 + computeCappedStats(getEquippedSpecs(profile)).xpBonus();
     }
 
     public boolean hasAccessory(PlayerProfile profile, String itemId) {
         return profile.getEquippedAccessories().containsValue(itemId);
     }
 
+    public boolean hasChronicleRelic(PlayerProfile profile) {
+        if (profile == null) return false;
+        for (String id : profile.getEquippedAccessories().values()) {
+            AccessorySpec s = specs.get(id);
+            if (s != null && s.chronicleRelic()) return true;
+        }
+        return false;
+    }
+
     private void startLanternTask() {
         this.lanternTask = Bukkit.getScheduler().runTaskTimer(plugin, () -> {
+            auraCycle++;
+            boolean emitAura = (auraCycle % 2 == 0);
             for (Player player : Bukkit.getOnlinePlayers()) {
                 PlayerProfile profile = plugin.getDatabaseManager().getOrLoad(player.getUniqueId(), player.getName());
                 String lanternId = profile.getEquippedAccessories().get(SlotType.LANTERN.name());
                 AccessorySpec spec = specs.get(lanternId);
                 if (spec == null || !spec.dynamicLight()) {
-                    clearLight(player);
-                    continue;
+                    if (activeLightBlocks.containsKey(player.getUniqueId())) {
+                        clearLight(player);
+                    }
+                } else {
+                    updateLight(player);
                 }
-                updateLight(player);
+
+                if (emitAura && !player.isDead() && hasChronicleRelic(profile)) {
+                    Location loc = player.getLocation().add(0, 1.0, 0);
+                    player.getWorld().spawnParticle(Particle.END_ROD, loc, 2, 0.45, 0.35, 0.45, 0.01);
+                    player.getWorld().spawnParticle(Particle.ENCHANT, loc, 2, 0.45, 0.35, 0.45, 0.05);
+                }
             }
-        }, 5L, 5L);
+        }, 10L, 10L);
     }
 
     private void updateLight(Player player) {

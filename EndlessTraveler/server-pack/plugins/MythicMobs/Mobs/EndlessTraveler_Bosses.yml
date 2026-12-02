@@ -41,7 +41,7 @@ ET_ForestGuardian:
   Type: IRON_GOLEM
   Display: '&a&lHộ Vệ Rừng Sâu'
   Health: 260
-  Damage: 10
+  Damage: 8
   Armor: 6
   BossBar:
     Enabled: true
@@ -114,7 +114,7 @@ ET_SnowQueen:
   Type: STRAY
   Display: '&b&lNữ Hoàng Băng Tuyết'
   Health: 620
-  Damage: 15
+  Damage: 14
   Armor: 10
   BossBar:
     Enabled: true
@@ -139,7 +139,7 @@ ET_ForgottenGuardian:
   Type: IRON_GOLEM
   Display: '&3&lKẻ Quên Lãng'
   Health: 780
-  Damage: 17
+  Damage: 16
   Armor: 12
   BossBar:
     Enabled: true
@@ -163,7 +163,7 @@ ET_AncientEcho:
   Type: WARDEN
   Display: '&9&lTiếng Vọng Viễn Cổ'
   Health: 950
-  Damage: 19
+  Damage: 17
   Armor: 12
   BossBar:
     Enabled: true
@@ -186,7 +186,7 @@ ET_ValkyrieQueen:
   Type: BREEZE
   Display: '&e&lNữ Thần Chiến Tranh Valkyrie'
   Health: 1100
-  Damage: 20
+  Damage: 18
   Armor: 14
   BossBar:
     Enabled: true
@@ -210,7 +210,7 @@ ET_SunSpirit:
   Type: BLAZE
   Display: '&6&lThái Dương Thần'
   Health: 1300
-  Damage: 22
+  Damage: 18
   Armor: 14
   BossBar:
     Enabled: true
@@ -233,7 +233,7 @@ ET_FrostfireLord:
   Type: PIGLIN_BRUTE
   Display: '&c&lHỏa Băng &b&lSong Đế'
   Health: 1600
-  Damage: 24
+  Damage: 20
   Armor: 16
   BossBar:
     Enabled: true
@@ -257,7 +257,7 @@ ET_EndlessOverlord:
   Type: WITHER_SKELETON
   Display: '&4&lChúa Tể Vô Tận'
   Health: 2400
-  Damage: 28
+  Damage: 22
   Armor: 18
   BossBar:
     Enabled: true
@@ -305,7 +305,7 @@ ET_HoneyQueen:
   Type: BEE
   Display: '&6&lOng Chúa Mật Ngọt'
   Health: 480
-  Damage: 12
+  Damage: 9
   Armor: 6
   BossBar:
     Enabled: true
@@ -327,7 +327,7 @@ ET_CellWarden:
   Type: VINDICATOR
   Display: '&c&lCai Ngục Tế Bào'
   Health: 680
-  Damage: 16
+  Damage: 15
   Armor: 10
   BossBar:
     Enabled: true
@@ -351,7 +351,7 @@ ET_StarlightGolem:
   Type: IRON_GOLEM
   Display: '&d&lVệ Binh Tinh Tú'
   Health: 1450
-  Damage: 22
+  Damage: 19
   Armor: 14
   BossBar:
     Enabled: true
@@ -373,7 +373,7 @@ ET_FrostDragon:
   Type: PHANTOM
   Display: '&b&lBăng Long Viễn Cổ'
   Health: 1200
-  Damage: 20
+  Damage: 18
   Armor: 12
   BossBar:
     Enabled: true
@@ -395,7 +395,7 @@ ET_FireDragon:
   Type: BLAZE
   Display: '&c&lHỏa Long Luyện Ngục'
   Health: 1350
-  Damage: 22
+  Damage: 18
   Armor: 12
   BossBar:
     Enabled: true
@@ -450,7 +450,7 @@ ET_Wroughtnaut:
   Type: IRON_GOLEM
   Display: '&7&lThiết Giáp Cổ Đại'
   Health: 1150
-  Damage: 20
+  Damage: 17
   Armor: 16
   BossBar:
     Enabled: true
@@ -472,7 +472,7 @@ ET_PumpkinLord:
   Type: WITHER_SKELETON
   Display: '&6&lLãnh Chúa Bí Ngô'
   Health: 980
-  Damage: 18
+  Damage: 16
   Armor: 12
   BossBar:
     Enabled: true

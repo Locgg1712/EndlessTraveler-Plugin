@@ -1,5 +1,6 @@
 package vn.endlesstraveler.manager;
 
+import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.title.Title;
 import org.bukkit.Bukkit;
@@ -14,6 +15,8 @@ import java.time.Duration;
 import java.util.*;
 
 public class RegionTitleManager {
+    public static final Key REGION_FONT = Key.key("endlesstraveler", "region_title");
+
     private final EndlessTravelerPlugin plugin;
     private final Map<UUID, String> lastBiome = new HashMap<>();
     private final Map<UUID, Long> lastTitleShown = new HashMap<>();
@@ -57,7 +60,7 @@ public class RegionTitleManager {
                 String realmSubtitle = prettifyWorld(player.getWorld().getName());
                 player.showTitle(Title.title(
                         Component.empty(),
-                        plugin.getMessages().parse("<gray>✦ </gray><aqua>" + prettyBiome + "</aqua> <dark_gray>·</dark_gray> <gray>" + realmSubtitle + "</gray>"),
+                        plugin.getMessages().parse("<gray>✦ </gray><aqua>" + prettyBiome + "</aqua> <dark_gray>·</dark_gray> <gray>" + realmSubtitle + "</gray>").font(REGION_FONT),
                         Title.Times.times(Duration.ofMillis(250), Duration.ofMillis(1600), Duration.ofMillis(400))
                 ));
             }

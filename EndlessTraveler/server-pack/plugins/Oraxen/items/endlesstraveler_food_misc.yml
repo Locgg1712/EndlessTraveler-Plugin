@@ -24,7 +24,7 @@ et_honey_cake:
   displayname: "<yellow><bold>Bánh Mật Ngọt</bold></yellow>"
   material: PUMPKIN_PIE
   lore:
-    - "<gray>Nhánh Sinh Tồn: Đặc sản Thế Giới Mật Ngọt."
+    - "<gray>Nhánh Sinh Tồn: Đặc sản Vương Quốc Mật Ngọt."
   Pack:
     generate_model: true
     parent_model: "item/generated"
@@ -46,7 +46,8 @@ et_trophy_twilight:
   displayname: "<light_purple><bold>Huân Chương: Chinh Phục Mộ Quang</bold></light_purple>"
   material: PAPER
   lore:
-    - "<gray>Chứng nhận đã đánh bại các Boss Rừng Mộ Quang."
+    - "<gray>Kỷ vật vinh danh đã đánh bại các Boss Rừng Mộ Quang."
+    - "<aqua>✦ Linh Hồn Gắn Kết: <gray>Không bị rơi khi chết"
   Pack:
     generate_model: true
     parent_model: "item/generated"
@@ -57,7 +58,8 @@ et_trophy_abyss:
   displayname: "<dark_aqua><bold>Huân Chương: Tiếng Vọng Địa Hạ</bold></dark_aqua>"
   material: PAPER
   lore:
-    - "<gray>Chứng nhận đã vượt qua Vườn Địa Hạ."
+    - "<gray>Kỷ vật vinh danh đã vượt qua Vườn Địa Hạ."
+    - "<aqua>✦ Linh Hồn Gắn Kết: <gray>Không bị rơi khi chết"
   Pack:
     generate_model: true
     parent_model: "item/generated"
@@ -68,7 +70,8 @@ et_trophy_aether:
   displayname: "<aqua><bold>Huân Chương: Đỉnh Cao Thiên Cảnh</bold></aqua>"
   material: PAPER
   lore:
-    - "<gray>Chứng nhận đã chinh phục Không Vực Thiên Cảnh."
+    - "<gray>Kỷ vật vinh danh đã chinh phục Không Vực Thiên Cảnh."
+    - "<aqua>✦ Linh Hồn Gắn Kết: <gray>Không bị rơi khi chết"
   Pack:
     generate_model: true
     parent_model: "item/generated"
@@ -79,7 +82,9 @@ et_trophy_endless:
   displayname: "<gradient:#FF0054:#FFD700><bold>Huân Chương: Vô Tận Lữ Khách</bold></gradient>"
   material: PAPER
   lore:
-    - "<gold>Vinh quang tối cao dành cho người hạ Chúa Tể Vô Tận."
+    - "<gold>Chứng nhận hoàn thành <red>Chương V</red> — hạ Chúa Tể Vô Tận."
+    - "<gold>✦ Tụ tập đủ 5 Chứng Nhận Chương I–V tại /et acc hoặc Bàn Chế Tạo để hợp thành <aqua>Thánh Ấn Biên Niên</aqua>!"
+    - "<aqua>✦ Linh Hồn Gắn Kết: <gray>Không bị rơi khi chết"
   Pack:
     generate_model: true
     parent_model: "item/generated"
@@ -101,7 +106,7 @@ et_abyss_chest:
   displayname: "<dark_aqua><bold>Rương Kho Báu Vực Sâu</bold></dark_aqua>"
   material: CHEST
   lore:
-    - "<gray>Rương cổ vớt lên từ đáy biển hoặc vùng dị giới."
+    - "<gray>Rương cổ vớt lên từ đáy biển sâu hoặc vùng thám hiểm."
     - "<yellow>▸ Chuột phải để mở kho báu!"
   Pack:
     generate_model: true

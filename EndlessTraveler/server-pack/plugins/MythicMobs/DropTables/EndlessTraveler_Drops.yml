@@ -1,5 +1,5 @@
 # ==============================================================================
-# EndlessTraveler - MythicMobs Free Drops (v2.1.0 - 100% cmd{cmd=...})
+# EndlessTraveler - MythicMobs Free Drops (v2.2.1 - 1 Boss = 1 Vu Khi Doc Quyen)
 # ==============================================================================
 
 ET_Drop_Guardian:
@@ -9,9 +9,8 @@ ET_Drop_Guardian:
   - emerald 4-8 1
   - iron_ingot 4-10 1
   - exp 120 1
-  - cmd{cmd="et admin give <trigger.name> et_key_twilight 1"} 1
   - cmd{cmd="et admin give <trigger.name> et_upgrade_stone 2"} 1
-  - cmd{cmd="et admin give <trigger.name> et_gauntlet_titan 1"} 0.25
+  - cmd{cmd="et admin give <trigger.name> et_blade_origin 1"} 0.50
 
 ET_Drop_Naga:
   Drops:
@@ -19,8 +18,7 @@ ET_Drop_Naga:
   - diamond 2-4 1
   - exp 220 1
   - cmd{cmd="et admin give <trigger.name> et_upgrade_stone 3"} 1
-  - cmd{cmd="et admin give <trigger.name> et_staff_snake 1"} 0.30
-  - cmd{cmd="et admin give <trigger.name> et_shield_medusa 1"} 0.20
+  - cmd{cmd="et admin give <trigger.name> et_blade_twilight 1"} 0.35
 
 ET_Drop_Lich:
   Drops:
@@ -30,30 +28,30 @@ ET_Drop_Lich:
   - cmd{cmd="et admin give <trigger.name> et_mana_elixir 2"} 1
   - cmd{cmd="et admin give <trigger.name> et_upgrade_stone 4"} 1
   - cmd{cmd="et admin give <trigger.name> et_hat_witch 1"} 0.30
-  - cmd{cmd="et admin give <trigger.name> et_dagger_shadow 1"} 0.25
+  - cmd{cmd="et admin give <trigger.name> et_staff_lich 1"} 0.35
 
 ET_Drop_SnowQueen:
   Drops:
   - packed_ice 12-20 1
   - diamond 3-6 1
   - exp 400 1
-  - cmd{cmd="et admin give <trigger.name> et_key_undergarden 1"} 1
-  - cmd{cmd="et admin give <trigger.name> et_upgrade_stone 4"} 1
-  - cmd{cmd="et admin give <trigger.name> et_staff_frost 1"} 0.25
+  - cmd{cmd="et admin give <trigger.name> et_upgrade_stone 5"} 1
+  - cmd{cmd="et admin give <trigger.name> et_spellbook_frost 1"} 0.30
+  - cmd{cmd="et admin give <trigger.name> et_crown_frost 1"} 0.30
 
 ET_Drop_Forgotten:
   Drops:
   - netherite_scrap 1-2 1
   - echo_shard 3-6 1
   - exp 500 1
-  - cmd{cmd="et admin give <trigger.name> et_upgrade_stone 5"} 1
+  - cmd{cmd="et admin give <trigger.name> et_upgrade_stone 7"} 1
+  - cmd{cmd="et admin give <trigger.name> et_mask_echo 1"} 0.25
 
 ET_Drop_AncientEcho:
   Drops:
   - echo_shard 5-10 1
   - diamond 4-8 1
   - exp 650 1
-  - cmd{cmd="et admin give <trigger.name> et_key_aether 1"} 1
   - cmd{cmd="et admin give <trigger.name> et_upgrade_stone 6"} 1
   - cmd{cmd="et admin give <trigger.name> et_dagger_shadow 1"} 0.35
 
@@ -63,22 +61,24 @@ ET_Drop_Valkyrie:
   - glowstone_dust 10-18 1
   - exp 750 1
   - cmd{cmd="et admin give <trigger.name> et_upgrade_stone 6"} 1
+  - cmd{cmd="et admin give <trigger.name> et_spellbook_lightning 1"} 0.25
+  - cmd{cmd="et admin give <trigger.name> et_spear_valkyrie 1"} 0.35
 
 ET_Drop_SunSpirit:
   Drops:
   - blaze_rod 6-12 1
   - enchanted_golden_apple 1 0.5
   - exp 900 1
-  - cmd{cmd="et admin give <trigger.name> et_key_cataclysm 1"} 1
   - cmd{cmd="et admin give <trigger.name> et_upgrade_stone 8"} 1
-  - cmd{cmd="et admin give <trigger.name> et_staff_anubis 1"} 0.35
+  - cmd{cmd="et admin give <trigger.name> et_shield_aether 1"} 0.35
 
 ET_Drop_Frostfire:
   Drops:
   - netherite_ingot 1 0.65
   - diamond 6-10 1
   - exp 1100 1
-  - cmd{cmd="et admin give <trigger.name> et_upgrade_stone 10"} 1
+  - cmd{cmd="et admin give <trigger.name> et_upgrade_stone 12"} 1
+  - cmd{cmd="et admin give <trigger.name> et_spellbook_fire 1"} 0.30
 
 ET_Drop_Overlord:
   Drops:
@@ -89,7 +89,8 @@ ET_Drop_Overlord:
   - cmd{cmd="et admin give <trigger.name> et_coin 15"} 1
   - cmd{cmd="et admin give <trigger.name> et_upgrade_stone 15"} 1
   - cmd{cmd="et admin give <trigger.name> et_emblem_endless 1"} 0.35
-  - cmd{cmd="et admin give <trigger.name> et_hat_demon_horns 1"} 0.50
+  - cmd{cmd="et admin give <trigger.name> et_hat_demon_horns 1"} 0.40
+  - cmd{cmd="et admin give <trigger.name> et_greatsword_endless 1"} 0.40
 
 ET_Drop_HoneyQueen:
   Drops:
@@ -99,6 +100,7 @@ ET_Drop_HoneyQueen:
   - cmd{cmd="et admin give <trigger.name> et_honey_cake 3"} 1
   - cmd{cmd="et admin give <trigger.name> et_upgrade_stone 3"} 1
   - cmd{cmd="et admin give <trigger.name> et_amulet_vitality 1"} 0.25
+  - cmd{cmd="et admin give <trigger.name> et_crown_honey 1"} 0.30
 
 ET_Drop_CellWarden:
   Drops:
@@ -126,7 +128,7 @@ ET_Drop_FrostDragon:
   - diamond 4-8 1
   - exp 850 1
   - cmd{cmd="et admin give <trigger.name> et_upgrade_stone 6"} 1
-  - cmd{cmd="et admin give <trigger.name> et_spellbook_frost 1"} 0.30
+  - cmd{cmd="et admin give <trigger.name> et_spellbook_frost 1"} 0.25
   - cmd{cmd="et admin give <trigger.name> et_trident_aegir 1"} 0.35
 
 ET_Drop_FireDragon:
@@ -135,7 +137,7 @@ ET_Drop_FireDragon:
   - magma_cream 6-10 1
   - exp 950 1
   - cmd{cmd="et admin give <trigger.name> et_upgrade_stone 7"} 1
-  - cmd{cmd="et admin give <trigger.name> et_spellbook_fire 1"} 0.30
+  - cmd{cmd="et admin give <trigger.name> et_spellbook_fire 1"} 0.25
   - cmd{cmd="et admin give <trigger.name> et_greatsword_surtr 1"} 0.35
 
 ET_Drop_KingSlime:
@@ -145,7 +147,7 @@ ET_Drop_KingSlime:
   - exp 450 1
   - cmd{cmd="et admin give <trigger.name> et_upgrade_stone 4"} 1
   - cmd{cmd="et admin give <trigger.name> et_crown_slime 1"} 0.40
-  - cmd{cmd="et admin give <trigger.name> et_backpack 1"} 0.35
+  - cmd{cmd="et admin give <trigger.name> et_backpack 1"} 0.30
 
 ET_Drop_Wroughtnaut:
   Drops:
@@ -153,12 +155,13 @@ ET_Drop_Wroughtnaut:
   - netherite_scrap 1-2 1
   - exp 780 1
   - cmd{cmd="et admin give <trigger.name> et_upgrade_stone 7"} 1
-  - cmd{cmd="et admin give <trigger.name> et_gauntlet_titan 1"} 0.45
+  - cmd{cmd="et admin give <trigger.name> et_shield_medusa 1"} 0.35
 
 ET_Drop_PumpkinLord:
   Drops:
   - pumpkin_pie 4-8 1
   - blaze_rod 4-8 1
   - exp 700 1
-  - cmd{cmd="et admin give <trigger.name> et_upgrade_stone 6"} 1
-  - cmd{cmd="et admin give <trigger.name> et_scythe_reaper 1"} 0.40
+  - cmd{cmd="et admin give <trigger.name> et_upgrade_stone 7"} 1
+  - cmd{cmd="et admin give <trigger.name> et_waystone_scroll 1"} 0.30
+  - cmd{cmd="et admin give <trigger.name> et_hat_demon_horns 1"} 0.25

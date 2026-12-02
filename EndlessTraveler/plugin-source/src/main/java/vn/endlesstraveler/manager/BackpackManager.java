@@ -16,6 +16,7 @@ import vn.endlesstraveler.model.PlayerProfile;
 
 import java.util.Base64;
 import java.util.UUID;
+import java.util.function.Function;
 
 public class BackpackManager implements Listener {
     public static class BackpackHolder implements InventoryHolder {
@@ -90,6 +91,24 @@ public class BackpackManager implements Listener {
             return used;
         } catch (Throwable ignored) {
             return 0;
+        }
+    }
+
+    public boolean mutateBackpackContents(PlayerProfile profile, Function<ItemStack[], Boolean> mutator) {
+        if (profile == null || mutator == null) return false;
+        String raw = profile.getBackpackData();
+        if (raw == null || raw.isEmpty()) return false;
+        try {
+            ItemStack[] items = ItemStack.deserializeItemsFromBytes(Base64.getDecoder().decode(raw));
+            boolean modified = Boolean.TRUE.equals(mutator.apply(items));
+            if (modified) {
+                byte[] bytes = ItemStack.serializeItemsAsBytes(items);
+                profile.setBackpackData(Base64.getEncoder().encodeToString(bytes));
+            }
+            return modified;
+        } catch (Throwable e) {
+            plugin.getLogger().warning("Không thể cập nhật dữ liệu Ba Lô của " + profile.getPlayerName() + ": " + e.getMessage());
+            return false;
         }
     }
 }

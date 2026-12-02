@@ -2,19 +2,33 @@ et_handbook:
   displayname: "<gradient:#FFD700:#55FFFF><bold>Sổ Tay Vô Tận Lữ Khách</bold></gradient>"
   material: BOOK
   lore:
-    - "<gray>Cuốn sổ ghi chép hành trình qua các Dị Giới."
+    - "<gray>Cuốn sổ ghi chép hành trình chinh phục Vô Tận Giới."
     - "<yellow>▸ Chuột phải để mở Giao Diện Nhiệm Vụ!"
     - "<aqua>✦ Linh Hồn Gắn Kết: <gray>Không bị rơi khi chết"
   Pack:
     generate_model: false
     model: endlesstraveler/weapons_3d/books
 
+et_boss_map:
+  displayname: "<gold><bold>Bản Đồ Du Hành Thủ Lĩnh</bold></gold>"
+  material: FILLED_MAP
+  lore:
+    - "<gray>Bản đồ cổ dẫn đường tới <yellow>Công Trình Thủ Lĩnh</yellow> theo đúng cốt truyện."
+    - "<yellow>▸ Chuột phải (ngoài công trình): <white>Dò tọa độ Boss kế tiếp"
+    - "<aqua>▸ Shift + Chuột phải: <white>Đổi Boss đã mở khóa để định vị"
+    - "<gold>▸ Chuột phải (trong công trình): <white>Dâng lễ vật & Mana thức tỉnh Boss!"
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/keys/boss_map.png
+
 et_coin:
   displayname: "<gold><bold>Xu Lữ Khách</bold></gold>"
   material: GOLD_NUGGET
   lore:
     - "<gray>Tiền tệ cổ xưa lưu hành trong Vô Tận Lữ Quán."
-    - "<yellow>Dùng để trao đổi vật phẩm hiếm tại Cửa Hàng."
+    - "<yellow>Dùng để trao đổi vật phẩm & bạn đồng hành."
   Pack:
     generate_model: true
     parent_model: "item/generated"
@@ -25,7 +39,8 @@ et_key_twilight:
   displayname: "<light_purple><bold>Ấn Ký Rừng Mộ Quang</bold></light_purple>"
   material: TRIPWIRE_HOOK
   lore:
-    - "<gray>Kỷ vật chứng nhận hoàn thành Chương I cốt truyện."
+    - "<gray>Chứng nhận hoàn thành <green>Chương I</green> cốt truyện."
+    - "<gold>✦ Tụ tập đủ 5 Chứng Nhận Chương I–V tại /et acc hoặc Bàn Chế Tạo để hợp thành <aqua>Thánh Ấn Biên Niên</aqua>!"
     - "<aqua>✦ Linh Hồn Gắn Kết: <gray>Không bị rơi khi chết"
   Pack:
     generate_model: true
@@ -37,7 +52,8 @@ et_key_undergarden:
   displayname: "<dark_aqua><bold>Ấn Ký Vườn Địa Hạ</bold></dark_aqua>"
   material: TRIPWIRE_HOOK
   lore:
-    - "<gray>Kỷ vật chứng nhận hoàn thành Chương II cốt truyện."
+    - "<gray>Chứng nhận hoàn thành <light_purple>Chương II</light_purple> cốt truyện."
+    - "<gold>✦ Tụ tập đủ 5 Chứng Nhận Chương I–V tại /et acc hoặc Bàn Chế Tạo để hợp thành <aqua>Thánh Ấn Biên Niên</aqua>!"
     - "<aqua>✦ Linh Hồn Gắn Kết: <gray>Không bị rơi khi chết"
   Pack:
     generate_model: true
@@ -49,7 +65,8 @@ et_key_aether:
   displayname: "<aqua><bold>Ấn Ký Không Vực Thiên Cảnh</bold></aqua>"
   material: TRIPWIRE_HOOK
   lore:
-    - "<gray>Kỷ vật chứng nhận hoàn thành Chương III cốt truyện."
+    - "<gray>Chứng nhận hoàn thành <dark_aqua>Chương III</dark_aqua> cốt truyện."
+    - "<gold>✦ Tụ tập đủ 5 Chứng Nhận Chương I–V tại /et acc hoặc Bàn Chế Tạo để hợp thành <aqua>Thánh Ấn Biên Niên</aqua>!"
     - "<aqua>✦ Linh Hồn Gắn Kết: <gray>Không bị rơi khi chết"
   Pack:
     generate_model: true
@@ -61,7 +78,8 @@ et_key_cataclysm:
   displayname: "<red><bold>Ấn Ký Hư Vô Chi Địa</bold></red>"
   material: TRIPWIRE_HOOK
   lore:
-    - "<gray>Kỷ vật chứng nhận hoàn thành Chương IV cốt truyện."
+    - "<gray>Chứng nhận hoàn thành <aqua>Chương IV</aqua> cốt truyện."
+    - "<gold>✦ Tụ tập đủ 5 Chứng Nhận Chương I–V tại /et acc hoặc Bàn Chế Tạo để hợp thành <aqua>Thánh Ấn Biên Niên</aqua>!"
     - "<aqua>✦ Linh Hồn Gắn Kết: <gray>Không bị rơi khi chết"
   Pack:
     generate_model: true
@@ -73,7 +91,7 @@ et_summon_guardian:
   displayname: "<green><bold>Đá Triệu Hồi: Hộ Vệ Rừng Sâu</bold></green>"
   material: EMERALD
   lore:
-    - "<gray>Chuột phải xuống đất thoáng để triệu hồi Boss Chương I."
+    - "<gray>Chuột phải bên trong <yellow>công trình tương ứng</yellow> để triệu hồi Boss."
   Pack:
     generate_model: true
     parent_model: "item/generated"
@@ -84,7 +102,7 @@ et_summon_naga:
   displayname: "<dark_green><bold>Đá Triệu Hồi: Xà Vương Mộ Quang</bold></dark_green>"
   material: EMERALD
   lore:
-    - "<gray>Chuột phải để triệu hồi Boss Xà Vương Mộ Quang."
+    - "<gray>Chuột phải bên trong <yellow>công trình tương ứng</yellow> để triệu hồi Boss."
   Pack:
     generate_model: true
     parent_model: "item/generated"
@@ -95,7 +113,7 @@ et_summon_lich:
   displayname: "<light_purple><bold>Đá Triệu Hồi: Pháp Sư Bất Tử</bold></light_purple>"
   material: AMETHYST_SHARD
   lore:
-    - "<gray>Chuột phải để triệu hồi Boss Pháp Sư Bất Tử."
+    - "<gray>Chuột phải bên trong <yellow>công trình tương ứng</yellow> để triệu hồi Boss."
   Pack:
     generate_model: true
     parent_model: "item/generated"
@@ -106,7 +124,7 @@ et_summon_snowqueen:
   displayname: "<aqua><bold>Đá Triệu Hồi: Nữ Hoàng Băng Tuyết</bold></aqua>"
   material: PRISMARINE_CRYSTALS
   lore:
-    - "<gray>Chuột phải để triệu hồi Boss Nữ Hoàng Băng Tuyết."
+    - "<gray>Chuột phải bên trong <yellow>công trình tương ứng</yellow> để triệu hồi Boss."
   Pack:
     generate_model: true
     parent_model: "item/generated"
@@ -117,7 +135,7 @@ et_summon_forgotten:
   displayname: "<dark_aqua><bold>Đá Triệu Hồi: Kẻ Quên Lãng</bold></dark_aqua>"
   material: ECHO_SHARD
   lore:
-    - "<gray>Chuột phải để triệu hồi Boss Kẻ Quên Lãng."
+    - "<gray>Chuột phải bên trong <yellow>công trình tương ứng</yellow> để triệu hồi Boss."
   Pack:
     generate_model: true
     parent_model: "item/generated"
@@ -128,7 +146,7 @@ et_summon_echo:
   displayname: "<blue><bold>Đá Triệu Hồi: Tiếng Vọng Viễn Cổ</bold></blue>"
   material: ECHO_SHARD
   lore:
-    - "<gray>Chuột phải để triệu hồi Boss Tiếng Vọng Viễn Cổ."
+    - "<gray>Chuột phải bên trong <yellow>công trình tương ứng</yellow> để triệu hồi Boss."
   Pack:
     generate_model: true
     parent_model: "item/generated"
@@ -139,7 +157,7 @@ et_summon_valkyrie:
   displayname: "<yellow><bold>Đá Triệu Hồi: Nữ Thần Valkyrie</bold></yellow>"
   material: NETHER_STAR
   lore:
-    - "<gray>Chuột phải để triệu hồi Boss Nữ Thần Valkyrie."
+    - "<gray>Chuột phải bên trong <yellow>công trình tương ứng</yellow> để triệu hồi Boss."
   Pack:
     generate_model: true
     parent_model: "item/generated"
@@ -150,7 +168,7 @@ et_summon_sunspirit:
   displayname: "<gold><bold>Đá Triệu Hồi: Thái Dương Thần</bold></gold>"
   material: FIRE_CHARGE
   lore:
-    - "<gray>Chuột phải để triệu hồi Boss Thái Dương Thần."
+    - "<gray>Chuột phải bên trong <yellow>công trình tương ứng</yellow> để triệu hồi Boss."
   Pack:
     generate_model: true
     parent_model: "item/generated"
@@ -161,7 +179,7 @@ et_summon_frostfire:
   displayname: "<red><bold>Đá Triệu Hồi: Hỏa Băng Song Đế</bold></red>"
   material: NETHER_STAR
   lore:
-    - "<gray>Chuột phải để triệu hồi Boss Hỏa Băng Song Đế."
+    - "<gray>Chuột phải bên trong <yellow>công trình tương ứng</yellow> để triệu hồi Boss."
   Pack:
     generate_model: true
     parent_model: "item/generated"
@@ -173,7 +191,7 @@ et_summon_overlord:
   material: NETHER_STAR
   lore:
     - "<red>CẢNH BÁO: Triệu hồi Trùm Cuối 3 Giai Đoạn!"
-    - "<gray>Chuột phải tại đấu trường rộng rãi."
+    - "<gray>Chuột phải bên trong <yellow>công trình End (End Castle / End City)</yellow>."
   Pack:
     generate_model: true
     parent_model: "item/generated"
@@ -195,7 +213,7 @@ et_upgrade_stone:
   displayname: "<light_purple><bold>Đá Tinh Luyện Dị Giới</bold></light_purple>"
   material: QUARTZ
   lore:
-    - "<gray>Nguyên liệu hiếm rơi ra từ các Boss Dị Giới."
+    - "<gray>Nguyên liệu hiếm rơi ra từ các Boss & nhiệm vụ."
     - "<yellow>Dùng tại Lò Rèn (/et forge) để cường hóa vũ khí +1 đến +10."
   Pack:
     generate_model: true
@@ -207,7 +225,7 @@ et_summon_honeyqueen:
   displayname: "<gold><bold>Đá Triệu Hồi: Ong Chúa Mật Ngọt</bold></gold>"
   material: HONEYCOMB
   lore:
-    - "<gray>Chuột phải xuống đất thoáng để triệu hồi Boss Thế Giới Mật Ngọt."
+    - "<gray>Chuột phải bên trong <yellow>công trình tương ứng</yellow> để triệu hồi Boss."
   Pack:
     generate_model: true
     parent_model: "item/generated"
@@ -218,7 +236,7 @@ et_summon_cellwarden:
   displayname: "<red><bold>Đá Triệu Hồi: Cai Ngục Tế Bào</bold></red>"
   material: IRON_NUGGET
   lore:
-    - "<gray>Chuột phải để triệu hồi Boss Hầm Ngục Tế Bào."
+    - "<gray>Chuột phải bên trong <yellow>công trình tương ứng</yellow> để triệu hồi Boss."
   Pack:
     generate_model: true
     parent_model: "item/generated"
@@ -229,7 +247,7 @@ et_summon_starlight:
   displayname: "<light_purple><bold>Đá Triệu Hồi: Vệ Binh Tinh Tú</bold></light_purple>"
   material: AMETHYST_SHARD
   lore:
-    - "<gray>Chuột phải để triệu hồi Boss Tháp Ánh Sao."
+    - "<gray>Chuột phải bên trong <yellow>công trình tương ứng</yellow> để triệu hồi Boss."
   Pack:
     generate_model: true
     parent_model: "item/generated"
@@ -240,7 +258,7 @@ et_summon_frostdragon:
   displayname: "<aqua><bold>Đá Triệu Hồi: Băng Long Viễn Cổ</bold></aqua>"
   material: BLUE_ICE
   lore:
-    - "<gray>Chuột phải để triệu hồi Boss Băng Long trong Khúc Ca Băng Hỏa."
+    - "<gray>Chuột phải bên trong <yellow>công trình tương ứng</yellow> để triệu hồi Boss."
   Pack:
     generate_model: true
     parent_model: "item/generated"
@@ -251,7 +269,7 @@ et_summon_firedragon:
   displayname: "<red><bold>Đá Triệu Hồi: Hỏa Long Luyện Ngục</bold></red>"
   material: BLAZE_POWDER
   lore:
-    - "<gray>Chuột phải để triệu hồi Boss Hỏa Long trong Khúc Ca Băng Hỏa."
+    - "<gray>Chuột phải bên trong <yellow>công trình tương ứng</yellow> để triệu hồi Boss."
   Pack:
     generate_model: true
     parent_model: "item/generated"
@@ -262,7 +280,7 @@ et_summon_kingslime:
   displayname: "<aqua><bold>Đá Triệu Hồi: Vua Slime Hội Lưu</bold></aqua>"
   material: SLIME_BALL
   lore:
-    - "<gray>Chuột phải để triệu hồi Boss Vua Slime Hội Lưu."
+    - "<gray>Chuột phải bên trong <yellow>công trình tương ứng</yellow> để triệu hồi Boss."
   Pack:
     generate_model: true
     parent_model: "item/generated"
@@ -273,7 +291,7 @@ et_summon_wroughtnaut:
   displayname: "<gray><bold>Đá Triệu Hồi: Thiết Giáp Cổ Đại</bold></gray>"
   material: IRON_INGOT
   lore:
-    - "<gray>Chuột phải để triệu hồi Boss Thiết Giáp Cổ Đại."
+    - "<gray>Chuột phải bên trong <yellow>công trình tương ứng</yellow> để triệu hồi Boss."
   Pack:
     generate_model: true
     parent_model: "item/generated"
@@ -284,7 +302,7 @@ et_summon_pumpkinlord:
   displayname: "<gold><bold>Đá Triệu Hồi: Lãnh Chúa Bí Ngô</bold></gold>"
   material: CARVED_PUMPKIN
   lore:
-    - "<gray>Chuột phải để triệu hồi Boss Lãnh Chúa Bí Ngô."
+    - "<gray>Chuột phải bên trong <yellow>công trình tương ứng</yellow> để triệu hồi Boss."
   Pack:
     generate_model: true
     parent_model: "item/generated"

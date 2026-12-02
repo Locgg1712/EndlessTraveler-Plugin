@@ -5,12 +5,15 @@ import org.bukkit.NamespacedKey;
 import org.bukkit.Particle;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
+import org.bukkit.attribute.AttributeModifier;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.inventory.EntityEquipment;
+import org.bukkit.inventory.EquipmentSlotGroup;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataType;
 import vn.endlesstraveler.EndlessTravelerPlugin;
 import vn.endlesstraveler.model.BossVisualSpec;
@@ -20,12 +23,14 @@ import java.util.*;
 public class BossVisualManager {
     private final EndlessTravelerPlugin plugin;
     private final NamespacedKey bossIdKey;
+    private final NamespacedKey zeroDamageKey;
     private final Map<String, BossVisualSpec> specsByBoss = new LinkedHashMap<>();
     private final Map<String, BossVisualSpec> specsBySummonItem = new LinkedHashMap<>();
 
     public BossVisualManager(EndlessTravelerPlugin plugin) {
         this.plugin = plugin;
         this.bossIdKey = new NamespacedKey(plugin, "et_boss_id");
+        this.zeroDamageKey = new NamespacedKey(plugin, "et_boss_zero_dmg");
         reload();
     }
 
@@ -81,12 +86,15 @@ public class BossVisualManager {
 
     /**
      * Áp dụng ngoại hình 100% Offline-Mode Safe cho Boss MythicMobs:
-     * Scale + Glowing + Vương Miện/Mặt Nạ 3D Oraxen + Vũ khí Oraxen + Aura Particle.
+     * Scale + Glowing + Vương Miện/Mặt Nạ 3D Oraxen + Vũ khí Oraxen (đã gỡ sát thương cộng thêm) + Aura Particle.
      */
     public void applyBossVisuals(String mythicId, Entity entity) {
-        if (entity != null && mythicId != null) {
-            entity.getPersistentDataContainer().set(bossIdKey, PersistentDataType.STRING, mythicId);
+        if (entity == null || mythicId == null) return;
+        if (entity.getPersistentDataContainer().has(bossIdKey, PersistentDataType.STRING)) {
+            return;
         }
+        entity.getPersistentDataContainer().set(bossIdKey, PersistentDataType.STRING, mythicId);
+
         BossVisualSpec spec = specsByBoss.get(mythicId);
         if (spec == null || !(entity instanceof LivingEntity living)) return;
 
@@ -112,13 +120,13 @@ public class BossVisualManager {
             if (!spec.mainHandOraxenId().isEmpty()) {
                 ItemStack weapon = plugin.getOraxenHook().createItem(spec.mainHandOraxenId(), 1);
                 if (weapon != null) {
+                    weapon = stripWeaponCombatAttributes(weapon);
                     equip.setItemInMainHand(weapon);
                     equip.setItemInMainHandDropChance(0.0f);
                 }
             }
         }
 
-        // Lightweight aura effect while boss is alive
         final Particle aura = spec.auraParticle();
         Bukkit.getScheduler().runTaskTimer(plugin, task -> {
             if (!living.isValid() || living.isDead()) {
@@ -127,5 +135,18 @@ public class BossVisualManager {
             }
             living.getWorld().spawnParticle(aura, living.getLocation().add(0, 1.3, 0), 6, 0.45, 0.55, 0.45, 0.02);
         }, 10L, 12L);
+    }
+
+    private ItemStack stripWeaponCombatAttributes(ItemStack source) {
+        ItemStack copy = source.clone();
+        ItemMeta meta = copy.getItemMeta();
+        if (meta != null) {
+            meta.removeAttributeModifier(Attribute.ATTACK_DAMAGE);
+            meta.removeAttributeModifier(Attribute.ATTACK_SPEED);
+            meta.addAttributeModifier(Attribute.ATTACK_DAMAGE,
+                    new AttributeModifier(zeroDamageKey, 0.0, AttributeModifier.Operation.ADD_NUMBER, EquipmentSlotGroup.MAINHAND));
+            copy.setItemMeta(meta);
+        }
+        return copy;
     }
 }

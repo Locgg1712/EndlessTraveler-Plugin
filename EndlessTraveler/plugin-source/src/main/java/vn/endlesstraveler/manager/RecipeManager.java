@@ -7,6 +7,7 @@ import org.bukkit.NamespacedKey;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.PrepareItemCraftEvent;
 import org.bukkit.inventory.ItemStack;
@@ -20,19 +21,26 @@ import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Registers all 21 shaped 3x3 Crafting Table recipes for EndlessTraveler items
- * and enforces storyline quest progression: each recipe unlocks in the player's
- * native Recipe Book (and becomes craftable) upon claiming its linked quest.
+ * Registers all 19 shaped 3x3 Crafting Table recipes for EndlessTraveler items
+ * (no weapons or upgrade stones; includes Chapter Certificate fusion into et_emblem_chronicle)
+ * and enforces storyline quest progression.
  */
 public class RecipeManager implements Listener {
     public record RecipeEntry(String itemId, NamespacedKey key, String requiredQuestId) {}
+
+    public static final List<String> CHRONICLE_CERTIFICATES = List.of(
+            "et_key_twilight",
+            "et_key_undergarden",
+            "et_key_aether",
+            "et_key_cataclysm",
+            "et_trophy_endless"
+    );
 
     public static final Map<String, String> QUEST_UNLOCK_MAP;
     static {
         Map<String, String> m = new LinkedHashMap<>();
         m.put("et_orb_rebirth", "q1_guardian");
         m.put("et_mana_elixir", "q1_iron");
-        m.put("et_upgrade_stone", "q1_level");
         m.put("et_backpack", "qcf_slime");
         m.put("et_waystone_scroll", "qcf_pumpkin");
         m.put("et_stew_traveler", "ql_eat");
@@ -49,8 +57,7 @@ public class RecipeManager implements Listener {
         m.put("et_spellbook_lightning", "q4_valkyrie");
         m.put("et_spellbook_void", "q3_echo");
         m.put("et_spellbook_holy", "q4b_starlight");
-        m.put("et_blade_origin", "q1_wood");
-        m.put("et_shield_medusa", "q2_naga");
+        m.put("et_emblem_chronicle", "q5_overlord");
         QUEST_UNLOCK_MAP = Collections.unmodifiableMap(m);
     }
 
@@ -58,6 +65,7 @@ public class RecipeManager implements Listener {
     private final Map<NamespacedKey, RecipeEntry> byKey = new LinkedHashMap<>();
     private final Map<String, RecipeEntry> byItem = new LinkedHashMap<>();
     private final Map<String, List<RecipeEntry>> byQuest = new LinkedHashMap<>();
+    private final Set<NamespacedKey> customIngredientRecipes = new HashSet<>();
     private final Map<UUID, Long> hintCooldowns = new ConcurrentHashMap<>();
 
     public RecipeManager(EndlessTravelerPlugin plugin) {
@@ -74,7 +82,7 @@ public class RecipeManager implements Listener {
                         'D', Material.DIAMOND,
                         'B', Material.BLAZE_POWDER,
                         'E', Material.ENDER_EYE
-                ));
+                ), false);
 
         register("et_mana_elixir", 2, CraftingBookCategory.MISC, QUEST_UNLOCK_MAP.get("et_mana_elixir"),
                 new String[]{" A ", "LGL", " L "},
@@ -82,15 +90,7 @@ public class RecipeManager implements Listener {
                         'A', Material.AMETHYST_SHARD,
                         'L', Material.LAPIS_LAZULI,
                         'G', Material.GLASS_BOTTLE
-                ));
-
-        register("et_upgrade_stone", 1, CraftingBookCategory.MISC, QUEST_UNLOCK_MAP.get("et_upgrade_stone"),
-                new String[]{"QAQ", "ADA", "QAQ"},
-                Map.of(
-                        'Q', Material.QUARTZ,
-                        'A', Material.AMETHYST_SHARD,
-                        'D', Material.DIAMOND
-                ));
+                ), false);
 
         register("et_backpack", 1, CraftingBookCategory.EQUIPMENT, QUEST_UNLOCK_MAP.get("et_backpack"),
                 new String[]{"LLL", "LCL", "LIL"},
@@ -98,7 +98,7 @@ public class RecipeManager implements Listener {
                         'L', Material.LEATHER,
                         'C', Material.CHEST,
                         'I', Material.IRON_INGOT
-                ));
+                ), false);
 
         register("et_waystone_scroll", 1, CraftingBookCategory.MISC, QUEST_UNLOCK_MAP.get("et_waystone_scroll"),
                 new String[]{" P ", "PEP", " L "},
@@ -106,7 +106,7 @@ public class RecipeManager implements Listener {
                         'P', Material.PAPER,
                         'E', Material.ENDER_PEARL,
                         'L', Material.LAPIS_LAZULI
-                ));
+                ), false);
 
         register("et_stew_traveler", 1, CraftingBookCategory.MISC, QUEST_UNLOCK_MAP.get("et_stew_traveler"),
                 new String[]{" C ", "PBP", " W "},
@@ -115,7 +115,7 @@ public class RecipeManager implements Listener {
                         'P', Material.POTATO,
                         'B', Material.COOKED_BEEF,
                         'W', Material.BOWL
-                ));
+                ), false);
 
         register("et_honey_cake", 1, CraftingBookCategory.MISC, QUEST_UNLOCK_MAP.get("et_honey_cake"),
                 new String[]{"SHS", "WWW", " E "},
@@ -124,7 +124,7 @@ public class RecipeManager implements Listener {
                         'H', Material.HONEY_BOTTLE,
                         'W', Material.WHEAT,
                         'E', Material.EGG
-                ));
+                ), false);
 
         register("et_belt_lantern", 1, CraftingBookCategory.EQUIPMENT, QUEST_UNLOCK_MAP.get("et_belt_lantern"),
                 new String[]{"LIL", "IAI", "LIL"},
@@ -132,7 +132,7 @@ public class RecipeManager implements Listener {
                         'L', Material.LEATHER,
                         'I', Material.IRON_INGOT,
                         'A', Material.LANTERN
-                ));
+                ), false);
 
         register("et_ring_mana", 1, CraftingBookCategory.EQUIPMENT, QUEST_UNLOCK_MAP.get("et_ring_mana"),
                 new String[]{"GAG", "G G", "GLG"},
@@ -140,7 +140,7 @@ public class RecipeManager implements Listener {
                         'G', Material.GOLD_INGOT,
                         'A', Material.AMETHYST_SHARD,
                         'L', Material.LAPIS_BLOCK
-                ));
+                ), false);
 
         register("et_ring_power", 1, CraftingBookCategory.EQUIPMENT, QUEST_UNLOCK_MAP.get("et_ring_power"),
                 new String[]{"GBG", "G G", "GDG"},
@@ -148,7 +148,7 @@ public class RecipeManager implements Listener {
                         'G', Material.GOLD_INGOT,
                         'B', Material.BLAZE_POWDER,
                         'D', Material.DIAMOND
-                ));
+                ), false);
 
         register("et_ring_vampiric", 1, CraftingBookCategory.EQUIPMENT, QUEST_UNLOCK_MAP.get("et_ring_vampiric"),
                 new String[]{"GRG", "G G", "GNG"},
@@ -156,7 +156,7 @@ public class RecipeManager implements Listener {
                         'G', Material.GOLD_INGOT,
                         'R', Material.REDSTONE_BLOCK,
                         'N', Material.NETHERITE_SCRAP
-                ));
+                ), false);
 
         register("et_amulet_vitality", 1, CraftingBookCategory.EQUIPMENT, QUEST_UNLOCK_MAP.get("et_amulet_vitality"),
                 new String[]{" S ", "S S", "GAG"},
@@ -164,7 +164,7 @@ public class RecipeManager implements Listener {
                         'S', Material.STRING,
                         'G', Material.GOLD_INGOT,
                         'A', Material.GOLDEN_APPLE
-                ));
+                ), false);
 
         register("et_amulet_wind", 1, CraftingBookCategory.EQUIPMENT, QUEST_UNLOCK_MAP.get("et_amulet_wind"),
                 new String[]{" S ", "S S", "FPF"},
@@ -172,7 +172,7 @@ public class RecipeManager implements Listener {
                         'S', Material.STRING,
                         'F', Material.FEATHER,
                         'P', Material.PHANTOM_MEMBRANE
-                ));
+                ), false);
 
         register("et_emblem_scholar", 1, CraftingBookCategory.EQUIPMENT, QUEST_UNLOCK_MAP.get("et_emblem_scholar"),
                 new String[]{"GEG", "BDB", "GEG"},
@@ -181,7 +181,7 @@ public class RecipeManager implements Listener {
                         'E', Material.EMERALD,
                         'B', Material.BOOK,
                         'D', Material.DIAMOND
-                ));
+                ), false);
 
         register("et_spellbook_fire", 1, CraftingBookCategory.EQUIPMENT, QUEST_UNLOCK_MAP.get("et_spellbook_fire"),
                 new String[]{"BFB", "BKB", "DMD"},
@@ -191,7 +191,7 @@ public class RecipeManager implements Listener {
                         'K', Material.BOOK,
                         'D', Material.DIAMOND,
                         'M', Material.MAGMA_CREAM
-                ));
+                ), false);
 
         register("et_spellbook_frost", 1, CraftingBookCategory.EQUIPMENT, QUEST_UNLOCK_MAP.get("et_spellbook_frost"),
                 new String[]{"PBP", "IKI", "DPD"},
@@ -201,7 +201,7 @@ public class RecipeManager implements Listener {
                         'I', Material.PRISMARINE_CRYSTALS,
                         'K', Material.BOOK,
                         'D', Material.DIAMOND
-                ));
+                ), false);
 
         register("et_spellbook_lightning", 1, CraftingBookCategory.EQUIPMENT, QUEST_UNLOCK_MAP.get("et_spellbook_lightning"),
                 new String[]{"CLC", "AKA", "DCD"},
@@ -211,7 +211,7 @@ public class RecipeManager implements Listener {
                         'A', Material.AMETHYST_SHARD,
                         'K', Material.BOOK,
                         'D', Material.DIAMOND
-                ));
+                ), false);
 
         register("et_spellbook_void", 1, CraftingBookCategory.EQUIPMENT, QUEST_UNLOCK_MAP.get("et_spellbook_void"),
                 new String[]{"OCO", "EKE", "DND"},
@@ -222,7 +222,7 @@ public class RecipeManager implements Listener {
                         'K', Material.BOOK,
                         'D', Material.DIAMOND,
                         'N', Material.ECHO_SHARD
-                ));
+                ), false);
 
         register("et_spellbook_holy", 1, CraftingBookCategory.EQUIPMENT, QUEST_UNLOCK_MAP.get("et_spellbook_holy"),
                 new String[]{"GAG", "LKL", "DGD"},
@@ -232,24 +232,14 @@ public class RecipeManager implements Listener {
                         'L', Material.GLOWSTONE_DUST,
                         'K', Material.BOOK,
                         'D', Material.DIAMOND
-                ));
+                ), false);
 
-        register("et_blade_origin", 1, CraftingBookCategory.EQUIPMENT, QUEST_UNLOCK_MAP.get("et_blade_origin"),
-                new String[]{" I ", "AIA", " S "},
+        register("et_emblem_chronicle", 1, CraftingBookCategory.EQUIPMENT, QUEST_UNLOCK_MAP.get("et_emblem_chronicle"),
+                new String[]{" K ", "KPK", " K "},
                 Map.of(
-                        'I', Material.IRON_INGOT,
-                        'A', Material.AMETHYST_SHARD,
-                        'S', Material.STICK
-                ));
-
-        register("et_shield_medusa", 1, CraftingBookCategory.EQUIPMENT, QUEST_UNLOCK_MAP.get("et_shield_medusa"),
-                new String[]{"EOE", "FHF", "EOE"},
-                Map.of(
-                        'E', Material.EMERALD,
-                        'O', Material.OBSIDIAN,
-                        'F', Material.FERMENTED_SPIDER_EYE,
-                        'H', Material.SHIELD
-                ));
+                        'K', Material.TRIPWIRE_HOOK,
+                        'P', Material.PAPER
+                ), true);
 
         for (Player online : Bukkit.getOnlinePlayers()) {
             PlayerProfile profile = plugin.getDatabaseManager().getOrLoad(online.getUniqueId(), online.getName());
@@ -259,7 +249,7 @@ public class RecipeManager implements Listener {
     }
 
     private void register(String itemId, int amount, CraftingBookCategory category, String requiredQuestId,
-                          String[] shape, Map<Character, Material> ingredients) {
+                          String[] shape, Map<Character, Material> ingredients, boolean usesCustomIngredients) {
         try {
             NamespacedKey key = new NamespacedKey(plugin, "recipe_" + itemId);
             Bukkit.removeRecipe(key);
@@ -279,12 +269,19 @@ public class RecipeManager implements Listener {
             RecipeEntry entry = new RecipeEntry(itemId, key, requiredQuestId);
             byKey.put(key, entry);
             byItem.put(itemId, entry);
+            if (usesCustomIngredients) {
+                customIngredientRecipes.add(key);
+            }
             if (requiredQuestId != null && !requiredQuestId.isEmpty()) {
                 byQuest.computeIfAbsent(requiredQuestId, k -> new ArrayList<>()).add(entry);
             }
         } catch (Throwable t) {
             plugin.getLogger().warning("Lỗi đăng ký công thức " + itemId + ": " + t.getMessage());
         }
+    }
+
+    public boolean isCustomIngredientRecipe(NamespacedKey key) {
+        return key != null && customIngredientRecipes.contains(key);
     }
 
     public boolean isRecipeUnlocked(PlayerProfile profile, String itemId) {
@@ -334,11 +331,28 @@ public class RecipeManager implements Listener {
         player.playSound(player.getLocation(), Sound.BLOCK_ENCHANTMENT_TABLE_USE, 0.7f, 1.35f);
     }
 
-    @EventHandler
+    @EventHandler(priority = EventPriority.HIGHEST)
     public void onPrepareCraft(PrepareItemCraftEvent event) {
         if (!(event.getRecipe() instanceof Keyed keyed)) return;
         RecipeEntry entry = byKey.get(keyed.getKey());
         if (entry == null) return;
+
+        if (customIngredientRecipes.contains(keyed.getKey())) {
+            if (!hasAllChronicleCertificates(event.getInventory().getMatrix())) {
+                event.getInventory().setResult(null);
+                return;
+            }
+        } else {
+            // Standard EndlessTraveler recipes must not consume custom et_* items
+            for (ItemStack s : event.getInventory().getMatrix()) {
+                String cid = plugin.getOraxenHook().getCustomItemId(s);
+                if (cid != null && cid.toLowerCase(Locale.ROOT).startsWith("et_")) {
+                    event.getInventory().setResult(null);
+                    return;
+                }
+            }
+        }
+
         if (!(event.getView().getPlayer() instanceof Player player)) return;
 
         PlayerProfile profile = plugin.getDatabaseManager().getOrLoad(player.getUniqueId(), player.getName());
@@ -360,6 +374,18 @@ public class RecipeManager implements Listener {
         }
     }
 
+    private boolean hasAllChronicleCertificates(ItemStack[] matrix) {
+        if (matrix == null) return false;
+        Set<String> found = new HashSet<>();
+        for (ItemStack stack : matrix) {
+            String cid = plugin.getOraxenHook().getCustomItemId(stack);
+            if (cid != null) {
+                found.add(cid.toLowerCase(Locale.ROOT));
+            }
+        }
+        return found.containsAll(CHRONICLE_CERTIFICATES);
+    }
+
     public List<NamespacedKey> getRegisteredKeys() {
         return List.copyOf(byKey.keySet());
     }
@@ -371,6 +397,7 @@ public class RecipeManager implements Listener {
         byKey.clear();
         byItem.clear();
         byQuest.clear();
+        customIngredientRecipes.clear();
         hintCooldowns.clear();
     }
 }

@@ -80,6 +80,7 @@ public class CompanionManager implements Listener {
     private final NamespacedKey ownerKey;
     private final Map<UUID, UUID> activePets = new HashMap<>();
     private final Map<UUID, Long> petLastDamaged = new HashMap<>();
+    private final Map<UUID, String> lastPetNameState = new HashMap<>();
     private BukkitTask companionTask;
 
     public CompanionManager(EndlessTravelerPlugin plugin) {
@@ -178,6 +179,7 @@ public class CompanionManager implements Listener {
         UUID entId = activePets.remove(player.getUniqueId());
         if (entId != null) {
             petLastDamaged.remove(entId);
+            lastPetNameState.remove(entId);
             Entity ent = Bukkit.getEntity(entId);
             if (ent != null) ent.remove();
         }
@@ -232,6 +234,11 @@ public class CompanionManager implements Listener {
         double maxHp = maxAttr != null ? maxAttr.getValue() : type.maxHealthForLevel(lvl);
         int cur = (int) Math.ceil(Math.max(0.0, living.getHealth()));
         int max = (int) Math.ceil(maxHp);
+        String state = type.name() + ":" + lvl + ":" + cur + ":" + max;
+        if (state.equals(lastPetNameState.get(living.getUniqueId()))) {
+            return;
+        }
+        lastPetNameState.put(living.getUniqueId(), state);
         living.customName(plugin.getMessages().parse(
                 type.coloredName() + " <yellow>[Lv." + lvl + "]</yellow> <red>❤ " + cur + "/" + max + "</red>"
         ));
@@ -317,6 +324,7 @@ public class CompanionManager implements Listener {
         event.getDrops().clear();
         event.setDroppedExp(0);
         petLastDamaged.remove(pet.getUniqueId());
+        lastPetNameState.remove(pet.getUniqueId());
 
         UUID ownerId = getCompanionOwner(pet);
         if (ownerId == null) return;
@@ -466,5 +474,6 @@ public class CompanionManager implements Listener {
         }
         activePets.clear();
         petLastDamaged.clear();
+        lastPetNameState.clear();
     }
 }
