@@ -582,4 +582,37 @@ class EndlessTravelerTest {
                 "Không được đổi tên trùng với Waystone khác (không phân biệt hoa thường).");
         assertFalse(WaystoneManager.renameWaystoneInMap(waystones, "Không tồn tại", "Test"));
     }
+
+    @Test
+    void weaponSpecsReflectActualDamageAndTitleFontScaleClamps() {
+        assertEquals(12, CombatManager.getAllActiveWeaponSpecs().size(), "Phải có đúng 12 vũ khí & khiên Boss active.");
+        CombatManager.WeaponSpec hel = CombatManager.getWeaponSpec("et_scythe_reaper");
+        assertNotNull(hel);
+        assertEquals(8.0, hel.actualBaseDamage(), 0.001, "Lưỡi Hái Hel (+7 modifier + 1 tay không) phải hiển thị 8.0 ST thực tế.");
+        assertEquals(1.0, hel.actualAttackSpeed(), 0.001);
+
+        CombatManager.WeaponSpec endless = CombatManager.getWeaponSpec("et_greatsword_endless");
+        assertNotNull(endless);
+        assertEquals(12.0, endless.actualBaseDamage(), 0.001);
+
+        PlayerProfile p = new PlayerProfile(UUID.randomUUID(), "FontTester", 0, 100.0, true);
+        assertEquals(0, p.getTitleFontScale());
+        p.setTitleFontScale(2);
+        assertEquals(2, p.getTitleFontScale());
+        p.setTitleFontScale(99);
+        assertEquals(3, p.getTitleFontScale());
+        p.setTitleFontScale(-5);
+        assertEquals(0, p.getTitleFontScale());
+
+        assertEquals(vn.endlesstraveler.config.MessageManager.CHAPTER_FONT,
+                vn.endlesstraveler.config.MessageManager.resolveFontForScale(0, false));
+        assertEquals(vn.endlesstraveler.config.MessageManager.REGION_FONT,
+                vn.endlesstraveler.config.MessageManager.resolveFontForScale(1, false));
+        assertEquals(vn.endlesstraveler.config.MessageManager.FONT_SMALL,
+                vn.endlesstraveler.config.MessageManager.resolveFontForScale(2, false));
+        assertEquals(vn.endlesstraveler.config.MessageManager.FONT_TINY,
+                vn.endlesstraveler.config.MessageManager.resolveFontForScale(3, false));
+        assertEquals(vn.endlesstraveler.config.MessageManager.FONT_SMALL,
+                vn.endlesstraveler.config.MessageManager.resolveFontForScale(1, true));
+    }
 }

@@ -1,5 +1,6 @@
 package vn.endlesstraveler.manager;
 
+import net.kyori.adventure.text.Component;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -22,7 +23,9 @@ import org.bukkit.event.entity.EntityTargetLivingEntityEvent;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerRespawnEvent;
+import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.util.Vector;
@@ -34,6 +37,56 @@ import vn.endlesstraveler.model.PlayerProfile;
 import java.util.*;
 
 public class CombatManager implements Listener {
+    public record WeaponSpec(
+            String itemId,
+            double actualBaseDamage,
+            double actualAttackSpeed,
+            boolean isShield,
+            String tierLabel,
+            String bossLabel,
+            String chapterLabel,
+            String skillTitle,
+            String skillDesc
+    ) {}
+
+    private static final Map<String, WeaponSpec> WEAPON_SPECS = Map.ofEntries(
+            Map.entry("et_blade_origin", new WeaponSpec("et_blade_origin", 6.0, 1.6, false,
+                    "T1", "Hộ Vệ Rừng Sâu", "Chương I", "Không có kỹ năng chủ động", null)),
+            Map.entry("et_blade_twilight", new WeaponSpec("et_blade_twilight", 7.0, 1.6, false,
+                    "T2", "Xà Vương Mộ Quang", "Chương II", "Trảm Mộ Quang <dark_gray>(25 Mana | 4s)</dark_gray>",
+                    "Phóng sóng kiếm gây 8.0 ST & Chậm I 1s")),
+            Map.entry("et_staff_lich", new WeaponSpec("et_staff_lich", 3.0, 1.2, false,
+                    "T2", "Pháp Sư Bất Tử", "Chương II", "Cầu Tử Linh <dark_gray>(20 Mana | 3s)</dark_gray>",
+                    "Bắn cầu tử linh gây 9.0 ST & Héo I 3s")),
+            Map.entry("et_scythe_reaper", new WeaponSpec("et_scythe_reaper", 8.0, 1.0, false,
+                    "T2", "Cai Ngục Tế Bào", "Chương II-C", "Huyết Trảm <dark_gray>(35 Mana | 5s)</dark_gray>",
+                    "Quét AOE r4.5 gây 10.0 ST & hồi 25% ST gây ra")),
+            Map.entry("et_dagger_shadow", new WeaponSpec("et_dagger_shadow", 5.0, 2.4, false,
+                    "T3", "Tiếng Vọng Viễn Cổ", "Chương III", "Ảnh Bộ Đột Kích <dark_gray>(25 Mana | 4s)</dark_gray>",
+                    "Lướt tới, tàng hình 3s & đòn kế +50% ST")),
+            Map.entry("et_shield_medusa", new WeaponSpec("et_shield_medusa", 0.0, 0.0, true,
+                    "T3", "Thiết Giáp Cổ Đại", "Chương III", "Phản Đòn Khiên (chặn trong 1s)",
+                    "Giảm 85% ST, +15 Mana, phản 4.0 ST & Chậm III 1.5s")),
+            Map.entry("et_trident_aegir", new WeaponSpec("et_trident_aegir", 9.0, 1.1, false,
+                    "T4", "Băng Long Viễn Cổ", "Chương IV", "Xoáy Nước <dark_gray>(40 Mana | 5s)</dark_gray>",
+                    "Kéo địch r4 lại gần, gây 8.0 ST & Chậm II 3s")),
+            Map.entry("et_spear_valkyrie", new WeaponSpec("et_spear_valkyrie", 8.0, 1.3, false,
+                    "T4", "Nữ Thần Valkyrie", "Chương IV", "Phóng Thương <dark_gray>(40 Mana | 5s)</dark_gray>",
+                    "Phóng luồng thương xuyên 8 block gây 12.0 ST")),
+            Map.entry("et_greatsword_surtr", new WeaponSpec("et_greatsword_surtr", 10.0, 1.0, false,
+                    "T4", "Hỏa Long Luyện Ngục", "Chương IV", "Sóng Lửa <dark_gray>(45 Mana | 6s)</dark_gray>",
+                    "Phóng sóng lửa 8 block gây 12.0 ST & đốt 3s")),
+            Map.entry("et_shield_aether", new WeaponSpec("et_shield_aether", 0.0, 0.0, true,
+                    "T4", "Thái Dương Thần", "Chương IV", "Phản Đòn Khiên (chặn trong 1s)",
+                    "Giảm 85% ST, +20 Mana, phản 6.0 ST & đẩy lùi")),
+            Map.entry("et_hammer_mjolnir", new WeaponSpec("et_hammer_mjolnir", 11.0, 0.8, false,
+                    "T4-B", "Vệ Binh Tinh Tú", "Chương IV-B", "Sấm Sét <dark_gray>(45 Mana | 6s)</dark_gray>",
+                    "Giáng sét AOE r5 gây 12.0 ST, choáng 1s & hất văng")),
+            Map.entry("et_greatsword_endless", new WeaponSpec("et_greatsword_endless", 12.0, 1.0, false,
+                    "T5", "Chúa Tể Vô Tận", "Chương V", "Vô Tận Trảm <dark_gray>(50 Mana | 7s)</dark_gray>",
+                    "AOE r6 gây 18.0 ST & hồi 1 HP/mục tiêu (tối đa 6 HP)"))
+    );
+
     private static final Map<String, Double> RETIRED_WEAPON_CAPS = Map.of(
             "et_blade_echo", 9.0,
             "et_gauntlet_titan", 9.0,
@@ -119,6 +172,79 @@ public class CombatManager implements Listener {
     public static String getRequiredChapterForItem(String itemId) {
         if (itemId == null) return null;
         return WEAPON_REQUIRED_CHAPTER.get(itemId.toLowerCase(Locale.ROOT));
+    }
+
+    public static WeaponSpec getWeaponSpec(String itemId) {
+        if (itemId == null) return null;
+        return WEAPON_SPECS.get(itemId.toLowerCase(Locale.ROOT));
+    }
+
+    public static Collection<WeaponSpec> getAllActiveWeaponSpecs() {
+        return WEAPON_SPECS.values();
+    }
+
+    public void applyWeaponLore(ItemStack stack, String itemId) {
+        if (stack == null || stack.getType() == Material.AIR || plugin.getMessages() == null) return;
+        String resolvedId = itemId != null ? itemId : plugin.getOraxenHook().getItemId(stack);
+        WeaponSpec spec = getWeaponSpec(resolvedId);
+        if (spec == null) return;
+
+        ItemMeta meta = stack.getItemMeta();
+        if (meta == null) return;
+
+        meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES);
+        int enhanceLvl = plugin.getForgeManager() != null ? plugin.getForgeManager().getEnhanceLevel(stack) : 0;
+        double forgeMult = plugin.getForgeManager() != null ? plugin.getForgeManager().getDamageMultiplier(enhanceLvl) : 1.0;
+
+        List<Component> lore = new ArrayList<>();
+        lore.add(plugin.getMessages().parse("<yellow>Bậc " + spec.tierLabel()
+                + " · Rơi độc quyền: <gold>" + spec.bossLabel() + "</gold></yellow>"));
+        lore.add(plugin.getMessages().parse(""));
+        lore.add(plugin.getMessages().parse("<gold>✦ Chỉ Số Thực Tế:</gold>"));
+        if (spec.isShield()) {
+            lore.add(plugin.getMessages().parse("<aqua>• Loại: <white>Khiên 3D Phản Đòn</white></aqua>"));
+        } else {
+            if (enhanceLvl > 0) {
+                double boosted = spec.actualBaseDamage() * forgeMult;
+                lore.add(plugin.getMessages().parse(String.format(Locale.US,
+                        "<red>• Sát Thương Thực: <white>%.1f → <gold>%.1f ST</gold></white> <gray>(+%d%%)</gray></red>",
+                        spec.actualBaseDamage(), boosted, enhanceLvl * 4)));
+            } else {
+                lore.add(plugin.getMessages().parse(String.format(Locale.US,
+                        "<red>• Sát Thương Thực: <white>%.1f ST</white></red>", spec.actualBaseDamage())));
+            }
+            lore.add(plugin.getMessages().parse(String.format(Locale.US,
+                    "<aqua>• Tốc Độ Đánh: <white>%.1f đòn/giây</white></aqua>", spec.actualAttackSpeed())));
+        }
+        lore.add(plugin.getMessages().parse(""));
+        lore.add(plugin.getMessages().parse("<aqua>▸ " + (spec.isShield() ? "Nội tại: " : "Chuột phải: ")
+                + "<white>" + spec.skillTitle() + "</white></aqua>"));
+        if (spec.skillDesc() != null && !spec.skillDesc().isEmpty()) {
+            lore.add(plugin.getMessages().parse("<gray>  " + spec.skillDesc() + "</gray>"));
+        }
+        if (enhanceLvl > 0) {
+            lore.add(plugin.getMessages().parse("<gold>⚔ Cường hóa: <yellow>+" + enhanceLvl
+                    + "</yellow> <gray>(+" + (enhanceLvl * 4) + "% ST & Phép)</gray>"));
+        }
+        lore.add(plugin.getMessages().parse("<dark_gray>Yêu cầu: " + spec.chapterLabel()
+                + (spec.isShield() ? " · Giơ khiên đúng lúc để phản đòn" : " · Cường hóa tại /et forge") + "</dark_gray>"));
+
+        meta.lore(lore);
+        stack.setItemMeta(meta);
+    }
+
+    public void refreshInventoryWeaponLore(Player player) {
+        if (player == null || !player.isOnline()) return;
+        ItemStack[] contents = player.getInventory().getContents();
+        for (int i = 0; i < contents.length; i++) {
+            ItemStack item = contents[i];
+            if (item == null || item.getType() == Material.AIR) continue;
+            String id = plugin.getOraxenHook().getItemId(item);
+            if (getWeaponSpec(id) != null) {
+                applyWeaponLore(item, id);
+                player.getInventory().setItem(i, item);
+            }
+        }
     }
 
     public boolean checkWeaponChapterUnlocked(Player player, String itemId, boolean sendHint) {

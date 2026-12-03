@@ -1007,10 +1007,12 @@ public class DungeonBossManager {
         String bossName = spec != null ? spec.displayName() : bossId;
         String prettyStruct = prettifyStruct(structKey);
 
-        plugin.getMessages().showCompactBanner(
+        PlayerProfile bossProfile = plugin.getDatabaseManager().getOrLoad(player.getUniqueId(), player.getName());
+        plugin.getMessages().showScaledBanner(
                 player,
+                bossProfile,
                 "<red>⚔ " + bossName + " <dark_gray>·</dark_gray> <gold>" + prettyStruct + "</gold>",
-                vn.endlesstraveler.config.MessageManager.CHAPTER_FONT,
+                false,
                 Duration.ofMillis(350), Duration.ofSeconds(3), Duration.ofMillis(600)
         );
         player.playSound(near, Sound.EVENT_RAID_HORN, 1.2f, 0.9f);

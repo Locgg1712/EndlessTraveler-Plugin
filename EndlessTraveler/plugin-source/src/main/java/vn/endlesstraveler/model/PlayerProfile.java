@@ -22,6 +22,7 @@ public class PlayerProfile {
     private double maxMana;
     private boolean hudEnabled = true;
     private boolean regionTitlesEnabled = true;
+    private int titleFontScale = 0;
     private String petType = "";
     private int petLevel = 1;
     private boolean petActive = false;
@@ -158,6 +159,12 @@ public class PlayerProfile {
     public int getWaystoneSlots() { return waystoneSlots; }
     public void setWaystoneSlots(int waystoneSlots) {
         this.waystoneSlots = Math.max(2, Math.min(12, waystoneSlots));
+        this.dirty = true;
+    }
+
+    public int getTitleFontScale() { return titleFontScale; }
+    public void setTitleFontScale(int titleFontScale) {
+        this.titleFontScale = Math.max(0, Math.min(3, titleFontScale));
         this.dirty = true;
     }
 

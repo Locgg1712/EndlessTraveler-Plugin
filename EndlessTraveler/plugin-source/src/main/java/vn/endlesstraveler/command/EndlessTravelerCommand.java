@@ -124,6 +124,20 @@ public class EndlessTravelerCommand implements CommandExecutor, TabCompleter {
                 plugin.getMessages().send(player, "regiontitle-toggled",
                         Map.of("state", profile.isRegionTitlesEnabled() ? "<green>BẬT</green>" : "<red>TẮT</red>"));
             }
+            case "fontsize", "cochu" -> {
+                PlayerProfile profile = plugin.getDatabaseManager().getOrLoad(player.getUniqueId(), player.getName());
+                int nextScale = (profile.getTitleFontScale() + 1) % 4;
+                profile.setTitleFontScale(nextScale);
+                String sizeLabel = vn.endlesstraveler.config.MessageManager.formatFontScaleLabel(nextScale);
+                plugin.getMessages().send(player, "fontsize-changed", Map.of("size", sizeLabel));
+                plugin.getMessages().showScaledBanner(
+                        player,
+                        profile,
+                        "<aqua>✦ Xem thử cỡ chữ thông báo</aqua> <dark_gray>·</dark_gray> " + sizeLabel,
+                        false,
+                        java.time.Duration.ofMillis(200), java.time.Duration.ofMillis(1600), java.time.Duration.ofMillis(350)
+                );
+            }
             case "handbook" -> {
                 String bookId = plugin.getConfigManager().getConfig().getString("plugin.handbook-item-id", "et_handbook");
                 if (plugin.getQuestManager().countMatchingItems(player, bookId) > 0) {
@@ -306,7 +320,7 @@ public class EndlessTravelerCommand implements CommandExecutor, TabCompleter {
         if (args.length == 1) {
             List<String> list = new ArrayList<>(List.of("quests", "shop", "market", "sell", "titles",
                     "accessories", "forge", "cook", "pet", "top", "progress", "backpack", "waystone", "ritual",
-                    "origin", "element", "power", "rebirth", "guide", "hud", "regiontitle", "handbook"));
+                    "origin", "element", "power", "rebirth", "guide", "hud", "regiontitle", "fontsize", "handbook"));
             if (sender.hasPermission("endlesstraveler.admin")) list.add("admin");
             return filter(list, args[0]);
         }

@@ -223,6 +223,34 @@ public class MainMenuGui {
             open(plugin, p);
         });
 
+        int fontScale = profile.getTitleFontScale();
+        menu.setItem(40, MenuHolder.makeIcon(plugin, Material.NAME_TAG,
+                "<gold><bold>🔤 Cỡ Chữ Thông Báo</bold></gold>",
+                List.of(
+                        "<gray>Cỡ hiện tại: " + vn.endlesstraveler.config.MessageManager.formatFontScaleLabel(fontScale),
+                        "<gray>Áp dụng cho chữ giới thiệu Vùng Đất, Chương,",
+                        "<gray>Chủng Tộc, Hệ Nguyên Tố & Thủ Lĩnh.",
+                        "",
+                        "<green>▸ Chuột trái: Giảm cỡ chữ xuống</green>",
+                        "<yellow>▸ Chuột phải: Tăng cỡ chữ lên</yellow>"
+                ), fontScale > 0), (p, click) -> {
+            int nextScale = click.isRightClick()
+                    ? (profile.getTitleFontScale() + 3) % 4
+                    : (profile.getTitleFontScale() + 1) % 4;
+            profile.setTitleFontScale(nextScale);
+            String label = vn.endlesstraveler.config.MessageManager.formatFontScaleLabel(nextScale);
+            plugin.getMessages().send(p, "fontsize-changed", Map.of("size", label));
+            plugin.getMessages().showScaledBanner(
+                    p,
+                    profile,
+                    "<aqua>✦ Xem thử cỡ chữ thông báo</aqua> <dark_gray>·</dark_gray> " + label,
+                    false,
+                    java.time.Duration.ofMillis(200), java.time.Duration.ofMillis(1600), java.time.Duration.ofMillis(350)
+            );
+            p.playSound(p.getLocation(), Sound.UI_BUTTON_CLICK, 0.75f, 1.2f);
+            open(plugin, p);
+        });
+
         boolean titleOn = profile.isRegionTitlesEnabled();
         menu.setItem(41, MenuHolder.makeIcon(plugin, titleOn ? Material.FILLED_MAP : Material.MAP,
                 "<yellow><bold>🗺 Tên Vùng Đất (Titles)</bold></yellow>",

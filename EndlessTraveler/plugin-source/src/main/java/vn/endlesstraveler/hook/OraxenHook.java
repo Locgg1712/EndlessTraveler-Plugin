@@ -61,6 +61,9 @@ public class OraxenHook {
         if (plugin.getCrownManager() != null && plugin.getCrownManager().isCrown(itemId)) {
             plugin.getCrownManager().applyCrownLore(result, itemId);
         }
+        if (plugin.getCombatManager() != null && vn.endlesstraveler.manager.CombatManager.getWeaponSpec(itemId) != null) {
+            plugin.getCombatManager().applyWeaponLore(result, itemId);
+        }
         return result;
     }
 
@@ -77,6 +80,9 @@ public class OraxenHook {
                         tagId(stack, id);
                         if (plugin.getCrownManager() != null && plugin.getCrownManager().isCrown(id)) {
                             plugin.getCrownManager().applyCrownLore(stack, id);
+                        }
+                        if (plugin.getCombatManager() != null && vn.endlesstraveler.manager.CombatManager.getWeaponSpec(id) != null) {
+                            plugin.getCombatManager().applyWeaponLore(stack, id);
                         }
                         return stack;
                     }
@@ -219,6 +225,9 @@ public class OraxenHook {
         }
         if (plugin.getCrownManager() != null && plugin.getCrownManager().isCrown(id)) {
             plugin.getCrownManager().applyCrownLore(stack, id);
+        }
+        if (plugin.getCombatManager() != null && vn.endlesstraveler.manager.CombatManager.getWeaponSpec(id) != null) {
+            plugin.getCombatManager().applyWeaponLore(stack, id);
         }
         return stack;
     }

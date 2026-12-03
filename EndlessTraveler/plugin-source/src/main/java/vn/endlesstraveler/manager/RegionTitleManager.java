@@ -58,11 +58,13 @@ public class RegionTitleManager {
 
                 String prettyBiome = prettifyBiome(key);
                 String realmSubtitle = prettifyWorld(player.getWorld().getName());
-                player.showTitle(Title.title(
-                        Component.empty(),
-                        plugin.getMessages().parse("<gray>✦ </gray><aqua>" + prettyBiome + "</aqua> <dark_gray>·</dark_gray> <gray>" + realmSubtitle + "</gray>").font(REGION_FONT),
-                        Title.Times.times(Duration.ofMillis(250), Duration.ofMillis(1600), Duration.ofMillis(400))
-                ));
+                plugin.getMessages().showScaledBanner(
+                        player,
+                        profile,
+                        "<gray>✦ </gray><aqua>" + prettyBiome + "</aqua> <dark_gray>·</dark_gray> <gray>" + realmSubtitle + "</gray>",
+                        true,
+                        Duration.ofMillis(250), Duration.ofMillis(1600), Duration.ofMillis(400)
+                );
             }
         }, 30L, 30L);
     }

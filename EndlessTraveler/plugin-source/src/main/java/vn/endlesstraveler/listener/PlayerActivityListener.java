@@ -122,6 +122,9 @@ public class PlayerActivityListener implements Listener {
             if (plugin.getCrownManager() != null) {
                 plugin.getCrownManager().refreshInventoryCrownLore(player);
             }
+            if (plugin.getCombatManager() != null) {
+                plugin.getCombatManager().refreshInventoryWeaponLore(player);
+            }
             if (plugin.getMarketManager() != null) {
                 plugin.getMarketManager().payoutPendingEarnings(player);
             }

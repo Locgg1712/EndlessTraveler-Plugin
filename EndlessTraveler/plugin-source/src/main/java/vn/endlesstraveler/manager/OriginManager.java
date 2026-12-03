@@ -103,10 +103,11 @@ public class OriginManager implements Listener {
         String subtitle = origin == OriginType.HUMAN
                 ? "<gold>Song Hệ (2 Nguyên Tố)</gold>"
                 : "<gray>Shift+F: <yellow>" + origin.activeName() + "</yellow></gray>";
-        plugin.getMessages().showCompactBanner(
+        plugin.getMessages().showScaledBanner(
                 player,
+                profile,
                 origin.coloredName() + " <dark_gray>·</dark_gray> " + subtitle,
-                vn.endlesstraveler.config.MessageManager.CHAPTER_FONT,
+                false,
                 Duration.ofMillis(300), Duration.ofMillis(2600), Duration.ofMillis(600)
         );
         plugin.getMessages().send(player, "origin-chosen", Map.of(

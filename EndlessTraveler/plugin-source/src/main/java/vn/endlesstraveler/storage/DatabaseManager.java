@@ -62,7 +62,8 @@ public class DatabaseManager {
                         pet_revive_at INTEGER NOT NULL DEFAULT 0,
                         backpack_rows INTEGER NOT NULL DEFAULT 1,
                         waystone_slots INTEGER NOT NULL DEFAULT 2,
-                        secondary_element_type TEXT NOT NULL DEFAULT ''
+                        secondary_element_type TEXT NOT NULL DEFAULT '',
+                        title_font_scale INTEGER NOT NULL DEFAULT 0
                     )
                     """);
             }
@@ -83,6 +84,7 @@ public class DatabaseManager {
             ensureColumn("backpack_rows", "INTEGER NOT NULL DEFAULT 1");
             ensureColumn("waystone_slots", "INTEGER NOT NULL DEFAULT 2");
             ensureColumn("secondary_element_type", "TEXT NOT NULL DEFAULT ''");
+            ensureColumn("title_font_scale", "INTEGER NOT NULL DEFAULT 0");
 
             try (Statement st = connection.createStatement()) {
                 st.executeUpdate("""
@@ -202,6 +204,8 @@ public class DatabaseManager {
                     int wsSlots = rs.getInt("waystone_slots");
                     profile.setWaystoneSlots(!rs.wasNull() && wsSlots >= 2 ? wsSlots : 2);
                     profile.setSecondaryElementType(rs.getString("secondary_element_type"));
+                    int fontScale = rs.getInt("title_font_scale");
+                    profile.setTitleFontScale(!rs.wasNull() ? fontScale : 0);
                     profile.clearDirty();
                 } else {
                     profile.markDirty();
@@ -222,8 +226,8 @@ public class DatabaseManager {
                 claimed_quests, bosses_slain, unlocked_titles, unlocked_realms,
                 accessories, pet_type, pet_level, pet_active, discovered_biomes,
                 backpack_data, waystones, origin_type, element_type, owned_pets, pet_revive_at,
-                backpack_rows, waystone_slots, secondary_element_type
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                backpack_rows, waystone_slots, secondary_element_type, title_font_scale
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             ON CONFLICT(uuid) DO UPDATE SET
                 name = excluded.name,
                 coins = excluded.coins,
@@ -252,7 +256,8 @@ public class DatabaseManager {
                 pet_revive_at = excluded.pet_revive_at,
                 backpack_rows = excluded.backpack_rows,
                 waystone_slots = excluded.waystone_slots,
-                secondary_element_type = excluded.secondary_element_type
+                secondary_element_type = excluded.secondary_element_type,
+                title_font_scale = excluded.title_font_scale
             """;
         try (PreparedStatement ps = connection.prepareStatement(sql)) {
             ps.setString(1, profile.getUuid().toString());
@@ -284,6 +289,7 @@ public class DatabaseManager {
             ps.setInt(27, profile.getBackpackRows());
             ps.setInt(28, profile.getWaystoneSlots());
             ps.setString(29, profile.getSecondaryElementType());
+            ps.setInt(30, profile.getTitleFontScale());
             ps.executeUpdate();
             profile.clearDirty();
         } catch (SQLException e) {

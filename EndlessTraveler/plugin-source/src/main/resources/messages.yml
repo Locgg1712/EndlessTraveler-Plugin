@@ -51,6 +51,7 @@ title-equipped: "<green>✔ Đã trang bị danh hiệu: %title%"
 title-locked: "<red>Bạn chưa mở khóa danh hiệu này!"
 hud-toggled: "<aqua>Đã %state% thanh hiển thị Mana trên ActionBar."
 regiontitle-toggled: "<yellow>Đã %state% thông báo Tên Vùng Đất khi di chuyển."
+fontsize-changed: "<gold>🔤 Đã đổi cỡ chữ thông báo sang: %size%"
 
 accessory-invalid: "<red>Vật phẩm này không phải Phụ Kiện (Curios)!"
 accessory-equipped: "<green>✔ Đã trang bị <gold>%item%</gold> vào ô <aqua>%slot%</aqua>!"

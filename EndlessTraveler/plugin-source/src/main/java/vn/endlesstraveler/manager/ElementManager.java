@@ -137,10 +137,11 @@ public class ElementManager implements Listener {
         applyPassiveStats(player, profile);
         player.playSound(player.getLocation(), Sound.UI_TOAST_CHALLENGE_COMPLETE, 0.9f, 1.2f);
         player.getWorld().spawnParticle(target.particle(), player.getLocation().add(0, 1.2, 0), 32, 0.6, 0.7, 0.6, 0.06);
-        plugin.getMessages().showCompactBanner(
+        plugin.getMessages().showScaledBanner(
                 player,
+                profile,
                 target.coloredName() + " <dark_gray>·</dark_gray> <gray>" + target.passiveSummary() + "</gray>",
-                vn.endlesstraveler.config.MessageManager.CHAPTER_FONT,
+                false,
                 Duration.ofMillis(300), Duration.ofMillis(2200), Duration.ofMillis(500)
         );
         plugin.getMessages().send(player, "element-changed", Map.of(
@@ -157,10 +158,11 @@ public class ElementManager implements Listener {
         applyPassiveStats(player, profile);
         player.playSound(player.getLocation(), Sound.UI_TOAST_CHALLENGE_COMPLETE, 0.9f, 1.3f);
         player.getWorld().spawnParticle(target.particle(), player.getLocation().add(0, 1.2, 0), 32, 0.6, 0.7, 0.6, 0.06);
-        plugin.getMessages().showCompactBanner(
+        plugin.getMessages().showScaledBanner(
                 player,
+                profile,
                 formatElementsDisplay(player, profile) + " <dark_gray>·</dark_gray> <gold>Song Hệ Nhân Loại</gold>",
-                vn.endlesstraveler.config.MessageManager.CHAPTER_FONT,
+                false,
                 Duration.ofMillis(300), Duration.ofMillis(2400), Duration.ofMillis(500)
         );
         plugin.getMessages().send(player, "element-secondary-changed", Map.of(
@@ -190,10 +192,11 @@ public class ElementManager implements Listener {
         player.getWorld().spawnParticle(newPrimary.particle(), player.getLocation().add(0, 1.2, 0), 24, 0.6, 0.7, 0.6, 0.06);
         player.getWorld().spawnParticle(oldSec.particle(), player.getLocation().add(0, 1.2, 0), 24, 0.6, 0.7, 0.6, 0.06);
         String combined = formatElementsDisplay(player, profile);
-        plugin.getMessages().showCompactBanner(
+        plugin.getMessages().showScaledBanner(
                 player,
+                profile,
                 combined + " <dark_gray>·</dark_gray> <gold>Song Hệ Nhân Loại</gold>",
-                vn.endlesstraveler.config.MessageManager.CHAPTER_FONT,
+                false,
                 Duration.ofMillis(300), Duration.ofMillis(2500), Duration.ofMillis(500)
         );
         plugin.getMessages().send(player, "element-dual-changed", Map.of("elements", combined));
@@ -286,10 +289,11 @@ public class ElementManager implements Listener {
         player.getWorld().spawnParticle(first.particle(), player.getLocation().add(0, 1.2, 0), 24, 0.6, 0.7, 0.6, 0.06);
         player.getWorld().spawnParticle(second.particle(), player.getLocation().add(0, 1.2, 0), 24, 0.6, 0.7, 0.6, 0.06);
         String combined = formatElementsDisplay(player, profile);
-        plugin.getMessages().showCompactBanner(
+        plugin.getMessages().showScaledBanner(
                 player,
+                profile,
                 combined + " <dark_gray>·</dark_gray> <gold>Song Hệ Nhân Loại</gold>",
-                vn.endlesstraveler.config.MessageManager.CHAPTER_FONT,
+                false,
                 Duration.ofMillis(300), Duration.ofMillis(2500), Duration.ofMillis(500)
         );
         plugin.getMessages().send(player, "element-dual-changed", Map.of("elements", combined));

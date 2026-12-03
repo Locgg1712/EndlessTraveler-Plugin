@@ -206,6 +206,10 @@ public class ForgeManager {
         if (!updated) lore.add(line);
         meta.lore(lore);
         item.setItemMeta(meta);
+        String itemId = plugin.getOraxenHook().getItemId(item);
+        if (plugin.getCombatManager() != null && CombatManager.getWeaponSpec(itemId) != null) {
+            plugin.getCombatManager().applyWeaponLore(item, itemId);
+        }
     }
 
     private void consumeItems(Player player, String itemId, int amount) {

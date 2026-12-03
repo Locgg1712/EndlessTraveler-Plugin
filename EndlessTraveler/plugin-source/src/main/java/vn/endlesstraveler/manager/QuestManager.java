@@ -432,12 +432,13 @@ public class QuestManager {
                 player.sendMessage(plugin.getMessages().parse("<gray>  ↳ " + next.subtitle() + "</gray>"));
             }
             if (showScreenBanner && player != null && player.isOnline()) {
-                String compactTitle = next.title().replace("<bold>", "").replace("</bold>", "");
-                player.showTitle(Title.title(
-                        Component.empty(),
-                        plugin.getMessages().parse(compactTitle).font(CHAPTER_FONT),
-                        Title.Times.times(Duration.ofMillis(300), Duration.ofMillis(2200), Duration.ofMillis(500))
-                ));
+                plugin.getMessages().showScaledBanner(
+                        player,
+                        profile,
+                        next.title(),
+                        false,
+                        Duration.ofMillis(300), Duration.ofMillis(2200), Duration.ofMillis(500)
+                );
                 player.playSound(player.getLocation(), Sound.ENTITY_ENDER_DRAGON_GROWL, 0.7f, 1.3f);
             }
         }

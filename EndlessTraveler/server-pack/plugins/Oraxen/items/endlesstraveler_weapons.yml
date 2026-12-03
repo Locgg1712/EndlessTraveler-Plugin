@@ -5,11 +5,14 @@ et_blade_origin:
     - "<gray>Thánh kiếm cổ Sekhmet dành cho người bước vào Vô Tận Giới."
     - "<yellow>Bậc T1 · Rơi độc quyền: <green>Hộ Vệ Rừng Sâu</green>"
     - "<gold>✦ Model 3D Cao Cấp"
+    - "<red>• Sát Thương Thực: <white>6.0 ST</white> · <aqua>1.6 đòn/giây</aqua>"
     - ""
     - "<aqua>▸ Chuột phải: <white>Không có kỹ năng chủ động"
   Pack:
     generate_model: false
     model: endlesstraveler/weapons_3d/sekhmet_sword
+  ItemFlags:
+    - HIDE_ATTRIBUTES
   AttributeModifiers:
     - attribute: ATTACK_DAMAGE
       amount: 5.0
@@ -27,12 +30,15 @@ et_blade_twilight:
     - "<gray>Rèn từ nanh Xà Vương và huyết ngọc rừng hoàng hôn."
     - "<light_purple>Bậc T2 · Rơi độc quyền: <dark_green>Xà Vương Mộ Quang</dark_green>"
     - "<gold>✦ Model 3D Cao Cấp"
+    - "<red>• Sát Thương Thực: <white>7.0 ST</white> · <aqua>1.6 đòn/giây</aqua>"
     - ""
     - "<aqua>▸ Chuột phải: <white>Trảm Mộ Quang <dark_gray>(25 Mana | 4s)"
     - "<gray>  Phóng sóng kiếm gây 8 ST cung 3 block & Chậm I 1s."
   Pack:
     generate_model: false
     model: endlesstraveler/weapons_3d/vampire_sword
+  ItemFlags:
+    - HIDE_ATTRIBUTES
   AttributeModifiers:
     - attribute: ATTACK_DAMAGE
       amount: 6.0
@@ -50,12 +56,15 @@ et_staff_lich:
     - "<gray>Cây trượng tà thuật duy nhất của Pháp Sư Bất Tử."
     - "<light_purple>Bậc T2 · Rơi độc quyền: <light_purple>Pháp Sư Bất Tử</light_purple>"
     - "<gold>✦ Model 3D Cao Cấp"
+    - "<red>• Sát Thương Thực: <white>3.0 ST</white> · <aqua>1.2 đòn/giây</aqua>"
     - ""
     - "<aqua>▸ Chuột phải: <white>Cầu Tử Linh <dark_gray>(20 Mana | 3s)"
     - "<gray>  Bắn cầu tử linh gây 9 ST & Héo I 3s."
   Pack:
     generate_model: false
     model: endlesstraveler/weapons_3d/loki_staff
+  ItemFlags:
+    - HIDE_ATTRIBUTES
   AttributeModifiers:
     - attribute: ATTACK_DAMAGE
       amount: 2.0
@@ -119,12 +128,15 @@ et_spear_valkyrie:
     - "<gray>Ngọn thương thánh giáng phạt từ đỉnh Thiên Cảnh."
     - "<yellow>Bậc T4 · Rơi độc quyền: <yellow>Nữ Thần Valkyrie</yellow>"
     - "<gold>✦ Model 3D Cao Cấp"
+    - "<red>• Sát Thương Thực: <white>8.0 ST</white> · <aqua>1.3 đòn/giây</aqua>"
     - ""
     - "<aqua>▸ Chuột phải: <white>Phóng Thương <dark_gray>(40 Mana | 5s)"
     - "<gray>  Phóng luồng thương gây 12 ST theo đường thẳng 8 block."
   Pack:
     generate_model: false
     model: endlesstraveler/weapons_3d/doru_spear
+  ItemFlags:
+    - HIDE_ATTRIBUTES
   AttributeModifiers:
     - attribute: ATTACK_DAMAGE
       amount: 7.0
@@ -142,12 +154,15 @@ et_greatsword_endless:
     - "<gray>Thánh kiếm tối thượng rèn từ tinh hoa Hư Vô Chi Địa."
     - "<gold>Bậc T5 · Rơi độc quyền: <red>Chúa Tể Vô Tận</red>"
     - "<gold>✦ Model 3D Cao Cấp"
+    - "<red>• Sát Thương Thực: <white>12.0 ST</white> · <aqua>1.0 đòn/giây</aqua>"
     - ""
     - "<aqua>▸ Chuột phải: <white>Vô Tận Trảm <dark_gray>(50 Mana | 7s)"
     - "<gray>  18 ST AOE bán kính 6 & hồi 1 máu cho mỗi mục tiêu trúng."
   Pack:
     generate_model: false
     model: endlesstraveler/weapons_3d/artorias_greatsword
+  ItemFlags:
+    - HIDE_ATTRIBUTES
   AttributeModifiers:
     - attribute: ATTACK_DAMAGE
       amount: 11.0
@@ -178,12 +193,15 @@ et_scythe_reaper:
     - "<gray>Vũ khí gặt linh hồn từ Hầm Ngục Tế Bào."
     - "<red>Bậc T2 · Rơi độc quyền: <red>Cai Ngục Tế Bào</red>"
     - "<gold>✦ Model 3D Cao Cấp"
+    - "<red>• Sát Thương Thực: <white>8.0 ST</white> · <aqua>1.0 đòn/giây</aqua>"
     - ""
     - "<aqua>▸ Chuột phải: <white>Huyết Trảm <dark_gray>(35 Mana | 5s)"
     - "<gray>  Gây 10 ST AOE & hồi 25% lượng sát thương gây ra."
   Pack:
     generate_model: false
     model: endlesstraveler/weapons_3d/hel_scythe
+  ItemFlags:
+    - HIDE_ATTRIBUTES
   AttributeModifiers:
     - attribute: ATTACK_DAMAGE
       amount: 7.0
@@ -201,12 +219,15 @@ et_greatsword_surtr:
     - "<gray>Đại kiếm rực lửa của Hỏa Long Luyện Ngục."
     - "<red>Bậc T4 · Rơi độc quyền: <red>Hỏa Long Luyện Ngục</red>"
     - "<gold>✦ Model 3D Cao Cấp"
+    - "<red>• Sát Thương Thực: <white>10.0 ST</white> · <aqua>1.0 đòn/giây</aqua>"
     - ""
     - "<aqua>▸ Chuột phải: <white>Sóng Lửa <dark_gray>(45 Mana | 6s)"
     - "<gray>  Phóng sóng lửa gây 12 ST & thiêu đốt kẻ địch 3s."
   Pack:
     generate_model: false
     model: endlesstraveler/weapons_3d/surtr_greatsword
+  ItemFlags:
+    - HIDE_ATTRIBUTES
   AttributeModifiers:
     - attribute: ATTACK_DAMAGE
       amount: 9.0
@@ -224,12 +245,15 @@ et_trident_aegir:
     - "<gray>Thần khí băng giá của Băng Long Viễn Cổ."
     - "<aqua>Bậc T4 · Rơi độc quyền: <aqua>Băng Long Viễn Cổ</aqua>"
     - "<gold>✦ Model 3D Cao Cấp"
+    - "<red>• Sát Thương Thực: <white>9.0 ST</white> · <aqua>1.1 đòn/giây</aqua>"
     - ""
     - "<aqua>▸ Chuột phải: <white>Xoáy Nước <dark_gray>(40 Mana | 5s)"
     - "<gray>  Kéo mục tiêu lại gần, gây 8 ST & Chậm II 3s (r4)."
   Pack:
     generate_model: false
     model: endlesstraveler/weapons_3d/aegir_trident
+  ItemFlags:
+    - HIDE_ATTRIBUTES
   AttributeModifiers:
     - attribute: ATTACK_DAMAGE
       amount: 8.0
@@ -247,12 +271,15 @@ et_hammer_mjolnir:
     - "<gray>Cây búa sấm sét của Vệ Binh Tinh Tú."
     - "<light_purple>Bậc T4 · Rơi độc quyền: <light_purple>Vệ Binh Tinh Tú</light_purple>"
     - "<gold>✦ Model 3D Cao Cấp"
+    - "<red>• Sát Thương Thực: <white>11.0 ST</white> · <aqua>0.8 đòn/giây</aqua>"
     - ""
     - "<aqua>▸ Chuột phải: <white>Sấm Sét <dark_gray>(45 Mana | 6s)"
     - "<gray>  Giáng sét AOE bán kính 5 gây 12 ST & làm choáng 1s."
   Pack:
     generate_model: false
     model: endlesstraveler/weapons_3d/mjolnir
+  ItemFlags:
+    - HIDE_ATTRIBUTES
   AttributeModifiers:
     - attribute: ATTACK_DAMAGE
       amount: 10.0
@@ -270,12 +297,15 @@ et_dagger_shadow:
     - "<gray>Lưỡi dao siêu tốc của Tiếng Vọng Viễn Cổ."
     - "<blue>Bậc T3 · Rơi độc quyền: <blue>Tiếng Vọng Viễn Cổ</blue>"
     - "<gold>✦ Model 3D Cao Cấp"
+    - "<red>• Sát Thương Thực: <white>5.0 ST</white> · <aqua>2.4 đòn/giây</aqua>"
     - ""
     - "<aqua>▸ Chuột phải: <white>Ảnh Bộ Đột Kích <dark_gray>(25 Mana | 4s)"
     - "<gray>  Lướt 6 block, tàng hình 3s & đòn đánh kế +50% ST."
   Pack:
     generate_model: false
     model: endlesstraveler/weapons_3d/dark_elf_dagger
+  ItemFlags:
+    - HIDE_ATTRIBUTES
   AttributeModifiers:
     - attribute: ATTACK_DAMAGE
       amount: 4.0

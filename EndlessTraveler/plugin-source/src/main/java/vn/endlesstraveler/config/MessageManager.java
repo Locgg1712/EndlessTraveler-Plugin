@@ -16,12 +16,40 @@ import java.util.Map;
 public class MessageManager {
     public static final Key CHAPTER_FONT = Key.key("endlesstraveler", "chapter_title");
     public static final Key REGION_FONT = Key.key("endlesstraveler", "region_title");
+    public static final Key FONT_SMALL = Key.key("endlesstraveler", "compact_small");
+    public static final Key FONT_TINY = Key.key("endlesstraveler", "compact_tiny");
 
     private static final MiniMessage MM = MiniMessage.miniMessage();
     private final ConfigManager configManager;
 
     public MessageManager(ConfigManager configManager) {
         this.configManager = configManager;
+    }
+
+    public static Key resolveFontForScale(int scale, boolean isRegion) {
+        int clamped = Math.max(0, Math.min(3, scale));
+        if (isRegion) {
+            return switch (clamped) {
+                case 0 -> REGION_FONT;
+                case 1 -> FONT_SMALL;
+                default -> FONT_TINY;
+            };
+        }
+        return switch (clamped) {
+            case 0 -> CHAPTER_FONT;
+            case 1 -> REGION_FONT;
+            case 2 -> FONT_SMALL;
+            default -> FONT_TINY;
+        };
+    }
+
+    public static String formatFontScaleLabel(int scale) {
+        return switch (Math.max(0, Math.min(3, scale))) {
+            case 0 -> "<gold>Lớn (Mặc định)</gold>";
+            case 1 -> "<yellow>Vừa (-20%)</yellow>";
+            case 2 -> "<green>Nhỏ (-35%)</green>";
+            default -> "<aqua>Siêu Nhỏ (-55%)</aqua>";
+        };
     }
 
     public Component parse(String raw) {
@@ -43,6 +71,13 @@ public class MessageManager {
                 parseCompact(miniMessageText, font),
                 Title.Times.times(fadeIn, stay, fadeOut)
         ));
+    }
+
+    public void showScaledBanner(Player player, vn.endlesstraveler.model.PlayerProfile profile,
+                                 String miniMessageText, boolean isRegion,
+                                 Duration fadeIn, Duration stay, Duration fadeOut) {
+        int scale = profile != null ? profile.getTitleFontScale() : 0;
+        showCompactBanner(player, miniMessageText, resolveFontForScale(scale, isRegion), fadeIn, stay, fadeOut);
     }
 
     public List<Component> parseList(List<String> lines) {

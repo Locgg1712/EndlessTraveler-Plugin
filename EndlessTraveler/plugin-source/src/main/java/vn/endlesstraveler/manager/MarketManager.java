@@ -343,6 +343,9 @@ public class MarketManager {
                 if (plugin.getCrownManager() != null && plugin.getCrownManager().isCrown(itemId)) {
                     plugin.getCrownManager().applyCrownLore(stack, itemId);
                 }
+                if (plugin.getCombatManager() != null && CombatManager.getWeaponSpec(itemId) != null) {
+                    plugin.getCombatManager().applyWeaponLore(stack, itemId);
+                }
                 return stack;
             }
         } catch (Throwable ignored) {

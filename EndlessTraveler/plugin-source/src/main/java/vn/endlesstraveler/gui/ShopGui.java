@@ -503,7 +503,16 @@ public class ShopGui {
             case "et_twilight_carp" -> out.add("<light_purple>• Cá sử thi nấu ăn cao cấp hoặc bán thu Vault</light_purple>");
             case "et_upgrade_stone" -> out.add("<light_purple>• Nguyên liệu rèn vũ khí/sách phép tại /et forge (Chỉ thu mua)</light_purple>");
             default -> {
-                if (isBossGearId(id)) {
+                CombatManager.WeaponSpec ws = CombatManager.getWeaponSpec(id);
+                if (ws != null) {
+                    out.add("<red>• Trang bị Boss độc quyền (Chỉ thu mua, không bán ra)</red>");
+                    if (!ws.isShield()) {
+                        out.add(String.format(java.util.Locale.US,
+                                "<gold>• Sát Thương Thực: <white>%.1f ST</white> · Tốc đánh: <aqua>%.1f đòn/s</aqua></gold>",
+                                ws.actualBaseDamage(), ws.actualAttackSpeed()));
+                    }
+                    out.add("<aqua>• " + ws.skillTitle() + "</aqua>");
+                } else if (isBossGearId(id)) {
                     out.add("<red>• Trang bị Boss độc quyền (Chỉ thu mua, không bán ra)</red>");
                     out.add("<gray>• Có thể rèn tới +10 (/et forge) hoặc rao bán trên Shop 2</gray>");
                 }
