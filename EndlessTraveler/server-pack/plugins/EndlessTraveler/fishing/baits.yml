@@ -1,0 +1,75 @@
+# ==============================================================================
+# EndlessTraveler v2.3.0 - Fishing Baits Registry
+# Mồi được tiêu hao (1 cái/lần bắt cá) từ tay phụ hoặc túi đồ
+# ==============================================================================
+
+baits:
+  et_bait_basic:
+    display-name: "<white>Mồi Cám Phổ Thông</white>"
+    description: "Tăng trọng số cá Phổ Thông & Khá Hiếm, giảm 6% thời gian chờ."
+    bite-speed-bonus: 0.06
+    size-bonus: 0.03
+    quality-bonus: 0.04
+    rarity-multipliers:
+      COMMON: 1.25
+      UNCOMMON: 1.20
+    category-multipliers: {}
+    night-bonus: 1.0
+
+  et_bait_river:
+    display-name: "<green>Mồi Giun Sông Suối</green>"
+    description: "Thu hút mạnh cá Sông & Đầm Lầy (+60% trọng số), +5% kích thước."
+    bite-speed-bonus: 0.08
+    size-bonus: 0.05
+    quality-bonus: 0.06
+    rarity-multipliers:
+      UNCOMMON: 1.20
+      RARE: 1.15
+    category-multipliers:
+      RIVER: 1.60
+      SWAMP: 1.35
+    night-bonus: 1.0
+
+  et_bait_ocean:
+    display-name: "<aqua>Mồi Tép Biển Sâu</aqua>"
+    description: "Thu hút cá Đại Dương (+65% trọng số), +8% kích thước & phẩm chất."
+    bite-speed-bonus: 0.08
+    size-bonus: 0.08
+    quality-bonus: 0.08
+    rarity-multipliers:
+      UNCOMMON: 1.15
+      RARE: 1.25
+      EPIC: 1.15
+    category-multipliers:
+      OCEAN: 1.65
+    night-bonus: 1.0
+
+  et_bait_night:
+    display-name: "<light_purple>Mồi Đom Đóm Mộ Quang</light_purple>"
+    description: "Phát sáng dưới nước: +55% trọng số cá Ban Đêm & Đặc Biệt, +10% phẩm chất."
+    bite-speed-bonus: 0.10
+    size-bonus: 0.06
+    quality-bonus: 0.10
+    rarity-multipliers:
+      RARE: 1.25
+      EPIC: 1.30
+    category-multipliers:
+      SPECIAL: 1.55
+      CAVE: 1.30
+    night-bonus: 1.55
+
+  et_bait_arcane:
+    display-name: "<gold>Mồi Tinh Tú Ma Thuật</gold>"
+    description: "Mồi cao cấp: tăng trọng số cá Hiếm/Sử Thi/Huyền Thoại và cá Nether/End."
+    bite-speed-bonus: 0.12
+    size-bonus: 0.12
+    quality-bonus: 0.15
+    rarity-multipliers:
+      RARE: 1.35
+      EPIC: 1.45
+      LEGENDARY: 1.55
+    category-multipliers:
+      NETHER: 1.40
+      END: 1.45
+      SPECIAL: 1.35
+    night-bonus: 1.15

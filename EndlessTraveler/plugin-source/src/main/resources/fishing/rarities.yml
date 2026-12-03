@@ -1,0 +1,77 @@
+# ==============================================================================
+# EndlessTraveler v2.3.0 - Fishing Rarities Registry
+# Trọng số tính theo pool hợp lệ: P(item) = effective_weight / sum(valid_weights)
+# ==============================================================================
+
+rarities:
+  COMMON:
+    display-name: "<white>Phổ Thông</white>"
+    color: "<white>"
+    weight: 55.0
+    value-multiplier: 1.0
+    exp-reward: 4
+    mana-reward: 5.0
+    max-effective-share: 1.0
+
+  UNCOMMON:
+    display-name: "<green>Khá Hiếm</green>"
+    color: "<green>"
+    weight: 25.0
+    value-multiplier: 1.45
+    exp-reward: 8
+    mana-reward: 7.0
+    max-effective-share: 0.70
+
+  RARE:
+    display-name: "<aqua>Hiếm</aqua>"
+    color: "<aqua>"
+    weight: 13.0
+    value-multiplier: 2.2
+    exp-reward: 15
+    mana-reward: 10.0
+    max-effective-share: 0.45
+
+  EPIC:
+    display-name: "<light_purple>Sử Thi</light_purple>"
+    color: "<light_purple>"
+    weight: 5.5
+    value-multiplier: 3.6
+    exp-reward: 25
+    mana-reward: 15.0
+    max-effective-share: 0.25
+
+  LEGENDARY:
+    display-name: "<gold>Huyền Thoại</gold>"
+    color: "<gold>"
+    weight: 1.5
+    value-multiplier: 6.0
+    exp-reward: 45
+    mana-reward: 25.0
+    max-effective-share: 0.12
+
+qualities:
+  POOR:
+    display-name: "<gray>Kém</gray>"
+    weight: 12.0
+    value-multiplier: 0.75
+    cooking-score-bonus: -10.0
+  NORMAL:
+    display-name: "<white>Thường</white>"
+    weight: 48.0
+    value-multiplier: 1.0
+    cooking-score-bonus: 0.0
+  FINE:
+    display-name: "<green>Tốt</green>"
+    weight: 25.0
+    value-multiplier: 1.25
+    cooking-score-bonus: 6.0
+  EXCELLENT:
+    display-name: "<aqua>Xuất Sắc</aqua>"
+    weight: 11.0
+    value-multiplier: 1.60
+    cooking-score-bonus: 12.0
+  PRISTINE:
+    display-name: "<gold>Hoàn Hảo</gold>"
+    weight: 4.0
+    value-multiplier: 2.10
+    cooking-score-bonus: 18.0

@@ -1,0 +1,54 @@
+# ==============================================================================
+# EndlessTraveler v2.3.0 - Cooking Ingredients & Tags
+# Cá câu được tự động kế thừa cooking-tags từ fishing/fish.yml
+# ==============================================================================
+
+ingredients:
+  # --- Cá vanilla fallback tags ---
+  COD: ["fish_common", "fish_river"]
+  SALMON: ["fish_common", "fish_river", "fish_ocean"]
+  TROPICAL_FISH: ["fish_ocean"]
+
+  # --- Nguyên liệu sơ chế & gia vị custom ---
+  et_ingredient_fish_fillet: ["fillet", "fish_prepped"]
+  et_ingredient_chopped_veg: ["veg_prepped", "veg"]
+  et_ingredient_herb_blend: ["herb_prepped", "herb"]
+  et_ingredient_sea_salt: ["spice", "salt"]
+  et_ingredient_spice_mix: ["spice", "spice_rare"]
+
+  # --- Thảo dược & nguyên liệu cũ ---
+  et_herb_vital: ["herb"]
+  CARROT: ["veg"]
+  POTATO: ["veg"]
+  BEETROOT: ["veg"]
+  BROWN_MUSHROOM: ["mushroom"]
+  RED_MUSHROOM: ["mushroom"]
+  COOKED_BEEF: ["meat"]
+  BEEF: ["meat_raw"]
+  PORKCHOP: ["meat_raw"]
+  COOKED_PORKCHOP: ["meat"]
+  WHEAT: ["grain"]
+  BREAD: ["grain"]
+  SUGAR: ["sweet"]
+  HONEY_BOTTLE: ["sweet"]
+  BLAZE_POWDER: ["spice_fire"]
+  GLOW_BERRIES: ["berry"]
+  CHORUS_FRUIT: ["end_fruit"]
+  GOLDEN_CARROT: ["veg_rare"]
+
+# Tương đương phẩm chất cho nguyên liệu kém/hỏng
+spoiled-items:
+  - "ROTTEN_FLESH"
+  - "POISONOUS_POTATO"
+  - "SPIDER_EYE"
+  - "PUFFERFISH"
+
+# Danh sách trạm và dụng cụ bếp
+stations:
+  et_station_cooking_pot: "COOKING_POT"
+  et_station_grill: "GRILL"
+  et_station_cutting_board: "CUTTING_BOARD"
+
+tools:
+  knife: "et_cooking_tool_knife"
+  ladle: "et_cooking_tool_ladle"

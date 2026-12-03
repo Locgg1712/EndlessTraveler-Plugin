@@ -1,0 +1,419 @@
+# ==============================================================================
+# EndlessTraveler v2.3.0 - Real World-Station Cooking Recipes (20 công thức)
+# Toàn bộ chế biến diễn ra trên Nồi Nấu, Vỉ Nướng & Thớt đặt trong thế giới
+# Sổ Tay Nấu Ăn (/et cook) mở khóa dần theo Cooking Level
+# ==============================================================================
+
+recipes:
+  # ==================== THỚT SƠ CHẾ (CUTTING_BOARD) ====================
+  prep_fish_fillet:
+    result-item-id: "et_ingredient_fish_fillet"
+    result-amount: 2
+    display-name: "<aqua>Phi Lê Cá Tươi</aqua>"
+    station: "CUTTING_BOARD"
+    required-level: 1
+    needs-water: false
+    heat: "NONE"
+    min-time: 0
+    ideal-time: 0
+    max-time: 0
+    stir-count: 1
+    cooking-xp: 12
+    buff-id: ""
+    ingredients:
+      - "tag:fish_common|fish_river|fish_ocean|fish_swamp|fish_cave|fish_twilight|fish_rare|fish_epic|fish_nether|fish_end|fish_legendary"
+    hint: "Đặt cá lên Thớt rồi chuột phải bằng Dao Bếp để phi lê (giữ nguyên phẩm chất cá)."
+
+  prep_chopped_veg:
+    result-item-id: "et_ingredient_chopped_veg"
+    result-amount: 2
+    display-name: "<green>Rau Củ Thái Sẵn</green>"
+    station: "CUTTING_BOARD"
+    required-level: 1
+    needs-water: false
+    heat: "NONE"
+    min-time: 0
+    ideal-time: 0
+    max-time: 0
+    stir-count: 1
+    cooking-xp: 10
+    buff-id: ""
+    ingredients:
+      - "CARROT"
+      - "POTATO"
+    hint: "Đặt Cà Rốt + Khoai Tây lên Thớt rồi cắt bằng Dao Bếp."
+
+  prep_herb_blend:
+    result-item-id: "et_ingredient_herb_blend"
+    result-amount: 2
+    display-name: "<green>Thảo Mộc Băm Nhuyễn</green>"
+    station: "CUTTING_BOARD"
+    required-level: 2
+    needs-water: false
+    heat: "NONE"
+    min-time: 0
+    ideal-time: 0
+    max-time: 0
+    stir-count: 1
+    cooking-xp: 16
+    buff-id: ""
+    ingredients:
+      - "et_herb_vital"
+      - "BROWN_MUSHROOM"
+    hint: "Băm Thảo Dược Sinh Mệnh cùng Nấm Nâu trên Thớt."
+
+  prep_spice_mix:
+    result-item-id: "et_ingredient_spice_mix"
+    result-amount: 2
+    display-name: "<gold>Gia Vị Ngũ Vị Lữ Khách</gold>"
+    station: "CUTTING_BOARD"
+    required-level: 4
+    needs-water: false
+    heat: "NONE"
+    min-time: 0
+    ideal-time: 0
+    max-time: 0
+    stir-count: 1
+    cooking-xp: 22
+    buff-id: ""
+    ingredients:
+      - "et_ingredient_sea_salt"
+      - "SUGAR"
+      - "BLAZE_POWDER"
+    hint: "Trộn Muối Biển + Đường + Bột Quỷ Lửa trên Thớt bằng Dao Bếp."
+
+  # ==================== NỒI NẤU (COOKING_POT) ====================
+  stew_traveler:
+    result-item-id: "et_stew_traveler"
+    result-amount: 1
+    display-name: "<gold><bold>Món Hầm Lữ Khách</bold></gold>"
+    station: "COOKING_POT"
+    required-level: 1
+    needs-water: true
+    heat: "MEDIUM"
+    min-time: 20
+    ideal-time: 32
+    max-time: 50
+    stir-count: 1
+    cooking-xp: 25
+    buff-id: "buff_traveler_stew"
+    harvest-container: "BOWL"
+    ingredients:
+      - "CARROT"
+      - "POTATO"
+      - "COOKED_BEEF"
+    hint: "Nồi nước lửa Vừa (Lửa Trại): Cà Rốt → Khoai Tây → Thịt Bò Chín, khuấy 1 lần, múc bằng Bát."
+
+  food_river_porridge:
+    result-item-id: "et_food_river_porridge"
+    result-amount: 1
+    display-name: "<green><bold>Cháo Cá Sông Ấm</bold></green>"
+    station: "COOKING_POT"
+    required-level: 1
+    needs-water: true
+    heat: "LOW"
+    min-time: 22
+    ideal-time: 35
+    max-time: 55
+    stir-count: 1
+    cooking-xp: 28
+    buff-id: "buff_river_porridge"
+    harvest-container: "BOWL"
+    ingredients:
+      - "tag:fish_river"
+      - "WHEAT"
+      - "et_ingredient_sea_salt"
+    hint: "Nồi nước lửa Nhỏ (Đuốc/Đèn Lồng): Cá Sông → Lúa Mì → Muối Biển, khuấy 1 lần."
+
+  dish_herb_soup:
+    result-item-id: "et_dish_herb_soup"
+    result-amount: 1
+    display-name: "<green><bold>Canh Thảo Dược Sinh Mệnh</bold></green>"
+    station: "COOKING_POT"
+    required-level: 2
+    needs-water: true
+    heat: "MEDIUM"
+    min-time: 25
+    ideal-time: 40
+    max-time: 60
+    stir-count: 1
+    cooking-xp: 36
+    buff-id: "buff_herb_soup"
+    harvest-container: "BOWL"
+    ingredients:
+      - "et_herb_vital"
+      - "BROWN_MUSHROOM"
+      - "et_ingredient_chopped_veg"
+    hint: "Nồi nước lửa Vừa: Thảo Dược → Nấm Nâu → Rau Củ Thái Sẵn, khuấy 1 lần."
+
+  food_seafood_soup:
+    result-item-id: "et_food_seafood_soup"
+    result-amount: 1
+    display-name: "<aqua><bold>Súp Hải Sản Biển Xanh</bold></aqua>"
+    station: "COOKING_POT"
+    required-level: 3
+    needs-water: true
+    heat: "MEDIUM"
+    min-time: 35
+    ideal-time: 50
+    max-time: 75
+    stir-count: 2
+    cooking-xp: 48
+    buff-id: "buff_seafood_soup"
+    harvest-container: "BOWL"
+    ingredients:
+      - "tag:fish_ocean"
+      - "et_ingredient_chopped_veg"
+      - "BROWN_MUSHROOM"
+      - "et_ingredient_sea_salt"
+    hint: "Nồi nước lửa Vừa: Cá Biển → Rau Củ Thái → Nấm Nâu → Muối Biển, khuấy 2 lần."
+
+  food_swamp_stew:
+    result-item-id: "et_food_swamp_stew"
+    result-amount: 1
+    display-name: "<dark_green><bold>Súp Hầm Đầm Lầy</bold></dark_green>"
+    station: "COOKING_POT"
+    required-level: 4
+    needs-water: true
+    heat: "LOW"
+    min-time: 35
+    ideal-time: 52
+    max-time: 75
+    stir-count: 2
+    cooking-xp: 54
+    buff-id: "buff_swamp_stew"
+    harvest-container: "BOWL"
+    ingredients:
+      - "tag:fish_swamp"
+      - "et_ingredient_herb_blend"
+      - "POTATO"
+    hint: "Hầm lửa Nhỏ: Cá Đầm Lầy → Thảo Mộc Băm → Khoai Tây, khuấy 2 lần."
+
+  food_mushroom_noodles:
+    result-item-id: "et_food_mushroom_noodles"
+    result-amount: 1
+    display-name: "<yellow><bold>Mì Nấm Thảo Mộc</bold></yellow>"
+    station: "COOKING_POT"
+    required-level: 5
+    needs-water: true
+    heat: "MEDIUM"
+    min-time: 30
+    ideal-time: 45
+    max-time: 68
+    stir-count: 1
+    cooking-xp: 62
+    buff-id: "buff_mushroom_noodles"
+    harvest-container: "BOWL"
+    ingredients:
+      - "WHEAT"
+      - "BROWN_MUSHROOM"
+      - "RED_MUSHROOM"
+      - "et_ingredient_herb_blend"
+    hint: "Lửa Vừa: Lúa Mì → Nấm Nâu → Nấm Đỏ → Thảo Mộc Băm, khuấy 1 lần."
+
+  dish_star_feast:
+    result-item-id: "et_dish_star_feast"
+    result-amount: 1
+    display-name: "<aqua><bold>Yến Tiệc Cá Ánh Sao</bold></aqua>"
+    station: "COOKING_POT"
+    required-level: 6
+    needs-water: true
+    heat: "MEDIUM"
+    min-time: 40
+    ideal-time: 58
+    max-time: 85
+    stir-count: 2
+    cooking-xp: 80
+    buff-id: "buff_star_feast"
+    harvest-container: "BOWL"
+    ingredients:
+      - "et_star_fish"
+      - "et_ingredient_herb_blend"
+      - "BREAD"
+    hint: "Mỹ thực bậc cao: Cá Ánh Sao → Thảo Mộc Băm → Bánh Mì, lửa Vừa, khuấy 2 lần."
+
+  food_nether_hotpot:
+    result-item-id: "et_food_nether_hotpot"
+    result-amount: 1
+    display-name: "<red><bold>Lẩu Dung Nham Địa Ngục</bold></red>"
+    station: "COOKING_POT"
+    required-level: 8
+    needs-water: true
+    heat: "HIGH"
+    min-time: 40
+    ideal-time: 58
+    max-time: 82
+    stir-count: 2
+    cooking-xp: 105
+    buff-id: "buff_nether_hotpot"
+    harvest-container: "BOWL"
+    ingredients:
+      - "tag:fish_nether"
+      - "BLAZE_POWDER"
+      - "et_ingredient_spice_mix"
+      - "et_herb_vital"
+    hint: "Lửa Cao (Lửa Linh Hồn/Magma): Cá Nether → Bột Quỷ Lửa → Ngũ Vị → Thảo Dược, khuấy 2 lần."
+
+  food_abyssal_banquet:
+    result-item-id: "et_food_abyssal_banquet"
+    result-amount: 1
+    display-name: "<gradient:#FFD700:#38BDF8><bold>Đại Tiệc Biển Sâu</bold></gradient>"
+    station: "COOKING_POT"
+    required-level: 10
+    needs-water: true
+    heat: "HIGH"
+    min-time: 50
+    ideal-time: 72
+    max-time: 100
+    stir-count: 3
+    cooking-xp: 150
+    buff-id: "buff_abyssal_banquet"
+    harvest-container: "BOWL"
+    ingredients:
+      - "tag:fish_legendary"
+      - "et_ingredient_herb_blend"
+      - "et_ingredient_spice_mix"
+      - "GOLDEN_CARROT"
+    hint: "Tuyệt đỉnh bếp núc: Cá Huyền Thoại → Thảo Mộc Băm → Ngũ Vị → Cà Rốt Vàng, lửa Cao, khuấy 3 lần."
+
+  # ==================== VỈ NƯỚNG (GRILL) ====================
+  honey_cake:
+    result-item-id: "et_honey_cake"
+    result-amount: 1
+    display-name: "<yellow><bold>Bánh Mật Ngọt</bold></yellow>"
+    station: "GRILL"
+    required-level: 1
+    needs-water: false
+    heat: "LOW"
+    min-time: 20
+    ideal-time: 30
+    max-time: 48
+    stir-count: 1
+    cooking-xp: 26
+    buff-id: "buff_honey_cake"
+    ingredients:
+      - "WHEAT"
+      - "SUGAR"
+      - "HONEY_BOTTLE"
+    hint: "Nướng lửa Nhỏ: Lúa Mì → Đường → Chai Mật Ong, lật 1 lần (dùng nâng cấp Pet!)."
+
+  food_herb_grilled_fish:
+    result-item-id: "et_food_herb_grilled_fish"
+    result-amount: 1
+    display-name: "<green><bold>Cá Nướng Thảo Mộc</bold></green>"
+    station: "GRILL"
+    required-level: 2
+    needs-water: false
+    heat: "MEDIUM"
+    min-time: 18
+    ideal-time: 28
+    max-time: 44
+    stir-count: 1
+    cooking-xp: 34
+    buff-id: "buff_herb_grilled_fish"
+    ingredients:
+      - "et_ingredient_fish_fillet"
+      - "et_ingredient_sea_salt"
+      - "et_herb_vital"
+    hint: "Lửa Vừa: Phi Lê Cá → Muối Biển → Thảo Dược, lật 1 lần đúng lúc."
+
+  food_crispy_fillet:
+    result-item-id: "et_food_crispy_fillet"
+    result-amount: 1
+    display-name: "<gold><bold>Phi Lê Cá Chiên Giòn</bold></gold>"
+    station: "GRILL"
+    required-level: 3
+    needs-water: false
+    heat: "HIGH"
+    min-time: 15
+    ideal-time: 24
+    max-time: 38
+    stir-count: 1
+    cooking-xp: 44
+    buff-id: "buff_crispy_fillet"
+    ingredients:
+      - "et_ingredient_fish_fillet"
+      - "WHEAT"
+      - "et_ingredient_sea_salt"
+    hint: "Áp chảo lửa Cao: Phi Lê Cá → Lúa Mì → Muối Biển, lật 1 lần nhanh kẻo cháy!"
+
+  food_twilight_roast:
+    result-item-id: "et_food_twilight_roast"
+    result-amount: 1
+    display-name: "<light_purple><bold>Cá Chép Mộ Quang Nướng</bold></light_purple>"
+    station: "GRILL"
+    required-level: 5
+    needs-water: false
+    heat: "MEDIUM"
+    min-time: 28
+    ideal-time: 42
+    max-time: 62
+    stir-count: 2
+    cooking-xp: 68
+    buff-id: "buff_twilight_roast"
+    ingredients:
+      - "et_twilight_carp"
+      - "et_ingredient_herb_blend"
+      - "et_ingredient_spice_mix"
+    hint: "Lửa Vừa: Cá Chép Mộ Quang → Thảo Mộc Băm → Ngũ Vị, lật 2 lần."
+
+  dish_dragon_steak:
+    result-item-id: "et_dish_dragon_steak"
+    result-amount: 1
+    display-name: "<red><bold>Bít Tết Long Hỏa</bold></red>"
+    station: "GRILL"
+    required-level: 6
+    needs-water: false
+    heat: "HIGH"
+    min-time: 26
+    ideal-time: 40
+    max-time: 58
+    stir-count: 2
+    cooking-xp: 82
+    buff-id: "buff_dragon_steak"
+    ingredients:
+      - "COOKED_BEEF"
+      - "BLAZE_POWDER"
+      - "et_herb_vital"
+    hint: "Nướng lửa Cao: Thịt Bò Chín → Bột Quỷ Lửa → Thảo Dược, lật 2 lần."
+
+  food_smoked_cave_trout:
+    result-item-id: "et_food_smoked_cave_trout"
+    result-amount: 1
+    display-name: "<aqua><bold>Cá Hang Xông Khói Phát Sáng</bold></aqua>"
+    station: "GRILL"
+    required-level: 7
+    needs-water: false
+    heat: "LOW"
+    min-time: 32
+    ideal-time: 48
+    max-time: 70
+    stir-count: 1
+    cooking-xp: 90
+    buff-id: "buff_smoked_cave_trout"
+    ingredients:
+      - "tag:fish_cave"
+      - "et_ingredient_spice_mix"
+      - "GLOW_BERRIES"
+    hint: "Xông khói lửa Nhỏ: Cá Hang Động → Ngũ Vị → Quả Mọng Phát Sáng, lật 1 lần."
+
+  food_void_feast:
+    result-item-id: "et_food_void_feast"
+    result-amount: 1
+    display-name: "<dark_purple><bold>Yến Tiệc Hư Không Nướng</bold></dark_purple>"
+    station: "GRILL"
+    required-level: 9
+    needs-water: false
+    heat: "HIGH"
+    min-time: 38
+    ideal-time: 55
+    max-time: 78
+    stir-count: 2
+    cooking-xp: 125
+    buff-id: "buff_void_feast"
+    ingredients:
+      - "tag:fish_end"
+      - "et_ingredient_spice_mix"
+      - "CHORUS_FRUIT"
+      - "et_herb_vital"
+    hint: "Nướng lửa Cao: Cá The End → Ngũ Vị → Quả Điệp Khúc → Thảo Dược, lật 2 lần."

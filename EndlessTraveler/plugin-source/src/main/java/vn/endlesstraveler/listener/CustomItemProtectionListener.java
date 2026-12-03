@@ -235,6 +235,9 @@ public class CustomItemProtectionListener implements Listener {
         if (event.getAction() != Action.RIGHT_CLICK_BLOCK) return;
         Block block = event.getClickedBlock();
         if (block == null) return;
+        if (plugin.getCookingStationManager() != null && plugin.getCookingStationManager().isStationBlock(block)) {
+            return;
+        }
         Material type = block.getType();
         if (type != Material.COMPOSTER && type != Material.CAMPFIRE && type != Material.SOUL_CAMPFIRE) return;
         if (isEtItem(event.getItem())) {

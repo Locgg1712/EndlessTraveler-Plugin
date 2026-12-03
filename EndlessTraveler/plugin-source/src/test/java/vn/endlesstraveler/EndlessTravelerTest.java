@@ -13,9 +13,11 @@ import vn.endlesstraveler.listener.PlayerActivityListener;
 import vn.endlesstraveler.manager.AccessoryManager;
 import vn.endlesstraveler.manager.BackpackManager;
 import vn.endlesstraveler.manager.CombatManager;
+import vn.endlesstraveler.manager.CookingManager;
 import vn.endlesstraveler.manager.CrownManager;
 import vn.endlesstraveler.manager.DungeonBossManager;
 import vn.endlesstraveler.manager.ElementManager;
+import vn.endlesstraveler.manager.FishingManager;
 import vn.endlesstraveler.manager.ForgeManager;
 import vn.endlesstraveler.manager.MarketManager;
 import vn.endlesstraveler.manager.QuestManager;
@@ -614,5 +616,144 @@ class EndlessTravelerTest {
                 vn.endlesstraveler.config.MessageManager.resolveFontForScale(3, false));
         assertEquals(vn.endlesstraveler.config.MessageManager.FONT_SMALL,
                 vn.endlesstraveler.config.MessageManager.resolveFontForScale(1, true));
+    }
+
+    @Test
+    void fishingRegistryWeightedSelectionAndRodCaps() throws Exception {
+        try (InputStream fis = getClass().getClassLoader().getResourceAsStream("fishing/fish.yml");
+             InputStream ris = getClass().getClassLoader().getResourceAsStream("fishing/rarities.yml");
+             InputStream rodsIs = getClass().getClassLoader().getResourceAsStream("fishing/rods.yml");
+             InputStream baitsIs = getClass().getClassLoader().getResourceAsStream("fishing/baits.yml")) {
+            assertNotNull(fis, "fishing/fish.yml phải tồn tại");
+            assertNotNull(ris, "fishing/rarities.yml phải tồn tại");
+            assertNotNull(rodsIs, "fishing/rods.yml phải tồn tại");
+            assertNotNull(baitsIs, "fishing/baits.yml phải tồn tại");
+
+            YamlConfiguration fishCfg = YamlConfiguration.loadConfiguration(new InputStreamReader(fis, StandardCharsets.UTF_8));
+            YamlConfiguration rarCfg = YamlConfiguration.loadConfiguration(new InputStreamReader(ris, StandardCharsets.UTF_8));
+            YamlConfiguration rodCfg = YamlConfiguration.loadConfiguration(new InputStreamReader(rodsIs, StandardCharsets.UTF_8));
+            YamlConfiguration baitCfg = YamlConfiguration.loadConfiguration(new InputStreamReader(baitsIs, StandardCharsets.UTF_8));
+
+            ConfigurationSection fishSec = fishCfg.getConfigurationSection("fish");
+            assertNotNull(fishSec);
+            assertTrue(fishSec.getKeys(false).size() >= 20, "Phải có ít nhất 20 loài cá.");
+            assertTrue(fishSec.contains("et_star_fish"), "Phải bảo toàn ID cũ et_star_fish.");
+            assertTrue(fishSec.contains("et_twilight_carp"), "Phải bảo toàn ID cũ et_twilight_carp.");
+            for (String fid : fishSec.getKeys(false)) {
+                String friendly = OraxenHook.resolveFriendlyName(fid);
+                assertFalse(friendly.contains("_"), "Cá " + fid + " phải có tên tiếng Việt: " + friendly);
+            }
+            assertEquals(6, rodCfg.getConfigurationSection("rods").getKeys(false).size(), "Phải có 6 Cần Câu RPG.");
+            assertEquals(5, baitCfg.getConfigurationSection("baits").getKeys(false).size(), "Phải có 5 Mồi Câu.");
+            assertEquals(5, rarCfg.getConfigurationSection("rarities").getKeys(false).size(), "Phải có 5 bậc độ hiếm cá.");
+        }
+
+        // Verify condition filtering & rod upgrade caps
+        FishingManager.FishSpec riverFish = new FishingManager.FishSpec(
+                "et_fish_oak_carp", "et_fish_oak_carp", "Cá Chép Gỗ Sồi", "", "COMMON", "RIVER", 18.0,
+                List.of("NORMAL"), List.of("river"), -128, 320, "ANY", "ANY", 1.0, 1.0, "WATER",
+                0.8, 3.5, 25.0, 0.0, List.of("fish_river"));
+        FishingManager.FishSpec netherFish = new FishingManager.FishSpec(
+                "et_fish_magma_cod", "et_fish_magma_cod", "Cá Tuyết Dung Nham", "", "RARE", "NETHER", 12.0,
+                List.of("NETHER"), List.of(), -128, 320, "ANY", "ANY", 1.0, 1.0, "LAVA_OR_WATER",
+                2.5, 8.5, 165.0, 0.0, List.of("fish_nether"));
+        FishingManager.FishSpec legendFish = new FishingManager.FishSpec(
+                "et_fish_galaxy_starfish", "et_fish_galaxy_starfish", "Sao Biển Ngân Hà", "", "LEGENDARY", "SPECIAL", 10.0,
+                List.of("NORMAL"), List.of(), -128, 320, "ANY", "ANY", 1.8, 1.0, "WATER",
+                5.0, 18.0, 650.0, 150.0, List.of("fish_legendary"));
+
+        FishingManager.RodSpec lavaRod = new FishingManager.RodSpec(
+                "et_rod_starlight", "Cần Câu Tinh Tú", 5, 0.18, 0.14, 0.14, 0.15, "NETHER", 1.35, true, 5, "");
+        FishingManager.RodBranchSpec swiftBranch = new FishingManager.RodBranchSpec(
+                "SWIFT", "Nhanh Nhạy", "", 0.0, 0.0, 0.0, 0.06, 0.0);
+        FishingManager.EffectiveRodStats maxedSwift = FishingManager.computeRodEffectiveStats(lavaRod, swiftBranch, 10);
+        assertEquals(5, maxedSwift.upgradeLevel(), "Cấp nâng cấp phải bị giới hạn theo maxUpgradeLevel.");
+        assertTrue(maxedSwift.biteSpeedBonus() <= 0.35 + 0.0001, "Tốc độ cắn câu phải áp trần <= 35%.");
+
+        FishingManager.FishingContext overworldCtx = new FishingManager.FishingContext(
+                "NORMAL", "world", "river", 64, false, false, false, 3, 2, 0.0, maxedSwift, null);
+        List<FishingManager.FishSpec> owValid = FishingManager.filterValidFish(overworldCtx, List.of(riverFish, netherFish, legendFish));
+        assertTrue(owValid.contains(riverFish));
+        assertTrue(owValid.contains(legendFish));
+        assertFalse(owValid.contains(netherFish), "Cá Nether không thể xuất hiện ở Overworld.");
+
+        FishingManager.FishingContext netherLavaCtx = new FishingManager.FishingContext(
+                "NETHER", "world_nether", "nether_wastes", 40, false, false, true, 0, 0, 0.0, maxedSwift, null);
+        assertTrue(FishingManager.matchesConditions(netherFish, netherLavaCtx), "Cần chịu nhiệt phải câu được cá Nether trong dung nham.");
+        assertFalse(FishingManager.matchesConditions(riverFish, netherLavaCtx));
+
+        // Verify sell value scales with weight and quality
+        FishingManager.FishQualitySpec poorQ = new FishingManager.FishQualitySpec("POOR", "Kém", 12, 0.75, -10);
+        FishingManager.FishQualitySpec pristineQ = new FishingManager.FishQualitySpec("PRISTINE", "Hoàn Hảo", 4, 2.10, 18);
+        double lowVal = FishingManager.computeFishSellValue(riverFish, 0.9, poorQ);
+        double highVal = FishingManager.computeFishSellValue(riverFish, 3.4, pristineQ);
+        assertTrue(highVal > lowVal * 3.0, "Cá nặng phẩm chất Hoàn Hảo phải bán giá cao hơn hẳn cá nhỏ Kém.");
+
+        // Verify weighted selection & Legendary maxEffectiveShare cap
+        Map<String, FishingManager.RaritySpec> rarMap = Map.of(
+                "COMMON", new FishingManager.RaritySpec("COMMON", "Phổ Thông", "<white>", 55.0, 1.0, 4, 5.0, 1.0),
+                "LEGENDARY", new FishingManager.RaritySpec("LEGENDARY", "Huyền Thoại", "<gold>", 1.5, 6.0, 45, 25.0, 0.12)
+        );
+        Random seeded = new Random(12345L);
+        int legCount = 0;
+        for (int i = 0; i < 1000; i++) {
+            FishingManager.FishSpec picked = FishingManager.selectWeightedSpecies(owValid, rarMap, overworldCtx, seeded);
+            assertNotNull(picked);
+            if ("LEGENDARY".equals(picked.rarity())) legCount++;
+        }
+        assertTrue(legCount < 160, "Tỉ lệ cá Huyền Thoại thực tế phải được kiểm soát dưới trần (hiện: " + legCount + "/1000)");
+    }
+
+    @Test
+    void cookingRegistryQualityScoringAndDiminishingReturns() throws Exception {
+        try (InputStream iis = getClass().getClassLoader().getResourceAsStream("cooking/ingredients.yml");
+             InputStream ris = getClass().getClassLoader().getResourceAsStream("cooking/recipes.yml");
+             InputStream qis = getClass().getClassLoader().getResourceAsStream("cooking/quality.yml");
+             InputStream bis = getClass().getClassLoader().getResourceAsStream("cooking/buffs.yml")) {
+            assertNotNull(iis);
+            assertNotNull(ris);
+            assertNotNull(qis);
+            assertNotNull(bis);
+
+            YamlConfiguration recCfg = YamlConfiguration.loadConfiguration(new InputStreamReader(ris, StandardCharsets.UTF_8));
+            YamlConfiguration buffCfg = YamlConfiguration.loadConfiguration(new InputStreamReader(bis, StandardCharsets.UTF_8));
+            ConfigurationSection rSec = recCfg.getConfigurationSection("recipes");
+            ConfigurationSection bSec = buffCfg.getConfigurationSection("buffs");
+            assertNotNull(rSec);
+            assertNotNull(bSec);
+            assertTrue(rSec.getKeys(false).size() >= 20, "Phải có ít nhất 20 công thức nấu ăn thế giới.");
+
+            // Legacy 5 dishes preserved
+            for (String legacy : List.of("stew_traveler", "honey_cake", "dish_herb_soup", "dish_star_feast", "dish_dragon_steak")) {
+                assertTrue(rSec.contains(legacy), "Phải bảo toàn công thức cũ: " + legacy);
+            }
+            // All recipe buffs exist and all result items have Vietnamese names
+            for (String rid : rSec.getKeys(false)) {
+                String resId = rSec.getString(rid + ".result-item-id", "");
+                String buffId = rSec.getString(rid + ".buff-id", "");
+                assertFalse(OraxenHook.resolveFriendlyName(resId).contains("_"),
+                        "Món ăn " + resId + " phải có tên tiếng Việt.");
+                if (!buffId.isEmpty()) {
+                    assertTrue(bSec.contains(buffId), "Buff " + buffId + " của công thức " + rid + " thiếu trong buffs.yml");
+                }
+            }
+        }
+
+        // Verify Vietnamese names for stations, tools & prepped ingredients
+        for (String id : List.of("et_station_cooking_pot", "et_station_grill", "et_station_cutting_board",
+                "et_cooking_tool_knife", "et_cooking_tool_ladle", "et_ingredient_fish_fillet",
+                "et_ingredient_chopped_veg", "et_ingredient_herb_blend", "et_ingredient_sea_salt", "et_ingredient_spice_mix")) {
+            String name = OraxenHook.resolveFriendlyName(id);
+            assertNotEquals(id, name);
+            assertFalse(name.contains("_"));
+        }
+
+        assertEquals(0, CookingManager.HeatLevel.NONE.rank());
+        assertEquals(1, CookingManager.HeatLevel.LOW.rank());
+        assertEquals(2, CookingManager.HeatLevel.MEDIUM.rank());
+        assertEquals(3, CookingManager.HeatLevel.HIGH.rank());
+        assertEquals(CookingManager.StationType.COOKING_POT, CookingManager.StationType.fromString("COOKING_POT"));
+        assertEquals(CookingManager.StationType.GRILL, CookingManager.StationType.fromString("GRILL"));
+        assertEquals(CookingManager.StationType.CUTTING_BOARD, CookingManager.StationType.fromString("CUTTING_BOARD"));
     }
 }

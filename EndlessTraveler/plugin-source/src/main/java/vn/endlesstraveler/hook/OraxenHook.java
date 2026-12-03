@@ -64,6 +64,9 @@ public class OraxenHook {
         if (plugin.getCombatManager() != null && vn.endlesstraveler.manager.CombatManager.getWeaponSpec(itemId) != null) {
             plugin.getCombatManager().applyWeaponLore(result, itemId);
         }
+        if (plugin.getFishingManager() != null && plugin.getFishingManager().isCustomRod(itemId)) {
+            plugin.getFishingManager().applyRodLore(result, itemId);
+        }
         return result;
     }
 
@@ -83,6 +86,9 @@ public class OraxenHook {
                         }
                         if (plugin.getCombatManager() != null && vn.endlesstraveler.manager.CombatManager.getWeaponSpec(id) != null) {
                             plugin.getCombatManager().applyWeaponLore(stack, id);
+                        }
+                        if (plugin.getFishingManager() != null && plugin.getFishingManager().isCustomRod(id)) {
+                            plugin.getFishingManager().applyRodLore(stack, id);
                         }
                         return stack;
                     }
@@ -173,6 +179,20 @@ public class OraxenHook {
             case "et_dish_herb_soup" -> Material.MUSHROOM_STEW;
             case "et_dish_star_feast" -> Material.COOKED_SALMON;
             case "et_dish_dragon_steak" -> Material.COOKED_BEEF;
+            case "et_station_cooking_pot" -> Material.CAULDRON;
+            case "et_station_grill" -> Material.IRON_INGOT;
+            case "et_station_cutting_board" -> Material.OAK_SLAB;
+            case "et_cooking_tool_knife" -> Material.IRON_SWORD;
+            case "et_cooking_tool_ladle" -> Material.STICK;
+            case "et_ingredient_fish_fillet" -> Material.SALMON;
+            case "et_ingredient_chopped_veg" -> Material.CARROT;
+            case "et_ingredient_herb_blend" -> Material.DRIED_KELP;
+            case "et_ingredient_sea_salt" -> Material.SUGAR;
+            case "et_ingredient_spice_mix" -> Material.GLOWSTONE_DUST;
+            case "et_food_river_porridge", "et_food_seafood_soup", "et_food_mushroom_noodles" -> Material.MUSHROOM_STEW;
+            case "et_food_swamp_stew", "et_food_nether_hotpot", "et_food_abyssal_banquet" -> Material.RABBIT_STEW;
+            case "et_food_herb_grilled_fish", "et_food_twilight_roast", "et_food_void_feast" -> Material.COOKED_SALMON;
+            case "et_food_crispy_fillet", "et_food_smoked_cave_trout" -> Material.COOKED_COD;
             case "et_ring_mana" -> Material.PRISMARINE_CRYSTALS;
             case "et_ring_power" -> Material.BLAZE_POWDER;
             case "et_ring_vampiric" -> Material.REDSTONE;
@@ -189,6 +209,9 @@ public class OraxenHook {
                     "et_hat_witch", "et_hat_chef" -> Material.GOLDEN_HELMET;
             default -> id.startsWith("et_key_") ? Material.TRIPWIRE_HOOK
                     : id.startsWith("et_summon_") ? Material.NETHER_STAR
+                    : id.startsWith("et_rod_") ? Material.FISHING_ROD
+                    : id.startsWith("et_fish_") ? Material.COD
+                    : id.startsWith("et_bait_") ? Material.TROPICAL_FISH
                     : Material.BOOK;
         };
     }
@@ -228,6 +251,9 @@ public class OraxenHook {
         }
         if (plugin.getCombatManager() != null && vn.endlesstraveler.manager.CombatManager.getWeaponSpec(id) != null) {
             plugin.getCombatManager().applyWeaponLore(stack, id);
+        }
+        if (plugin.getFishingManager() != null && plugin.getFishingManager().isCustomRod(id)) {
+            plugin.getFishingManager().applyRodLore(stack, id);
         }
         return stack;
     }
@@ -293,6 +319,57 @@ public class OraxenHook {
             case "et_dish_herb_soup" -> "Canh Thảo Dược Sinh Mệnh";
             case "et_dish_star_feast" -> "Yến Tiệc Cá Ánh Sao";
             case "et_dish_dragon_steak" -> "Bít Tết Long Hỏa";
+            case "et_fish_oak_carp" -> "Cá Chép Gỗ Sồi";
+            case "et_fish_rainy_bass" -> "Cá Vược Mưa Rào";
+            case "et_fish_carrot_carp" -> "Cá Chép Hoàng Kim";
+            case "et_fish_cloudy_crab" -> "Cua Bọt Biển";
+            case "et_fish_spikerfish" -> "Cá Gai San Hô";
+            case "et_fish_icicle_fish" -> "Cá Băng Tinh";
+            case "et_fish_blizzard_bass" -> "Cá Vược Bão Tuyết";
+            case "et_fish_lilyfish" -> "Cá Lá Súng";
+            case "et_fish_slimefish" -> "Cá Nhớt Đầm Lầy";
+            case "et_fish_bonefish" -> "Cá Xương Ngầm";
+            case "et_fish_terrafish" -> "Cá Địa Thạch";
+            case "et_fish_lunarfish" -> "Cá Nguyệt Ảnh";
+            case "et_fish_blackstone_trout" -> "Cá Hồi Đá Đen";
+            case "et_fish_magma_cod" -> "Cá Tuyết Dung Nham";
+            case "et_fish_gilded_carp" -> "Cá Chép Dát Vàng";
+            case "et_fish_chorus_cod" -> "Cá Tuyết Điệp Khúc";
+            case "et_fish_ender_eel" -> "Lươn Hư Không";
+            case "et_fish_galaxy_starfish" -> "Sao Biển Ngân Hà";
+            case "et_fish_dragonfish" -> "Long Ngư Hư Vô";
+            case "et_rod_traveler" -> "Cần Câu Lữ Khách";
+            case "et_rod_hunter" -> "Cần Câu Thợ Săn";
+            case "et_rod_ocean" -> "Cần Câu Đại Dương";
+            case "et_rod_twilight" -> "Cần Câu Mộ Quang";
+            case "et_rod_starlight" -> "Cần Câu Tinh Tú";
+            case "et_rod_void" -> "Cần Câu Hư Không";
+            case "et_bait_basic" -> "Mồi Cám Phổ Thông";
+            case "et_bait_river" -> "Mồi Giun Sông Suối";
+            case "et_bait_ocean" -> "Mồi Tép Biển Sâu";
+            case "et_bait_night" -> "Mồi Đom Đóm Mộ Quang";
+            case "et_bait_arcane" -> "Mồi Tinh Tú Ma Thuật";
+            case "et_station_cooking_pot" -> "Nồi Nấu Lữ Khách";
+            case "et_station_grill" -> "Vỉ Nướng Dã Ngoại";
+            case "et_station_cutting_board" -> "Thớt Sơ Chế";
+            case "et_cooking_tool_knife" -> "Dao Bếp Lữ Khách";
+            case "et_cooking_tool_ladle" -> "Muôi Bếp Gỗ";
+            case "et_ingredient_fish_fillet" -> "Phi Lê Cá Tươi";
+            case "et_ingredient_chopped_veg" -> "Rau Củ Thái Sẵn";
+            case "et_ingredient_herb_blend" -> "Thảo Mộc Băm Nhuyễn";
+            case "et_ingredient_sea_salt" -> "Muối Biển Tinh Khiết";
+            case "et_ingredient_spice_mix" -> "Gia Vị Ngũ Vị Lữ Khách";
+            case "et_food_river_porridge" -> "Cháo Cá Sông Ấm";
+            case "et_food_seafood_soup" -> "Súp Hải Sản Biển Xanh";
+            case "et_food_swamp_stew" -> "Súp Hầm Đầm Lầy";
+            case "et_food_mushroom_noodles" -> "Mì Nấm Thảo Mộc";
+            case "et_food_nether_hotpot" -> "Lẩu Dung Nham Địa Ngục";
+            case "et_food_abyssal_banquet" -> "Đại Tiệc Biển Sâu";
+            case "et_food_herb_grilled_fish" -> "Cá Nướng Thảo Mộc";
+            case "et_food_crispy_fillet" -> "Phi Lê Cá Chiên Giòn";
+            case "et_food_twilight_roast" -> "Cá Chép Mộ Quang Nướng";
+            case "et_food_smoked_cave_trout" -> "Cá Hang Xông Khói Phát Sáng";
+            case "et_food_void_feast" -> "Yến Tiệc Hư Không Nướng";
             case "et_spellbook_fire" -> "Sách Phép: Hỏa Ngục";
             case "et_spellbook_frost" -> "Sách Phép: Băng Hàn";
             case "et_spellbook_lightning" -> "Sách Phép: Thiên Lôi";

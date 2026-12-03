@@ -68,6 +68,36 @@ public class EndlessTravelerCommand implements CommandExecutor, TabCompleter {
             case "accessories", "acc" -> AccessoryGui.open(plugin, player);
             case "forge" -> ForgeGui.open(plugin, player);
             case "cook" -> CookingGui.open(plugin, player);
+            case "cooking" -> {
+                var stats = plugin.getCookingManager().getStats(player.getUniqueId());
+                int need = plugin.getCookingManager().getXpForNextLevel(stats.cookingLevel);
+                plugin.getMessages().sendRaw(player, "<gold>👨‍🍳 Hồ Sơ Đầu Bếp: <yellow>Cooking Level "
+                        + stats.cookingLevel + "/" + plugin.getCookingManager().getMaxCookingLevel()
+                        + "</yellow> <gray>(XP: " + stats.cookingXp + "/" + need
+                        + " · Đã nấu: " + stats.totalCooked + " · Tuyệt Phẩm: " + stats.legendaryDishes + ")</gray>");
+                CookingGui.open(plugin, player);
+            }
+            case "fish" -> {
+                if (args.length >= 2) {
+                    String fSub = args[1].toLowerCase(Locale.ROOT);
+                    if (fSub.equals("stats")) {
+                        var st = plugin.getFishingManager().getStats(player.getUniqueId());
+                        int disc = plugin.getFishingManager().getCodex(player.getUniqueId()).size();
+                        int tot = plugin.getFishingManager().getAllFish().size();
+                        plugin.getMessages().sendRaw(player, String.format(Locale.US,
+                                "<aqua>🐟 Thống Kê Câu Cá: <gold>%d/%d loài</gold> · <green>%d cá custom</green> · Combo cao nhất: <yellow>×%d</yellow> · Kỷ lục: <yellow>%.2f kg</yellow> · Huyền Thoại: <gold>%d</gold>",
+                                disc, tot, st.totalCaught, st.bestStreak, st.largestWeight, st.legendaryCaught));
+                    } else if (fSub.equals("rod")) {
+                        FishCodexGui.openRodUpgrade(plugin, player);
+                    } else if (fSub.equals("sell")) {
+                        plugin.getFishingManager().sellAllCaughtFish(player);
+                    } else {
+                        FishCodexGui.open(plugin, player);
+                    }
+                } else {
+                    FishCodexGui.open(plugin, player);
+                }
+            }
             case "pet" -> CompanionGui.open(plugin, player);
             case "top" -> LeaderboardGui.open(plugin, player, "BOSSES");
             case "progress", "stats", "tientrinh" -> ProgressGui.open(plugin, player, 0);
@@ -310,7 +340,85 @@ public class EndlessTravelerCommand implements CommandExecutor, TabCompleter {
                 boolean awaken = args.length >= 3 && args[2].equalsIgnoreCase("awaken");
                 plugin.getEndDragonFixManager().forceFixEnd(sender, awaken);
             }
-            default -> plugin.getMessages().sendRaw(sender, "<yellow>/et admin <reload|give|summon|unlock|coins|worldboss|setorigin|setelement|fixend>");
+            case "fish" -> {
+                if (args.length < 3) {
+                    plugin.getMessages().sendRaw(sender, "<yellow>/et admin fish <reload | give <player> <id> [amount]>");
+                    return true;
+                }
+                String subAct = args[2].toLowerCase(Locale.ROOT);
+                if (subAct.equals("reload")) {
+                    plugin.getConfigManager().reloadFishingConfigs();
+                    plugin.getFishingManager().reload();
+                    plugin.getMessages().sendRaw(sender, "<green>✔ Đã tải lại toàn bộ cấu hình Fishing (rarities, fish, rods, baits)!");
+                } else if (subAct.equals("give")) {
+                    if (args.length < 5) {
+                        plugin.getMessages().sendRaw(sender, "<yellow>Dùng: /et admin fish give <player> <fishId|rodId|baitId> [amount]");
+                        return true;
+                    }
+                    Player target = Bukkit.getPlayerExact(args[3]);
+                    if (target == null) {
+                        plugin.getMessages().sendRaw(sender, "<red>Không tìm thấy người chơi: " + args[3]);
+                        return true;
+                    }
+                    int amt = args.length >= 6 ? parseInt(args[5], 1) : 1;
+                    String id = args[4].toLowerCase(Locale.ROOT);
+                    var fishSpec = plugin.getFishingManager().getFish(id);
+                    if (fishSpec != null) {
+                        var normQ = plugin.getFishingManager().getAllQualities().get("NORMAL");
+                        double midW = Math.round(((fishSpec.minWeight() + fishSpec.maxWeight()) / 2.0) * 100.0) / 100.0;
+                        ItemStack stack = plugin.getFishingManager().createFishItem(fishSpec, midW, normQ, false);
+                        if (stack != null) {
+                            stack.setAmount(Math.max(1, amt));
+                            InventoryUtil.giveOrDrop(plugin, target, stack);
+                            plugin.getMessages().sendRaw(sender, "<green>Đã gửi " + amt + "x " + id + " cho " + target.getName() + " <gray>(không tăng Codex)</gray>");
+                        }
+                    } else {
+                        ItemStack stack = plugin.getOraxenHook().createItem(id, Math.max(1, amt));
+                        if (stack == null) {
+                            plugin.getMessages().sendRaw(sender, "<red>Vật phẩm câu cá không hợp lệ: " + id);
+                            return true;
+                        }
+                        InventoryUtil.giveOrDrop(plugin, target, stack);
+                        plugin.getMessages().sendRaw(sender, "<green>Đã gửi " + amt + "x " + id + " cho " + target.getName());
+                    }
+                } else {
+                    plugin.getMessages().sendRaw(sender, "<yellow>/et admin fish <reload | give <player> <id> [amount]>");
+                }
+            }
+            case "cooking" -> {
+                if (args.length < 3) {
+                    plugin.getMessages().sendRaw(sender, "<yellow>/et admin cooking <reload | give <player> <id> [amount]>");
+                    return true;
+                }
+                String subAct = args[2].toLowerCase(Locale.ROOT);
+                if (subAct.equals("reload")) {
+                    plugin.getConfigManager().reloadCookingConfigs();
+                    plugin.getCookingManager().reload();
+                    plugin.getMessages().sendRaw(sender, "<green>✔ Đã tải lại toàn bộ cấu hình Cooking (ingredients, recipes, quality, buffs)!");
+                } else if (subAct.equals("give")) {
+                    if (args.length < 5) {
+                        plugin.getMessages().sendRaw(sender, "<yellow>Dùng: /et admin cooking give <player> <itemId> [amount]");
+                        return true;
+                    }
+                    Player target = Bukkit.getPlayerExact(args[3]);
+                    if (target == null) {
+                        plugin.getMessages().sendRaw(sender, "<red>Không tìm thấy người chơi: " + args[3]);
+                        return true;
+                    }
+                    int amt = args.length >= 6 ? parseInt(args[5], 1) : 1;
+                    String id = args[4].toLowerCase(Locale.ROOT);
+                    ItemStack stack = plugin.getOraxenHook().createItem(id, Math.max(1, amt));
+                    if (stack == null) {
+                        plugin.getMessages().sendRaw(sender, "<red>Vật phẩm nấu ăn không hợp lệ: " + id);
+                        return true;
+                    }
+                    InventoryUtil.giveOrDrop(plugin, target, stack);
+                    plugin.getMessages().sendRaw(sender, "<green>Đã gửi " + amt + "x " + id + " cho " + target.getName());
+                } else {
+                    plugin.getMessages().sendRaw(sender, "<yellow>/et admin cooking <reload | give <player> <id> [amount]>");
+                }
+            }
+            default -> plugin.getMessages().sendRaw(sender, "<yellow>/et admin <reload|give|summon|unlock|coins|worldboss|setorigin|setelement|fixend|fish|cooking>");
         }
         return true;
     }
@@ -319,10 +427,13 @@ public class EndlessTravelerCommand implements CommandExecutor, TabCompleter {
     public @Nullable List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command, @NotNull String alias, @NotNull String[] args) {
         if (args.length == 1) {
             List<String> list = new ArrayList<>(List.of("quests", "shop", "market", "sell", "titles",
-                    "accessories", "forge", "cook", "pet", "top", "progress", "backpack", "waystone", "ritual",
+                    "accessories", "forge", "cook", "cooking", "fish", "pet", "top", "progress", "backpack", "waystone", "ritual",
                     "origin", "element", "power", "rebirth", "guide", "hud", "regiontitle", "fontsize", "handbook"));
             if (sender.hasPermission("endlesstraveler.admin")) list.add("admin");
             return filter(list, args[0]);
+        }
+        if (args.length == 2 && args[0].equalsIgnoreCase("fish")) {
+            return filter(List.of("stats", "rod", "sell"), args[1]);
         }
         if (args.length == 2 && (args[0].equalsIgnoreCase("sell") || args[0].equalsIgnoreCase("dangban"))) {
             return filter(List.of("100", "500", "1000", "5000", "10000"), args[1]);
@@ -340,7 +451,7 @@ public class EndlessTravelerCommand implements CommandExecutor, TabCompleter {
             }
         }
         if (args.length == 2 && args[0].equalsIgnoreCase("admin") && sender.hasPermission("endlesstraveler.admin")) {
-            return filter(List.of("reload", "give", "summon", "worldboss", "unlock", "coins", "setorigin", "setelement", "fixend"), args[1]);
+            return filter(List.of("reload", "give", "summon", "worldboss", "unlock", "coins", "setorigin", "setelement", "fixend", "fish", "cooking"), args[1]);
         }
         if (args[0].equalsIgnoreCase("admin") && sender.hasPermission("endlesstraveler.admin")) {
             String sub = args[1].toLowerCase(Locale.ROOT);
@@ -349,8 +460,29 @@ public class EndlessTravelerCommand implements CommandExecutor, TabCompleter {
                     case "give", "unlock", "coins", "setorigin", "setelement" -> filter(Bukkit.getOnlinePlayers().stream().map(Player::getName).toList(), args[2]);
                     case "summon", "worldboss" -> filter(new ArrayList<>(plugin.getBossVisualManager().getBossIds()), args[2]);
                     case "fixend" -> filter(List.of("awaken"), args[2]);
+                    case "fish", "cooking" -> filter(List.of("reload", "give"), args[2]);
                     default -> List.of();
                 };
+            }
+            if (args.length == 4 && (sub.equals("fish") || sub.equals("cooking")) && args[2].equalsIgnoreCase("give")) {
+                return filter(Bukkit.getOnlinePlayers().stream().map(Player::getName).toList(), args[3]);
+            }
+            if (args.length == 5 && sub.equals("fish") && args[2].equalsIgnoreCase("give")) {
+                List<String> ids = new ArrayList<>();
+                ids.addAll(plugin.getFishingManager().getAllFish().keySet());
+                ids.addAll(plugin.getFishingManager().getAllRods().keySet());
+                ids.addAll(plugin.getFishingManager().getAllBaits().keySet());
+                return filter(ids, args[4]);
+            }
+            if (args.length == 5 && sub.equals("cooking") && args[2].equalsIgnoreCase("give")) {
+                List<String> ids = new ArrayList<>(List.of(
+                        "et_station_cooking_pot", "et_station_grill", "et_station_cutting_board",
+                        "et_cooking_tool_knife", "et_cooking_tool_ladle",
+                        "et_ingredient_fish_fillet", "et_ingredient_chopped_veg", "et_ingredient_herb_blend",
+                        "et_ingredient_sea_salt", "et_ingredient_spice_mix"
+                ));
+                for (var r : plugin.getCookingManager().getAllRecipes()) ids.add(r.resultItemId());
+                return filter(ids, args[4]);
             }
             if (args.length == 4) {
                 return switch (sub) {

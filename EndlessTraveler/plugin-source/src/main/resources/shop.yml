@@ -628,6 +628,177 @@ shop:
     sell-vault: 160.0
     icon-material: "COD"
 
+  # --- TRẠM BẾP, DỤNG CỤ, GIA VỊ, MỒI & CẦN CÂU RPG (v2.3.0) ---
+  cook_station_pot:
+    category: "FOOD"
+    item-id: "et_station_cooking_pot"
+    amount: 1
+    buyable: true
+    vault-price: 350.0
+    coins-price: 0
+    sell-vault: 110.0
+    icon-material: "CAULDRON"
+
+  cook_station_grill:
+    category: "FOOD"
+    item-id: "et_station_grill"
+    amount: 1
+    buyable: true
+    vault-price: 320.0
+    coins-price: 0
+    sell-vault: 100.0
+    icon-material: "IRON_INGOT"
+
+  cook_station_board:
+    category: "FOOD"
+    item-id: "et_station_cutting_board"
+    amount: 1
+    buyable: true
+    vault-price: 180.0
+    coins-price: 0
+    sell-vault: 55.0
+    icon-material: "OAK_SLAB"
+
+  cook_tool_knife:
+    category: "FOOD"
+    item-id: "et_cooking_tool_knife"
+    amount: 1
+    buyable: true
+    vault-price: 160.0
+    coins-price: 0
+    sell-vault: 50.0
+    icon-material: "IRON_SWORD"
+
+  cook_tool_ladle:
+    category: "FOOD"
+    item-id: "et_cooking_tool_ladle"
+    amount: 1
+    buyable: true
+    vault-price: 120.0
+    coins-price: 0
+    sell-vault: 35.0
+    icon-material: "STICK"
+
+  ing_sea_salt:
+    category: "FOOD"
+    item-id: "et_ingredient_sea_salt"
+    amount: 4
+    buyable: true
+    vault-price: 80.0
+    coins-price: 0
+    sell-vault: 8.0
+    icon-material: "SUGAR"
+
+  bait_basic:
+    category: "FOOD"
+    item-id: "et_bait_basic"
+    amount: 8
+    buyable: true
+    vault-price: 96.0
+    coins-price: 0
+    sell-vault: 4.0
+    icon-material: "TROPICAL_FISH"
+
+  bait_river:
+    category: "FOOD"
+    item-id: "et_bait_river"
+    amount: 6
+    buyable: true
+    vault-price: 150.0
+    coins-price: 0
+    sell-vault: 9.0
+    icon-material: "COD"
+
+  bait_ocean:
+    category: "FOOD"
+    item-id: "et_bait_ocean"
+    amount: 6
+    buyable: true
+    vault-price: 180.0
+    coins-price: 0
+    sell-vault: 11.0
+    icon-material: "SALMON"
+
+  bait_night:
+    category: "FOOD"
+    item-id: "et_bait_night"
+    amount: 4
+    buyable: true
+    vault-price: 220.0
+    coins-price: 0
+    sell-vault: 20.0
+    icon-material: "GLOW_INK_SAC"
+
+  bait_arcane:
+    category: "FOOD"
+    item-id: "et_bait_arcane"
+    amount: 3
+    buyable: true
+    vault-price: 390.0
+    coins-price: 1
+    sell-vault: 45.0
+    icon-material: "AMETHYST_SHARD"
+
+  rod_traveler:
+    category: "FOOD"
+    item-id: "et_rod_traveler"
+    amount: 1
+    buyable: true
+    vault-price: 240.0
+    coins-price: 0
+    sell-vault: 75.0
+    icon-material: "FISHING_ROD"
+
+  rod_hunter:
+    category: "FOOD"
+    item-id: "et_rod_hunter"
+    amount: 1
+    buyable: true
+    vault-price: 680.0
+    coins-price: 1
+    sell-vault: 200.0
+    icon-material: "FISHING_ROD"
+
+  rod_ocean:
+    category: "FOOD"
+    item-id: "et_rod_ocean"
+    amount: 1
+    buyable: true
+    vault-price: 1450.0
+    coins-price: 3
+    sell-vault: 420.0
+    icon-material: "FISHING_ROD"
+
+  rod_twilight:
+    category: "FOOD"
+    item-id: "et_rod_twilight"
+    amount: 1
+    buyable: true
+    vault-price: 2400.0
+    coins-price: 5
+    sell-vault: 700.0
+    icon-material: "FISHING_ROD"
+
+  rod_starlight:
+    category: "FOOD"
+    item-id: "et_rod_starlight"
+    amount: 1
+    buyable: true
+    vault-price: 4200.0
+    coins-price: 8
+    sell-vault: 1200.0
+    icon-material: "FISHING_ROD"
+
+  rod_void:
+    category: "FOOD"
+    item-id: "et_rod_void"
+    amount: 1
+    buyable: true
+    vault-price: 6800.0
+    coins-price: 15
+    sell-vault: 1900.0
+    icon-material: "FISHING_ROD"
+
   ing_carrot:
     category: "FOOD"
     item-id: "CARROT"

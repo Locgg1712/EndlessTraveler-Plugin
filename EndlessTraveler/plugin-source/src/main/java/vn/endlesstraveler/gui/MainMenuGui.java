@@ -61,10 +61,10 @@ public class MainMenuGui {
         menu.setItem(13, MenuHolder.makeIcon(plugin, Material.WRITTEN_BOOK,
                 "<gold><bold>📖 Cẩm Nang Hướng Dẫn Chơi</bold></gold>",
                 List.of(
-                        "<gray>Sách hướng dẫn 10 trang cho Lữ Khách:",
-                        "<gray>Tộc, Ngũ Hành MU, Ngọc Luân Hồi, Combo, Phép & Rồng.",
+                        "<gray>Sách hướng dẫn 12 trang cho Lữ Khách:",
+                        "<gray>Tộc, Ngũ Hành, Câu Cá RPG, Nấu Ăn 3D, Phép & Boss.",
                         "",
-                        "<yellow>▸ Chuột trái để ĐỌC NGAY (10 trang)",
+                        "<yellow>▸ Chuột trái để ĐỌC NGAY (12 trang)",
                         "<aqua>▸ Chuột phải để nhận 1 cuốn vào túi đồ"
                 ), true), (p, c) -> {
             if (c.isRightClick()) {
@@ -178,12 +178,30 @@ public class MainMenuGui {
             ForgeGui.open(plugin, p);
         });
 
-        menu.setItem(34, MenuHolder.makeIcon(plugin, Material.CAULDRON,
-                "<green><bold>🍲 Nồi Nấu Lữ Khách</bold></green>",
+        int fishFound = plugin.getFishingManager() != null ? plugin.getFishingManager().getCodex(player.getUniqueId()).size() : 0;
+        int fishTotal = plugin.getFishingManager() != null ? plugin.getFishingManager().getAllFish().size() : 21;
+        menu.setItem(33, MenuHolder.makeIcon(plugin, Material.TROPICAL_FISH,
+                "<aqua><bold>🐟 Fish Codex & Cần Câu</bold></aqua>",
                 List.of(
-                        "<gray>Chế biến mỹ thực & canh thảo dược cho buff dài hạn.",
+                        "<gray>Bộ sưu tập <aqua>" + fishFound + "/" + fishTotal + "</aqua> loài cá theo vùng nước,",
+                        "<gray>nâng cấp Cần Câu RPG 4 nhánh & bán cá theo kg.",
+                        "<aqua>Lệnh nhanh: <white>/et fish</white>",
                         "",
-                        "<yellow>▸ Click để mở Nồi Nấu"
+                        "<yellow>▸ Click để mở Fish Codex"
+                ), false), (p, c) -> {
+            p.playSound(p.getLocation(), Sound.UI_BUTTON_CLICK, 0.7f, 1.1f);
+            FishCodexGui.open(plugin, p);
+        });
+
+        int cookLvl = plugin.getCookingManager() != null ? plugin.getCookingManager().getStats(player.getUniqueId()).cookingLevel : 1;
+        menu.setItem(34, MenuHolder.makeIcon(plugin, Material.CAULDRON,
+                "<green><bold>📖 Sổ Tay Nấu Ăn (Lv." + cookLvl + ")</bold></green>",
+                List.of(
+                        "<gray>Tra cứu công thức Nồi Nấu, Vỉ Nướng & Thớt 3D,",
+                        "<gray>mở khóa dần theo Cooking Level & xem Buff ẩm thực.",
+                        "<aqua>Lệnh nhanh: <white>/et cook</white> · <white>/et cooking</white>",
+                        "",
+                        "<yellow>▸ Click để mở Sổ Tay Nấu Ăn"
                 ), false), (p, c) -> {
             p.playSound(p.getLocation(), Sound.UI_BUTTON_CLICK, 0.7f, 1.1f);
             CookingGui.open(plugin, p);

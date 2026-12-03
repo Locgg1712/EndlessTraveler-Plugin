@@ -755,6 +755,9 @@ chapters:
           items:
             - "et_honey_cake:2"
             - "et_herb_vital:3"
+            - "et_station_cooking_pot:1"
+            - "et_station_cutting_board:1"
+            - "et_cooking_tool_knife:1"
 
       ql_eat:
         title: "<yellow>Thưởng Thức Mỹ Thực</yellow>"
@@ -787,7 +790,7 @@ chapters:
       ql_fish:
         title: "<aqua>Cần Thủ Lữ Khách</aqua>"
         description:
-          - "<gray>Câu thành công <white>10 lần</white> bất kỳ."
+          - "<gray>Câu thành công <white>10 lần</white> bất kỳ (xem bộ sưu tập tại <aqua>/et fish</aqua>)."
         icon: "COD"
         type: FISH_COUNT
         target: "ANY"
@@ -798,6 +801,8 @@ chapters:
           xp: 120
           items:
             - "et_star_fish:3"
+            - "et_rod_traveler:1"
+            - "et_bait_river:6"
 
       ql_fish_master:
         title: "<dark_aqua>Săn Rương Vực Sâu</dark_aqua>"
@@ -817,14 +822,16 @@ chapters:
           unlock-title: "<aqua>[Ngư Phủ Huyền Thoại]</aqua>"
           items:
             - "et_abyss_chest:2"
+            - "et_rod_ocean:1"
+            - "et_bait_night:4"
 
   leisure_cooking:
     branch: LEISURE
     order: 3
     title: "<green><bold>Mỹ Thực & Thần Nông</bold></green>"
-    subtitle: "<gray>Thu thập thảo dược và nấu ăn tại Nồi Nấu (/et cook)"
+    subtitle: "<gray>Đặt Nồi Nấu, Vỉ Nướng & Thớt 3D rồi nấu theo Sổ Tay (/et cook)</gray>"
     story-lore:
-      - "<gray>Phá cỏ dại hoặc lá cây để hái Thảo Dược Sinh Mệnh, rồi nấu món ăn tăng Mana!"
+      - "<gray>Đặt Thớt Sơ Chế để thái nguyên liệu, rồi đun Nồi Nấu trên Lửa Trại để tạo mỹ thực tăng Mana!"
     icon: "CAULDRON"
     unlocked-by-default: false
     prerequisite-chapter: "ch1_origin"
@@ -833,7 +840,7 @@ chapters:
       ql_cook_soup:
         title: "<green>Đầu Bếp Thảo Dược</green>"
         description:
-          - "<gray>Nấu <green>2x Canh Thảo Dược</green> tại Nồi Nấu (/et cook)."
+          - "<gray>Nấu <green>2x Canh Thảo Dược</green> trên Nồi Nấu thế giới (xem công thức tại <aqua>/et cook</aqua>)."
         icon: "MUSHROOM_STEW"
         icon-oraxen: "et_dish_herb_soup"
         type: COOK_DISH
@@ -845,11 +852,13 @@ chapters:
           xp: 200
           items:
             - "et_ring_mana:1"
+            - "et_station_grill:1"
+            - "et_cooking_tool_ladle:1"
 
       ql_cook_feast:
         title: "<aqua>Đệ Nhất Đầu Bếp</aqua>"
         description:
-          - "<gray>Nấu <aqua>1x Yến Tiệc Cá Ánh Sao</aqua> tại Nồi Nấu (/et cook)."
+          - "<gray>Nấu <aqua>1x Yến Tiệc Cá Ánh Sao</aqua> trên Nồi Nấu thế giới (mở khóa ở Cooking Lv.6)."
         icon: "COOKED_SALMON"
         icon-oraxen: "et_dish_star_feast"
         prerequisite-quests:
@@ -864,6 +873,7 @@ chapters:
           unlock-title: "<green>[Thần Nông Mỹ Thực]</green>"
           items:
             - "et_hat_chef:1"
+            - "et_bait_arcane:3"
 
   leisure_companions:
     branch: LEISURE

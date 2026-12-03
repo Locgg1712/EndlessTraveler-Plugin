@@ -109,6 +109,72 @@ public class DatabaseManager {
                         created_at INTEGER NOT NULL
                     )
                     """);
+                st.executeUpdate("""
+                    CREATE TABLE IF NOT EXISTS player_fishing_stats (
+                        uuid TEXT PRIMARY KEY,
+                        total_caught INTEGER NOT NULL DEFAULT 0,
+                        best_streak INTEGER NOT NULL DEFAULT 0,
+                        largest_weight REAL NOT NULL DEFAULT 0.0,
+                        largest_species TEXT NOT NULL DEFAULT '',
+                        total_sold_vault REAL NOT NULL DEFAULT 0.0,
+                        legendary_caught INTEGER NOT NULL DEFAULT 0
+                    )
+                    """);
+                st.executeUpdate("""
+                    CREATE TABLE IF NOT EXISTS player_fish_codex (
+                        uuid TEXT NOT NULL,
+                        species_id TEXT NOT NULL,
+                        first_caught_at INTEGER NOT NULL DEFAULT 0,
+                        total_caught INTEGER NOT NULL DEFAULT 0,
+                        largest_weight REAL NOT NULL DEFAULT 0.0,
+                        best_quality TEXT NOT NULL DEFAULT 'NORMAL',
+                        PRIMARY KEY (uuid, species_id)
+                    )
+                    """);
+                st.executeUpdate("""
+                    CREATE TABLE IF NOT EXISTS player_cooking_stats (
+                        uuid TEXT PRIMARY KEY,
+                        cooking_level INTEGER NOT NULL DEFAULT 1,
+                        cooking_xp INTEGER NOT NULL DEFAULT 0,
+                        total_cooked INTEGER NOT NULL DEFAULT 0,
+                        legendary_dishes INTEGER NOT NULL DEFAULT 0,
+                        daily_recipe_counts TEXT NOT NULL DEFAULT '',
+                        daily_reset_day INTEGER NOT NULL DEFAULT 0
+                    )
+                    """);
+                st.executeUpdate("""
+                    CREATE TABLE IF NOT EXISTS player_recipe_unlocks (
+                        uuid TEXT NOT NULL,
+                        recipe_id TEXT NOT NULL,
+                        unlocked_at INTEGER NOT NULL DEFAULT 0,
+                        PRIMARY KEY (uuid, recipe_id)
+                    )
+                    """);
+                st.executeUpdate("""
+                    CREATE TABLE IF NOT EXISTS player_food_buffs (
+                        uuid TEXT NOT NULL,
+                        buff_group TEXT NOT NULL,
+                        buff_id TEXT NOT NULL,
+                        quality TEXT NOT NULL DEFAULT 'NORMAL',
+                        power_mult REAL NOT NULL DEFAULT 1.0,
+                        expires_at INTEGER NOT NULL DEFAULT 0,
+                        PRIMARY KEY (uuid, buff_group)
+                    )
+                    """);
+                st.executeUpdate("""
+                    CREATE TABLE IF NOT EXISTS et_cooking_stations (
+                        id TEXT PRIMARY KEY,
+                        world TEXT NOT NULL,
+                        x INTEGER NOT NULL,
+                        y INTEGER NOT NULL,
+                        z INTEGER NOT NULL,
+                        station_type TEXT NOT NULL,
+                        owner_uuid TEXT NOT NULL,
+                        has_water INTEGER NOT NULL DEFAULT 0,
+                        state_data TEXT NOT NULL DEFAULT '',
+                        updated_at INTEGER NOT NULL DEFAULT 0
+                    )
+                    """);
             }
         } catch (Exception e) {
             plugin.getLogger().severe("Lỗi khởi tạo SQLite: " + e.getMessage());

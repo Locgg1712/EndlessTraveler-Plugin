@@ -97,6 +97,9 @@ public class PlayerActivityListener implements Listener {
         plugin.getOriginManager().applyOriginStats(player, profile);
         plugin.getCrownManager().applyCrownStats(player);
         plugin.getAccessoryManager().applyStats(player, profile);
+        if (plugin.getCookingManager() != null) {
+            plugin.getCookingManager().restoreBuffsOnJoin(player);
+        }
 
         if (!player.hasPlayedBefore() && plugin.getConfigManager().getConfig().getBoolean("plugin.give-handbook-on-first-join", true)) {
             String bookId = plugin.getConfigManager().getConfig().getString("plugin.handbook-item-id", "et_handbook");
@@ -259,9 +262,13 @@ public class PlayerActivityListener implements Listener {
         if (action != Action.RIGHT_CLICK_AIR && action != Action.RIGHT_CLICK_BLOCK) return;
 
         Player player = event.getPlayer();
-        if (action == Action.RIGHT_CLICK_BLOCK && !player.isSneaking()) {
+        if (action == Action.RIGHT_CLICK_BLOCK) {
             Block clicked = event.getClickedBlock();
-            if (clicked != null && isInteractiveBlock(clicked.getType())) {
+            if (clicked != null && plugin.getCookingStationManager() != null
+                    && plugin.getCookingStationManager().isStationBlock(clicked)) {
+                return;
+            }
+            if (!player.isSneaking() && clicked != null && isInteractiveBlock(clicked.getType())) {
                 return;
             }
         }

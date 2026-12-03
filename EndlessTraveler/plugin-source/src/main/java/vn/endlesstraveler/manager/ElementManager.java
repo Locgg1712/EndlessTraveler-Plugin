@@ -410,6 +410,13 @@ public class ElementManager implements Listener {
         }
         double mult = bestMult > 0.0 ? bestMult : 1.0;
 
+        if (defender instanceof Player defP && plugin.getCookingManager() != null) {
+            double foodElemRes = plugin.getCookingManager().getActiveElementalResistPct(defP.getUniqueId());
+            if (foodElemRes > 0.001) {
+                mult *= (1.0 - Math.min(0.15, foodElemRes));
+            }
+        }
+
         if (defender instanceof Player defPlayer && plugin.getBossVisualManager().getBossId(attacker) != null) {
             mult = Math.min(mult, 1.10);
             PlayerProfile defProfile = plugin.getDatabaseManager().getOrLoad(defPlayer.getUniqueId(), defPlayer.getName());

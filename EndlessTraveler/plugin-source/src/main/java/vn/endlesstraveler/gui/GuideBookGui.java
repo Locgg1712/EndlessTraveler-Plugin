@@ -30,7 +30,7 @@ public class GuideBookGui {
         meta.displayName(plugin.getMessages().parse("<gradient:#FFD700:#55FFFF><bold>📖 Cẩm Nang Hướng Dẫn Chơi</bold></gradient>"));
         meta.lore(plugin.getMessages().parseList(List.of(
                 "<gray>Sách hướng dẫn toàn tập dành cho Lữ Khách mới.",
-                "<yellow>▸ Chuột phải để lật đọc 10 trang hướng dẫn!",
+                "<yellow>▸ Chuột phải để lật đọc 12 trang hướng dẫn!",
                 "<aqua>✦ Linh Hồn Gắn Kết: <gray>Không bị rơi khi chết"
         )));
         meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES);
@@ -107,32 +107,46 @@ public class GuideBookGui {
                 page(plugin,
                         "<gold><bold>8. SINH TỒN & TIỆN ÍCH</bold></gold>\n"
                                 + "<dark_gray>------------------</dark_gray>\n"
-                                + "<black>• <dark_blue>Ba Lô (/et bp):</dark_blue> 27 ô an toàn.\n"
-                                + "<black>• <dark_blue>Waystone (/et ws):</dark_blue> Lưu tối đa 6 điểm dịch chuyển (-20 Mana).\n"
-                                + "<black>• <dark_blue>Nấu Ăn (/et cook):</dark_blue> Chế món buff Mana & chiến đấu.\n"
-                                + "<black>• <dark_blue>Câu Cá:</dark_blue> Rớt Cá Ánh Sao & Rương Vực Sâu."
+                                + "<black>• <dark_blue>Ba Lô (/et bp):</dark_blue> 9 → 54 ô an toàn.\n"
+                                + "<black>• <dark_blue>Waystone (/et ws):</dark_blue> 2 → 12 điểm dịch chuyển (-20 Mana).\n"
+                                + "<black>• <dark_blue>Shop 1 (/et shop)</dark_blue> & <dark_purple>Shop 2 P2P (/et market)</dark_purple>.\n"
+                                + "<black>• Xem <dark_aqua>Trang 9</dark_aqua> để học Câu Cá RPG & <dark_green>Trang 10</dark_green> để học Nấu Ăn 3D!"
                 ),
                 page(plugin,
-                        "<dark_red><bold>9. CỐT TRUYỆN & SĂN BOSS</bold></dark_red>\n"
+                        "<dark_aqua><bold>9. HƯỚNG DẪN CÂU CÁ RPG</bold></dark_aqua>\n"
+                                + "<dark_gray>------------------</dark_gray>\n"
+                                + "<black>1. Dùng <dark_blue>6 Cần Câu RPG</dark_blue> (chế tạo hoặc mua tại /et shop).\n"
+                                + "<black>2. Giữ <dark_green>Mồi Câu</dark_green> ở tay phụ hoặc túi đồ để hút cá theo vùng.\n"
+                                + "<black>3. Có <dark_blue>21 loài cá</dark_blue> theo Sông, Biển, Đầm Lầy, Hang (Y≤54), Đêm, Nether (cần chịu nhiệt câu Lava!) & The End.\n"
+                                + "<black>4. Câu liên tiếp tạo <gold>Combo ×3/×5/×8</gold>.\n"
+                                + "<dark_blue>/et fish</dark_blue>: Codex · Nâng cấp cần · Bán cá!"
+                ),
+                page(plugin,
+                        "<dark_green><bold>10. HƯỚNG DẪN NẤU ĂN 3D</bold></dark_green>\n"
+                                + "<dark_gray>------------------</dark_gray>\n"
+                                + "<black>Mở <dark_blue>/et cook</dark_blue> xem Sổ Tay công thức (mở dần theo Cooking Lv).\n"
+                                + "<black>1. <dark_green>Thớt Sơ Chế:</dark_green> Đặt cá/rau → dùng <dark_blue>Dao Bếp</dark_blue> cắt.\n"
+                                + "<black>2. <gold>Nồi Nấu / Vỉ Nướng:</gold> Đặt trên <dark_red>Đuốc</dark_red> (Nhỏ), <gold>Lửa Trại</gold> (Vừa) hay <dark_red>Magma</dark_red> (Cao).\n"
+                                + "<black>3. Đổ nước (Nồi) → thả nguyên liệu đúng thứ tự → tay không đun → <dark_blue>Muôi Bếp</dark_blue> khuấy/lật → thu món!"
+                ),
+                page(plugin,
+                        "<dark_red><bold>11. CỐT TRUYỆN & SĂN BOSS</bold></dark_red>\n"
                                 + "<dark_gray>------------------</dark_gray>\n"
                                 + "<black>Chinh phục Chương I → V qua Overworld, Nether (Incendium) & The End (Stellarity).\n\n"
                                 + "<dark_red><bold>Luật Boss Công Trình:</bold></dark_red>\n"
-                                + "<black>1. Boss chỉ xuất hiện tại công trình đúng Chương (hồi 6h).\n"
-                                + "<black>2. Đá Triệu Hồi (từ Quest) chỉ dùng trong công trình đúng loại.\n"
+                                + "<black>1. Mua <gold>Bản Đồ Thủ Lĩnh</gold> tại /et shop để dò tọa độ.\n"
+                                + "<black>2. Vào công trình dâng lễ vật + Mana (/et ritual).\n"
                                 + "<black>3. Hạ Boss nhận Vũ Khí độc quyền & Đá Tinh Luyện!"
                 ),
                 page(plugin,
-                        "<dark_blue><bold>10. LỆNH HỮU ÍCH</bold></dark_blue>\n"
+                        "<dark_blue><bold>12. LỆNH HỮU ÍCH</bold></dark_blue>\n"
                                 + "<dark_gray>------------------</dark_gray>\n"
-                                + "<black>• <dark_blue>/et</dark_blue> : Mở Sổ Tay\n"
-                                + "• <dark_blue>/et guide</dark_blue> : Đọc Cẩm Nang\n"
-                                + "• <dark_blue>/et origin</dark_blue> : Tộc & Hệ\n"
-                                + "• <dark_blue>/et power</dark_blue> : Chiêu Tộc\n"
-                                + "• <dark_blue>/et progress</dark_blue> : Tiến Trình\n"
-                                + "• <dark_blue>/et acc</dark_blue> : Phụ Kiện\n"
-                                + "• <dark_blue>/et forge</dark_blue> : Lò Rèn\n"
-                                + "• <dark_blue>/et bp</dark_blue> | <dark_blue>/et ws</dark_blue> : Balo / Waystone\n"
-                                + "• <dark_blue>/et shop</dark_blue> | <dark_blue>/et top</dark_blue> | <dark_blue>/et hud</dark_blue>"
+                                + "<black>• <dark_blue>/et</dark_blue> : Sổ Tay · <dark_blue>/et guide</dark_blue> : Cẩm Nang\n"
+                                + "• <dark_blue>/et fish</dark_blue> : Fish Codex & Nâng cấp Cần\n"
+                                + "• <dark_blue>/et cook</dark_blue> | <dark_blue>/et cooking</dark_blue> : Sổ Tay Nấu Ăn\n"
+                                + "• <dark_blue>/et origin</dark_blue> | <dark_blue>/et power</dark_blue> : Tộc & Chiêu\n"
+                                + "• <dark_blue>/et acc</dark_blue> | <dark_blue>/et forge</dark_blue> | <dark_blue>/et pet</dark_blue>\n"
+                                + "• <dark_blue>/et bp</dark_blue> | <dark_blue>/et ws</dark_blue> | <dark_blue>/et shop</dark_blue> | <dark_blue>/et market</dark_blue>"
                 )
         );
 

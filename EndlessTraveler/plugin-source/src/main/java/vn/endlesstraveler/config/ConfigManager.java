@@ -18,6 +18,14 @@ public class ConfigManager {
     private YamlConfiguration shop;
     private YamlConfiguration realms;
     private YamlConfiguration bosses;
+    private YamlConfiguration fishingRarities;
+    private YamlConfiguration fishingFish;
+    private YamlConfiguration fishingRods;
+    private YamlConfiguration fishingBaits;
+    private YamlConfiguration cookingIngredients;
+    private YamlConfiguration cookingRecipes;
+    private YamlConfiguration cookingQuality;
+    private YamlConfiguration cookingBuffs;
 
     public ConfigManager(EndlessTravelerPlugin plugin) {
         this.plugin = plugin;
@@ -33,11 +41,31 @@ public class ConfigManager {
         this.shop = loadYaml("shop.yml");
         this.realms = loadYaml("realms.yml");
         this.bosses = loadYaml("bosses.yml");
+        reloadFishingConfigs();
+        reloadCookingConfigs();
+    }
+
+    public void reloadFishingConfigs() {
+        this.fishingRarities = loadYaml("fishing/rarities.yml");
+        this.fishingFish = loadYaml("fishing/fish.yml");
+        this.fishingRods = loadYaml("fishing/rods.yml");
+        this.fishingBaits = loadYaml("fishing/baits.yml");
+    }
+
+    public void reloadCookingConfigs() {
+        this.cookingIngredients = loadYaml("cooking/ingredients.yml");
+        this.cookingRecipes = loadYaml("cooking/recipes.yml");
+        this.cookingQuality = loadYaml("cooking/quality.yml");
+        this.cookingBuffs = loadYaml("cooking/buffs.yml");
     }
 
     private YamlConfiguration loadYaml(String fileName) {
         File file = new File(plugin.getDataFolder(), fileName);
         if (!file.exists()) {
+            File parent = file.getParentFile();
+            if (parent != null && !parent.exists()) {
+                parent.mkdirs();
+            }
             plugin.saveResource(fileName, false);
         }
         YamlConfiguration cfg = YamlConfiguration.loadConfiguration(file);
@@ -147,4 +175,12 @@ public class ConfigManager {
     public YamlConfiguration getShop() { return shop; }
     public YamlConfiguration getRealms() { return realms; }
     public YamlConfiguration getBosses() { return bosses; }
+    public YamlConfiguration getFishingRarities() { return fishingRarities; }
+    public YamlConfiguration getFishingFish() { return fishingFish; }
+    public YamlConfiguration getFishingRods() { return fishingRods; }
+    public YamlConfiguration getFishingBaits() { return fishingBaits; }
+    public YamlConfiguration getCookingIngredients() { return cookingIngredients; }
+    public YamlConfiguration getCookingRecipes() { return cookingRecipes; }
+    public YamlConfiguration getCookingQuality() { return cookingQuality; }
+    public YamlConfiguration getCookingBuffs() { return cookingBuffs; }
 }

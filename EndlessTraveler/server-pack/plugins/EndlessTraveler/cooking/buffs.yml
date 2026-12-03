@@ -1,0 +1,194 @@
+# ==============================================================================
+# EndlessTraveler v2.3.0 - Food Buffs Registry
+# Nhóm buff: cùng nhóm sẽ thay thế/làm mới (không cộng dồn vô hạn)
+# Thời lượng tối đa cứng: 900 giây (15 phút), tương thích trần RPG & Mũ Đầu Bếp
+# ==============================================================================
+
+settings:
+  max-duration-seconds: 900
+  chef-hat-duration-multiplier: 1.5
+
+buffs:
+  buff_traveler_stew:
+    group: "SURVIVAL"
+    display-name: "Ấm Bụng Lữ Khách"
+    duration-seconds: 300
+    potions:
+      - "REGENERATION:0:300"
+      - "SATURATION:0:20"
+    mana-regen-bonus: 0.0
+    fishing-luck-bonus: 0.0
+    elemental-resist-pct: 0.0
+
+  buff_honey_cake:
+    group: "MOBILITY"
+    display-name: "Ngọt Ngào Nhẹ Bước"
+    duration-seconds: 360
+    potions:
+      - "SPEED:0:360"
+      - "REGENERATION:0:120"
+    mana-regen-bonus: 0.0
+    fishing-luck-bonus: 0.0
+    elemental-resist-pct: 0.0
+
+  buff_herb_soup:
+    group: "MANA"
+    display-name: "Dưỡng Sinh Thảo Dược"
+    duration-seconds: 480
+    potions:
+      - "REGENERATION:1:480"
+    mana-regen-bonus: 3.0
+    fishing-luck-bonus: 0.0
+    elemental-resist-pct: 0.0
+
+  buff_star_feast:
+    group: "MANA"
+    display-name: "Ánh Sao Bùng Nổ"
+    duration-seconds: 600
+    potions:
+      - "SPEED:1:600"
+      - "ABSORPTION:1:600"
+      - "NIGHT_VISION:0:600"
+    mana-regen-bonus: 5.0
+    fishing-luck-bonus: 0.05
+    elemental-resist-pct: 0.0
+
+  buff_dragon_steak:
+    group: "COMBAT"
+    display-name: "Long Hỏa Chi Lực"
+    duration-seconds: 600
+    potions:
+      - "STRENGTH:1:600"
+      - "FIRE_RESISTANCE:0:600"
+      - "HEALTH_BOOST:0:600"
+    mana-regen-bonus: 0.0
+    fishing-luck-bonus: 0.0
+    elemental-resist-pct: 0.0
+
+  buff_river_porridge:
+    group: "EXPLORATION"
+    display-name: "Bình An Sông Suối"
+    duration-seconds: 360
+    potions:
+      - "WATER_BREATHING:0:360"
+      - "REGENERATION:0:180"
+    mana-regen-bonus: 1.0
+    fishing-luck-bonus: 0.08
+    elemental-resist-pct: 0.0
+
+  buff_herb_grilled_fish:
+    group: "SURVIVAL"
+    display-name: "Hương Thảo Biển Xanh"
+    duration-seconds: 420
+    potions:
+      - "REGENERATION:0:420"
+      - "RESISTANCE:0:300"
+    mana-regen-bonus: 1.5
+    fishing-luck-bonus: 0.05
+    elemental-resist-pct: 0.0
+
+  buff_seafood_soup:
+    group: "EXPLORATION"
+    display-name: "Tinh Hoa Hải Sản"
+    duration-seconds: 480
+    potions:
+      - "WATER_BREATHING:0:480"
+      - "DOLPHINS_GRACE:0:300"
+      - "LUCK:0:480"
+    mana-regen-bonus: 2.0
+    fishing-luck-bonus: 0.12
+    elemental-resist-pct: 0.0
+
+  buff_crispy_fillet:
+    group: "MOBILITY"
+    display-name: "Giòn Rụm Nhanh Nhẹn"
+    duration-seconds: 420
+    potions:
+      - "SPEED:0:420"
+      - "HASTE:0:420"
+    mana-regen-bonus: 0.0
+    fishing-luck-bonus: 0.0
+    elemental-resist-pct: 0.0
+
+  buff_swamp_stew:
+    group: "ELEMENTAL_RES"
+    display-name: "Kháng Độc Đầm Lầy"
+    duration-seconds: 480
+    potions:
+      - "RESISTANCE:0:480"
+      - "REGENERATION:0:300"
+    mana-regen-bonus: 1.5
+    fishing-luck-bonus: 0.0
+    elemental-resist-pct: 0.08
+
+  buff_mushroom_noodles:
+    group: "MANA"
+    display-name: "Định Thần Nấm Rừng"
+    duration-seconds: 540
+    potions:
+      - "REGENERATION:0:540"
+      - "NIGHT_VISION:0:540"
+    mana-regen-bonus: 4.0
+    fishing-luck-bonus: 0.0
+    elemental-resist-pct: 0.0
+
+  buff_twilight_roast:
+    group: "COMBAT"
+    display-name: "Chiến Ý Mộ Quang"
+    duration-seconds: 540
+    potions:
+      - "STRENGTH:0:540"
+      - "NIGHT_VISION:0:540"
+      - "SPEED:0:540"
+    mana-regen-bonus: 2.0
+    fishing-luck-bonus: 0.0
+    elemental-resist-pct: 0.05
+
+  buff_smoked_cave_trout:
+    group: "EXPLORATION"
+    display-name: "Thợ Mỏ Ánh Sáng"
+    duration-seconds: 540
+    potions:
+      - "HASTE:1:540"
+      - "NIGHT_VISION:0:540"
+      - "RESISTANCE:0:360"
+    mana-regen-bonus: 0.0
+    fishing-luck-bonus: 0.10
+    elemental-resist-pct: 0.0
+
+  buff_nether_hotpot:
+    group: "ELEMENTAL_RES"
+    display-name: "Hộ Thể Dung Nham"
+    duration-seconds: 600
+    potions:
+      - "FIRE_RESISTANCE:0:600"
+      - "RESISTANCE:0:600"
+      - "ABSORPTION:0:600"
+    mana-regen-bonus: 2.5
+    fishing-luck-bonus: 0.0
+    elemental-resist-pct: 0.10
+
+  buff_void_feast:
+    group: "COMBAT"
+    display-name: "Khí Tức Hư Không"
+    duration-seconds: 660
+    potions:
+      - "STRENGTH:1:660"
+      - "SPEED:1:660"
+      - "ABSORPTION:1:660"
+    mana-regen-bonus: 3.5
+    fishing-luck-bonus: 0.0
+    elemental-resist-pct: 0.08
+
+  buff_abyssal_banquet:
+    group: "SURVIVAL"
+    display-name: "Đại Tiệc Biển Sâu"
+    duration-seconds: 720
+    potions:
+      - "REGENERATION:1:720"
+      - "ABSORPTION:1:720"
+      - "HEALTH_BOOST:1:720"
+      - "RESISTANCE:0:720"
+    mana-regen-bonus: 4.5
+    fishing-luck-bonus: 0.15
+    elemental-resist-pct: 0.10

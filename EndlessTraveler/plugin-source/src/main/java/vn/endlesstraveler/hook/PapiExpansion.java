@@ -60,6 +60,12 @@ public class PapiExpansion extends PlaceholderExpansion {
                 yield o != null ? o.displayName() : "Chưa chọn";
             }
             case "element" -> plugin.getElementManager().formatElementsPlain(player.isOnline() ? player.getPlayer() : null, profile);
+            case "cooking_level" -> plugin.getCookingManager() != null
+                    ? String.valueOf(plugin.getCookingManager().getStats(player.getUniqueId()).cookingLevel) : "1";
+            case "fish_codex" -> plugin.getFishingManager() != null
+                    ? plugin.getFishingManager().getCodex(player.getUniqueId()).size() + "/" + plugin.getFishingManager().getAllFish().size() : "0/0";
+            case "fish_caught" -> plugin.getFishingManager() != null
+                    ? String.valueOf(plugin.getFishingManager().getStats(player.getUniqueId()).totalCaught) : "0";
             default -> null;
         };
     }

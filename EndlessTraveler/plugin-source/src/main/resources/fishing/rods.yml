@@ -1,0 +1,124 @@
+# ==============================================================================
+# EndlessTraveler v2.3.0 - Fishing Rods & Upgrade Branches
+# Chỉ số ảnh hưởng trọng số trong pool hợp lệ (không phá giới hạn điều kiện)
+# ==============================================================================
+
+rods:
+  et_rod_traveler:
+    display-name: "<white><bold>Cần Câu Lữ Khách</bold></white>"
+    tier: 1
+    rarity-weight-bonus: 0.0
+    bite-speed-bonus: 0.0
+    size-bonus: 0.0
+    quality-bonus: 0.0
+    biome-specialty: ""
+    specialty-weight-mult: 1.0
+    lava-fishing: false
+    max-upgrade-level: 3
+    unlock-hint: "Chế tạo bằng Gỗ + Tơ + Sắt hoặc mua tại /et shop"
+
+  et_rod_hunter:
+    display-name: "<green><bold>Cần Câu Thợ Săn</bold></green>"
+    tier: 2
+    rarity-weight-bonus: 0.04
+    bite-speed-bonus: 0.08
+    size-bonus: 0.06
+    quality-bonus: 0.04
+    biome-specialty: "RIVER"
+    specialty-weight-mult: 1.15
+    lava-fishing: false
+    max-upgrade-level: 5
+    unlock-hint: "Chế tạo nâng cấp hoặc mua tại /et shop"
+
+  et_rod_ocean:
+    display-name: "<aqua><bold>Cần Câu Đại Dương</bold></aqua>"
+    tier: 3
+    rarity-weight-bonus: 0.08
+    bite-speed-bonus: 0.10
+    size-bonus: 0.12
+    quality-bonus: 0.08
+    biome-specialty: "OCEAN"
+    specialty-weight-mult: 1.35
+    lava-fishing: false
+    max-upgrade-level: 5
+    unlock-hint: "Hoàn thành nhiệm vụ Thời Gian Câu Cá hoặc mua tại /et shop"
+
+  et_rod_twilight:
+    display-name: "<light_purple><bold>Cần Câu Mộ Quang</bold></light_purple>"
+    tier: 4
+    rarity-weight-bonus: 0.12
+    bite-speed-bonus: 0.10
+    size-bonus: 0.10
+    quality-bonus: 0.12
+    biome-specialty: "NIGHT"
+    specialty-weight-mult: 1.40
+    lava-fishing: false
+    max-upgrade-level: 5
+    unlock-hint: "Chuyên săn cá ban đêm & Rừng Mộ Quang"
+
+  et_rod_starlight:
+    display-name: "<gold><bold>Cần Câu Tinh Tú</bold></gold>"
+    tier: 5
+    rarity-weight-bonus: 0.18
+    bite-speed-bonus: 0.14
+    size-bonus: 0.14
+    quality-bonus: 0.15
+    biome-specialty: "NETHER"
+    specialty-weight-mult: 1.35
+    lava-fishing: true
+    max-upgrade-level: 5
+    unlock-hint: "Câu được cả vùng Dung Nham Nether & tăng trọng số cá Hiếm/Sử Thi"
+
+  et_rod_void:
+    display-name: "<gradient:#A855F7:#38BDF8><bold>Cần Câu Hư Không</bold></gradient>"
+    tier: 6
+    rarity-weight-bonus: 0.25
+    bite-speed-bonus: 0.18
+    size-bonus: 0.18
+    quality-bonus: 0.20
+    biome-specialty: "END"
+    specialty-weight-mult: 1.45
+    lava-fishing: true
+    max-upgrade-level: 5
+    unlock-hint: "Cần câu endgame cho The End, Nether & săn cá Huyền Thoại"
+
+upgrade-branches:
+  FORTUNE:
+    display-name: "<gold>Nhánh Tài Lộc (Fortune)</gold>"
+    description: "Tăng +4% trọng số cá hiếm mỗi cấp"
+    rarity-per-level: 0.04
+    size-per-level: 0.0
+    quality-per-level: 0.0
+    bite-per-level: 0.0
+    specialty-per-level: 0.0
+  PRECISION:
+    display-name: "<aqua>Nhánh Tinh Xảo (Precision)</aqua>"
+    description: "Tăng +5% cân nặng & +5% phẩm chất cá mỗi cấp"
+    rarity-per-level: 0.0
+    size-per-level: 0.05
+    quality-per-level: 0.05
+    bite-per-level: 0.0
+    specialty-per-level: 0.0
+  SWIFT:
+    display-name: "<green>Nhánh Nhanh Nhạy (Swift)</green>"
+    description: "Giảm +4% thời gian chờ cắn câu mỗi cấp (tối đa 35%)"
+    rarity-per-level: 0.0
+    size-per-level: 0.0
+    quality-per-level: 0.0
+    bite-per-level: 0.04
+    specialty-per-level: 0.0
+  SPECIALIST:
+    display-name: "<light_purple>Nhánh Chuyên Biệt (Specialist)</light_purple>"
+    description: "Tăng +8% trọng số cá đúng vùng chuyên môn của cần mỗi cấp"
+    rarity-per-level: 0.01
+    size-per-level: 0.02
+    quality-per-level: 0.02
+    bite-per-level: 0.0
+    specialty-per-level: 0.08
+
+upgrade-costs:
+  base-vault: 250.0
+  vault-per-level: 200.0
+  reset-vault: 150.0
+  # Nguyên liệu phụ cho cấp 3+ là 1 cá Hiếm/Sử Thi bất kỳ (et_star_fish hoặc et_fish_*)
+  require-rare-fish-from-level: 3

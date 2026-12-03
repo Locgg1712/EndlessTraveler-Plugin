@@ -1,0 +1,343 @@
+# ==============================================================================
+# EndlessTraveler v2.3.0 - Fishing Expansion Oraxen Items
+# 19 loài cá mới (bảo toàn et_star_fish & et_twilight_carp trong endlesstraveler_food_misc.yml)
+# + 6 Cần Câu RPG + 5 Mồi Câu
+# ==============================================================================
+
+# ==================== CÁ MỚI (19 LOÀI) ====================
+et_fish_oak_carp:
+  displayname: "<white><bold>Cá Chép Gỗ Sồi</bold></white>"
+  material: COD
+  lore:
+    - "<gray>Loài cá nước ngọt thân nâu ẩn mình dưới tán rừng sồi và bờ sông."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/fishing/fish_oak_carp.png
+
+et_fish_rainy_bass:
+  displayname: "<white><bold>Cá Vược Mưa Rào</bold></white>"
+  material: COD
+  lore:
+    - "<gray>Ưa ngoi lên mặt nước khi trời đổ mưa rào ở sông và đồng bằng."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/fishing/fish_rainy_bass.png
+
+et_fish_carrot_carp:
+  displayname: "<green><bold>Cá Chép Hoàng Kim</bold></green>"
+  material: SALMON
+  lore:
+    - "<gray>Vảy cam rực rỡ hoạt động mạnh vào ban ngày trên sông suối."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/fishing/fish_carrot_carp.png
+
+et_fish_cloudy_crab:
+  displayname: "<white><bold>Cua Bọt Biển</bold></white>"
+  material: COD
+  lore:
+    - "<gray>Loài cua vỏ trắng xanh sống dọc bờ cát và bãi biển lặng sóng."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/fishing/fish_cloudy_crab.png
+
+et_fish_spikerfish:
+  displayname: "<green><bold>Cá Gai San Hô</bold></green>"
+  material: TROPICAL_FISH
+  lore:
+    - "<gray>Vây lưng sắc nhọn ánh lam săn mồi quanh rạn san hô đại dương."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/fishing/fish_spikerfish.png
+
+et_fish_icicle_fish:
+  displayname: "<aqua><bold>Cá Băng Tinh</bold></aqua>"
+  material: SALMON
+  lore:
+    - "<gray>Thân trong suốt như pha lê băng ở vùng biển lạnh."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/fishing/fish_icicle_fish.png
+
+et_fish_blizzard_bass:
+  displayname: "<light_purple><bold>Cá Vược Bão Tuyết</bold></light_purple>"
+  material: SALMON
+  lore:
+    - "<gray>Kẻ săn mồi lạnh giá của biển sâu băng giá."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/fishing/fish_blizzard_bass.png
+
+et_fish_lilyfish:
+  displayname: "<white><bold>Cá Lá Súng</bold></white>"
+  material: COD
+  lore:
+    - "<gray>Ngụy trang khéo léo dưới tán lá súng xanh biếc trong đầm lầy."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/fishing/fish_lilyfish.png
+
+et_fish_slimefish:
+  displayname: "<green><bold>Cá Nhớt Đầm Lầy</bold></green>"
+  material: TROPICAL_FISH
+  lore:
+    - "<gray>Thân phủ lớp gel xanh mượt phát sáng nhẹ, giàu dưỡng chất thảo mộc."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/fishing/fish_slimefish.png
+
+et_fish_bonefish:
+  displayname: "<green><bold>Cá Xương Ngầm</bold></green>"
+  material: COD
+  lore:
+    - "<gray>Sinh vật cổ sinh trong những hồ nước ngầm dưới lòng đất."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/fishing/fish_bonefish.png
+
+et_fish_terrafish:
+  displayname: "<aqua><bold>Cá Địa Thạch</bold></aqua>"
+  material: COD
+  lore:
+    - "<gray>Vảy cứng như đá phiến sâu, ẩn náu trong hang động sâu."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/fishing/fish_terrafish.png
+
+et_fish_lunarfish:
+  displayname: "<aqua><bold>Cá Nguyệt Ảnh</bold></aqua>"
+  material: TROPICAL_FISH
+  lore:
+    - "<gray>Chỉ hiện thân dưới ánh trăng đêm, thân ánh bạc mềm mại."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/fishing/fish_lunarfish.png
+
+et_fish_blackstone_trout:
+  displayname: "<green><bold>Cá Hồi Đá Đen</bold></green>"
+  material: SALMON
+  lore:
+    - "<gray>Loài cá chịu nhiệt câu được ở Địa Ngục bằng cần câu kháng lửa."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/fishing/fish_blackstone_trout.png
+
+et_fish_magma_cod:
+  displayname: "<aqua><bold>Cá Tuyết Dung Nham</bold></aqua>"
+  material: COD
+  lore:
+    - "<gray>Thân rực lửa như than hồng, thích hợp nấu Lẩu Dung Nham."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/fishing/fish_magma_cod.png
+
+et_fish_gilded_carp:
+  displayname: "<light_purple><bold>Cá Chép Dát Vàng</bold></light_purple>"
+  material: SALMON
+  lore:
+    - "<gray>Lớp vảy vàng óng hòa cùng đá đen cổ đại của Địa Ngục."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/fishing/fish_gilded_carp.png
+
+et_fish_chorus_cod:
+  displayname: "<aqua><bold>Cá Tuyết Điệp Khúc</bold></aqua>"
+  material: COD
+  lore:
+    - "<gray>Sinh vật kỳ bí lơ lửng quanh vùng nước tại The End."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/fishing/fish_chorus_cod.png
+
+et_fish_ender_eel:
+  displayname: "<light_purple><bold>Lươn Hư Không</bold></light_purple>"
+  material: SALMON
+  lore:
+    - "<gray>Thân dài tím thẫm tỏa tia chớp Ender, nguyên liệu Yến Tiệc Hư Không."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/fishing/fish_ender_eel.png
+
+et_fish_galaxy_starfish:
+  displayname: "<gold><bold>Sao Biển Ngân Hà</bold></gold>"
+  material: TROPICAL_FISH
+  lore:
+    - "<gold>✦ Báu vật Huyền Thoại mang ánh sáng dải ngân hà."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/fishing/fish_galaxy_starfish.png
+
+et_fish_dragonfish:
+  displayname: "<gold><bold>Long Ngư Hư Vô</bold></gold>"
+  material: SALMON
+  lore:
+    - "<gold>✦ Huyền thoại biển lửa và hư không tại Nether / The End."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/fishing/fish_dragonfish.png
+
+# ==================== CẦN CÂU RPG (6 BẬC) ====================
+et_rod_traveler:
+  displayname: "<white><bold>Cần Câu Lữ Khách</bold></white>"
+  material: FISHING_ROD
+  lore:
+    - "<gray>Cần câu khởi đầu của Lữ Khách — có thể nâng cấp tại /et fish rod."
+  Pack:
+    generate_model: true
+    parent_model: "item/handheld_rod"
+    textures:
+      - endlesstraveler/fishing/rod_traveler.png
+
+et_rod_hunter:
+  displayname: "<green><bold>Cần Câu Thợ Săn</bold></green>"
+  material: FISHING_ROD
+  lore:
+    - "<gray>Cần câu tăng tốc độ cắn câu và chuyên vùng Sông Suối."
+  Pack:
+    generate_model: true
+    parent_model: "item/handheld_rod"
+    textures:
+      - endlesstraveler/fishing/rod_hunter.png
+
+et_rod_ocean:
+  displayname: "<aqua><bold>Cần Câu Đại Dương</bold></aqua>"
+  material: FISHING_ROD
+  lore:
+    - "<gray>Cần câu chuyên săn cá Đại Dương & kích thước lớn."
+  Pack:
+    generate_model: true
+    parent_model: "item/handheld_rod"
+    textures:
+      - endlesstraveler/fishing/rod_ocean.png
+
+et_rod_twilight:
+  displayname: "<light_purple><bold>Cần Câu Mộ Quang</bold></light_purple>"
+  material: FISHING_ROD
+  lore:
+    - "<gray>Cần câu chuyên săn cá Ban Đêm & Rừng Mộ Quang."
+  Pack:
+    generate_model: true
+    parent_model: "item/handheld_rod"
+    textures:
+      - endlesstraveler/fishing/rod_twilight.png
+
+et_rod_starlight:
+  displayname: "<gold><bold>Cần Câu Tinh Tú</bold></gold>"
+  material: FISHING_ROD
+  lore:
+    - "<gray>Cần câu chịu nhiệt câu được trong Dung Nham Nether."
+  Pack:
+    generate_model: true
+    parent_model: "item/handheld_rod"
+    textures:
+      - endlesstraveler/fishing/rod_starlight.png
+
+et_rod_void:
+  displayname: "<gradient:#A855F7:#38BDF8><bold>Cần Câu Hư Không</bold></gradient>"
+  material: FISHING_ROD
+  lore:
+    - "<gray>Cần câu tối thượng chuyên The End, Nether & cá Huyền Thoại."
+  Pack:
+    generate_model: true
+    parent_model: "item/handheld_rod"
+    textures:
+      - endlesstraveler/fishing/rod_void.png
+
+# ==================== MỒI CÂU (5 LOẠI) ====================
+et_bait_basic:
+  displayname: "<white><bold>Mồi Cám Phổ Thông</bold></white>"
+  material: PAPER
+  lore:
+    - "<gray>Giữ ở tay phụ hoặc túi đồ khi câu cá."
+    - "<white>• Tăng trọng số cá Phổ Thông & Khá Hiếm, +6% tốc độ cắn câu."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/fishing/bait_basic.png
+
+et_bait_river:
+  displayname: "<green><bold>Mồi Giun Sông Suối</bold></green>"
+  material: PAPER
+  lore:
+    - "<gray>Giữ ở tay phụ hoặc túi đồ khi câu cá."
+    - "<green>• ×1.6 trọng số cá Sông Suối, ×1.35 cá Đầm Lầy."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/fishing/bait_river.png
+
+et_bait_ocean:
+  displayname: "<aqua><bold>Mồi Tép Biển Sâu</bold></aqua>"
+  material: PAPER
+  lore:
+    - "<gray>Giữ ở tay phụ hoặc túi đồ khi câu cá."
+    - "<aqua>• ×1.65 trọng số cá Đại Dương, +8% kích thước & phẩm chất."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/fishing/bait_ocean.png
+
+et_bait_night:
+  displayname: "<light_purple><bold>Mồi Đom Đóm Mộ Quang</bold></light_purple>"
+  material: PAPER
+  lore:
+    - "<gray>Giữ ở tay phụ hoặc túi đồ khi câu cá."
+    - "<light_purple>• ×1.55 trọng số cá Ban Đêm & Đặc Biệt, +10% phẩm chất."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/fishing/bait_night.png
+
+et_bait_arcane:
+  displayname: "<gold><bold>Mồi Tinh Tú Ma Thuật</bold></gold>"
+  material: PAPER
+  lore:
+    - "<gray>Giữ ở tay phụ hoặc túi đồ khi câu cá."
+    - "<gold>• Tăng mạnh trọng số cá Hiếm/Sử Thi/Huyền Thoại & Nether/End."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/fishing/bait_arcane.png

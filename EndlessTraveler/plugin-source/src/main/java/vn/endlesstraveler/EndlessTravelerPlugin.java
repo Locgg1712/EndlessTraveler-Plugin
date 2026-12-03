@@ -32,6 +32,9 @@ public class EndlessTravelerPlugin extends JavaPlugin {
     private CompanionManager companionManager;
     private SpellManager spellManager;
     private CombatManager combatManager;
+    private FishingManager fishingManager;
+    private CookingManager cookingManager;
+    private CookingStationManager cookingStationManager;
     private SurvivalManager survivalManager;
     private RegionTitleManager regionTitleManager;
     private WorldBossManager worldBossManager;
@@ -65,6 +68,9 @@ public class EndlessTravelerPlugin extends JavaPlugin {
         this.companionManager = new CompanionManager(this);
         this.spellManager = new SpellManager(this);
         this.combatManager = new CombatManager(this);
+        this.fishingManager = new FishingManager(this);
+        this.cookingManager = new CookingManager(this);
+        this.cookingStationManager = new CookingStationManager(this);
         this.survivalManager = new SurvivalManager(this);
         this.regionTitleManager = new RegionTitleManager(this);
         this.worldBossManager = new WorldBossManager(this);
@@ -94,6 +100,7 @@ public class EndlessTravelerPlugin extends JavaPlugin {
         pm.registerEvents(originManager, this);
         pm.registerEvents(recipeManager, this);
         pm.registerEvents(crownManager, this);
+        pm.registerEvents(cookingStationManager, this);
         pm.registerEvents(new CustomItemProtectionListener(this), this);
         pm.registerEvents(endDragonFixManager, this);
         pm.registerEvents(retiredItemRecallManager, this);
@@ -130,6 +137,8 @@ public class EndlessTravelerPlugin extends JavaPlugin {
         if (dungeonBossManager != null) dungeonBossManager.shutdown();
         if (originManager != null) originManager.shutdown();
         if (endDragonFixManager != null) endDragonFixManager.shutdown();
+        if (fishingManager != null) fishingManager.shutdown();
+        if (cookingStationManager != null) cookingStationManager.shutdown();
         if (recipeManager != null) recipeManager.clearRegistered();
         if (databaseManager != null) {
             databaseManager.close();
@@ -142,6 +151,8 @@ public class EndlessTravelerPlugin extends JavaPlugin {
         questManager.reload();
         achievementManager.reload();
         bossVisualManager.reload();
+        if (fishingManager != null) fishingManager.reload();
+        if (cookingManager != null) cookingManager.reload();
         shopManager.reload();
         spellManager.restartTask();
         worldBossManager.restartTimer();
@@ -165,6 +176,9 @@ public class EndlessTravelerPlugin extends JavaPlugin {
     public CompanionManager getCompanionManager() { return companionManager; }
     public SpellManager getSpellManager() { return spellManager; }
     public CombatManager getCombatManager() { return combatManager; }
+    public FishingManager getFishingManager() { return fishingManager; }
+    public CookingManager getCookingManager() { return cookingManager; }
+    public CookingStationManager getCookingStationManager() { return cookingStationManager; }
     public SurvivalManager getSurvivalManager() { return survivalManager; }
     public RegionTitleManager getRegionTitleManager() { return regionTitleManager; }
     public WorldBossManager getWorldBossManager() { return worldBossManager; }

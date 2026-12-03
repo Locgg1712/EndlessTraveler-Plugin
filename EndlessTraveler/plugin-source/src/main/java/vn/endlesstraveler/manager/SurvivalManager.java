@@ -49,6 +49,8 @@ public class SurvivalManager {
     public void cleanup(UUID uuid) {
         fishStreak.remove(uuid);
         lastFishMs.remove(uuid);
+        if (plugin.getFishingManager() != null) plugin.getFishingManager().cleanup(uuid);
+        if (plugin.getCookingManager() != null) plugin.getCookingManager().cleanup(uuid);
     }
 
     public static double computeRareChanceBonus(int streak, boolean storming, int luckLevel) {
@@ -104,6 +106,10 @@ public class SurvivalManager {
     }
 
     public void handleFish(PlayerFishEvent event) {
+        if (plugin.getFishingManager() != null) {
+            plugin.getFishingManager().handleFish(event);
+            return;
+        }
         Player player = event.getPlayer();
         if (event.getState() == PlayerFishEvent.State.FISHING) {
             int streak = fishStreak.getOrDefault(player.getUniqueId(), 0);
@@ -260,6 +266,10 @@ public class SurvivalManager {
     }
 
     public void handleConsume(PlayerItemConsumeEvent event) {
+        if (plugin.getCookingManager() != null) {
+            plugin.getCookingManager().handleConsume(event);
+            return;
+        }
         Player player = event.getPlayer();
         String id = plugin.getOraxenHook().getItemId(event.getItem());
         plugin.getQuestManager().handleProgress(player, QuestType.CONSUME_ITEM, id, 1);

@@ -9,6 +9,7 @@ import org.bukkit.Particle;
 import org.bukkit.Sound;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
+import org.bukkit.attribute.AttributeModifier;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
@@ -19,17 +20,25 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
+import org.bukkit.event.entity.EntityPickupItemEvent;
 import org.bukkit.event.entity.EntityTargetLivingEntityEvent;
 import org.bukkit.event.entity.PlayerDeathEvent;
+import org.bukkit.event.inventory.InventoryClickEvent;
+import org.bukkit.event.inventory.InventoryOpenEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.event.player.PlayerItemHeldEvent;
 import org.bukkit.event.player.PlayerRespawnEvent;
+import org.bukkit.inventory.EquipmentSlotGroup;
+import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.util.Vector;
 import vn.endlesstraveler.EndlessTravelerPlugin;
+import vn.endlesstraveler.gui.MenuHolder;
 import vn.endlesstraveler.listener.PlayerActivityListener;
 import vn.endlesstraveler.model.Chapter;
 import vn.endlesstraveler.model.PlayerProfile;
@@ -115,7 +124,12 @@ public class CombatManager implements Listener {
             Map.entry("et_greatsword_endless", "ch5_cataclysm")
     );
 
+    private static final int WEAPON_LORE_VERSION = 2;
+
     private final EndlessTravelerPlugin plugin;
+    private final NamespacedKey weaponLoreVerKey;
+    private final NamespacedKey weaponDmgAttrKey;
+    private final NamespacedKey weaponSpdAttrKey;
     private final Map<UUID, Integer> comboStep = new HashMap<>();
     private final Map<UUID, Long> lastComboTime = new HashMap<>();
     private final Map<UUID, Long> lastShieldRaise = new HashMap<>();
@@ -128,6 +142,9 @@ public class CombatManager implements Listener {
 
     public CombatManager(EndlessTravelerPlugin plugin) {
         this.plugin = plugin;
+        this.weaponLoreVerKey = new NamespacedKey(plugin, "et_weapon_lore_ver");
+        this.weaponDmgAttrKey = new NamespacedKey(plugin, "et_weapon_dmg");
+        this.weaponSpdAttrKey = new NamespacedKey(plugin, "et_weapon_spd");
     }
 
     public void markDead(UUID uuid) {
@@ -192,9 +209,20 @@ public class CombatManager implements Listener {
         ItemMeta meta = stack.getItemMeta();
         if (meta == null) return;
 
-        meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES);
         int enhanceLvl = plugin.getForgeManager() != null ? plugin.getForgeManager().getEnhanceLevel(stack) : 0;
         double forgeMult = plugin.getForgeManager() != null ? plugin.getForgeManager().getDamageMultiplier(enhanceLvl) : 1.0;
+
+        if (!spec.isShield()) {
+            meta.removeAttributeModifier(Attribute.ATTACK_DAMAGE);
+            meta.removeAttributeModifier(Attribute.ATTACK_SPEED);
+            meta.addAttributeModifier(Attribute.ATTACK_DAMAGE, new AttributeModifier(
+                    weaponDmgAttrKey, spec.actualBaseDamage() - 1.0,
+                    AttributeModifier.Operation.ADD_NUMBER, EquipmentSlotGroup.MAINHAND));
+            meta.addAttributeModifier(Attribute.ATTACK_SPEED, new AttributeModifier(
+                    weaponSpdAttrKey, spec.actualAttackSpeed() - 4.0,
+                    AttributeModifier.Operation.ADD_NUMBER, EquipmentSlotGroup.MAINHAND));
+        }
+        meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES);
 
         List<Component> lore = new ArrayList<>();
         lore.add(plugin.getMessages().parse("<yellow>Bậc " + spec.tierLabel()
@@ -230,20 +258,81 @@ public class CombatManager implements Listener {
                 + (spec.isShield() ? " · Giơ khiên đúng lúc để phản đòn" : " · Cường hóa tại /et forge") + "</dark_gray>"));
 
         meta.lore(lore);
+        meta.getPersistentDataContainer().set(weaponLoreVerKey, PersistentDataType.INTEGER,
+                WEAPON_LORE_VERSION * 100 + enhanceLvl);
         stack.setItemMeta(meta);
+    }
+
+    public boolean ensureWeaponUpToDate(ItemStack stack) {
+        if (stack == null || stack.getType() == Material.AIR) return false;
+        String id = plugin.getOraxenHook().getCustomItemId(stack);
+        if (getWeaponSpec(id) == null) return false;
+        ItemMeta meta = stack.getItemMeta();
+        if (meta == null) return false;
+        int enhanceLvl = plugin.getForgeManager() != null ? plugin.getForgeManager().getEnhanceLevel(stack) : 0;
+        int expected = WEAPON_LORE_VERSION * 100 + enhanceLvl;
+        int cur = meta.getPersistentDataContainer().getOrDefault(weaponLoreVerKey, PersistentDataType.INTEGER, 0);
+        if (cur == expected && meta.hasItemFlag(ItemFlag.HIDE_ATTRIBUTES)) {
+            return false;
+        }
+        applyWeaponLore(stack, id);
+        return true;
     }
 
     public void refreshInventoryWeaponLore(Player player) {
         if (player == null || !player.isOnline()) return;
-        ItemStack[] contents = player.getInventory().getContents();
+        refreshContainerWeapons(player.getInventory());
+    }
+
+    private void refreshContainerWeapons(Inventory inv) {
+        if (inv == null) return;
+        ItemStack[] contents = inv.getContents();
         for (int i = 0; i < contents.length; i++) {
             ItemStack item = contents[i];
-            if (item == null || item.getType() == Material.AIR) continue;
-            String id = plugin.getOraxenHook().getItemId(item);
-            if (getWeaponSpec(id) != null) {
-                applyWeaponLore(item, id);
-                player.getInventory().setItem(i, item);
+            if (ensureWeaponUpToDate(item)) {
+                inv.setItem(i, item);
             }
+        }
+    }
+
+    @EventHandler(ignoreCancelled = true)
+    public void onWeaponHeld(PlayerItemHeldEvent event) {
+        Player player = event.getPlayer();
+        int slot = event.getNewSlot();
+        ItemStack item = player.getInventory().getItem(slot);
+        if (ensureWeaponUpToDate(item)) {
+            player.getInventory().setItem(slot, item);
+        }
+    }
+
+    @EventHandler(ignoreCancelled = true)
+    public void onWeaponPickup(EntityPickupItemEvent event) {
+        if (!(event.getEntity() instanceof Player)) return;
+        ItemStack item = event.getItem().getItemStack();
+        if (ensureWeaponUpToDate(item)) {
+            event.getItem().setItemStack(item);
+        }
+    }
+
+    @EventHandler(ignoreCancelled = true)
+    public void onWeaponInventoryOpen(InventoryOpenEvent event) {
+        if (!(event.getPlayer() instanceof Player)) return;
+        Inventory top = event.getInventory();
+        if (top.getHolder() instanceof MenuHolder) return;
+        refreshContainerWeapons(top);
+    }
+
+    @EventHandler(ignoreCancelled = true)
+    public void onWeaponInventoryClick(InventoryClickEvent event) {
+        if (!(event.getWhoClicked() instanceof Player)) return;
+        if (event.getInventory().getHolder() instanceof MenuHolder) return;
+        ItemStack current = event.getCurrentItem();
+        if (ensureWeaponUpToDate(current) && event.getClickedInventory() != null) {
+            event.getClickedInventory().setItem(event.getSlot(), current);
+        }
+        ItemStack cursor = event.getCursor();
+        if (ensureWeaponUpToDate(cursor)) {
+            event.getWhoClicked().setItemOnCursor(cursor);
         }
     }
 

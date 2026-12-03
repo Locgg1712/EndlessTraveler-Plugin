@@ -220,7 +220,11 @@ for chid, ch in quests.items():
                 errors.append(f"[QUEST-SUMMON] {chid}.{qid} -> khong duoc thuong Da Trieu Hoi {iid}")
 
 # 5. Check resource <-> server-pack sync
-for fname in ("config.yml", "messages.yml", "quests.yml", "shop.yml", "realms.yml", "bosses.yml"):
+for fname in (
+    "config.yml", "messages.yml", "quests.yml", "shop.yml", "realms.yml", "bosses.yml",
+    "fishing/rarities.yml", "fishing/fish.yml", "fishing/rods.yml", "fishing/baits.yml",
+    "cooking/ingredients.yml", "cooking/recipes.yml", "cooking/quality.yml", "cooking/buffs.yml",
+):
     a = RES / fname
     b = PACK_CFG / fname
     if not a.exists() or not b.exists():

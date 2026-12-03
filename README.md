@@ -1,4 +1,4 @@
-# ⚔ EndlessTraveler (Vô Tận Lữ Khách) — v2.2.1
+# ⚔ EndlessTraveler (Vô Tận Lữ Khách) — v2.3.0
 
 [![PaperMC](https://img.shields.io/badge/PaperMC-26.3-2b7fff?style=for-the-badge)](https://papermc.io/downloads)
 [![Java](https://img.shields.io/badge/Java-25_LTS-ed8b00?style=for-the-badge)](https://adoptium.net/)
@@ -20,7 +20,7 @@
 | **🏅 Chứng Nhận Chương → Thánh Ấn Biên Niên** | Thu thập đủ **5 Chứng Nhận hoàn thành Chương I–V** (`et_key_twilight`, `et_key_undergarden`, `et_key_aether`, `et_key_cataclysm`, `et_trophy_endless`) để hợp thành **`Thánh Ấn Biên Niên Lữ Khách` (`et_emblem_chronicle`)** với 3 hiệu ứng đặc biệt (*Hào Quang*, *Bất Diệt Biên Niên 90s*, *Hòa Hợp Ngũ Hành*). |
 | **🗡 85 Vật Phẩm & 19 Công Thức** | 12 Vũ khí & Khiên Boss + 5 món Cổ Điển (retire, giới hạn sát thương), 5 Sách Phép (15 bí thuật, `Shift + Chuột phải` đổi phép), 9 Phụ Kiện Curios (`/et acc`, áp trần 4 ô), 12 Vương miện/Mũ 3D, 18 Đá triệu hồi (chỉ kích hoạt trong công trình), Ẩm thực, Cá hiếm, Ba Lô & Waystone. **Bảo vệ chống dùng item `et_*` vào công thức vanilla.** |
 | **📜 16 Chương / 39 Nhiệm Vụ** | Cây phụ thuộc 3 nhánh: **MAIN** (8 chương cốt truyện), **COMBAT** (4 chương mở khóa theo tiến trình), **LEISURE** (4 chương sinh tồn) + **Cẩm Nang Tân Thủ 10 Trang (`et_guide_book`)**. |
-| **⚒ Cơ Chế RPG & Sinh Tồn** | Better Combat **Combo 3 đòn** + **Phản đòn Khiên Parry** (`Medusa` / `Aether`), **Lò Rèn `+1 ~ +10`** (+4%/cấp, khóa trần theo Chương), **Nồi Nấu 5 món**, **4 Pet**, **Ba Lô 27 ô**, **Waystones (6 điểm)**, **Cửa Hàng 9 món tiện ích** (không bán vũ khí/đá triệu hồi/đá tinh luyện). |
+| **⚒ Cơ Chế RPG & Sinh Tồn** | Better Combat **Combo 3 đòn** + **Phản đòn Khiên Parry** (`Medusa` / `Aether`), **Lò Rèn `+1 ~ +10`** (+4%/cấp, khóa trần theo Chương), **21 Loài Cá + 6 Cần Câu RPG (nâng cấp 4 nhánh) + 5 Mồi Câu + Fish Codex (`/et fish`)**, **Nấu Ăn Thực Tế tại 3 Trạm Bếp 3D đặt trong thế giới** (Nồi Nấu, Vỉ Nướng, Thớt Sơ Chế · 20 công thức · Cooking Level Lv.1–20 · 6 bậc Chất Lượng · 6 nhóm Buff), **4 Pet**, **Ba Lô 27–54 ô**, **Waystones (2–12 điểm)**, **Shop 1 + Shop 2 P2P**. |
 | **🌍 10 Datapack Sạch MC 26.3** | `Terralith`, `Incendium`, `Stellarity 6.0.1 (đã vá)`, `Dungeons & Taverns` + 5 bản Overhaul, `Structory Towers` — **0 xung đột worldgen gây phẳng map**. |
 | **🌐 Trang Web Wiki Bách Khoa** | Thư mục [`EndlessTraveler/wiki/`](EndlessTraveler/wiki/index.html) đồng bộ live 100% dữ liệu v2.2.1, 86 icon PNG, tìm kiếm `Ctrl+K`, máy tính Ngũ Hành MU. |
 
@@ -116,11 +116,12 @@ File JAR đầu ra nằm tại `build/libs/EndlessTraveler-2.2.1.jar`. Chạy ki
 | `/et origin` / `/et power` *(hoặc `Shift + F`)* | Xem Hồ sơ Chủng Tộc & Hệ MU / Kích hoạt Kỹ năng Tộc |
 | `/et rebirth` | Mở GUI **Ngọc Luân Hồi** đổi Tộc hoặc đổi Hệ MU |
 | `/et quests` • `/et progress` • `/et top` | Cây 16 Chương nhiệm vụ • Bảng tiến trình • Bảng xếp hạng |
-| `/et acc` • `/et forge` • `/et cook` | Khoang Phụ Kiện 4 ô (+ hợp thành **Thánh Ấn Biên Niên**) • Lò Rèn • Nồi Nấu |
+| `/et acc` • `/et forge` • `/et cook` • `/et cooking` | Khoang Phụ Kiện 4 ô (+ **Thánh Ấn Biên Niên**) • Lò Rèn • Sổ Tay Nấu Ăn (mở theo Lv) • Cấp Đầu Bếp |
+| `/et fish [stats\|rod\|sell]` | **Fish Codex** (21 loài cá) • Thống kê câu cá • Nâng cấp Cần Câu 4 nhánh • Bán cá theo kg |
 | `/et pet` • `/et bp` • `/et ws` • `/et shop` | Bạn Đồng Hành • Ba Lô 27 ô • Waystones (6 điểm) • Cửa Hàng |
 | `/et hud` • `/et regiontitle` | Bật/tắt Thanh Mana ActionBar • Thông báo Biome |
 
-**Lệnh Admin (`endlesstraveler.admin`):** `/et admin <reload | give | summon | worldboss | unlock | coins | setorigin | setelement | fixend [awaken]>` và `/function stellarity:_cmd/fix_dragon_altar`.
+**Lệnh Admin (`endlesstraveler.admin`):** `/et admin <reload | give | summon | worldboss | unlock | coins | setorigin | setelement | fixend [awaken] | fish <reload|give> | cooking <reload|give>>` và `/function stellarity:_cmd/fix_dragon_altar`.
 
 ---
 

@@ -1,0 +1,254 @@
+# ==============================================================================
+# EndlessTraveler v2.3.0 - Cooking Expansion Oraxen Items
+# 3 Trạm Nấu 3D đặt trong thế giới + 2 Dụng Cụ Bếp + 5 Nguyên Liệu Sơ Chế + 11 Món Ăn Mới
+# (5 món cũ et_stew_traveler, et_honey_cake, et_dish_* được giữ nguyên trong endlesstraveler_food_misc.yml)
+# ==============================================================================
+
+# ==================== TRẠM NẤU 3D ĐẶT TRONG THẾ GIỚI ====================
+et_station_cooking_pot:
+  displayname: "<gold><bold>Nồi Nấu Lữ Khách (Trạm Bếp 3D)</bold></gold>"
+  material: CAULDRON
+  lore:
+    - "<gray>Trạm chế biến 3D dùng để nấu Súp, Cháo, Hầm & Lẩu."
+    - "<yellow>• Chuột phải lên trên Lửa Trại / Đuốc / Magma để đặt nồi."
+    - "<aqua>• Đổ Nước → Thả nguyên liệu đúng thứ tự → Tay không đun → Khuấy → Múc bằng Bát!"
+  Pack:
+    generate_model: false
+    model: endlesstraveler/cooking/cooking_pot
+
+et_station_grill:
+  displayname: "<red><bold>Vỉ Nướng Dã Ngoại (Trạm Bếp 3D)</bold></red>"
+  material: IRON_INGOT
+  lore:
+    - "<gray>Trạm chế biến 3D dùng để Nướng, Chiên & Xông Khói."
+    - "<yellow>• Chuột phải lên trên Lửa Trại / Đuốc / Magma để đặt vỉ."
+    - "<aqua>• Thả nguyên liệu → Tay không nướng → Lật bằng Muôi Bếp → Lấy món khi chín!"
+  Pack:
+    generate_model: false
+    model: endlesstraveler/cooking/skillet
+
+et_station_cutting_board:
+  displayname: "<green><bold>Thớt Sơ Chế (Trạm Bếp 3D)</bold></green>"
+  material: OAK_SLAB
+  lore:
+    - "<gray>Trạm sơ chế 3D dùng để Phi Lê Cá, Thái Rau & Trộn Gia Vị."
+    - "<yellow>• Chuột phải lên mặt phẳng để đặt thớt."
+    - "<aqua>• Thả nguyên liệu → Chuột phải bằng Dao Bếp để sơ chế (giữ phẩm chất cá)!"
+  Pack:
+    generate_model: false
+    model: endlesstraveler/cooking/cutting_board
+
+# ==================== DỤNG CỤ BẾP ====================
+et_cooking_tool_knife:
+  displayname: "<white><bold>Dao Bếp Lữ Khách</bold></white>"
+  material: IRON_SWORD
+  lore:
+    - "<gray>Dụng cụ sơ chế nguyên liệu trên <green>Thớt Sơ Chế</green>."
+    - "<yellow>• Chuột phải vào Thớt đã có cá/rau/thảo dược để cắt!"
+  Pack:
+    generate_model: true
+    parent_model: "item/handheld"
+    textures:
+      - endlesstraveler/cooking/tool_knife.png
+
+et_cooking_tool_ladle:
+  displayname: "<gold><bold>Muôi Bếp Gỗ</bold></gold>"
+  material: STICK
+  lore:
+    - "<gray>Dụng cụ khuấy <gold>Nồi Nấu</gold> và lật món trên <red>Vỉ Nướng</red>."
+    - "<yellow>• Khuấy/lật đúng số lần giúp đạt phẩm chất Xuất Sắc & Tuyệt Phẩm!"
+  Pack:
+    generate_model: true
+    parent_model: "item/handheld"
+    textures:
+      - endlesstraveler/cooking/tool_ladle.png
+
+# ==================== NGUYÊN LIỆU SƠ CHẾ & GIA VỊ ====================
+et_ingredient_fish_fillet:
+  displayname: "<aqua><bold>Phi Lê Cá Tươi</bold></aqua>"
+  material: SALMON
+  lore:
+    - "<gray>Cá đã được phi lê sạch sẽ trên Thớt Sơ Chế."
+    - "<aqua>• Giữ nguyên phẩm chất từ loài cá gốc khi mang đi nướng/chiên!"
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/cooking/ingredient_fish_fillet.png
+
+et_ingredient_chopped_veg:
+  displayname: "<green><bold>Rau Củ Thái Sẵn</bold></green>"
+  material: CARROT
+  lore:
+    - "<gray>Cà rốt và khoai tây đã thái hạt lựu trên Thớt Sơ Chế."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/cooking/ingredient_chopped_veg.png
+
+et_ingredient_herb_blend:
+  displayname: "<green><bold>Thảo Mộc Băm Nhuyễn</bold></green>"
+  material: DRIED_KELP
+  lore:
+    - "<gray>Thảo Dược Sinh Mệnh và Nấm Nâu băm nhuyễn thơm lừng."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/cooking/ingredient_herb_blend.png
+
+et_ingredient_sea_salt:
+  displayname: "<white><bold>Muối Biển Tinh Khiết</bold></white>"
+  material: SUGAR
+  lore:
+    - "<gray>Gia vị cơ bản không thể thiếu cho mọi món súp và cá nướng."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/cooking/ingredient_sea_salt.png
+
+et_ingredient_spice_mix:
+  displayname: "<gold><bold>Gia Vị Ngũ Vị Lữ Khách</bold></gold>"
+  material: GLOWSTONE_DUST
+  lore:
+    - "<gray>Hỗn hợp ngũ vị đậm đà chế biến trên Thớt Sơ Chế."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/cooking/ingredient_spice_mix.png
+
+# ==================== 11 MÓN ĂN MỚI ====================
+et_food_river_porridge:
+  displayname: "<green><bold>Cháo Cá Sông Ấm</bold></green>"
+  material: MUSHROOM_STEW
+  lore:
+    - "<gray>Cháo cá sông thanh đạm nấu lửa nhỏ."
+    - "<aqua>• Buff Khám Phá: Thở Dưới Nước + May Mắn Câu Cá."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/cooking/food_river_porridge.png
+
+et_food_seafood_soup:
+  displayname: "<aqua><bold>Súp Hải Sản Biển Xanh</bold></aqua>"
+  material: MUSHROOM_STEW
+  lore:
+    - "<gray>Súp hải sản đậm vị biển sâu, tăng mạnh độ nhạy câu cá."
+    - "<aqua>• Buff Khám Phá: Bơi Cá Heo + Thở Dưới Nước + +12% Câu Cá."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/cooking/food_seafood_soup.png
+
+et_food_swamp_stew:
+  displayname: "<dark_green><bold>Súp Hầm Đầm Lầy</bold></dark_green>"
+  material: RABBIT_STEW
+  lore:
+    - "<gray>Món hầm giàu thảo mộc giúp cơ thể kháng chịu nguyên tố."
+    - "<light_purple>• Buff Kháng Nguyên Tố: Kháng Cự + +8% Kháng Sát Thương Nguyên Tố."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/cooking/food_swamp_stew.png
+
+et_food_mushroom_noodles:
+  displayname: "<yellow><bold>Mì Nấm Thảo Mộc</bold></yellow>"
+  material: MUSHROOM_STEW
+  lore:
+    - "<gray>Tô mì nấm nóng hổi giúp định thần và hồi phục Mana nhanh."
+    - "<aqua>• Buff Ma Lực: +4.0 Mana/giây + Nhìn Đêm + Hồi Phục."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/cooking/food_mushroom_noodles.png
+
+et_food_nether_hotpot:
+  displayname: "<red><bold>Lẩu Dung Nham Địa Ngục</bold></red>"
+  material: RABBIT_STEW
+  lore:
+    - "<gray>Nồi lẩu cay nồng rực lửa nấu từ cá Địa Ngục."
+    - "<red>• Buff Kháng Nguyên Tố: Kháng Lửa + Kháng Cự + +10% Kháng Nguyên Tố."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/cooking/food_nether_hotpot.png
+
+et_food_abyssal_banquet:
+  displayname: "<gradient:#FFD700:#38BDF8><bold>Đại Tiệc Biển Sâu</bold></gradient>"
+  material: RABBIT_STEW
+  lore:
+    - "<gold>✦ Mỹ thực tuyệt đỉnh chế biến từ Cá Huyền Thoại!"
+    - "<green>• Buff Sinh Tồn tối thượng: Hồi Phục II + Hấp Thụ II + Sinh Lực II + +4.5 Mana/s."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/cooking/food_abyssal_banquet.png
+
+et_food_herb_grilled_fish:
+  displayname: "<green><bold>Cá Nướng Thảo Mộc</bold></green>"
+  material: COOKED_SALMON
+  lore:
+    - "<gray>Phi lê cá nướng thơm lừng mùi thảo dược trên Vỉ Nướng."
+    - "<green>• Buff Sinh Tồn: Hồi Phục + Kháng Cự + +1.5 Mana/s."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/cooking/food_herb_grilled_fish.png
+
+et_food_crispy_fillet:
+  displayname: "<gold><bold>Phi Lê Cá Chiên Giòn</bold></gold>"
+  material: COOKED_COD
+  lore:
+    - "<gray>Vỏ vàng giòn rụm, tiếp năng lượng tức thì cho đôi chân."
+    - "<yellow>• Buff Linh Hoạt: Tốc Độ + Đào Nhanh (Haste)."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/cooking/food_crispy_fillet.png
+
+et_food_twilight_roast:
+  displayname: "<light_purple><bold>Cá Chép Mộ Quang Nướng</bold></light_purple>"
+  material: COOKED_SALMON
+  lore:
+    - "<gray>Đặc sản Mộ Quang nướng cùng ngũ vị và thảo mộc."
+    - "<red>• Buff Chiến Đấu: Sức Mạnh + Tốc Độ + Nhìn Đêm."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/cooking/food_twilight_roast.png
+
+et_food_smoked_cave_trout:
+  displayname: "<aqua><bold>Cá Hang Xông Khói Phát Sáng</bold></aqua>"
+  material: COOKED_COD
+  lore:
+    - "<gray>Xông khói chậm cùng quả mọng phát sáng, cực hợp đi hang."
+    - "<aqua>• Buff Khám Phá: Haste II + Nhìn Đêm + +10% Câu Cá."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/cooking/food_smoked_cave_trout.png
+
+et_food_void_feast:
+  displayname: "<dark_purple><bold>Yến Tiệc Hư Không Nướng</bold></dark_purple>"
+  material: COOKED_SALMON
+  lore:
+    - "<gray>Hải sản The End tẩm ngũ vị và Quả Điệp Khúc."
+    - "<red>• Buff Chiến Đấu bậc cao: Sức Mạnh II + Tốc Độ II + Hấp Thụ II."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/cooking/food_void_feast.png

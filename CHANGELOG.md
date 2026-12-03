@@ -4,6 +4,24 @@ Mọi thay đổi đáng chú ý của plugin và server-pack **EndlessTraveler*
 
 ---
 
+## [2.3.0] - 2026-12-03
+
+### Mở Rộng Toàn Diện Hệ Thống Câu Cá & Nấu Ăn Thực Tế (Fishing & Cooking Expansion)
+- **Hệ Thống Câu Cá RPG (`FishingManager`, `FishCodexGui`, `fishing/*.yml`):**
+  - Chuyển sang **Weighted Pool Registry** cấu hình 100% bằng YAML (`fishing/rarities.yml`, `fishing/fish.yml`, `fishing/rods.yml`, `fishing/baits.yml`) với **21 loài cá** trải rộng 7 vùng nước (`River`, `Ocean`, `Swamp`, `Cave`, `Nether`, `The End`, `Special`) — bảo toàn nguyên vẹn ID cũ `et_star_fish`, `et_twilight_carp`, `et_abyss_chest` cùng cơ chế chuỗi combo, mưa, May Mắn Của Biển và hệ số ban đêm `×1.5`.
+  - **6 Cần Câu RPG có chỉ số thật** (`et_rod_traveler` → `et_rod_void`) ảnh hưởng trọng số cá hiếm, tốc độ cắn câu (trần 35%), kích thước, phẩm chất, chuyên môn vùng nước và **câu cá trong Dung Nham Nether** (`et_rod_starlight`, `et_rod_void`), đi kèm hệ thống **Nâng Cấp Cần Câu 4 nhánh** (`Fortune`, `Precision`, `Swift`, `Specialist`) tại `/et fish rod`.
+  - **5 Loại Mồi Câu** (`et_bait_basic`, `et_bait_river`, `et_bait_ocean`, `et_bait_night`, `et_bait_arcane`) tiêu hao từ tay phụ hoặc túi đồ.
+  - **Lưu PDC chuẩn** (loài cá, độ hiếm, cân nặng kg, 5 bậc phẩm chất `Poor → Pristine`, cờ `caught_valid` chống lệnh give làm tăng Codex), **Fish Codex GUI (`/et fish`, `/et fish stats`, `/et fish sell`)** bán cá động theo `Cân nặng × Phẩm chất`, lưu SQLite (`player_fishing_stats`, `player_fish_codex`).
+- **Hệ Thống Nấu Ăn Tại Trạm Thế Giới (`CookingManager`, `CookingStationManager`, `CookingGui`, `cooking/*.yml`):**
+  - Chuyển toàn bộ chế biến sang **3 Trạm Bếp 3D đặt trực tiếp trong thế giới**: **Nồi Nấu Lữ Khách (`et_station_cooking_pot`)**, **Vỉ Nướng Dã Ngoại (`et_station_grill`)** và **Thớt Sơ Chế (`et_station_cutting_board`)** — chế tạo được từ Lv.1 (hoặc mua tại `/et shop`), lưu bền vững SQLite (`et_cooking_stations`), hiển thị 3D qua `ItemDisplay` + hologram tiến trình `TextDisplay`, hoàn trả an toàn trạm & nguyên liệu khi tháo.
+  - Quy trình nấu nhiều giai đoạn lấy cảm hứng từ BreweryX (0% cồn/bia/rượu): sơ chế trên Thớt bằng **Dao Bếp (`et_cooking_tool_knife`)** giữ nguyên phẩm chất cá → đặt Nồi/Vỉ lên nguồn nhiệt (`Lửa Nhỏ` / `Lửa Vừa` / `Lửa Cao`) → đổ nước → thả nguyên liệu đúng thứ tự → canh thời gian nấu → khuấy/lật đúng số lần bằng **Muôi Bếp (`et_cooking_tool_ladle`)** → múc thành phẩm bằng Bát.
+  - **20 Công Thức** (giữ nguyên 5 món cũ `et_stew_traveler`, `et_honey_cake`, `et_dish_*` + 4 nguyên liệu sơ chế + 11 món ăn mới), **Cooking Level (Lv.1–20)** có diminishing returns theo ngày chống spam XP, **6 bậc Chất Lượng** (`Cháy Khét → Tuyệt Phẩm`), và **6 nhóm Buff Ẩm Thực bền vững qua restart** (`player_food_buffs`: Sinh Tồn, Ma Lực, Chiến Đấu, Linh Hoạt, Khám Phá, Kháng Nguyên Tố — không cộng dồn cùng nhóm, áp trần RPG & tương thích Mũ Đầu Bếp `×1.5`).
+  - Nâng cấp `/et cook` thành **Sổ Tay Nấu Ăn (Cookbook)** mở khóa dần theo Cooking Level, bổ sung `/et cooking`, `/et admin fish <reload|give>`, `/et admin cooking <reload|give>`, PlaceholderAPI (`%et_cooking_level%`, `%et_fish_codex%`, `%et_fish_caught%`), và cập nhật nhánh nhiệm vụ `LEISURE` + Shop.
+- **Tài Nguyên Oraxen (MIT & CC0-1.0):**
+  - Tích hợp 3 model 3D Blockbench trạm bếp & icon món ăn từ **Farmer's Delight** (MIT), 21 texture cá/cần câu/mồi/món ăn từ **Go Fish** (CC0-1.0), giữ nguyên 100% texture cũ không trùng lặp, và bổ sung 6 icon pixel-art 16×16 gốc.
+
+---
+
 ## [2.2.1] - 2026-12-02
 
 ### Thay Đổi Cân Bằng Lớn (Balance & Progression Overhaul)

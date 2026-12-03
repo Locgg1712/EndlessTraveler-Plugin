@@ -1,0 +1,394 @@
+# ==============================================================================
+# EndlessTraveler v2.3.0 - Fish Species Registry (21 loài cá)
+# Bảo toàn 100% ID cũ: et_star_fish, et_twilight_carp
+# ==============================================================================
+
+settings:
+  # Tỉ lệ cơ bản để lần câu trúng ra cá custom (còn lại rơi cá vanilla theo fallback an toàn)
+  custom-fish-base-chance: 0.62
+  custom-fish-max-chance: 0.92
+  # Thời gian giữ chuỗi combo (ms)
+  streak-timeout-ms: 90000
+  # Giới hạn giảm thời gian chờ cắn câu tối đa
+  max-bite-speed-reduction: 0.35
+  # Giới hạn bonus kích thước & phẩm chất tối đa
+  max-size-bonus: 0.45
+  max-quality-bonus: 0.50
+
+fish:
+  # ==================== RIVER (SÔNG SUỐI) ====================
+  et_fish_oak_carp:
+    item-id: "et_fish_oak_carp"
+    display-name: "Cá Chép Gỗ Sồi"
+    description: "Loài cá nước ngọt thân nâu ẩn mình dưới tán rừng sồi và bờ sông."
+    rarity: "COMMON"
+    category: "RIVER"
+    weight: 18.0
+    worlds: ["NORMAL"]
+    biomes: ["river", "forest", "birch", "plains", "meadow", "flower", "taiga", "cherry"]
+    time: "ANY"
+    weather: "ANY"
+    fishing-type: "WATER"
+    min-weight: 0.8
+    max-weight: 3.5
+    base-value: 25.0
+    cooking-tags: ["fish_common", "fish_river"]
+
+  et_fish_rainy_bass:
+    item-id: "et_fish_rainy_bass"
+    display-name: "Cá Vược Mưa Rào"
+    description: "Thích ngoi lên mặt nước khi trời đổ mưa rào ở sông và đồng bằng."
+    rarity: "COMMON"
+    category: "RIVER"
+    weight: 16.0
+    worlds: ["NORMAL"]
+    biomes: ["river", "plains", "forest", "meadow", "jungle", "hills", "taiga"]
+    time: "ANY"
+    weather: "ANY"
+    rain-multiplier: 1.8
+    fishing-type: "WATER"
+    min-weight: 1.2
+    max-weight: 4.8
+    base-value: 34.0
+    cooking-tags: ["fish_common", "fish_river"]
+
+  et_fish_carrot_carp:
+    item-id: "et_fish_carrot_carp"
+    display-name: "Cá Chép Hoàng Kim"
+    description: "Vảy cam rực rỡ như cà rốt chín, hoạt động mạnh vào ban ngày trên sông."
+    rarity: "UNCOMMON"
+    category: "RIVER"
+    weight: 14.0
+    worlds: ["NORMAL"]
+    biomes: ["river", "plains", "meadow", "sunflower", "savanna", "forest", "cherry"]
+    time: "DAY"
+    weather: "ANY"
+    fishing-type: "WATER"
+    min-weight: 1.5
+    max-weight: 5.2
+    base-value: 55.0
+    cooking-tags: ["fish_common", "fish_river"]
+
+  # ==================== OCEAN (ĐẠI DƯƠNG) ====================
+  et_fish_cloudy_crab:
+    item-id: "et_fish_cloudy_crab"
+    display-name: "Cua Bọt Biển"
+    description: "Loài cua vỏ trắng xanh chuyên sống dọc bờ cát và bãi biển lặng sóng."
+    rarity: "COMMON"
+    category: "OCEAN"
+    weight: 18.0
+    worlds: ["NORMAL"]
+    biomes: ["ocean", "beach", "stony_shore", "coast"]
+    time: "ANY"
+    weather: "ANY"
+    fishing-type: "WATER"
+    min-weight: 0.6
+    max-weight: 2.4
+    base-value: 30.0
+    cooking-tags: ["fish_common", "fish_ocean"]
+
+  et_fish_spikerfish:
+    item-id: "et_fish_spikerfish"
+    display-name: "Cá Gai San Hô"
+    description: "Vây lưng sắc nhọn ánh lam, thường săn mồi quanh rạn san hô đại dương."
+    rarity: "UNCOMMON"
+    category: "OCEAN"
+    weight: 14.0
+    worlds: ["NORMAL"]
+    biomes: ["ocean", "beach", "warm_ocean", "lukewarm_ocean"]
+    time: "ANY"
+    weather: "ANY"
+    fishing-type: "WATER"
+    min-weight: 1.5
+    max-weight: 6.0
+    base-value: 68.0
+    cooking-tags: ["fish_ocean"]
+
+  et_fish_icicle_fish:
+    item-id: "et_fish_icicle_fish"
+    display-name: "Cá Băng Tinh"
+    description: "Thân trong suốt như pha lê băng, ưa vùng biển lạnh và sông băng."
+    rarity: "RARE"
+    category: "OCEAN"
+    weight: 11.0
+    worlds: ["NORMAL"]
+    biomes: ["ocean", "frozen", "cold", "ice", "snowy", "taiga"]
+    time: "ANY"
+    weather: "ANY"
+    fishing-type: "WATER"
+    min-weight: 2.0
+    max-weight: 7.5
+    base-value: 115.0
+    cooking-tags: ["fish_ocean", "fish_rare"]
+
+  et_fish_blizzard_bass:
+    item-id: "et_fish_blizzard_bass"
+    display-name: "Cá Vược Bão Tuyết"
+    description: "Kẻ săn mồi lạnh giá của biển sâu băng giá, thịt săn chắc cực phẩm."
+    rarity: "EPIC"
+    category: "OCEAN"
+    weight: 9.0
+    worlds: ["NORMAL"]
+    biomes: ["deep", "ocean", "frozen", "cold", "ice", "snowy"]
+    time: "ANY"
+    weather: "ANY"
+    rain-multiplier: 1.4
+    fishing-type: "WATER"
+    min-weight: 3.5
+    max-weight: 11.0
+    base-value: 225.0
+    vault-bonus: 25.0
+    cooking-tags: ["fish_ocean", "fish_epic"]
+
+  # ==================== SWAMP (ĐẦM LẦY & RỪNG NGẬP MẶN) ====================
+  et_fish_lilyfish:
+    item-id: "et_fish_lilyfish"
+    display-name: "Cá Lá Súng"
+    description: "Ngụy trang khéo léo dưới tán lá súng xanh biếc trong đầm lầy."
+    rarity: "COMMON"
+    category: "SWAMP"
+    weight: 18.0
+    worlds: ["NORMAL"]
+    biomes: ["swamp", "mangrove", "jungle", "lush", "marsh"]
+    time: "ANY"
+    weather: "ANY"
+    fishing-type: "WATER"
+    min-weight: 0.7
+    max-weight: 2.8
+    base-value: 32.0
+    cooking-tags: ["fish_common", "fish_swamp"]
+
+  et_fish_slimefish:
+    item-id: "et_fish_slimefish"
+    display-name: "Cá Nhớt Đầm Lầy"
+    description: "Thân phủ lớp gel xanh mượt phát sáng nhẹ, giàu dưỡng chất thảo mộc."
+    rarity: "UNCOMMON"
+    category: "SWAMP"
+    weight: 14.0
+    worlds: ["NORMAL"]
+    biomes: ["swamp", "mangrove", "lush", "marsh"]
+    time: "ANY"
+    weather: "ANY"
+    fishing-type: "WATER"
+    min-weight: 1.2
+    max-weight: 4.5
+    base-value: 62.0
+    cooking-tags: ["fish_swamp"]
+
+  # ==================== CAVE (HANG ĐỘNG NGẦM) ====================
+  et_fish_bonefish:
+    item-id: "et_fish_bonefish"
+    display-name: "Cá Xương Ngầm"
+    description: "Sinh vật cổ sinh trong những hồ nước sâu dưới lòng đất (Y ≤ 54)."
+    rarity: "UNCOMMON"
+    category: "CAVE"
+    weight: 15.0
+    worlds: ["NORMAL"]
+    biomes: []
+    max-y: 54
+    time: "ANY"
+    weather: "ANY"
+    fishing-type: "WATER"
+    min-weight: 1.0
+    max-weight: 4.2
+    base-value: 70.0
+    cooking-tags: ["fish_cave"]
+
+  et_fish_terrafish:
+    item-id: "et_fish_terrafish"
+    display-name: "Cá Địa Thạch"
+    description: "Vảy cứng như đá phiến sâu, ẩn náu trong hang động sâu (Y ≤ 48)."
+    rarity: "RARE"
+    category: "CAVE"
+    weight: 11.0
+    worlds: ["NORMAL"]
+    biomes: []
+    max-y: 48
+    time: "ANY"
+    weather: "ANY"
+    fishing-type: "WATER"
+    min-weight: 2.2
+    max-weight: 7.8
+    base-value: 130.0
+    cooking-tags: ["fish_cave", "fish_rare"]
+
+  # ==================== SPECIAL (ĐẶC BIỆT & MỘ QUANG — BẢO TOÀN ID CŨ) ====================
+  et_fish_lunarfish:
+    item-id: "et_fish_lunarfish"
+    display-name: "Cá Nguyệt Ảnh"
+    description: "Chỉ hiện thân dưới ánh trăng đêm, thân ánh bạc mềm mại như sương."
+    rarity: "RARE"
+    category: "SPECIAL"
+    weight: 12.0
+    worlds: ["NORMAL"]
+    biomes: []
+    time: "NIGHT"
+    weather: "ANY"
+    fishing-type: "WATER"
+    min-weight: 2.0
+    max-weight: 6.5
+    base-value: 135.0
+    cooking-tags: ["fish_twilight", "fish_rare"]
+
+  et_star_fish:
+    item-id: "et_star_fish"
+    display-name: "Cá Ánh Sao"
+    description: "Loài cá hiếm từ Thời Gian Câu Cá — nguyên liệu cốt lõi cho Yến Tiệc Cá Ánh Sao."
+    rarity: "RARE"
+    category: "SPECIAL"
+    weight: 15.0
+    worlds: ["NORMAL", "THE_END"]
+    biomes: []
+    time: "ANY"
+    weather: "ANY"
+    fishing-type: "WATER"
+    min-weight: 1.2
+    max-weight: 5.8
+    base-value: 145.0
+    cooking-tags: ["fish_rare", "fish_star"]
+
+  et_twilight_carp:
+    item-id: "et_twilight_carp"
+    display-name: "Cá Chép Mộ Quang"
+    description: "Hải sản Sử Thi rực ánh tím hoàng hôn — ban đêm có tỷ lệ cắn câu ×1.5."
+    rarity: "EPIC"
+    category: "SPECIAL"
+    weight: 13.0
+    worlds: ["NORMAL"]
+    biomes: []
+    time: "ANY"
+    night-multiplier: 1.5
+    weather: "ANY"
+    fishing-type: "WATER"
+    min-weight: 3.5
+    max-weight: 12.0
+    base-value: 260.0
+    vault-bonus: 40.0
+    cooking-tags: ["fish_twilight", "fish_epic"]
+
+  # ==================== NETHER (ĐỊA NGỤC) ====================
+  et_fish_blackstone_trout:
+    item-id: "et_fish_blackstone_trout"
+    display-name: "Cá Hồi Đá Đen"
+    description: "Loài cá chịu nhiệt câu được ở Địa Ngục bằng cần câu kháng lửa."
+    rarity: "UNCOMMON"
+    category: "NETHER"
+    weight: 16.0
+    worlds: ["NETHER"]
+    biomes: []
+    time: "ANY"
+    weather: "ANY"
+    fishing-type: "LAVA_OR_WATER"
+    min-weight: 1.8
+    max-weight: 6.0
+    base-value: 95.0
+    cooking-tags: ["fish_nether"]
+
+  et_fish_magma_cod:
+    item-id: "et_fish_magma_cod"
+    display-name: "Cá Tuyết Dung Nham"
+    description: "Mang thân rực lửa như than hồng, thích hợp nấu Lẩu Dung Nham."
+    rarity: "RARE"
+    category: "NETHER"
+    weight: 12.0
+    worlds: ["NETHER"]
+    biomes: []
+    time: "ANY"
+    weather: "ANY"
+    fishing-type: "LAVA_OR_WATER"
+    min-weight: 2.5
+    max-weight: 8.5
+    base-value: 165.0
+    cooking-tags: ["fish_nether", "fish_rare"]
+
+  et_fish_gilded_carp:
+    item-id: "et_fish_gilded_carp"
+    display-name: "Cá Chép Dát Vàng"
+    description: "Lớp vảy vàng óng hòa cùng đá đen cổ đại của pháo đài Địa Ngục."
+    rarity: "EPIC"
+    category: "NETHER"
+    weight: 9.0
+    worlds: ["NETHER"]
+    biomes: []
+    time: "ANY"
+    weather: "ANY"
+    fishing-type: "LAVA_OR_WATER"
+    min-weight: 4.0
+    max-weight: 12.5
+    base-value: 300.0
+    vault-bonus: 60.0
+    cooking-tags: ["fish_nether", "fish_epic"]
+
+  # ==================== THE END (HƯ KHÔNG) ====================
+  et_fish_chorus_cod:
+    item-id: "et_fish_chorus_cod"
+    display-name: "Cá Tuyết Điệp Khúc"
+    description: "Sinh vật kỳ bí lơ lửng quanh các hồ nước nhân tạo tại The End."
+    rarity: "RARE"
+    category: "END"
+    weight: 14.0
+    worlds: ["THE_END"]
+    biomes: []
+    time: "ANY"
+    weather: "ANY"
+    fishing-type: "WATER"
+    min-weight: 2.0
+    max-weight: 7.0
+    base-value: 185.0
+    cooking-tags: ["fish_end", "fish_rare"]
+
+  et_fish_ender_eel:
+    item-id: "et_fish_ender_eel"
+    display-name: "Lươn Hư Không"
+    description: "Thân dài tím thẫm tỏa tia chớp Ender, nguyên liệu của Yến Tiệc Hư Không."
+    rarity: "EPIC"
+    category: "END"
+    weight: 10.0
+    worlds: ["THE_END"]
+    biomes: []
+    time: "ANY"
+    weather: "ANY"
+    fishing-type: "WATER"
+    min-weight: 3.8
+    max-weight: 11.5
+    base-value: 325.0
+    vault-bonus: 70.0
+    cooking-tags: ["fish_end", "fish_epic"]
+
+  # ==================== LEGENDARY (HUYỀN THOẠI) ====================
+  et_fish_galaxy_starfish:
+    item-id: "et_fish_galaxy_starfish"
+    display-name: "Sao Biển Ngân Hà"
+    description: "Báu vật Huyền Thoại mang ánh sáng dải ngân hà — xuất hiện vào ban đêm hoặc ở vùng nước sâu/The End."
+    rarity: "LEGENDARY"
+    category: "SPECIAL"
+    weight: 10.0
+    worlds: ["NORMAL", "THE_END"]
+    biomes: []
+    time: "ANY"
+    night-multiplier: 1.8
+    weather: "ANY"
+    fishing-type: "WATER"
+    min-weight: 5.0
+    max-weight: 18.0
+    base-value: 650.0
+    vault-bonus: 150.0
+    cooking-tags: ["fish_legendary", "fish_star"]
+
+  et_fish_dragonfish:
+    item-id: "et_fish_dragonfish"
+    display-name: "Long Ngư Hư Vô"
+    description: "Huyền thoại biển lửa và hư không — chỉ hiện diện tại Nether hoặc The End."
+    rarity: "LEGENDARY"
+    category: "END"
+    weight: 10.0
+    worlds: ["NETHER", "THE_END"]
+    biomes: []
+    time: "ANY"
+    weather: "ANY"
+    fishing-type: "LAVA_OR_WATER"
+    min-weight: 6.0
+    max-weight: 22.0
+    base-value: 750.0
+    vault-bonus: 200.0
+    cooking-tags: ["fish_legendary", "fish_nether", "fish_end"]

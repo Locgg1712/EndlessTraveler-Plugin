@@ -277,11 +277,15 @@ public class SpellManager {
                 PlayerProfile profile = plugin.getDatabaseManager().getOrLoad(player.getUniqueId(), player.getName());
                 boolean wasBelowMax = profile.getMana() < profile.getMaxMana() - 0.0001;
                 if (wasBelowMax) {
+                    double foodMana = profile.getActiveFoodManaBonus();
+                    if (plugin.getCookingManager() != null) {
+                        foodMana = Math.max(foodMana, plugin.getCookingManager().getActiveFoodManaBonus(player.getUniqueId()));
+                    }
                     double bonusRegen = plugin.getAccessoryManager().getBonusManaRegen(profile)
                             + plugin.getCompanionManager().getBonusManaRegen(profile)
                             + plugin.getElementManager().getBonusManaRegen(player, profile)
                             + plugin.getCrownManager().getBonusManaRegen(player)
-                            + profile.getActiveFoodManaBonus();
+                            + foodMana;
                     double regenStep = (baseRegen + bonusRegen) * scale;
                     profile.setMana(profile.getMana() + regenStep);
                     fullManaCycles.remove(player.getUniqueId());

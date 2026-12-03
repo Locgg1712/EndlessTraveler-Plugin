@@ -1,0 +1,95 @@
+# ==============================================================================
+# EndlessTraveler v2.3.0 - Cooking Quality & Level Progression
+# Chất lượng phản ánh trực tiếp quy trình nấu (không chỉ random thuần)
+# ==============================================================================
+
+levels:
+  max-level: 20
+  # XP cần để lên cấp L -> L+1: base-xp + (L - 1) * step-xp + (L - 1)^2 * quad-xp
+  base-xp: 80
+  step-xp: 55
+  quad-xp: 12
+  # Giảm XP theo số lần lặp cùng 1 công thức trong ngày (chống spam món rẻ)
+  daily-diminishing-returns:
+    full-xp-cooks: 3
+    half-xp-cooks: 6
+    low-xp-cooks: 10
+
+scoring:
+  # Điểm nền khi nguyên liệu hợp lệ
+  base-score: 52.0
+  # Thưởng/phạt theo độ chính xác nhiệt (LOW / MEDIUM / HIGH)
+  heat-exact-bonus: 12.0
+  heat-off-by-one-penalty: -14.0
+  heat-off-by-two-penalty: -30.0
+  # Thưởng/phạt theo thời gian nấu (min / ideal / max giây)
+  time-ideal-bonus: 14.0
+  time-acceptable-bonus: 5.0
+  time-under-penalty: -22.0
+  time-over-penalty: -25.0
+  # Đúng thứ tự thả nguyên liệu (tối đa +10, sai bị trừ -8)
+  order-correct-bonus: 10.0
+  order-wrong-penalty: -8.0
+  # Thao tác khuấy/lật đúng số lần yêu cầu
+  action-exact-bonus: 12.0
+  action-missing-penalty-each: -12.0
+  # Bonus từ cấp đầu bếp (tối đa +12 điểm, không cho cấp độ quyết định 100%)
+  level-bonus-per-above: 2.0
+  max-level-bonus: 12.0
+  level-below-penalty: -10.0
+  # Bonus mũ đầu bếp et_hat_chef (+5 điểm chất lượng)
+  chef-hat-score-bonus: 5.0
+  # Phạt nguyên liệu hỏng / kém chất lượng
+  spoiled-ingredient-penalty: -25.0
+  # Dao động tự nhiên nhẹ (+/- 4 điểm)
+  random-variance: 4.0
+
+tiers:
+  BURNT:
+    min-score: -999.0
+    display-name: "<dark_gray>Cháy Khét</dark_gray>"
+    color: "<dark_gray>"
+    buff-power-multiplier: 0.0
+    buff-duration-multiplier: 0.0
+    food-bonus: 0
+    xp-multiplier: 0.25
+  POOR:
+    min-score: 25.0
+    display-name: "<gray>Kém</gray>"
+    color: "<gray>"
+    buff-power-multiplier: 0.65
+    buff-duration-multiplier: 0.70
+    food-bonus: 0
+    xp-multiplier: 0.70
+  NORMAL:
+    min-score: 45.0
+    display-name: "<white>Thường</white>"
+    color: "<white>"
+    buff-power-multiplier: 1.0
+    buff-duration-multiplier: 1.0
+    food-bonus: 1
+    xp-multiplier: 1.0
+  GOOD:
+    min-score: 65.0
+    display-name: "<green>Tốt</green>"
+    color: "<green>"
+    buff-power-multiplier: 1.12
+    buff-duration-multiplier: 1.15
+    food-bonus: 2
+    xp-multiplier: 1.25
+  EXCELLENT:
+    min-score: 80.0
+    display-name: "<aqua>Xuất Sắc</aqua>"
+    color: "<aqua>"
+    buff-power-multiplier: 1.25
+    buff-duration-multiplier: 1.30
+    food-bonus: 3
+    xp-multiplier: 1.50
+  LEGENDARY:
+    min-score: 92.0
+    display-name: "<gold>Tuyệt Phẩm</gold>"
+    color: "<gold>"
+    buff-power-multiplier: 1.40
+    buff-duration-multiplier: 1.45
+    food-bonus: 4
+    xp-multiplier: 2.0

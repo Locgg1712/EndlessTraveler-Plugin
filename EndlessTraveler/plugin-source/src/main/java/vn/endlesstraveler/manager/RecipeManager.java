@@ -241,6 +241,61 @@ public class RecipeManager implements Listener {
                         'P', Material.PAPER
                 ), true);
 
+        // Open survival recipes for v2.3.0 World Cooking Stations, Tools & Starter Rods (unlocked from Lv.1)
+        register("et_station_cooking_pot", 1, CraftingBookCategory.MISC, "",
+                new String[]{"I I", "IBI", "ICI"},
+                Map.of(
+                        'I', Material.IRON_INGOT,
+                        'B', Material.BOWL,
+                        'C', Material.COPPER_INGOT
+                ), false);
+
+        register("et_station_grill", 1, CraftingBookCategory.MISC, "",
+                new String[]{"BBB", "I I", "ICI"},
+                Map.of(
+                        'B', Material.IRON_BARS,
+                        'I', Material.IRON_INGOT,
+                        'C', Material.COAL
+                ), false);
+
+        register("et_station_cutting_board", 1, CraftingBookCategory.MISC, "",
+                new String[]{"   ", "SSS", "PIP"},
+                Map.of(
+                        'S', Material.OAK_SLAB,
+                        'P', Material.OAK_PLANKS,
+                        'I', Material.IRON_NUGGET
+                ), false);
+
+        register("et_cooking_tool_knife", 1, CraftingBookCategory.EQUIPMENT, "",
+                new String[]{"  I", " I ", "S  "},
+                Map.of(
+                        'I', Material.IRON_INGOT,
+                        'S', Material.STICK
+                ), false);
+
+        register("et_cooking_tool_ladle", 1, CraftingBookCategory.EQUIPMENT, "",
+                new String[]{"  B", " S ", "S  "},
+                Map.of(
+                        'B', Material.BOWL,
+                        'S', Material.STICK
+                ), false);
+
+        register("et_rod_traveler", 1, CraftingBookCategory.EQUIPMENT, "",
+                new String[]{"  S", " ST", "S T"},
+                Map.of(
+                        'S', Material.STICK,
+                        'T', Material.STRING
+                ), false);
+
+        register("et_rod_hunter", 1, CraftingBookCategory.EQUIPMENT, "",
+                new String[]{"  I", " ST", "S C"},
+                Map.of(
+                        'I', Material.IRON_INGOT,
+                        'S', Material.STICK,
+                        'T', Material.STRING,
+                        'C', Material.COPPER_INGOT
+                ), false);
+
         for (Player online : Bukkit.getOnlinePlayers()) {
             PlayerProfile profile = plugin.getDatabaseManager().getOrLoad(online.getUniqueId(), online.getName());
             syncUnlockedRecipes(online, profile);

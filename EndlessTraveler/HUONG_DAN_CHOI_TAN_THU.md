@@ -1,4 +1,4 @@
-# 📖 CẨM NANG HƯỚNG DẪN CHƠI — VÔ TẬN LỮ KHÁCH (ENDLESS TRAVELER v2.2.1)
+# 📖 CẨM NANG HƯỚNG DẪN CHƠI — VÔ TẬN LỮ KHÁCH (ENDLESS TRAVELER v2.3.0)
 
 > Chào mừng bạn đến với **EndlessTraveler** — thế giới sinh tồn RPG lấy cảm hứng từ modpack *Vô Tận Lữ Khách* dành cho **100% Minecraft Vanilla Client** (không cần cài mod nặng).
 
@@ -13,7 +13,7 @@
 ## 2. 5 Phút Khởi Đầu Cho Tân Thủ
 Khi mới vào thế giới, bạn sẽ nhận ngay:
 - **Sổ Tay Vô Tận Lữ Khách (`et_handbook`):** Chuột phải (hoặc gõ `/et`) để mở toàn bộ menu nhiệm vụ, cửa hàng, phụ kiện, lò rèn, pet, ba lô...
-- **Cẩm Nang Hướng Dẫn Chơi (`et_guide_book`):** Sách 10 trang đọc trực tiếp trong game (hoặc gõ `/et guide`).
+- **Cẩm Nang Hướng Dẫn Chơi (`et_guide_book`):** Sách 12 trang đọc trực tiếp trong game (hoặc gõ `/et guide`).
 - **Bảo vệ chống mất đồ:** `Sổ Tay`, `Cẩm Nang`, `Ba Lô Lữ Khách`, **5 Chứng Nhận Chương** và **`Thánh Ấn Biên Niên Lữ Khách`** đều **không bị rơi khi chết**.
 - **Hệ Ngũ Hành ngẫu nhiên:** Hệ thống tự quay ngẫu nhiên cho bạn 1 trong 5 Hệ nguyên tố (Hỏa / Thủy / Thổ / Phong / Bóng Tối).
 - **Chọn Chủng Tộc (Origins):** Bảng chọn 9 Chủng Tộc tự bật lên sau ~1 giây — hãy đọc kỹ **Điểm Mạnh**, **Điểm Yếu** và **Chiêu thức (`Shift + F`)** trước khi chọn!
@@ -72,9 +72,19 @@ Dùng **`Shift + F`** (hoặc `/et power`) để kích hoạt kỹ năng chủ �
 - **Khoang Phụ Kiện (`/et acc`):** 4 ô Nhẫn, Dây Chuyền, Đai Đèn (phát sáng quanh người), Huy Hiệu (trần tổng: `+8 HP`, `+3 ST`, `+80 Mana`, `+20% Phép`, `5% hút máu`). Có thể chuột phải trực tiếp Phụ Kiện trên tay (ngoài rương/bàn chế tạo) để trang bị nhanh vào Sổ Tay!
 - **Lò Rèn (`/et forge`):** Dùng **Đá Tinh Luyện Dị Giới** (chỉ rơi từ Boss & Quest) để cường hóa `+1 ~ +10` (`+4% ST & Phép` mỗi cấp). Mở từ Sổ Tay rồi **click thẳng vào Vũ khí / Sách Phép trong túi đồ bên dưới** để đặt lên đe rèn (không bắt buộc cầm sẵn trên tay chính). Trần cấp mở theo Chương: **Ch I (+2) · Ch II (+3) · Ch III (+5) · Ch IV (+7) · Ch V (+10)**.
 - **Ba Lô (`/et bp`), Waystones (`/et ws`), Pet (`/et pet`):** Ba Lô mặc định **9 ô** (1 hàng, Soulbound), chuột phải thêm `et_backpack` mua ở Shop để nâng +9 ô mỗi lần tới tối đa **54 ô**; Waystones mặc định **2 ô** (`-20 Mana`), dùng thêm `Cuộn Đá Dịch Chuyển` để mở rộng +2 ô mỗi lần tới tối đa **12 ô**; Pet có Máu riêng (chết chờ 120s).
-- **Câu Cá Nâng Cấp & Nồi Nấu (`/et cook`, `/et shop`):**
-  - Câu liên tiếp trong 90 giây tạo **Chuỗi Câu (`×3`, `×5`, `×8`)**, kết hợp **Trời Mưa** và phù phép **May Mắn Của Biển** tăng tối đa **+60%** tỉ lệ rớt đồ hiếm và giảm **20%** thời gian cắn câu; ban đêm **×1.5 Cá Chép Mộ Quang** (kèm cân nặng `kg`, `+15 Mana`, `+40 Vault`); **Rương Vực Sâu** có cơ hội rớt `Bản Đồ Du Hành Thủ Lĩnh`.
-  - **Vô Tận Lữ Quán (`/et shop`):** Mở bán thêm đầy đủ **Nguyên Liệu Nấu Ăn** cho `/et cook` và **thu mua Hải Sản** giá cao.
+- **Câu Cá RPG (`/et fish`):**
+  - **21 loài cá** phân bổ theo **7 vùng nước**: `Sông Suối`, `Đại Dương`, `Đầm Lầy`, `Hang Động (Y ≤ 54)`, `Nether` (dùng cần chịu nhiệt câu trực tiếp trong **Dung Nham**!), `The End` và `Đặc Biệt` (Ban Đêm / Mưa).
+  - **6 Cần Câu RPG** (`Cần Câu Lữ Khách` → `Cần Câu Hư Không`) có chỉ số thật (tăng trọng số cá hiếm, tốc độ cắn câu trần 35%, cân nặng, phẩm chất, chuyên môn vùng nước) và nâng cấp **4 nhánh** (`Tài Lộc`, `Tinh Xảo`, `Nhanh Nhạy`, `Chuyên Biệt`) tại **`/et fish rod`**.
+  - **5 Loại Mồi Câu** (đặt ở **Tay Phụ** hoặc túi đồ, tự tiêu hao 1 mồi mỗi lần câu trúng cá).
+  - Câu liên tiếp trong 90 giây tạo **Chuỗi Combo (`×3/+10%`, `×5/+20%`, `×8/+30%`)**, cộng **Trời Mưa (`+15%`)** và **May Mắn Của Biển (`+5%/cấp`)**; ban đêm **×1.5 Cá Chép Mộ Quang**.
+  - Mỗi con cá có **Cân nặng (kg)** và **5 bậc Phẩm chất** (`Kém → Hoàn Hảo`) lưu trên vật phẩm — bán giá động tại **`/et fish sell`** hoặc mang đi nấu ăn để tăng điểm chất lượng món ăn!
+- **Nấu Ăn Thực Tế Tại 3 Trạm Bếp 3D (`/et cook` & `/et cooking`):**
+  - Mở **`/et cook`** để xem **Sổ Tay Nấu Ăn (Cookbook)** mở khóa dần theo **Cooking Level (Lv.1–20)** (20 công thức).
+  - Chế tạo (hoặc mua tại `/et shop`) **3 Trạm Bếp 3D**:
+    1. **Thớt Sơ Chế (`et_station_cutting_board`)**: đặt xuống → chuột phải thả cá/rau → chuột phải bằng **Dao Bếp (`et_cooking_tool_knife`)** để sơ chế (giữ nguyên phẩm chất cá gốc!).
+    2. **Nồi Nấu Lữ Khách (`et_station_cooking_pot`)**: đặt phía trên nguồn nhiệt (`Đuốc/Đèn` = Lửa Nhỏ · `Lửa Trại` = Lửa Vừa · `Lửa Linh Hồn/Magma` = Lửa Cao) → đổ nước (Xô/Chai Nước) → thả nguyên liệu đúng thứ tự → tay không chuột phải để đun → dùng **Muôi Bếp (`et_cooking_tool_ladle`)** khuấy đúng số lần → dùng **Bát Gỗ** múc món khi chín tới.
+    3. **Vỉ Nướng Dã Ngoại (`et_station_grill`)**: đặt trên nguồn nhiệt → thả nguyên liệu → tay không nướng → dùng **Muôi Bếp** lật món → tay không lấy món khi chín tới.
+  - Phẩm chất món ăn (`Cháy Khét → Tuyệt Phẩm`) dựa vào độ chuẩn lửa, thời gian, thứ tự nguyên liệu, thao tác khuấy/lật và chất lượng nguyên liệu; kích hoạt **6 nhóm Buff bền vững** (`Sinh Tồn`, `Ma Lực`, `Chiến Đấu`, `Linh Hoạt`, `Khám Phá`, `Kháng Nguyên Tố`, tương thích Mũ Đầu Bếp `×1.5` thời lượng).
 
 ---
 
@@ -96,7 +106,9 @@ Dùng **`Shift + F`** (hoặc `/et power`) để kích hoạt kỹ năng chủ �
 /et progress    Xem % Tiến Trình, 18 Boss đã hạ & trang bị
 /et acc         Mở Khoang Phụ Kiện 4 ô & Hợp Thành Thánh Ấn Biên Niên
 /et forge       Mở Lò Rèn Cường Hóa (+1 ~ +10, khóa theo Chương)
-/et cook        Mở Nồi Nấu Lữ Khách
+/et fish        Mở Fish Codex, hướng dẫn câu cá, nâng cấp Cần (/et fish rod) & bán cá (/et fish sell)
+/et cook        Mở Sổ Tay Nấu Ăn (mở khóa dần theo Cooking Level)
+/et cooking     Xem cấp Đầu Bếp (Cooking Level), XP & buff món ăn đang chạy
 /et pet         Quản lý Bạn Đồng Hành
 /et bp          Mở Ba Lô Lữ Khách (9 → tối đa 54 ô Soulbound)
 /et ws          Mở Đá Dịch Chuyển Waystones (2 → tối đa 12 ô)
