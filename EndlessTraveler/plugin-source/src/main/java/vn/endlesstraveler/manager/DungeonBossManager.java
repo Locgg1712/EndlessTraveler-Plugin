@@ -1007,11 +1007,12 @@ public class DungeonBossManager {
         String bossName = spec != null ? spec.displayName() : bossId;
         String prettyStruct = prettifyStruct(structKey);
 
-        player.showTitle(Title.title(
-                plugin.getMessages().parse("<red><bold>⚔ THỦ LĨNH HẦM NGỤC</bold></red>"),
-                plugin.getMessages().parse(bossName + " <gray>canh giữ</gray> <gold>" + prettyStruct + "</gold>"),
-                Title.Times.times(Duration.ofMillis(350), Duration.ofSeconds(3), Duration.ofMillis(600))
-        ));
+        plugin.getMessages().showCompactBanner(
+                player,
+                "<red>⚔ " + bossName + " <dark_gray>·</dark_gray> <gold>" + prettyStruct + "</gold>",
+                vn.endlesstraveler.config.MessageManager.CHAPTER_FONT,
+                Duration.ofMillis(350), Duration.ofSeconds(3), Duration.ofMillis(600)
+        );
         player.playSound(near, Sound.EVENT_RAID_HORN, 1.2f, 0.9f);
         plugin.getMessages().send(player, "dungeon-boss-triggered", Map.of(
                 "boss", bossName,

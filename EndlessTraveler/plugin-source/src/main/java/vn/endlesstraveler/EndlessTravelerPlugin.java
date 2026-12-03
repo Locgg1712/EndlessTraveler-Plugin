@@ -89,6 +89,7 @@ public class EndlessTravelerPlugin extends JavaPlugin {
         pm.registerEvents(combatManager, this);
         pm.registerEvents(companionManager, this);
         pm.registerEvents(backpackManager, this);
+        pm.registerEvents(waystoneManager, this);
         pm.registerEvents(elementManager, this);
         pm.registerEvents(originManager, this);
         pm.registerEvents(recipeManager, this);

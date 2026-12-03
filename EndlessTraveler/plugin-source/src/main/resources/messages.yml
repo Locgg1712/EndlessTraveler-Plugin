@@ -110,12 +110,19 @@ waystone-deleted: "<yellow>Đã xóa Đá Dịch Chuyển <white>%name%</white>.
 waystone-teleported: "<aqua>✦ Đã dịch chuyển tới <gold>%name%</gold> (-20 Mana)!"
 waystone-expanded: "<green>★ Đã hợp nhất Cuộn Đá Dịch Chuyển! Sức chứa Waystones hiện tại: <aqua>%slots%/%max% điểm</aqua>."
 waystone-max-size: "<gold>✦ Waystones đã đạt giới hạn tối đa <aqua>%max% điểm</aqua>!"
+waystone-rename-prompt: "<yellow>✏ Hãy gõ <aqua>tên mới</aqua> cho điểm <white>%name%</white> vào khung chat (tối đa 32 ký tự · gõ <red>huy</red> để hủy):"
+waystone-save-name-prompt: "<yellow>✏ Hãy gõ <aqua>tên muốn đặt</aqua> cho tọa độ đang đứng vào khung chat (tối đa 32 ký tự · gõ <red>huy</red> để hủy):"
+waystone-renamed: "<green>✔ Đã đổi tên Waystone <white>%old%</white> → <aqua>%new%</aqua>!"
+waystone-rename-cancelled: "<gray>Đã hủy thao tác đặt/đổi tên Waystone."
+waystone-invalid-name: "<red>Tên Waystone không hợp lệ! Hãy nhập tên từ 1–%max% ký tự (không chứa thẻ HTML hay dấu '=')."
+waystone-duplicate-name: "<red>Đã có điểm Waystone mang tên <yellow>%name%</yellow>! Hãy chọn tên khác."
+waystone-not-found: "<red>Không tìm thấy điểm Waystone cần đổi tên!"
 backpack-expanded: "<green>★ Đã mở rộng Ba Lô Lữ Khách! Sức chứa hiện tại: <gold>%rows% hàng (%slots%/%max% ô)</gold>."
 backpack-max-size: "<gold>✦ Ba Lô Lữ Khách đã đạt giới hạn tối đa <yellow>%max% ô (6 hàng)</yellow>!"
 
 origin-chosen: "<green>✔ Bạn đã chọn Chủng Tộc %origin%! <gray>Dùng <yellow>Shift + F</yellow> hoặc <yellow>/et power</yellow> để kích hoạt: <gold>%active%</gold>."
 origin-power-cooldown: "<yellow>Kỹ năng Chủng Tộc đang hồi: còn <red>%seconds%s</red>."
-human-no-active: "<aqua>✦ Nhân Loại không dùng kỹ năng chủ động — sức mạnh của bạn là <gold>Tiềm Năng Song Hệ</gold>! Dùng <light_purple>Ngọc Luân Hồi</light_purple> để sở hữu cùng lúc 2 Hệ Nguyên Tố."
+human-no-active: "<aqua>✦ Nhân Loại không dùng kỹ năng chủ động — sức mạnh của bạn là <gold>Tiềm Năng Song Hệ</gold>! Dùng <light_purple>Ngọc Đổi Nguyên Tố</light_purple> để sở hữu cùng lúc 2 Hệ Nguyên Tố."
 origin-diet-avian: "<red>Điểu Nhân ăn chay! Thịt khiến bạn bị Đói cồn cào."
 origin-diet-arachnid: "<red>Nhện Nhân là loài ăn thịt! Đồ thực vật không hợp khẩu vị của bạn."
 
@@ -126,7 +133,7 @@ element-dual-changed: "<gold>★ Tiềm Năng Song Hệ thức tỉnh: %elements
 element-advantage: "<green>▲ Khắc chế Nguyên Tố: %atk% <white>gây</white> <gold>%pct%</gold> <white>sát thương lên</white> %def%!"
 element-disadvantage: "<red>▼ Bị khắc chế Nguyên Tố: %atk% <white>chỉ gây</white> <yellow>%pct%</yellow> <white>sát thương lên</white> %def%!"
 
-rebirth-missing-orb: "<red>Bạn cần có <light_purple>Ngọc Luân Hồi (et_orb_rebirth)</light_purple> trong túi đồ! <gray>(Công thức 3x3: A-D-A / B-E-B / A-D-A với A=Thạch Anh, D=Kim Cương, B=Bột Quỷ Lửa, E=Mắt Ender)"
+rebirth-missing-orb: "<red>Bạn cần có <light_purple>Ngọc Đổi Nguyên Tố</light_purple> trong túi đồ! <gray>(Mua tại /et shop hoặc chế tạo 3x3: A-D-A / B-E-B / A-D-A với A=Thạch Anh, D=Kim Cương, B=Bột Quỷ Lửa, E=Mắt Ender)"
 
 market-listed: "<green>✔ Đã đăng bán <yellow>%item%</yellow> lên Shop 2 với giá <gold>%price%</gold>!"
 market-bought: "<green>✔ Đã mua <yellow>%item%</yellow> từ <aqua>%seller%</aqua> với giá <gold>%price%</gold>!"

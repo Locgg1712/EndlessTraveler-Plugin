@@ -69,9 +69,9 @@ public class GuideBookGui {
                                 + "<black>Bóng Tối > Thổ/Phong"
                 ),
                 page(plugin,
-                        "<dark_purple><bold>4. NGỌC LUÂN HỒI & THÁNH ẤN</bold></dark_purple>\n"
+                        "<dark_purple><bold>4. NGỌC ĐỔI NGUYÊN TỐ & THÁNH ẤN</bold></dark_purple>\n"
                                 + "<dark_gray>------------------</dark_gray>\n"
-                                + "<black>Chế tạo <dark_purple>Ngọc Luân Hồi</dark_purple> trên Bàn 3x3 để đổi Tộc & Hệ:\n"
+                                + "<black>Chế tạo <dark_purple>Ngọc Đổi Nguyên Tố</dark_purple> trên Bàn 3x3 để quay Hệ mới (Human mở Song Hệ):\n"
                                 + "<dark_blue>A-D-A / B-E-B / A-D-A</dark_blue>\n"
                                 + "<dark_gray>(A=Thạch Anh, D=Kim Cương, B=Bột Blaze, E=Mắt Ender)\n\n"
                                 + "<dark_green><bold>Chứng Nhận Chương:</bold></dark_green>\n"

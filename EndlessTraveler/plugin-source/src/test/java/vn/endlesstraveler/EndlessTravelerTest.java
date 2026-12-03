@@ -560,4 +560,26 @@ class EndlessTravelerTest {
         assertTrue(oldShop.getConfigurationSection("shop").getKeys(false).size() >= 220);
         assertFalse(ConfigManager.mergeShopDefaults(oldShop, defShop), "Lần gọi merge thứ hai không được còn dirty.");
     }
+
+    @Test
+    void waystoneSanitizationAndRenamePreservesOrderAndBlocksDuplicates() {
+        assertEquals("Nhà Chính", WaystoneManager.sanitizeWaystoneName("  <gold>Nhà   Chính</gold>  "));
+        assertEquals("Cổng Nether", WaystoneManager.sanitizeWaystoneName("Cổng=Nether\n"));
+        assertTrue(WaystoneManager.sanitizeWaystoneName("A".repeat(50)).length() <= WaystoneManager.MAX_NAME_LENGTH);
+        assertEquals("", WaystoneManager.sanitizeWaystoneName("<red>   ===\n</red>"));
+
+        Map<String, String> waystones = new LinkedHashMap<>();
+        waystones.put("Điểm 1 (plains)", "world,10,64,20,0,0");
+        waystones.put("Điểm 2 (forest)", "world,100,70,-50,0,0");
+        waystones.put("Điểm 3 (desert)", "world,-200,68,300,0,0");
+
+        assertTrue(WaystoneManager.renameWaystoneInMap(waystones, "Điểm 2 (forest)", "Nhà Chính"));
+        assertEquals(List.of("Điểm 1 (plains)", "Nhà Chính", "Điểm 3 (desert)"), new ArrayList<>(waystones.keySet()),
+                "Đổi tên Waystone phải giữ nguyên đúng thứ tự vị trí ô.");
+        assertEquals("world,100,70,-50,0,0", waystones.get("Nhà Chính"));
+
+        assertFalse(WaystoneManager.renameWaystoneInMap(waystones, "Điểm 1 (plains)", "nhà chính"),
+                "Không được đổi tên trùng với Waystone khác (không phân biệt hoa thường).");
+        assertFalse(WaystoneManager.renameWaystoneInMap(waystones, "Không tồn tại", "Test"));
+    }
 }

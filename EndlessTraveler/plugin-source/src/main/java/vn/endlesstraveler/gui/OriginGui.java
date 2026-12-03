@@ -31,7 +31,7 @@ public class OriginGui {
                         "<gray>Hệ hiện tại: " + elemDisplay,
                         "<gray>Nội tại: <aqua>" + elem.passiveSummary() + "</aqua>",
                         "<gray>Khắc chế: " + elem.strongAgainstText(),
-                        "<gold>✦ Chủng tộc Nhân Loại có Tiềm Năng Song Hệ (2 Nguyên Tố) khi dùng Ngọc Luân Hồi!</gold>",
+                        "<gold>✦ Chủng tộc Nhân Loại có Tiềm Năng Song Hệ (2 Nguyên Tố) khi dùng Ngọc Đổi Nguyên Tố!</gold>",
                         "",
                         "<yellow>▸ Hãy chọn 1 trong 9 Chủng Tộc bên dưới!"
                 ), true), null);
@@ -92,7 +92,7 @@ public class OriginGui {
             oLore.add("<gold>✦ Tiềm Năng Song Hệ (Nội Tại — Không dùng Shift+F)</gold>");
             oLore.add("  <gray>" + origin.activeDesc());
             oLore.add("");
-            oLore.add("<dark_gray>(Click vào Ngọc Luân Hồi bên phải để chọn 2 Hệ Nguyên Tố)");
+            oLore.add("<dark_gray>(Click vào Ngọc Đổi Nguyên Tố bên phải để thức tỉnh/quay Song Hệ)");
         } else {
             oLore.add("<aqua>⚡ Kỹ năng (<yellow>Shift+F</yellow> hoặc <yellow>/et power</yellow>):");
             oLore.add("  <gold>" + origin.activeName() + " <dark_gray>(" + origin.activeManaCost() + " Mana | " + origin.activeCooldownSec() + "s)</dark_gray>");
@@ -114,7 +114,7 @@ public class OriginGui {
             eLore.add("<gray>Nội tại Phụ: <aqua>" + secElem.passiveSummary() + "</aqua>");
             eLore.add("<gold>✦ Đang kích hoạt Song Hệ (hưởng khắc chế tốt nhất từ cả 2 Hệ!)</gold>");
         } else if (origin == OriginType.HUMAN) {
-            eLore.add("<yellow>✦ Bạn là Nhân Loại — hãy dùng Ngọc Luân Hồi để thức tỉnh thêm Hệ thứ 2!</yellow>");
+            eLore.add("<yellow>✦ Bạn là Nhân Loại — hãy dùng Ngọc Đổi Nguyên Tố để thức tỉnh thêm Hệ thứ 2!</yellow>");
         }
         eLore.add("");
         eLore.add("<green>▲ Khắc chế mạnh (" + elem.plainName() + "): " + elem.strongAgainstText());
@@ -130,14 +130,15 @@ public class OriginGui {
         boolean hasOrb = plugin.getOriginManager().hasRebirthOrb(player);
         menu.setItem(15, MenuHolder.makeIcon(plugin,
                 plugin.getOraxenHook().createGuiIcon("et_orb_rebirth", Material.AMETHYST_SHARD),
-                "<gradient:#FF66FF:#55FFFF><bold>🔮 Ngọc Luân Hồi Tộc & Hệ</bold></gradient>",
+                "<gradient:#FF66FF:#55FFFF><bold>🔮 Ngọc Đổi Nguyên Tố</bold></gradient>",
                 List.of(
+                        "<gray>Chỉ dùng để quay ngẫu nhiên Hệ Nguyên Tố (không đổi Chủng Tộc).",
                         "<gray>Chế tạo trên Bàn Chế Tạo (3x3):",
                         "  <light_purple>A - D - A</light_purple>   <dark_gray>(A = Mảnh Thạch Anh, D = Kim Cương)</dark_gray>",
                         "  <gold>B - E - B</gold>   <dark_gray>(B = Bột Quỷ Lửa, E = Mắt Ender)</dark_gray>",
                         "  <light_purple>A - D - A</light_purple>",
                         "",
-                        hasOrb ? "<green>✔ Bạn đang có Ngọc Luân Hồi! Click để sử dụng." : "<red>✖ Bạn chưa có Ngọc Luân Hồi trong túi đồ."
+                        hasOrb ? "<green>✔ Bạn đang có Ngọc Đổi Nguyên Tố! Click để sử dụng." : "<red>✖ Bạn chưa có Ngọc Đổi Nguyên Tố trong túi đồ."
                 ), hasOrb), (p, c) -> {
             if (plugin.getOriginManager().hasRebirthOrb(p)) {
                 p.playSound(p.getLocation(), Sound.UI_BUTTON_CLICK, 0.8f, 1.1f);

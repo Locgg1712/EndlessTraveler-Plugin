@@ -323,8 +323,8 @@ public class ShopGui {
                 out.add("<gray>• Dịch chuyển tiêu tốn <aqua>20 Mana</aqua> (Hồi 15 giây).");
             }
             case "et_orb_rebirth" -> {
-                out.add("<light_purple><bold>✦ Ngọc Luân Hồi Tộc & Hệ</bold></light_purple>");
-                out.add("<gray>Chuột phải mở bảng đổi <aqua>Chủng Tộc (Origins)</aqua> hoặc quay ngẫu nhiên <gold>Hệ Ngũ Hành</gold>.");
+                out.add("<light_purple><bold>✦ Ngọc Đổi Nguyên Tố</bold></light_purple>");
+                out.add("<gray>Chuột phải mở bảng quay ngẫu nhiên <gold>Hệ Ngũ Hành</gold> (không đổi Chủng Tộc).");
                 out.add("<gold>✦ Nhân Loại (Human): Viên đầu tiên thức tỉnh ngẫu nhiên Hệ 2; từ viên 2 chọn quay ngẫu nhiên Hệ 1, Hệ 2 hoặc cả 2!</gold>");
             }
             case "et_abyss_chest" -> {
@@ -488,7 +488,7 @@ public class ShopGui {
             case "et_mana_elixir" -> out.add("<aqua>• Chuột phải uống hồi ngay +60 Mana trong giao tranh</aqua>");
             case "et_backpack" -> out.add("<green>• Chuột phải để mở rộng Ba Lô thêm +9 ô (tối đa 54 ô)</green>");
             case "et_waystone_scroll" -> out.add("<aqua>• Chuột phải để mở rộng thêm +2 điểm Waystone (tối đa 12 điểm)</aqua>");
-            case "et_orb_rebirth" -> out.add("<light_purple>• Đổi Chủng Tộc / Quay Hệ Ngũ Hành (Human mở Song Hệ)</light_purple>");
+            case "et_orb_rebirth" -> out.add("<light_purple>• Quay ngẫu nhiên Hệ Ngũ Hành (Human mở & quay Song Hệ)</light_purple>");
             case "et_abyss_chest" -> out.add("<gold>• Mở nhận 2–5 Xu + Đá Tinh Luyện / Linh Dịch + 25% rơi Phụ Kiện</gold>");
             case "et_herb_vital" -> out.add("<green>• Thảo dược nấu Canh Thảo Dược & Yến Tiệc tại /et cook</green>");
             case "et_stew_traveler" -> out.add("<green>• Buff ăn ngay: Hồi Phục I (5 phút) + Bảo Hòa (20s)</green>");

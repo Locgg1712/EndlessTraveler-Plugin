@@ -72,7 +72,30 @@ public class EndlessTravelerCommand implements CommandExecutor, TabCompleter {
             case "top" -> LeaderboardGui.open(plugin, player, "BOSSES");
             case "progress", "stats", "tientrinh" -> ProgressGui.open(plugin, player, 0);
             case "backpack", "bp" -> plugin.getBackpackManager().open(player);
-            case "waystone", "ws" -> WaystoneGui.open(plugin, player);
+            case "waystone", "ws" -> {
+                if (args.length >= 2 && (args[1].equalsIgnoreCase("save") || args[1].equalsIgnoreCase("luu"))) {
+                    if (args.length < 3) {
+                        plugin.getWaystoneManager().promptSaveWithName(player);
+                    } else {
+                        String customName = String.join(" ", Arrays.copyOfRange(args, 2, args.length));
+                        plugin.getWaystoneManager().saveCurrentLocation(player, customName);
+                    }
+                } else if (args.length >= 2 && (args[1].equalsIgnoreCase("rename") || args[1].equalsIgnoreCase("doiten"))) {
+                    if (args.length < 4) {
+                        plugin.getMessages().sendRaw(player, "<yellow>Cú pháp: /et ws rename <số thứ tự 1-12> <tên mới> (hoặc Shift+Chuột trái trong /et ws)");
+                    } else {
+                        try {
+                            int idx = Integer.parseInt(args[2]);
+                            String newName = String.join(" ", Arrays.copyOfRange(args, 3, args.length));
+                            plugin.getWaystoneManager().renameWaystoneByIndex(player, idx, newName);
+                        } catch (NumberFormatException e) {
+                            plugin.getMessages().sendRaw(player, "<red>Số thứ tự Waystone phải là số nguyên (1..12)!");
+                        }
+                    }
+                } else {
+                    WaystoneGui.open(plugin, player);
+                }
+            }
             case "ritual", "nghithuc" -> plugin.getDungeonBossManager().tryPerformRitualFromCommand(player);
             case "origin", "toc", "element", "he" -> OriginGui.openProfile(plugin, player);
             case "power", "skill" -> plugin.getOriginManager().triggerActivePower(player);
@@ -289,6 +312,18 @@ public class EndlessTravelerCommand implements CommandExecutor, TabCompleter {
         }
         if (args.length == 2 && (args[0].equalsIgnoreCase("sell") || args[0].equalsIgnoreCase("dangban"))) {
             return filter(List.of("100", "500", "1000", "5000", "10000"), args[1]);
+        }
+        if ((args[0].equalsIgnoreCase("waystone") || args[0].equalsIgnoreCase("ws"))) {
+            if (args.length == 2) {
+                return filter(List.of("save", "rename"), args[1]);
+            }
+            if (args.length == 3 && args[1].equalsIgnoreCase("rename") && sender instanceof Player p) {
+                PlayerProfile prof = plugin.getDatabaseManager().getOrLoad(p.getUniqueId(), p.getName());
+                int count = plugin.getWaystoneManager().getWaystones(prof).size();
+                List<String> nums = new ArrayList<>();
+                for (int i = 1; i <= count; i++) nums.add(String.valueOf(i));
+                return filter(nums, args[2]);
+            }
         }
         if (args.length == 2 && args[0].equalsIgnoreCase("admin") && sender.hasPermission("endlesstraveler.admin")) {
             return filter(List.of("reload", "give", "summon", "worldboss", "unlock", "coins", "setorigin", "setelement", "fixend"), args[1]);

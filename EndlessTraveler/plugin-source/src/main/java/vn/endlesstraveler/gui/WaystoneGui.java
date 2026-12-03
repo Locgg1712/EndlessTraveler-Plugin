@@ -27,26 +27,36 @@ public class WaystoneGui {
                                 ? "<gray>Mở rộng: <aqua>Dùng thêm Cuộn Đá Dịch Chuyển (+2 ô)</aqua>"
                                 : "<green>✔ Đã mở khóa toàn bộ 12 ô!",
                         "",
-                        "<green>▸ Click để lưu vị trí đang đứng!"
-                ), true), (p, c) -> {
-            plugin.getWaystoneManager().saveCurrentLocation(p);
-            open(plugin, p);
+                        "<green>▸ Chuột trái: Lưu nhanh (tên tự động)</green>",
+                        "<yellow>▸ Shift + Chuột trái: Lưu & đặt tên tùy ý</yellow>",
+                        "<dark_gray>Lệnh nhanh: /et ws save <tên> | /et ws rename <số> <tên></dark_gray>"
+                ), true), (p, click) -> {
+            if (click == ClickType.SHIFT_LEFT || click == ClickType.SHIFT_RIGHT) {
+                plugin.getWaystoneManager().promptSaveWithName(p);
+            } else {
+                plugin.getWaystoneManager().saveCurrentLocation(p);
+                open(plugin, p);
+            }
         });
 
         int[] slots = {10, 11, 12, 13, 14, 15, 19, 20, 21, 22, 23, 24};
         for (int i = 0; i < slots.length; i++) {
             if (i < entries.size()) {
                 WaystoneManager.WaystoneEntry e = entries.get(i);
+                int displayIndex = i + 1;
                 menu.setItem(slots[i], MenuHolder.makeIcon(plugin, Material.ENDER_PEARL,
-                        "<aqua><bold>" + e.name() + "</bold></aqua>",
+                        "<aqua><bold>#" + displayIndex + " · " + e.name() + "</bold></aqua>",
                         List.of(
                                 "<gray>Thế giới: <white>" + e.world() + "</white>",
                                 "<gray>Tọa độ: <yellow>" + (int) e.x() + ", " + (int) e.y() + ", " + (int) e.z() + "</yellow>",
                                 "",
                                 "<green>▸ Chuột trái: Dịch chuyển (20 Mana)</green>",
+                                "<yellow>▸ Shift + Chuột trái: Đổi tên điểm này</yellow>",
                                 "<red>▸ Chuột phải: Xóa điểm này</red>"
                         ), true), (p, click) -> {
-                    if (click == ClickType.RIGHT || click == ClickType.SHIFT_RIGHT) {
+                    if (click == ClickType.SHIFT_LEFT || click == ClickType.MIDDLE) {
+                        plugin.getWaystoneManager().promptRename(p, e.name());
+                    } else if (click == ClickType.RIGHT || click == ClickType.SHIFT_RIGHT) {
                         plugin.getWaystoneManager().deleteWaystone(p, e.name());
                         open(plugin, p);
                     } else {

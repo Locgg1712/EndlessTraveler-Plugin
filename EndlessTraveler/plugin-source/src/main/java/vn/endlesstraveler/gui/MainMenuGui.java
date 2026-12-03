@@ -76,13 +76,13 @@ public class MainMenuGui {
         });
 
         menu.setItem(15, MenuHolder.makeIcon(plugin, elem.icon(),
-                "<gold><bold>✨ Ngũ Hành (MU) & Luân Hồi</bold></gold>",
+                "<gold><bold>✨ Ngũ Hành (MU) & Đổi Hệ</bold></gold>",
                 List.of(
-                        "<gray>Hệ hiện tại: " + elem.coloredName(),
+                        "<gray>Hệ hiện tại: " + plugin.getElementManager().formatElementsDisplay(player, profile),
                         "<gray>Khắc chế: " + elem.strongAgainstText(),
-                        "<gray>Chế tạo <light_purple>Ngọc Luân Hồi</light_purple> để đổi Tộc/Hệ.",
+                        "<gray>Dùng <light_purple>Ngọc Đổi Nguyên Tố</light_purple> để quay Hệ mới (Human mở Song Hệ).",
                         "",
-                        "<yellow>▸ Click để xem bảng Ngũ Hành & Tái Sinh"
+                        "<yellow>▸ Click để xem bảng Ngũ Hành & Đổi Nguyên Tố"
                 ), false), (p, c) -> {
             p.playSound(p.getLocation(), Sound.UI_BUTTON_CLICK, 0.7f, 1.1f);
             if (plugin.getOriginManager().hasRebirthOrb(p)) {

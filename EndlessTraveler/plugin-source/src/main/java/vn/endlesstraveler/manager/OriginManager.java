@@ -101,13 +101,14 @@ public class OriginManager implements Listener {
         player.playSound(player.getLocation(), Sound.UI_TOAST_CHALLENGE_COMPLETE, 0.9f, 1.15f);
         player.getWorld().spawnParticle(Particle.END_ROD, player.getLocation().add(0, 1.2, 0), 36, 0.7, 0.8, 0.7, 0.05);
         String subtitle = origin == OriginType.HUMAN
-                ? "<gray>Nội tại độc quyền: <gold>Tiềm Năng Song Hệ (2 Nguyên Tố)</gold></gray>"
-                : "<gray>Kỹ năng kích hoạt (<yellow>Shift+F</yellow>): " + origin.activeName() + "</gray>";
-        player.showTitle(Title.title(
-                plugin.getMessages().parse(origin.coloredName()),
-                plugin.getMessages().parse(subtitle),
-                Title.Times.times(Duration.ofMillis(300), Duration.ofMillis(2600), Duration.ofMillis(600))
-        ));
+                ? "<gold>Song Hệ (2 Nguyên Tố)</gold>"
+                : "<gray>Shift+F: <yellow>" + origin.activeName() + "</yellow></gray>";
+        plugin.getMessages().showCompactBanner(
+                player,
+                origin.coloredName() + " <dark_gray>·</dark_gray> " + subtitle,
+                vn.endlesstraveler.config.MessageManager.CHAPTER_FONT,
+                Duration.ofMillis(300), Duration.ofMillis(2600), Duration.ofMillis(600)
+        );
         plugin.getMessages().send(player, "origin-chosen", Map.of(
                 "origin", origin.coloredName(),
                 "active", origin.activeName()

@@ -337,11 +337,12 @@ et_waystone_scroll:
       - endlesstraveler/keys/waystone_scroll.png
 
 et_orb_rebirth:
-  displayname: "<gradient:#FF66FF:#55FFFF><bold>Ngọc Luân Hồi Tộc & Hệ</bold></gradient>"
+  displayname: "<gradient:#FF66FF:#55FFFF><bold>Ngọc Đổi Nguyên Tố</bold></gradient>"
   material: AMETHYST_SHARD
   lore:
-    - "<gray>Viên ngọc cổ chứa năng lượng tái sinh huyết thống và ngũ hành."
-    - "<yellow>▸ Chuột phải để mở Giao Diện Đổi Chủng Tộc hoặc Đổi Hệ Nguyên Tố!"
+    - "<gray>Viên ngọc cổ chứa năng lượng luân chuyển Ngũ Hành."
+    - "<yellow>▸ Chuột phải để quay ngẫu nhiên Hệ Nguyên Tố (không đổi Chủng Tộc)!"
+    - "<gold>✦ Nhân Loại (Human): Viên 1 mở Hệ 2; từ viên 2 chọn quay 1 trong 2 hoặc cả 2 Hệ."
     - "<aqua>✦ Chế tạo: 4 Mảnh Thạch Anh + 2 Kim Cương + 2 Bột Quỷ Lửa + 1 Mắt Ender"
   Pack:
     generate_model: true

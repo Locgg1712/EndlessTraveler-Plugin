@@ -1,15 +1,22 @@
 package vn.endlesstraveler.config;
 
+import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.TextDecoration;
 import net.kyori.adventure.text.minimessage.MiniMessage;
+import net.kyori.adventure.title.Title;
 import org.bukkit.command.CommandSender;
+import org.bukkit.entity.Player;
 
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
 public class MessageManager {
+    public static final Key CHAPTER_FONT = Key.key("endlesstraveler", "chapter_title");
+    public static final Key REGION_FONT = Key.key("endlesstraveler", "region_title");
+
     private static final MiniMessage MM = MiniMessage.miniMessage();
     private final ConfigManager configManager;
 
@@ -20,6 +27,22 @@ public class MessageManager {
     public Component parse(String raw) {
         if (raw == null || raw.isEmpty()) return Component.empty();
         return MM.deserialize(raw).decorationIfAbsent(TextDecoration.ITALIC, TextDecoration.State.FALSE);
+    }
+
+    public Component parseCompact(String raw, Key font) {
+        if (raw == null || raw.isEmpty()) return Component.empty();
+        String stripped = raw.replace("<bold>", "").replace("</bold>", "");
+        return parse(stripped).font(font != null ? font : CHAPTER_FONT);
+    }
+
+    public void showCompactBanner(Player player, String miniMessageText, Key font,
+                                  Duration fadeIn, Duration stay, Duration fadeOut) {
+        if (player == null || !player.isOnline()) return;
+        player.showTitle(Title.title(
+                Component.empty(),
+                parseCompact(miniMessageText, font),
+                Title.Times.times(fadeIn, stay, fadeOut)
+        ));
     }
 
     public List<Component> parseList(List<String> lines) {

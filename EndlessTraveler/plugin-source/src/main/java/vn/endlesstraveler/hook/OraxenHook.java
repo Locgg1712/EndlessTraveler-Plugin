@@ -252,7 +252,7 @@ public class OraxenHook {
             case "et_shield_medusa" -> "Khiên Hóa Đá Medusa";
             case "et_backpack" -> "Ba Lô Vô Tận Lữ Khách";
             case "et_waystone_scroll" -> "Cuộn Đá Dịch Chuyển";
-            case "et_orb_rebirth" -> "Ngọc Luân Hồi Tộc & Hệ";
+            case "et_orb_rebirth" -> "Ngọc Đổi Nguyên Tố";
             case "et_crown_twilight" -> "Vương Miện Mộ Quang";
             case "et_crown_lich" -> "Vương Miện Pháp Sư Bất Tử";
             case "et_crown_frost" -> "Vương Miện Băng Tuyết";

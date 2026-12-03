@@ -153,6 +153,7 @@ public class PlayerActivityListener implements Listener {
         plugin.getElementManager().cleanup(player.getUniqueId());
         plugin.getRegionTitleManager().cleanup(player.getUniqueId());
         plugin.getSpellManager().cleanup(player.getUniqueId());
+        plugin.getWaystoneManager().cleanup(player.getUniqueId());
         plugin.getSurvivalManager().cleanup(player.getUniqueId());
         plugin.getDatabaseManager().unload(player.getUniqueId());
     }

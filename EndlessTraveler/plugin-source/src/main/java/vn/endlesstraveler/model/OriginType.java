@@ -12,7 +12,7 @@ public enum OriginType {
             List.of(
                     "+10% Kinh nghiệm (XP) nhận được từ mọi nguồn",
                     "+1 Xu Lữ Khách thưởng thêm khi hoàn thành Nhiệm Vụ",
-                    "Tiềm Năng Song Hệ: Ngọc Luân Hồi đầu tiên mở khóa ngẫu nhiên Hệ thứ 2!",
+                    "Tiềm Năng Song Hệ: Ngọc Đổi Nguyên Tố đầu tiên mở khóa ngẫu nhiên Hệ thứ 2!",
                     "Từ Ngọc thứ 2 trở đi: chọn quay ngẫu nhiên Hệ 1, Hệ 2 hoặc cả 2 Hệ",
                     "Hưởng nội tại & ưu thế khắc chế tốt nhất từ cả 2 Hệ, không điểm yếu môi trường"
             ),
