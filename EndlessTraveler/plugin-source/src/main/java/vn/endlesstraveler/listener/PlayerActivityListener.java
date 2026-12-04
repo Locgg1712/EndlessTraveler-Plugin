@@ -77,6 +77,7 @@ public class PlayerActivityListener implements Listener {
                 || entity instanceof InventoryHolder
                 || entity instanceof ItemFrame
                 || entity instanceof ArmorStand
+                || entity instanceof Interaction
                 || entity instanceof Allay
                 || entity instanceof Tameable
                 || entity instanceof AbstractHorse;
@@ -239,18 +240,22 @@ public class PlayerActivityListener implements Listener {
         }
     }
 
-    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    @EventHandler(priority = EventPriority.MONITOR)
     public void onInteractEntity(PlayerInteractEntityEvent event) {
         Player player = event.getPlayer();
-        if (!player.isSneaking() && isInteractiveEntity(event.getRightClicked())) {
+        boolean isStation = plugin.getCookingStationManager() != null
+                && plugin.getCookingStationManager().isStationInteraction(event.getRightClicked());
+        if (isStation || (!event.isCancelled() && !player.isSneaking() && isInteractiveEntity(event.getRightClicked()))) {
             lastEntityInteractMs.put(player.getUniqueId(), System.currentTimeMillis());
         }
     }
 
-    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    @EventHandler(priority = EventPriority.MONITOR)
     public void onInteractAtEntity(PlayerInteractAtEntityEvent event) {
         Player player = event.getPlayer();
-        if (!player.isSneaking() && isInteractiveEntity(event.getRightClicked())) {
+        boolean isStation = plugin.getCookingStationManager() != null
+                && plugin.getCookingStationManager().isStationInteraction(event.getRightClicked());
+        if (isStation || (!event.isCancelled() && !player.isSneaking() && isInteractiveEntity(event.getRightClicked()))) {
             lastEntityInteractMs.put(player.getUniqueId(), System.currentTimeMillis());
         }
     }
@@ -272,8 +277,7 @@ public class PlayerActivityListener implements Listener {
                 return;
             }
         }
-        if (!player.isSneaking()
-                && System.currentTimeMillis() - lastEntityInteractMs.getOrDefault(player.getUniqueId(), 0L) <= 150L) {
+        if (System.currentTimeMillis() - lastEntityInteractMs.getOrDefault(player.getUniqueId(), 0L) <= 150L) {
             return;
         }
 

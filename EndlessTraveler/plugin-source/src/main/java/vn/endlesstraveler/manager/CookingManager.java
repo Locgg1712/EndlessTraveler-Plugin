@@ -604,6 +604,17 @@ public class CookingManager {
         return 0.0;
     }
 
+    public static int computeCookCoinReward(String qualityId, boolean isPrepStation) {
+        if (isPrepStation) return 1;
+        return switch (qualityId == null ? "NORMAL" : qualityId.toUpperCase(Locale.ROOT)) {
+            case "BURNT" -> 0;
+            case "LEGENDARY" -> 5;
+            case "EXCELLENT" -> 3;
+            case "GOOD" -> 2;
+            default -> 1;
+        };
+    }
+
     public int awardCookingXp(Player player, CookingRecipe recipe, QualityTierSpec quality) {
         PlayerCookingStats stats = getStats(player.getUniqueId());
         long today = LocalDate.now().toEpochDay();
@@ -633,10 +644,13 @@ public class CookingManager {
                 }
             }
             if (stats.cookingLevel > oldLevel) {
+                int levelUpCoins = (stats.cookingLevel - oldLevel) * 3;
+                PlayerProfile profile = plugin.getDatabaseManager().getOrLoad(player.getUniqueId(), player.getName());
+                profile.addCoins(levelUpCoins);
                 player.playSound(player.getLocation(), Sound.UI_TOAST_CHALLENGE_COMPLETE, 0.9f, 1.25f);
                 plugin.getMessages().sendRaw(player,
                         "<gold><bold>🍲 LÊN CẤP ĐẦU BẾP!</bold></gold> <green>Cooking Level <yellow>"
-                                + oldLevel + " → " + stats.cookingLevel + "</yellow></green>!");
+                                + oldLevel + " → " + stats.cookingLevel + "</yellow></green> <gold>(+" + levelUpCoins + " Xu)</gold>!");
                 // Notify newly unlocked recipes in Cookbook
                 List<String> newlyUnlocked = new ArrayList<>();
                 for (CookingRecipe r : recipesById.values()) {

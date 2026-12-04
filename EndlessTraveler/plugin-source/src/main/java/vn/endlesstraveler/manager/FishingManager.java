@@ -602,28 +602,48 @@ public class FishingManager {
                 if (caught.vaultBonus() > 0 && plugin.getVaultHook().isAvailable()) {
                     plugin.getVaultHook().deposit(player, caught.vaultBonus());
                 }
+                int coinReward = computeCatchCoinReward(rSpec.id(), quality.id(), isNewDiscovery);
+                if (coinReward > 0) {
+                    profile.addCoins(coinReward);
+                }
 
-                notifyFishCatch(player, caught, rSpec, quality, weightKg, isNewDiscovery);
+                notifyFishCatch(player, caught, rSpec, quality, weightKg, isNewDiscovery, coinReward);
                 finishCatch(player, profile, manaGain, streak, bonusMult, isNight, storming, usedBait);
                 return;
             }
         }
 
-        // 3. Vanilla fallback bonus (preserves v2.2.1 herb/coin side-drop)
-        double extraRoll = rnd.nextDouble();
-        if (extraRoll < 0.10) {
+        // 3. Vanilla fallback bonus (guarantees +1 Xu on every catch + 10% herb bonus)
+        if (rnd.nextDouble() < 0.10) {
             ItemStack herb = plugin.getOraxenHook().createItem("et_herb_vital", 1);
             if (herb != null) InventoryUtil.giveOrDrop(plugin, player, herb);
-        } else if (extraRoll < 0.18) {
-            profile.addCoins(1);
         }
+        profile.addCoins(1);
+        plugin.getMessages().sendRaw(player, "<aqua>🎣 Câu cá thành công: <gold>+1 Xu</gold>");
         finishCatch(player, profile, manaGain, streak, bonusMult, isNight, storming, usedBait);
     }
 
+    public static int computeCatchCoinReward(String rarityId, String qualityId, boolean isNewDiscovery) {
+        int base = switch (rarityId == null ? "COMMON" : rarityId.toUpperCase(Locale.ROOT)) {
+            case "LEGENDARY" -> 5;
+            case "EPIC" -> 3;
+            case "RARE" -> 2;
+            default -> 1;
+        };
+        if ("PERFECT".equalsIgnoreCase(qualityId)) {
+            base += 1;
+        }
+        if (isNewDiscovery) {
+            base += 2;
+        }
+        return base;
+    }
+
     private void notifyFishCatch(Player player, FishSpec fish, RaritySpec rarity, FishQualitySpec quality,
-                                 double weightKg, boolean isNewDiscovery) {
-        String formatted = String.format(Locale.US, "%s%s</%s> <yellow>(%.2f kg · %s)</yellow>",
-                rarity.color(), fish.displayName(), stripTagName(rarity.color()), weightKg, quality.displayName());
+                                 double weightKg, boolean isNewDiscovery, int coinReward) {
+        String coinSuffix = coinReward > 0 ? " <gold>(+" + coinReward + " Xu)</gold>" : "";
+        String formatted = String.format(Locale.US, "%s%s</%s> <yellow>(%.2f kg · %s)</yellow>%s",
+                rarity.color(), fish.displayName(), stripTagName(rarity.color()), weightKg, quality.displayName(), coinSuffix);
         switch (rarity.id()) {
             case "LEGENDARY" -> {
                 player.playSound(player.getLocation(), Sound.UI_TOAST_CHALLENGE_COMPLETE, 1.0f, 1.2f);
@@ -645,9 +665,7 @@ public class FishingManager {
             }
             default -> {
                 player.playSound(player.getLocation(), Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 0.6f, 1.25f);
-                if (isNewDiscovery) {
-                    plugin.getMessages().sendRaw(player, "<aqua>🎣 Đã câu được: " + formatted);
-                }
+                plugin.getMessages().sendRaw(player, "<aqua>🎣 Đã câu được: " + formatted);
             }
         }
         if (isNewDiscovery) {

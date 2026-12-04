@@ -15,6 +15,7 @@ import vn.endlesstraveler.manager.AccessoryManager;
 import vn.endlesstraveler.manager.BackpackManager;
 import vn.endlesstraveler.manager.CombatManager;
 import vn.endlesstraveler.manager.CookingManager;
+import vn.endlesstraveler.manager.CookingStationManager;
 import vn.endlesstraveler.manager.CrownManager;
 import vn.endlesstraveler.manager.DungeonBossManager;
 import vn.endlesstraveler.manager.ElementManager;
@@ -757,6 +758,18 @@ class EndlessTravelerTest {
         assertEquals(CookingManager.StationType.COOKING_POT, CookingManager.StationType.fromString("COOKING_POT"));
         assertEquals(CookingManager.StationType.GRILL, CookingManager.StationType.fromString("GRILL"));
         assertEquals(CookingManager.StationType.CUTTING_BOARD, CookingManager.StationType.fromString("CUTTING_BOARD"));
+
+        for (CookingManager.StationType st : CookingManager.StationType.values()) {
+            float scale = CookingStationManager.stationDisplayScale(st);
+            double yOff = CookingStationManager.stationDisplayYOffset(st);
+            double bottomY = yOff - 0.5 * scale;
+            assertTrue(bottomY >= 0.0 && bottomY <= 0.01,
+                    "Model 3D của " + st + " phải đặt sát mặt block (không chìm xuống đất), bottomY=" + bottomY);
+            assertTrue(CookingStationManager.stationHitboxWidth(st) >= 0.7f, "Hitbox width quá nhỏ cho " + st);
+            assertTrue(CookingStationManager.stationHitboxHeight(st) >= 0.12f, "Hitbox height quá nhỏ cho " + st);
+            assertTrue(CookingStationManager.stationTextYOffset(st) > CookingStationManager.stationHitboxHeight(st),
+                    "Hologram phải nằm trên hitbox cho " + st);
+        }
     }
 
     @Test
@@ -811,5 +824,18 @@ class EndlessTravelerTest {
         assertTrue(CustomEnchantListener.isZeroDurability(Material.PAPER));
         assertTrue(CustomEnchantListener.isZeroDurability(Material.BLAZE_ROD));
         assertFalse(CustomEnchantListener.isZeroDurability(Material.NETHERITE_HOE));
+
+        // 5. Fishing & Cooking Xu (Coin) rewards
+        assertEquals(1, FishingManager.computeCatchCoinReward("COMMON", "NORMAL", false));
+        assertEquals(2, FishingManager.computeCatchCoinReward("RARE", "GOOD", false));
+        assertEquals(4, FishingManager.computeCatchCoinReward("EPIC", "PERFECT", false));
+        assertEquals(8, FishingManager.computeCatchCoinReward("LEGENDARY", "PERFECT", true));
+
+        assertEquals(1, CookingManager.computeCookCoinReward("NORMAL", true));
+        assertEquals(0, CookingManager.computeCookCoinReward("BURNT", false));
+        assertEquals(1, CookingManager.computeCookCoinReward("NORMAL", false));
+        assertEquals(2, CookingManager.computeCookCoinReward("GOOD", false));
+        assertEquals(3, CookingManager.computeCookCoinReward("EXCELLENT", false));
+        assertEquals(5, CookingManager.computeCookCoinReward("LEGENDARY", false));
     }
 }

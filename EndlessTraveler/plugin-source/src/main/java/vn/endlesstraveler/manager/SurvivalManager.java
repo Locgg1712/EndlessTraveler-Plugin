@@ -323,9 +323,10 @@ public class SurvivalManager {
         if (dish != null) {
             InventoryUtil.giveOrDrop(plugin, player, dish);
         }
+        plugin.getDatabaseManager().getOrLoad(player.getUniqueId(), player.getName()).addCoins(1);
         player.playSound(player.getLocation(), Sound.BLOCK_CAMPFIRE_CRACKLE, 1.0f, 1.2f);
         player.playSound(player.getLocation(), Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 0.8f, 1.3f);
-        plugin.getMessages().send(player, "cook-success", Map.of("dish", recipe.displayName()));
+        plugin.getMessages().send(player, "cook-success", Map.of("dish", recipe.displayName() + " <gold>(+1 Xu)</gold>"));
         plugin.getQuestManager().handleProgress(player, QuestType.COOK_DISH, recipe.resultItemId(), 1);
         return true;
     }

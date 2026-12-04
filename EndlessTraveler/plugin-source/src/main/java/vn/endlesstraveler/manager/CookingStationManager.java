@@ -12,6 +12,8 @@ import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.block.data.Lightable;
 import org.bukkit.entity.Display;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.Interaction;
 import org.bukkit.entity.ItemDisplay;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.TextDisplay;
@@ -22,7 +24,11 @@ import org.bukkit.event.block.Action;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.block.BlockExplodeEvent;
 import org.bukkit.event.block.BlockPhysicsEvent;
+import org.bukkit.event.block.BlockPlaceEvent;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityExplodeEvent;
+import org.bukkit.event.player.PlayerInteractAtEntityEvent;
+import org.bukkit.event.player.PlayerInteractEntityEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.world.ChunkLoadEvent;
 import org.bukkit.event.world.ChunkUnloadEvent;
@@ -65,6 +71,7 @@ public class CookingStationManager implements Listener {
         public UUID activeChefUuid;
         public UUID itemDisplayUuid;
         public UUID textDisplayUuid;
+        public UUID interactionUuid;
 
         public PlacedStation(String id, String worldName, int x, int y, int z, StationType type, UUID ownerUuid) {
             this.id = id;
@@ -79,7 +86,9 @@ public class CookingStationManager implements Listener {
 
     private final EndlessTravelerPlugin plugin;
     private final Map<String, PlacedStation> stations = new ConcurrentHashMap<>();
+    private final Map<UUID, PlacedStation> interactionIndex = new ConcurrentHashMap<>();
     private final Map<UUID, Long> interactCooldownMs = new ConcurrentHashMap<>();
+    private final Map<UUID, Long> lastEntityActionMs = new ConcurrentHashMap<>();
     private BukkitTask cookTickTask;
 
     public CookingStationManager(EndlessTravelerPlugin plugin) {
@@ -102,6 +111,55 @@ public class CookingStationManager implements Listener {
 
     public PlacedStation getStation(Block block) {
         return block == null ? null : stations.get(blockKey(block));
+    }
+
+    public PlacedStation getStationByInteraction(UUID entityUuid) {
+        return entityUuid == null ? null : interactionIndex.get(entityUuid);
+    }
+
+    public boolean isStationInteraction(Entity entity) {
+        return entity != null && interactionIndex.containsKey(entity.getUniqueId());
+    }
+
+    public static float stationDisplayScale(StationType type) {
+        return 1.0f;
+    }
+
+    public static double stationDisplayYOffset(StationType type) {
+        // ItemDisplay (FIXED) centers model cube [0..16] at y=8 (0.5 blocks),
+        // so model y=0 renders at (entityY - 0.5 * scale). Adding 0.001 avoids bottom Z-fighting.
+        return 0.5 * stationDisplayScale(type) + 0.001;
+    }
+
+    public static double stationTextYOffset(StationType type) {
+        if (type == null) return 1.12;
+        return switch (type) {
+            case CUTTING_BOARD -> 0.58;
+            case GRILL -> 0.78;
+            case COOKING_POT -> 1.15;
+        };
+    }
+
+    public static float stationHitboxWidth(StationType type) {
+        if (type == null) return 0.85f;
+        return switch (type) {
+            case CUTTING_BOARD -> 0.90f;
+            case GRILL -> 0.90f;
+            case COOKING_POT -> 0.82f;
+        };
+    }
+
+    public static float stationHitboxHeight(StationType type) {
+        if (type == null) return 0.35f;
+        return switch (type) {
+            case CUTTING_BOARD -> 0.16f;
+            case GRILL -> 0.30f;
+            case COOKING_POT -> 0.72f;
+        };
+    }
+
+    private static boolean isLegacyAnchorMaterial(Material mat) {
+        return mat == Material.OAK_PRESSURE_PLATE || mat == Material.POLISHED_BLACKSTONE_PRESSURE_PLATE;
     }
 
     // =========================================================================
@@ -146,6 +204,48 @@ public class CookingStationManager implements Listener {
     // =========================================================================
 
     @EventHandler(priority = EventPriority.LOW)
+    public void onInteractEntity(PlayerInteractEntityEvent event) {
+        Entity target = event.getRightClicked();
+        PlacedStation st = getStationByInteraction(target.getUniqueId());
+        if (st == null) return;
+
+        event.setCancelled(true);
+        Player player = event.getPlayer();
+        long now = System.currentTimeMillis();
+        lastEntityActionMs.put(player.getUniqueId(), now);
+
+        if (event instanceof PlayerInteractAtEntityEvent) return;
+        if (event.getHand() != EquipmentSlot.HAND) return;
+        if (now - interactCooldownMs.getOrDefault(player.getUniqueId(), 0L) < 180L) return;
+        interactCooldownMs.put(player.getUniqueId(), now);
+
+        World w = Bukkit.getWorld(st.worldName);
+        if (w == null) return;
+        Block block = w.getBlockAt(st.x, st.y, st.z);
+        handleStationInteract(player, block, st, player.getInventory().getItemInMainHand());
+    }
+
+    @EventHandler(priority = EventPriority.LOW)
+    public void onInteractionAttack(EntityDamageByEntityEvent event) {
+        Entity target = event.getEntity();
+        PlacedStation st = getStationByInteraction(target.getUniqueId());
+        if (st == null) return;
+
+        event.setCancelled(true);
+        if (!(event.getDamager() instanceof Player player)) return;
+        long now = System.currentTimeMillis();
+        if (now - interactCooldownMs.getOrDefault(player.getUniqueId(), 0L) < 200L) return;
+        interactCooldownMs.put(player.getUniqueId(), now);
+
+        World w = Bukkit.getWorld(st.worldName);
+        if (w == null) return;
+        Block block = w.getBlockAt(st.x, st.y, st.z);
+        Sound breakSound = st.type == StationType.CUTTING_BOARD ? Sound.BLOCK_WOOD_BREAK : Sound.BLOCK_METAL_BREAK;
+        w.playSound(block.getLocation(), breakSound, 0.85f, 1.0f);
+        removeStationAndDrop(block, st, player);
+    }
+
+    @EventHandler(priority = EventPriority.LOW)
     public void onInteract(PlayerInteractEvent event) {
         if (event.getAction() == Action.PHYSICAL) {
             Block b = event.getClickedBlock();
@@ -154,11 +254,15 @@ public class CookingStationManager implements Listener {
             }
             return;
         }
+        Player player = event.getPlayer();
+        if (System.currentTimeMillis() - lastEntityActionMs.getOrDefault(player.getUniqueId(), 0L) <= 120L) {
+            event.setCancelled(true);
+            return;
+        }
         if (event.getHand() != EquipmentSlot.HAND) return;
         if (event.getAction() != Action.RIGHT_CLICK_BLOCK) return;
         Block clicked = event.getClickedBlock();
         if (clicked == null) return;
-        Player player = event.getPlayer();
 
         // 1. Check if clicking an existing cooking station
         PlacedStation station = getStation(clicked);
@@ -188,10 +292,9 @@ public class CookingStationManager implements Listener {
         String key = blockKey(target);
         if (stations.containsKey(key)) return;
 
-        Material anchorMat = placeType == StationType.CUTTING_BOARD
-                ? Material.OAK_PRESSURE_PLATE
-                : Material.POLISHED_BLACKSTONE_PRESSURE_PLATE;
-        target.setType(anchorMat, false);
+        if (!target.getType().isAir()) {
+            target.setType(Material.AIR, false);
+        }
 
         PlacedStation created = new PlacedStation(key, target.getWorld().getName(),
                 target.getX(), target.getY(), target.getZ(), placeType, player.getUniqueId());
@@ -204,7 +307,8 @@ public class CookingStationManager implements Listener {
             player.getInventory().setItemInMainHand(null);
         }
 
-        player.playSound(target.getLocation(), Sound.BLOCK_METAL_PLACE, 0.9f, 1.1f);
+        Sound placeSound = placeType == StationType.CUTTING_BOARD ? Sound.BLOCK_WOOD_PLACE : Sound.BLOCK_METAL_PLACE;
+        player.playSound(target.getLocation(), placeSound, 0.9f, 1.1f);
         HeatLevel heat = detectHeatBelow(target);
         if (placeType == StationType.CUTTING_BOARD) {
             plugin.getMessages().sendRaw(player,
@@ -281,11 +385,15 @@ public class CookingStationManager implements Listener {
             }
             QualityTierSpec norm = cm.getQuality("NORMAL");
             int xp = cm.awardCookingXp(player, recipe, norm != null ? norm : cm.resolveQualityTier(55.0));
+            int coins = CookingManager.computeCookCoinReward("NORMAL", true);
+            if (coins > 0) {
+                plugin.getDatabaseManager().getOrLoad(player.getUniqueId(), player.getName()).addCoins(coins);
+            }
 
             block.getWorld().playSound(block.getLocation(), Sound.BLOCK_WOOD_HIT, 0.9f, 1.4f);
             block.getWorld().spawnParticle(Particle.CRIT, block.getLocation().add(0.5, 0.35, 0.5), 10, 0.2, 0.1, 0.2, 0.05);
             plugin.getMessages().sendRaw(player, "<green>🔪 Đã sơ chế thành công <yellow>" + recipe.resultAmount() + "x "
-                    + recipe.displayName() + "</yellow> <aqua>(+" + xp + " Cooking XP)</aqua>!");
+                    + recipe.displayName() + "</yellow> <aqua>(+" + xp + " Cooking XP · <gold>+" + coins + " Xu</gold>)</aqua>!");
             updateTextDisplay(st);
             saveStationAsync(st);
             return;
@@ -489,6 +597,10 @@ public class CookingStationManager implements Listener {
         }
 
         int xp = cm.awardCookingXp(player, recipe, eval.tier());
+        int coins = CookingManager.computeCookCoinReward(eval.tier().id(), false);
+        if (coins > 0) {
+            plugin.getDatabaseManager().getOrLoad(player.getUniqueId(), player.getName()).addCoins(coins);
+        }
         plugin.getQuestManager().handleProgress(player, QuestType.COOK_DISH, recipe.resultItemId(), 1);
 
         if ("BURNT".equals(eval.tier().id())) {
@@ -502,9 +614,10 @@ public class CookingStationManager implements Listener {
             block.getWorld().spawnParticle(Particle.HAPPY_VILLAGER, block.getLocation().add(0.5, 0.65, 0.5), 10, 0.25, 0.2, 0.25, 0.02);
         }
 
+        String coinTag = coins > 0 ? " · <gold>+" + coins + " Xu</gold>" : "";
         String feedback = String.format(Locale.US,
-                "<green>🍲 Hoàn thành %s <dark_gray>[</dark_gray>%s<dark_gray>]</dark_gray> <gray>(Điểm: %.0f · +%d Cooking XP)</gray>",
-                recipe.displayName(), eval.tier().displayName(), eval.score(), xp);
+                "<green>🍲 Hoàn thành %s <dark_gray>[</dark_gray>%s<dark_gray>]</dark_gray> <gray>(Điểm: %.0f · +%d Cooking XP%s)</gray>",
+                recipe.displayName(), eval.tier().displayName(), eval.score(), xp, coinTag);
         plugin.getMessages().sendRaw(player, feedback);
         if (!eval.heatExact() || !eval.timeInWindow() || !eval.orderExact() || !eval.actionsExact()) {
             List<String> tips = new ArrayList<>();
@@ -584,6 +697,15 @@ public class CookingStationManager implements Listener {
     // =========================================================================
     // Protection & Break Handling (Zero Item Loss / Zero Dupe)
     // =========================================================================
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onBlockPlace(BlockPlaceEvent event) {
+        if (isStationBlock(event.getBlock())) {
+            event.setCancelled(true);
+            plugin.getMessages().sendRaw(event.getPlayer(),
+                    "<red>Vị trí này đang có trạm nấu ăn! <gray>(Đập trạm hoặc Shift+Chuột phải tay không để thu hồi)</gray>");
+        }
+    }
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onBlockBreak(BlockBreakEvent event) {
@@ -685,34 +807,51 @@ public class CookingStationManager implements Listener {
         if (w == null || !w.isChunkLoaded(st.x >> 4, st.z >> 4)) return;
         despawnDisplays(st);
 
+        // Auto-migrate legacy stations that previously placed visible pressure plates
+        Block anchorBlock = w.getBlockAt(st.x, st.y, st.z);
+        if (isLegacyAnchorMaterial(anchorBlock.getType())) {
+            anchorBlock.setType(Material.AIR, false);
+        }
+
         String itemId = plugin.getCookingManager().getStationItemId(st.type);
         ItemStack visualItem = plugin.getOraxenHook().createItem(itemId, 1);
 
-        double yOff = st.type == StationType.CUTTING_BOARD ? 0.08 : 0.42;
+        float scale = stationDisplayScale(st.type);
+        double yOff = stationDisplayYOffset(st.type);
         Location itemLoc = new Location(w, st.x + 0.5, st.y + yOff, st.z + 0.5);
         ItemDisplay itemDisp = w.spawn(itemLoc, ItemDisplay.class, d -> {
             d.setPersistent(false);
             if (visualItem != null) d.setItemStack(visualItem);
             d.setItemDisplayTransform(ItemDisplay.ItemDisplayTransform.FIXED);
-            float scale = st.type == StationType.CUTTING_BOARD ? 0.95f : 0.92f;
             d.setTransformation(new Transformation(
                     new Vector3f(0f, 0f, 0f),
                     new AxisAngle4f(0f, 0f, 1f, 0f),
                     new Vector3f(scale, scale, scale),
                     new AxisAngle4f(0f, 0f, 1f, 0f)
             ));
-            d.setViewRange(0.45f);
+            d.setViewRange(0.65f);
         });
         st.itemDisplayUuid = itemDisp.getUniqueId();
 
-        Location textLoc = new Location(w, st.x + 0.5, st.y + 1.12, st.z + 0.5);
+        // Invisible Interaction hitbox so player clicks the 3D station directly with zero vanilla block underneath
+        Location hitLoc = new Location(w, st.x + 0.5, st.y, st.z + 0.5);
+        Interaction hitbox = w.spawn(hitLoc, Interaction.class, hit -> {
+            hit.setPersistent(false);
+            hit.setResponsive(true);
+            hit.setInteractionWidth(stationHitboxWidth(st.type));
+            hit.setInteractionHeight(stationHitboxHeight(st.type));
+        });
+        st.interactionUuid = hitbox.getUniqueId();
+        interactionIndex.put(st.interactionUuid, st);
+
+        Location textLoc = new Location(w, st.x + 0.5, st.y + stationTextYOffset(st.type), st.z + 0.5);
         TextDisplay textDisp = w.spawn(textLoc, TextDisplay.class, td -> {
             td.setPersistent(false);
             td.setBillboard(Display.Billboard.CENTER);
             td.setBackgroundColor(Color.fromARGB(135, 16, 18, 28));
             td.setSeeThrough(false);
             td.setShadowed(true);
-            td.setViewRange(0.28f);
+            td.setViewRange(0.25f);
             td.setTransformation(new Transformation(
                     new Vector3f(0f, 0f, 0f),
                     new AxisAngle4f(0f, 0f, 1f, 0f),
@@ -802,6 +941,12 @@ public class CookingStationManager implements Listener {
             var e = Bukkit.getEntity(st.textDisplayUuid);
             if (e != null) e.remove();
             st.textDisplayUuid = null;
+        }
+        if (st.interactionUuid != null) {
+            interactionIndex.remove(st.interactionUuid);
+            var e = Bukkit.getEntity(st.interactionUuid);
+            if (e != null) e.remove();
+            st.interactionUuid = null;
         }
     }
 
