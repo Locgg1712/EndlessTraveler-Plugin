@@ -24,6 +24,7 @@ import java.util.*;
 import java.util.function.BiConsumer;
 
 public class SpellManager {
+    public static final double MAX_COOLDOWN_REDUCTION = 0.50;
     private static final EnumSet<EntityType> UNDEAD_TYPES = EnumSet.of(
             EntityType.ZOMBIE, EntityType.ZOMBIE_VILLAGER, EntityType.HUSK, EntityType.DROWNED,
             EntityType.SKELETON, EntityType.STRAY, EntityType.BOGGED, EntityType.WITHER_SKELETON,
@@ -382,9 +383,12 @@ public class SpellManager {
         meta.getPersistentDataContainer().set(selectedSpellKey, PersistentDataType.INTEGER, next);
 
         SpellDef selected = list.get(next);
+        double totalCdr = getTotalCooldownReduction(player, item);
+        long effCdMs = computeEffectiveCooldownMs(selected.cooldownSeconds(), totalCdr);
+        String cdLabel = formatCooldownLabel(effCdMs);
         List<Component> lore = meta.lore() != null ? new ArrayList<>(meta.lore()) : new ArrayList<>();
         Component newLine = plugin.getMessages().parse("<yellow>▸ Phép đang chọn: " + selected.displayName()
-                + " <dark_gray>(" + (int) selected.manaCost() + " Mana | " + selected.cooldownSeconds() + "s)");
+                + " <dark_gray>(" + (int) selected.manaCost() + " Mana | " + cdLabel + "s)");
         boolean replaced = false;
         String plainPrefix = "▸ Phép đang chọn:";
         for (int i = 0; i < lore.size(); i++) {
@@ -398,12 +402,15 @@ public class SpellManager {
         if (!replaced) lore.add(newLine);
         meta.lore(lore);
         item.setItemMeta(meta);
+        if (plugin.getForgeManager() != null) {
+            plugin.getForgeManager().refreshMagicEnhanceLore(item);
+        }
 
         player.playSound(player.getLocation(), Sound.BLOCK_ENCHANTMENT_TABLE_USE, 0.7f, 1.4f);
         plugin.getMessages().send(player, "spellbook-switched", Map.of(
                 "spell", selected.displayName(),
                 "mana", String.valueOf((int) selected.manaCost()),
-                "cd", String.valueOf(selected.cooldownSeconds())
+                "cd", cdLabel
         ));
         return true;
     }
@@ -419,7 +426,29 @@ public class SpellManager {
         idx = Math.max(0, Math.min(list.size() - 1, idx));
         SpellDef spell = list.get(idx);
         double powerMult = getSpellPowerMultiplier(player, item);
-        return cast(player, spell.id(), spell.manaCost(), spell.cooldownSeconds(), () -> spell.effect().accept(player, powerMult));
+        return cast(player, spell.id(), spell.manaCost(), spell.cooldownSeconds(), item, () -> spell.effect().accept(player, powerMult));
+    }
+
+    public static long computeEffectiveCooldownMs(int baseCooldownSeconds, double totalCdr) {
+        if (baseCooldownSeconds <= 0) return 0L;
+        double clamped = Math.max(0.0, Math.min(MAX_COOLDOWN_REDUCTION, totalCdr));
+        return Math.max(500L, Math.round(baseCooldownSeconds * 1000.0 * (1.0 - clamped)));
+    }
+
+    public static String formatCooldownLabel(long cooldownMs) {
+        double sec = cooldownMs / 1000.0;
+        if (Math.abs(sec - Math.rint(sec)) < 0.05) {
+            return String.valueOf((long) Math.rint(sec));
+        }
+        return String.format(Locale.US, "%.1f", sec);
+    }
+
+    public double getTotalCooldownReduction(Player player, ItemStack castingItem) {
+        double crownCdr = plugin.getCrownManager() != null ? plugin.getCrownManager().getCooldownReduction(player) : 0.0;
+        double forgeCdr = (plugin.getForgeManager() != null && castingItem != null)
+                ? plugin.getForgeManager().getCooldownReduction(castingItem)
+                : 0.0;
+        return Math.max(0.0, Math.min(MAX_COOLDOWN_REDUCTION, crownCdr + forgeCdr));
     }
 
     public double getSpellPowerMultiplier(Player player, ItemStack item) {
@@ -513,32 +542,35 @@ public class SpellManager {
         }
         double mult = getSpellPowerMultiplier(player, item);
         return switch (itemId) {
-            case "et_blade_twilight" -> cast(player, "twilight_slash", 25, 4, () -> castTwilightSlash(player, mult));
-            case "et_staff_lich" -> cast(player, "lich_firebolt", 20, 3, () -> castLichFirebolt(player, mult));
-            case "et_scythe_reaper" -> cast(player, "reaper_whirl", 35, 5, () -> castReaperWhirl(player, mult));
-            case "et_dagger_shadow" -> cast(player, "shadow_ambush", 25, 4, () -> castShadowAmbush(player));
-            case "et_trident_aegir" -> cast(player, "aegir_maelstrom", 40, 5, () -> castAegirMaelstrom(player, mult));
-            case "et_spear_valkyrie" -> cast(player, "valkyrie_lightning", 40, 5, () -> castValkyrieSpear(player, mult));
-            case "et_greatsword_surtr" -> cast(player, "surtr_inferno", 45, 6, () -> castSurtrInferno(player, mult));
-            case "et_hammer_mjolnir" -> cast(player, "mjolnir_thunder", 45, 6, () -> castMjolnirThunder(player, mult));
-            case "et_greatsword_endless" -> cast(player, "endless_cataclysm", 50, 7, () -> castEndlessCataclysm(player, mult));
+            case "et_blade_twilight" -> cast(player, "twilight_slash", 25, 4, item, () -> castTwilightSlash(player, mult));
+            case "et_staff_lich" -> cast(player, "lich_firebolt", 20, 3, item, () -> castLichFirebolt(player, mult));
+            case "et_scythe_reaper" -> cast(player, "reaper_whirl", 35, 5, item, () -> castReaperWhirl(player, mult));
+            case "et_dagger_shadow" -> cast(player, "shadow_ambush", 25, 4, item, () -> castShadowAmbush(player));
+            case "et_trident_aegir" -> cast(player, "aegir_maelstrom", 40, 5, item, () -> castAegirMaelstrom(player, mult));
+            case "et_spear_valkyrie" -> cast(player, "valkyrie_lightning", 40, 5, item, () -> castValkyrieSpear(player, mult));
+            case "et_greatsword_surtr" -> cast(player, "surtr_inferno", 45, 6, item, () -> castSurtrInferno(player, mult));
+            case "et_hammer_mjolnir" -> cast(player, "mjolnir_thunder", 45, 6, item, () -> castMjolnirThunder(player, mult));
+            case "et_greatsword_endless" -> cast(player, "endless_cataclysm", 50, 7, item, () -> castEndlessCataclysm(player, mult));
             // Retired legacy weapons (capped modest skills for existing owners)
-            case "et_staff_frost" -> cast(player, "frost_nova", 35, 5, () -> castFrostNova(player, mult));
-            case "et_blade_echo" -> cast(player, "sonic_echo", 40, 5, () -> castSonicEcho(player, mult));
-            case "et_staff_snake" -> cast(player, "snake_venom", 30, 4, () -> castSnakeVenom(player, mult));
-            case "et_gauntlet_titan" -> cast(player, "titan_quake", 35, 5, () -> castTitanQuake(player, mult));
-            case "et_staff_anubis" -> cast(player, "anubis_beam", 40, 6, () -> castAnubisBeam(player, mult));
+            case "et_staff_frost" -> cast(player, "frost_nova", 35, 5, item, () -> castFrostNova(player, mult));
+            case "et_blade_echo" -> cast(player, "sonic_echo", 40, 5, item, () -> castSonicEcho(player, mult));
+            case "et_staff_snake" -> cast(player, "snake_venom", 30, 4, item, () -> castSnakeVenom(player, mult));
+            case "et_gauntlet_titan" -> cast(player, "titan_quake", 35, 5, item, () -> castTitanQuake(player, mult));
+            case "et_staff_anubis" -> cast(player, "anubis_beam", 40, 6, item, () -> castAnubisBeam(player, mult));
             default -> false;
         };
     }
 
-    private boolean cast(Player player, String spellKey, double manaCost, int cooldownSeconds, Runnable effect) {
+    private boolean cast(Player player, String spellKey, double manaCost, int cooldownSeconds, ItemStack castingItem, Runnable effect) {
         long now = System.currentTimeMillis();
         Map<String, Long> map = cooldowns.computeIfAbsent(player.getUniqueId(), k -> new HashMap<>());
         long readyAt = map.getOrDefault(spellKey, 0L);
         if (now < readyAt) {
-            long rem = Math.max(1L, (readyAt - now + 999) / 1000);
-            plugin.getMessages().send(player, "spell-cooldown", Map.of("seconds", String.valueOf(rem)));
+            long remMs = readyAt - now;
+            String remText = remMs < 5000L
+                    ? String.format(Locale.US, "%.1f", Math.max(0.1, remMs / 1000.0))
+                    : String.valueOf(Math.max(1L, (remMs + 999) / 1000));
+            plugin.getMessages().send(player, "spell-cooldown", Map.of("seconds", remText));
             return true;
         }
 
@@ -552,7 +584,8 @@ public class SpellManager {
         }
 
         profile.setMana(profile.getMana() - manaCost);
-        map.put(spellKey, now + cooldownSeconds * 1000L);
+        long effectiveCdMs = computeEffectiveCooldownMs(cooldownSeconds, getTotalCooldownReduction(player, castingItem));
+        map.put(spellKey, now + effectiveCdMs);
         effect.run();
         sendManaActionBar(player, profile);
         return true;

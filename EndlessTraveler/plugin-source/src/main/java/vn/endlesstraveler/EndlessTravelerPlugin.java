@@ -11,6 +11,7 @@ import vn.endlesstraveler.hook.MythicMobsHook;
 import vn.endlesstraveler.hook.OraxenHook;
 import vn.endlesstraveler.hook.PapiExpansion;
 import vn.endlesstraveler.hook.VaultHook;
+import vn.endlesstraveler.listener.CustomEnchantListener;
 import vn.endlesstraveler.listener.CustomItemProtectionListener;
 import vn.endlesstraveler.listener.MythicMobsListener;
 import vn.endlesstraveler.listener.PlayerActivityListener;
@@ -102,6 +103,7 @@ public class EndlessTravelerPlugin extends JavaPlugin {
         pm.registerEvents(crownManager, this);
         pm.registerEvents(cookingStationManager, this);
         pm.registerEvents(new CustomItemProtectionListener(this), this);
+        pm.registerEvents(new CustomEnchantListener(this), this);
         pm.registerEvents(endDragonFixManager, this);
         pm.registerEvents(retiredItemRecallManager, this);
         pm.registerEvents(new PlayerActivityListener(this), this);

@@ -1,5 +1,7 @@
 package vn.endlesstraveler.manager;
 
+import io.papermc.paper.datacomponent.DataComponentTypes;
+import io.papermc.paper.datacomponent.item.Enchantable;
 import net.kyori.adventure.text.Component;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
@@ -124,7 +126,7 @@ public class CombatManager implements Listener {
             Map.entry("et_greatsword_endless", "ch5_cataclysm")
     );
 
-    private static final int WEAPON_LORE_VERSION = 2;
+    private static final int WEAPON_LORE_VERSION = 3;
 
     private final EndlessTravelerPlugin plugin;
     private final NamespacedKey weaponLoreVerKey;
@@ -251,8 +253,15 @@ public class CombatManager implements Listener {
             lore.add(plugin.getMessages().parse("<gray>  " + spec.skillDesc() + "</gray>"));
         }
         if (enhanceLvl > 0) {
-            lore.add(plugin.getMessages().parse("<gold>⚔ Cường hóa: <yellow>+" + enhanceLvl
-                    + "</yellow> <gray>(+" + (enhanceLvl * 4) + "% ST & Phép)</gray>"));
+            boolean magicWeapon = ForgeManager.isMagicItem(spec.itemId());
+            if (magicWeapon) {
+                int cdrPct = ForgeManager.getBonusCooldownReductionPercent(enhanceLvl);
+                lore.add(plugin.getMessages().parse("<gold>⚔ Cường hóa: <yellow>+" + enhanceLvl
+                        + "</yellow> <gray>(+" + (enhanceLvl * 4) + "% ST & Phép | -" + cdrPct + "% Hồi Chiêu)</gray>"));
+            } else {
+                lore.add(plugin.getMessages().parse("<gold>⚔ Cường hóa: <yellow>+" + enhanceLvl
+                        + "</yellow> <gray>(+" + (enhanceLvl * 4) + "% ST & Phép)</gray>"));
+            }
         }
         lore.add(plugin.getMessages().parse("<dark_gray>Yêu cầu: " + spec.chapterLabel()
                 + (spec.isShield() ? " · Giơ khiên đúng lúc để phản đòn" : " · Cường hóa tại /et forge") + "</dark_gray>"));
@@ -261,6 +270,14 @@ public class CombatManager implements Listener {
         meta.getPersistentDataContainer().set(weaponLoreVerKey, PersistentDataType.INTEGER,
                 WEAPON_LORE_VERSION * 100 + enhanceLvl);
         stack.setItemMeta(meta);
+        if (stack.getType() == Material.BLAZE_ROD) {
+            try {
+                if (!stack.hasData(DataComponentTypes.ENCHANTABLE)) {
+                    stack.setData(DataComponentTypes.ENCHANTABLE, Enchantable.enchantable(15));
+                }
+            } catch (Throwable ignored) {
+            }
+        }
     }
 
     public boolean ensureWeaponUpToDate(ItemStack stack) {

@@ -153,7 +153,7 @@ et_hat_witch:
   material: PAPER
   lore:
     - "<gray>Mũ 3D Mũ Phù Thủy cổ điển."
-    - "<light_purple>• +2 Giáp · +35 Mana · +2.0 Mana/s · +10% Phép</light_purple>"
+    - "<light_purple>• +2 Giáp · +35 Mana · +2.0 Mana/s · +10% Phép · -15% Hồi Chiêu</light_purple>"
     - "<green>✦ Nội tại: Miễn nhiễm Độc & hào quang ma thuật</green>"
     - "<yellow>▸ Chuột phải hoặc kéo vào ô Mũ để đội!"
   Pack:

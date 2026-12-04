@@ -255,6 +255,7 @@ public class ShopGui {
             if (crown.maxMana() > 0) out.add("  <gray>• Mana Tối Đa: <aqua>+" + (int) crown.maxMana() + "</aqua>");
             if (crown.manaRegen() > 0) out.add("  <gray>• Hồi Mana: <aqua>+" + crown.manaRegen() + "/giây</aqua>");
             if (crown.spellPowerBonus() > 0) out.add("  <gray>• Sát Thương Phép: <light_purple>+" + Math.round(crown.spellPowerBonus() * 100) + "%</light_purple>");
+            if (crown.cooldownReduction() > 0) out.add("  <gray>• Giảm Hồi Chiêu: <aqua>-" + Math.round(crown.cooldownReduction() * 100) + "%</aqua>");
             if (crown.xpBonus() > 0) out.add("  <gray>• Kinh Nghiệm (XP): <green>+" + Math.round(crown.xpBonus() * 100) + "%</green>");
             out.add("  <gold>• Nội tại: <white>" + crown.passiveSummary() + "</white>");
             out.add("");
@@ -448,6 +449,7 @@ public class ShopGui {
             if (crown.maxMana() > 0) out.add("  <aqua>• +" + (int) crown.maxMana() + " Mana Tối Đa</aqua>");
             if (crown.manaRegen() > 0) out.add("  <aqua>• +" + crown.manaRegen() + "/s Hồi Mana</aqua>");
             if (crown.spellPowerBonus() > 0) out.add("  <light_purple>• +" + Math.round(crown.spellPowerBonus() * 100) + "% Sát Thương Phép</light_purple>");
+            if (crown.cooldownReduction() > 0) out.add("  <aqua>• -" + Math.round(crown.cooldownReduction() * 100) + "% Thời Gian Hồi Chiêu</aqua>");
             if (crown.xpBonus() > 0) out.add("  <green>• +" + Math.round(crown.xpBonus() * 100) + "% Kinh Nghiệm</green>");
             out.add("  <yellow>• Nội tại: <white>" + crown.passiveSummary() + "</white></yellow>");
             return out;

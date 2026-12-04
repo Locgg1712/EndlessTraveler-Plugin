@@ -16,11 +16,13 @@ import vn.endlesstraveler.model.QuestType;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.ThreadLocalRandom;
 
 public class ForgeManager {
     public static final int MAX_LEVEL = 10;
+    public static final int MAGIC_CDR_PER_LEVEL_PERCENT = 3;
     private static final int[] STONE_COSTS = {1, 1, 2, 3, 4, 6, 8, 10, 14, 20};
     private static final int[] SUCCESS_CHANCES = {100, 100, 90, 80, 70, 60, 50, 40, 30, 25};
 
@@ -77,12 +79,29 @@ public class ForgeManager {
         return SUCCESS_CHANCES[currentLevel];
     }
 
+    public static boolean isMagicItem(String itemId) {
+        if (itemId == null) return false;
+        String lower = itemId.toLowerCase(Locale.ROOT);
+        return lower.startsWith("et_spellbook_") || lower.startsWith("et_staff_");
+    }
+
     public int getBonusDamagePercent(int level) {
         return Math.max(0, level) * 4;
     }
 
     public double getDamageMultiplier(int level) {
         return 1.0 + (Math.max(0, level) * 0.04);
+    }
+
+    public static int getBonusCooldownReductionPercent(int level) {
+        return Math.max(0, Math.min(MAX_LEVEL, level)) * MAGIC_CDR_PER_LEVEL_PERCENT;
+    }
+
+    public double getCooldownReduction(ItemStack item) {
+        if (item == null || item.getType() == Material.AIR) return 0.0;
+        String id = plugin.getOraxenHook().getItemId(item);
+        if (!isMagicItem(id)) return 0.0;
+        return getBonusCooldownReductionPercent(getEnhanceLevel(item)) / 100.0;
     }
 
     public static int getMaxEnhanceForProfile(PlayerProfile profile) {
@@ -192,7 +211,13 @@ public class ForgeManager {
 
         List<Component> lore = meta.lore() != null ? new ArrayList<>(meta.lore()) : new ArrayList<>();
         int bonusPct = getBonusDamagePercent(newLevel);
-        Component line = plugin.getMessages().parse("<gold>⚔ Cường hóa: <yellow>+" + newLevel
+        String itemId = plugin.getOraxenHook().getItemId(item);
+        boolean magic = isMagicItem(itemId);
+        int cdrPct = magic ? getBonusCooldownReductionPercent(newLevel) : 0;
+        Component line = magic
+                ? plugin.getMessages().parse("<gold>⚔ Cường hóa: <yellow>+" + newLevel
+                + "</yellow> <gray>(+" + bonusPct + "% ST & Phép | -" + cdrPct + "% Hồi Chiêu)</gray>")
+                : plugin.getMessages().parse("<gold>⚔ Cường hóa: <yellow>+" + newLevel
                 + "</yellow> <gray>(+" + bonusPct + "% ST & Phép)</gray>");
         boolean updated = false;
         for (int i = 0; i < lore.size(); i++) {
@@ -206,10 +231,37 @@ public class ForgeManager {
         if (!updated) lore.add(line);
         meta.lore(lore);
         item.setItemMeta(meta);
-        String itemId = plugin.getOraxenHook().getItemId(item);
         if (plugin.getCombatManager() != null && CombatManager.getWeaponSpec(itemId) != null) {
             plugin.getCombatManager().applyWeaponLore(item, itemId);
         }
+    }
+
+    public void refreshMagicEnhanceLore(ItemStack item) {
+        if (item == null || item.getType() == Material.AIR) return;
+        String itemId = plugin.getOraxenHook().getItemId(item);
+        if (!isMagicItem(itemId)) return;
+        int lvl = getEnhanceLevel(item);
+        if (lvl <= 0) return;
+        ItemMeta meta = item.getItemMeta();
+        if (meta == null) return;
+        List<Component> lore = meta.lore() != null ? new ArrayList<>(meta.lore()) : new ArrayList<>();
+        int bonusPct = getBonusDamagePercent(lvl);
+        int cdrPct = getBonusCooldownReductionPercent(lvl);
+        Component expected = plugin.getMessages().parse("<gold>⚔ Cường hóa: <yellow>+" + lvl
+                + "</yellow> <gray>(+" + bonusPct + "% ST & Phép | -" + cdrPct + "% Hồi Chiêu)</gray>");
+        boolean updated = false;
+        for (int i = 0; i < lore.size(); i++) {
+            String p = PlainTextComponentSerializer.plainText().serialize(lore.get(i));
+            if (p.contains("⚔ Cường hóa:")) {
+                if (p.contains("Hồi Chiêu")) return;
+                lore.set(i, expected);
+                updated = true;
+                break;
+            }
+        }
+        if (!updated) lore.add(expected);
+        meta.lore(lore);
+        item.setItemMeta(meta);
     }
 
     private void consumeItems(Player player, String itemId, int amount) {

@@ -3,6 +3,7 @@ package vn.endlesstraveler.listener;
 import org.bukkit.Keyed;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
+import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -12,6 +13,8 @@ import org.bukkit.event.block.BlockCookEvent;
 import org.bukkit.event.inventory.*;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.*;
+import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.inventory.meta.Repairable;
 import vn.endlesstraveler.EndlessTravelerPlugin;
 
 import java.util.*;
@@ -136,7 +139,7 @@ public class CustomItemProtectionListener implements Listener {
         }
     }
 
-    @EventHandler(priority = EventPriority.HIGH)
+    @EventHandler(priority = EventPriority.NORMAL)
     public void onPrepareAnvil(PrepareAnvilEvent event) {
         AnvilInventory inv = event.getInventory();
         ItemStack first = inv.getItem(0);
@@ -146,17 +149,56 @@ public class CustomItemProtectionListener implements Listener {
             event.setResult(null);
             return;
         }
-        // If repairing/modifying an et_* item in slot 0 with a non-enchanted-book vanilla item, block it
-        if (isEtItem(first) && second != null && !second.getType().isAir() && second.getType() != Material.ENCHANTED_BOOK) {
-            event.setResult(null);
+        if (isEtItem(first) && second != null && !second.getType().isAir()) {
+            String firstId = plugin.getOraxenHook().getCustomItemId(first);
+            // Only custom equipable items (weapons, shields, crowns/hats, fishing rods) may be enchanted/repaired in Anvil
+            if (!CustomEnchantListener.isEnchantableEquipment(firstId, first.getType())) {
+                event.setResult(null);
+            }
         }
     }
 
     @EventHandler(priority = EventPriority.HIGH)
     public void onPrepareGrindstone(PrepareGrindstoneEvent event) {
         GrindstoneInventory inv = event.getInventory();
-        if (isEtItem(inv.getItem(0)) || isEtItem(inv.getItem(1))) {
+        ItemStack top = inv.getItem(0);
+        ItemStack bot = inv.getItem(1);
+        boolean hasTop = top != null && !top.getType().isAir();
+        boolean hasBot = bot != null && !bot.getType().isAir();
+
+        // Block 2-item Grindstone combine whenever either slot is an et_* item (prevents destroying custom gear)
+        if (hasTop && hasBot && (isEtItem(top) || isEtItem(bot))) {
             event.setResult(null);
+            return;
+        }
+
+        // Single et_* item: allow disenchanting enchantable equipment cleanly (including PAPER crowns & BLAZE_ROD staff)
+        ItemStack single = hasTop ? top : (hasBot ? bot : null);
+        if (single != null && isEtItem(single)) {
+            String id = plugin.getOraxenHook().getCustomItemId(single);
+            if (!CustomEnchantListener.isEnchantableEquipment(id, single.getType())) {
+                event.setResult(null);
+                return;
+            }
+            boolean hasRemovable = single.getEnchantments().keySet().stream().anyMatch(e -> !e.isCursed());
+            if (!hasRemovable) {
+                event.setResult(null);
+                return;
+            }
+            if (event.getResult() == null || event.getResult().getType().isAir()) {
+                ItemStack stripped = single.clone();
+                for (Enchantment ench : new ArrayList<>(stripped.getEnchantments().keySet())) {
+                    if (!ench.isCursed()) {
+                        stripped.removeEnchantment(ench);
+                    }
+                }
+                ItemMeta sm = stripped.getItemMeta();
+                if (sm instanceof Repairable rep) {
+                    rep.setRepairCost(0);
+                    stripped.setItemMeta(sm);
+                }
+                event.setResult(stripped);
+            }
         }
     }
 

@@ -8,6 +8,7 @@ import org.junit.jupiter.api.Test;
 import org.mockbukkit.mockbukkit.MockBukkit;
 import vn.endlesstraveler.config.ConfigManager;
 import vn.endlesstraveler.hook.OraxenHook;
+import vn.endlesstraveler.listener.CustomEnchantListener;
 import vn.endlesstraveler.listener.CustomItemProtectionListener;
 import vn.endlesstraveler.listener.PlayerActivityListener;
 import vn.endlesstraveler.manager.AccessoryManager;
@@ -24,6 +25,7 @@ import vn.endlesstraveler.manager.QuestManager;
 import vn.endlesstraveler.manager.RecipeManager;
 import vn.endlesstraveler.manager.RegionTitleManager;
 import vn.endlesstraveler.manager.RetiredItemRecallManager;
+import vn.endlesstraveler.manager.SpellManager;
 import vn.endlesstraveler.manager.SurvivalManager;
 import vn.endlesstraveler.manager.WaystoneManager;
 import vn.endlesstraveler.model.ElementType;
@@ -755,5 +757,59 @@ class EndlessTravelerTest {
         assertEquals(CookingManager.StationType.COOKING_POT, CookingManager.StationType.fromString("COOKING_POT"));
         assertEquals(CookingManager.StationType.GRILL, CookingManager.StationType.fromString("GRILL"));
         assertEquals(CookingManager.StationType.CUTTING_BOARD, CookingManager.StationType.fromString("CUTTING_BOARD"));
+    }
+
+    @Test
+    void witchHatMagicForgeCooldownReductionAndCustomEnchantSupport() {
+        // 1. Witch Hat has 15% CDR while other crowns default to 0%
+        Map<String, CrownManager.CrownSpec> crowns = new LinkedHashMap<>();
+        CrownManager.registerDefaultSpecs(crowns);
+        CrownManager.CrownSpec witch = crowns.get("et_hat_witch");
+        assertNotNull(witch);
+        assertEquals(0.15, witch.cooldownReduction(), 0.0001);
+        assertEquals(0.0, crowns.get("et_crown_overlord").cooldownReduction(), 0.0001);
+
+        // 2. Magic items (spellbooks + staffs) gain +3% CDR per Forge level up to -30% at +10
+        assertTrue(ForgeManager.isMagicItem("et_spellbook_fire"));
+        assertTrue(ForgeManager.isMagicItem("et_spellbook_holy"));
+        assertTrue(ForgeManager.isMagicItem("et_staff_lich"));
+        assertFalse(ForgeManager.isMagicItem("et_greatsword_endless"));
+        assertFalse(ForgeManager.isMagicItem("et_scythe_reaper"));
+        assertEquals(0, ForgeManager.getBonusCooldownReductionPercent(0));
+        assertEquals(15, ForgeManager.getBonusCooldownReductionPercent(5));
+        assertEquals(30, ForgeManager.getBonusCooldownReductionPercent(10));
+        assertEquals(30, ForgeManager.getBonusCooldownReductionPercent(15));
+
+        // 3. Cooldown reduction formula, stacking, 50% hard cap & 500ms floor
+        assertEquals(10_000L, SpellManager.computeEffectiveCooldownMs(10, 0.0));
+        assertEquals(8_500L, SpellManager.computeEffectiveCooldownMs(10, 0.15));
+        assertEquals(5_500L, SpellManager.computeEffectiveCooldownMs(10, 0.45));
+        assertEquals(5_000L, SpellManager.computeEffectiveCooldownMs(10, 0.80)); // capped at 50%
+        assertEquals(500L, SpellManager.computeEffectiveCooldownMs(1, 0.50));   // floor 500ms
+        assertEquals("2.6", SpellManager.formatCooldownLabel(2550L));
+        assertEquals("3", SpellManager.formatCooldownLabel(3000L));
+
+        // 4. Custom equipment enchanting classification & proxy materials
+        assertTrue(CustomEnchantListener.isEnchantableEquipment("et_scythe_reaper", Material.NETHERITE_HOE));
+        assertTrue(CustomEnchantListener.isEnchantableEquipment("et_staff_lich", Material.BLAZE_ROD));
+        assertTrue(CustomEnchantListener.isEnchantableEquipment("et_hat_witch", Material.PAPER));
+        assertTrue(CustomEnchantListener.isEnchantableEquipment("et_crown_overlord", Material.PAPER));
+        assertTrue(CustomEnchantListener.isEnchantableEquipment("et_greatsword_endless", Material.NETHERITE_SWORD));
+        assertTrue(CustomEnchantListener.isEnchantableEquipment("et_rod_void", Material.FISHING_ROD));
+        assertFalse(CustomEnchantListener.isEnchantableEquipment("et_spellbook_fire", Material.ENCHANTED_BOOK));
+        assertFalse(CustomEnchantListener.isEnchantableEquipment("et_ring_mana", Material.PAPER));
+        assertFalse(CustomEnchantListener.isEnchantableEquipment("et_fish_dragonfish", Material.SALMON));
+
+        assertEquals(Material.DIAMOND_SWORD, CustomEnchantListener.resolveEnchantProxyMaterial("et_scythe_reaper", Material.NETHERITE_HOE));
+        assertEquals(Material.DIAMOND_SWORD, CustomEnchantListener.resolveEnchantProxyMaterial("et_staff_lich", Material.BLAZE_ROD));
+        assertEquals(Material.DIAMOND_HELMET, CustomEnchantListener.resolveEnchantProxyMaterial("et_hat_witch", Material.PAPER));
+        assertEquals(Material.DIAMOND_HELMET, CustomEnchantListener.resolveEnchantProxyMaterial("et_crown_starlight", Material.PAPER));
+        assertNull(CustomEnchantListener.resolveEnchantProxyMaterial("et_greatsword_endless", Material.NETHERITE_SWORD));
+        assertNull(CustomEnchantListener.resolveEnchantProxyMaterial("et_hammer_mjolnir", Material.MACE));
+        assertNull(CustomEnchantListener.resolveEnchantProxyMaterial("et_rod_ocean", Material.FISHING_ROD));
+
+        assertTrue(CustomEnchantListener.isZeroDurability(Material.PAPER));
+        assertTrue(CustomEnchantListener.isZeroDurability(Material.BLAZE_ROD));
+        assertFalse(CustomEnchantListener.isZeroDurability(Material.NETHERITE_HOE));
     }
 }

@@ -1,5 +1,7 @@
 package vn.endlesstraveler.manager;
 
+import io.papermc.paper.datacomponent.DataComponentTypes;
+import io.papermc.paper.datacomponent.item.Enchantable;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -14,20 +16,28 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageEvent;
+import org.bukkit.event.entity.EntityPickupItemEvent;
 import org.bukkit.event.inventory.InventoryClickEvent;
+import org.bukkit.event.inventory.InventoryOpenEvent;
 import org.bukkit.event.inventory.InventoryType;
+import org.bukkit.event.player.PlayerItemHeldEvent;
+import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitTask;
 import vn.endlesstraveler.EndlessTravelerPlugin;
+import vn.endlesstraveler.gui.MenuHolder;
 import vn.endlesstraveler.model.PlayerProfile;
 import vn.endlesstraveler.util.InventoryUtil;
 
 import java.util.*;
 
 public class CrownManager implements Listener {
+    public static final int CROWN_LORE_VERSION = 2;
+
     public record CrownSpec(
             String itemId,
             double armor,
@@ -38,6 +48,7 @@ public class CrownManager implements Listener {
             double maxMana,
             double manaRegen,
             double spellPowerBonus,
+            double cooldownReduction,
             double xpBonus,
             String passiveSummary
     ) {}
@@ -50,6 +61,7 @@ public class CrownManager implements Listener {
     private final NamespacedKey dmgKey;
     private final NamespacedKey spdKey;
     private final NamespacedKey kbKey;
+    private final NamespacedKey crownLoreVerKey;
     private BukkitTask passiveTask;
     private int tickCounter = 0;
 
@@ -60,23 +72,24 @@ public class CrownManager implements Listener {
         this.dmgKey = new NamespacedKey(plugin, "et_crown_dmg");
         this.spdKey = new NamespacedKey(plugin, "et_crown_spd");
         this.kbKey = new NamespacedKey(plugin, "et_crown_kb");
+        this.crownLoreVerKey = new NamespacedKey(plugin, "et_crown_lore_ver");
         registerDefaultSpecs(this.specs);
         startTask();
     }
 
     public static void registerDefaultSpecs(Map<String, CrownSpec> target) {
-        target.put("et_crown_twilight", new CrownSpec("et_crown_twilight", 2, 2, 0, 0, 0, 15, 0, 0, 0, "Nhìn Đêm trong bóng tối"));
-        target.put("et_crown_honey", new CrownSpec("et_crown_honey", 2, 2, 0, 0, 0, 0, 1.0, 0, 0, "Tốc Độ I khi HP ≥ 80%"));
-        target.put("et_crown_slime", new CrownSpec("et_crown_slime", 2, 2, 0, 0, 0.15, 0, 0, 0, 0, "Bật Nhảy I & -40% sát thương rơi"));
-        target.put("et_crown_lich", new CrownSpec("et_crown_lich", 3, 0, 0, 0, 0, 35, 1.5, 0.08, 0, "Hào quang Tử Linh"));
-        target.put("et_crown_frost", new CrownSpec("et_crown_frost", 3, 3, 0, 0, 0, 25, 0, 0.06, 0, "Miễn nhiễm Chậm & hào quang băng"));
-        target.put("et_mask_echo", new CrownSpec("et_mask_echo", 4, 4, 1.5, 0, 0, 0, 0, 0, 0, "Nhìn Đêm & miễn Mù/Bóng Tối"));
-        target.put("et_halo_valkyrie", new CrownSpec("et_halo_valkyrie", 4, 4, 0, 0.10, 0, 25, 0, 0, 0, "Giữ Shift trên không để Rơi Chậm"));
-        target.put("et_crown_starlight", new CrownSpec("et_crown_starlight", 4, 0, 0, 0, 0, 45, 2.0, 0.10, 0.10, "Hào quang Ánh Sao & +10% EXP"));
-        target.put("et_crown_overlord", new CrownSpec("et_crown_overlord", 6, 6, 2.0, 0, 0, 50, 0, 0.12, 0, "Kháng Lửa & hào quang Hư Vô"));
-        target.put("et_hat_demon_horns", new CrownSpec("et_hat_demon_horns", 4, 2, 2.5, 0, 0, 0, 0, 0, 0, "Kháng Lửa vĩnh viễn & hào quang lửa"));
-        target.put("et_hat_witch", new CrownSpec("et_hat_witch", 2, 0, 0, 0, 0, 35, 2.0, 0.10, 0, "Miễn nhiễm Độc & hào quang phép"));
-        target.put("et_hat_chef", new CrownSpec("et_hat_chef", 2, 2, 0, 0, 0, 0, 0, 0, 0, "Hồi nhẹ độ no & ×1.5 thời gian buff /et cook"));
+        target.put("et_crown_twilight", new CrownSpec("et_crown_twilight", 2, 2, 0, 0, 0, 15, 0, 0, 0, 0, "Nhìn Đêm trong bóng tối"));
+        target.put("et_crown_honey", new CrownSpec("et_crown_honey", 2, 2, 0, 0, 0, 0, 1.0, 0, 0, 0, "Tốc Độ I khi HP ≥ 80%"));
+        target.put("et_crown_slime", new CrownSpec("et_crown_slime", 2, 2, 0, 0, 0.15, 0, 0, 0, 0, 0, "Bật Nhảy I & -40% sát thương rơi"));
+        target.put("et_crown_lich", new CrownSpec("et_crown_lich", 3, 0, 0, 0, 0, 35, 1.5, 0.08, 0, 0, "Hào quang Tử Linh"));
+        target.put("et_crown_frost", new CrownSpec("et_crown_frost", 3, 3, 0, 0, 0, 25, 0, 0.06, 0, 0, "Miễn nhiễm Chậm & hào quang băng"));
+        target.put("et_mask_echo", new CrownSpec("et_mask_echo", 4, 4, 1.5, 0, 0, 0, 0, 0, 0, 0, "Nhìn Đêm & miễn Mù/Bóng Tối"));
+        target.put("et_halo_valkyrie", new CrownSpec("et_halo_valkyrie", 4, 4, 0, 0.10, 0, 25, 0, 0, 0, 0, "Giữ Shift trên không để Rơi Chậm"));
+        target.put("et_crown_starlight", new CrownSpec("et_crown_starlight", 4, 0, 0, 0, 0, 45, 2.0, 0.10, 0, 0.10, "Hào quang Ánh Sao & +10% EXP"));
+        target.put("et_crown_overlord", new CrownSpec("et_crown_overlord", 6, 6, 2.0, 0, 0, 50, 0, 0.12, 0, 0, "Kháng Lửa & hào quang Hư Vô"));
+        target.put("et_hat_demon_horns", new CrownSpec("et_hat_demon_horns", 4, 2, 2.5, 0, 0, 0, 0, 0, 0, 0, "Kháng Lửa vĩnh viễn & hào quang lửa"));
+        target.put("et_hat_witch", new CrownSpec("et_hat_witch", 2, 0, 0, 0, 0, 35, 2.0, 0.10, 0.15, 0, "Miễn nhiễm Độc & hào quang phép"));
+        target.put("et_hat_chef", new CrownSpec("et_hat_chef", 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, "Hồi nhẹ độ no & ×1.5 thời gian buff /et cook"));
     }
 
     public boolean isCrown(String itemId) {
@@ -134,29 +147,92 @@ public class CrownManager implements Listener {
         if (spec.spellPowerBonus() > 0) {
             lore.add(plugin.getMessages().parse("<light_purple>• +<white>" + Math.round(spec.spellPowerBonus() * 100.0) + "%</white> Sát Thương Phép</light_purple>"));
         }
+        if (spec.cooldownReduction() > 0) {
+            lore.add(plugin.getMessages().parse("<aqua>• -<white>" + Math.round(spec.cooldownReduction() * 100.0) + "%</white> Thời Gian Hồi Chiêu</aqua>"));
+        }
         if (spec.xpBonus() > 0) {
             lore.add(plugin.getMessages().parse("<green>• +<white>" + Math.round(spec.xpBonus() * 100.0) + "%</white> EXP Nhận Được</green>"));
         }
         lore.add(plugin.getMessages().parse(""));
         lore.add(plugin.getMessages().parse("<yellow>✦ Hiệu Ứng Bị Động: <white>" + spec.passiveSummary() + "</white></yellow>"));
-        lore.add(plugin.getMessages().parse("<dark_gray>Chuột phải khi cầm hoặc kéo vào ô Mũ để đội</dark_gray>"));
+        lore.add(plugin.getMessages().parse("<dark_gray>Chuột phải khi cầm hoặc kéo vào ô Mũ để đội · Có thể phù phép Mũ</dark_gray>"));
 
         meta.lore(lore);
+        meta.getPersistentDataContainer().set(crownLoreVerKey, PersistentDataType.INTEGER, CROWN_LORE_VERSION);
         stack.setItemMeta(meta);
+        applyEnchantableComponent(stack);
+    }
+
+    private static void applyEnchantableComponent(ItemStack stack) {
+        if (stack == null || stack.getType() == Material.AIR) return;
+        try {
+            if (!stack.hasData(DataComponentTypes.ENCHANTABLE)) {
+                stack.setData(DataComponentTypes.ENCHANTABLE, Enchantable.enchantable(15));
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    public boolean ensureCrownUpToDate(ItemStack stack) {
+        if (stack == null || stack.getType() == Material.AIR) return false;
+        String id = plugin.getOraxenHook().getCustomItemId(stack);
+        if (!isCrown(id)) return false;
+        ItemMeta meta = stack.getItemMeta();
+        if (meta == null) return false;
+        int cur = meta.getPersistentDataContainer().getOrDefault(crownLoreVerKey, PersistentDataType.INTEGER, 0);
+        boolean needsEnchantable = false;
+        try {
+            needsEnchantable = !stack.hasData(DataComponentTypes.ENCHANTABLE);
+        } catch (Throwable ignored) {
+        }
+        if (cur == CROWN_LORE_VERSION && !needsEnchantable) {
+            return false;
+        }
+        applyCrownLore(stack, id);
+        return true;
     }
 
     public void refreshInventoryCrownLore(Player player) {
         if (player == null || !player.isOnline()) return;
-        ItemStack[] contents = player.getInventory().getContents();
+        refreshContainerCrowns(player.getInventory());
+    }
+
+    private void refreshContainerCrowns(Inventory inv) {
+        if (inv == null) return;
+        ItemStack[] contents = inv.getContents();
         for (int i = 0; i < contents.length; i++) {
             ItemStack item = contents[i];
-            if (item == null || item.getType() == Material.AIR) continue;
-            String id = plugin.getOraxenHook().getItemId(item);
-            if (isCrown(id)) {
-                applyCrownLore(item, id);
-                player.getInventory().setItem(i, item);
+            if (ensureCrownUpToDate(item)) {
+                inv.setItem(i, item);
             }
         }
+    }
+
+    @EventHandler(ignoreCancelled = true)
+    public void onCrownHeld(PlayerItemHeldEvent event) {
+        Player player = event.getPlayer();
+        int slot = event.getNewSlot();
+        ItemStack item = player.getInventory().getItem(slot);
+        if (ensureCrownUpToDate(item)) {
+            player.getInventory().setItem(slot, item);
+        }
+    }
+
+    @EventHandler(ignoreCancelled = true)
+    public void onCrownPickup(EntityPickupItemEvent event) {
+        if (!(event.getEntity() instanceof Player)) return;
+        ItemStack item = event.getItem().getItemStack();
+        if (ensureCrownUpToDate(item)) {
+            event.getItem().setItemStack(item);
+        }
+    }
+
+    @EventHandler(ignoreCancelled = true)
+    public void onCrownInventoryOpen(InventoryOpenEvent event) {
+        if (!(event.getPlayer() instanceof Player)) return;
+        Inventory top = event.getInventory();
+        if (top.getHolder() instanceof MenuHolder) return;
+        refreshContainerCrowns(top);
     }
 
     private static String fmtStat(double value) {
@@ -329,6 +405,11 @@ public class CrownManager implements Listener {
     public double getBonusSpellPower(Player player) {
         CrownSpec spec = getEquippedSpec(player);
         return spec != null ? spec.spellPowerBonus() : 0.0;
+    }
+
+    public double getCooldownReduction(Player player) {
+        CrownSpec spec = getEquippedSpec(player);
+        return spec != null ? spec.cooldownReduction() : 0.0;
     }
 
     public double getXpMultiplier(Player player) {

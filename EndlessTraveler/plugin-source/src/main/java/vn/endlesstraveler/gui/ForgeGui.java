@@ -47,9 +47,11 @@ public class ForgeGui {
                     "<gold><bold>⚒ Chọn Đồ Để Rèn</bold></gold>",
                     List.of(
                             "<gray>Hỗ trợ Kiếm, Rìu, Đinh Ba, Cung & vũ khí/sách phép EndlessTraveler.",
+                            "<light_purple>Sách Phép & Quyền Trượng còn tăng Giảm Hồi Chiêu (-3%/cấp)!",
                             "<yellow>Giới hạn cường hóa hiện tại theo Chương: <gold>+" + chapterCap + "</gold>"
                     ), false), null);
         } else {
+            boolean isMagic = ForgeManager.isMagicItem(plugin.getOraxenHook().getItemId(target));
             menu.setItem(11, target.clone(), (p, c) -> {
                 p.playSound(p.getLocation(), Sound.UI_BUTTON_CLICK, 0.7f, 0.9f);
                 open(plugin, p, -1);
@@ -62,9 +64,12 @@ public class ForgeGui {
                             "<gray>hoặc click món khác trong túi đồ để đổi."
                     ), false), null);
             if (curLvl >= ForgeManager.MAX_LEVEL) {
+                String maxLine = isMagic
+                        ? "<green>Trang bị phép đã đạt đỉnh phong (+40% ST & Phép | -30% Hồi Chiêu)."
+                        : "<green>Trang bị này đã đạt đỉnh phong cường hóa (+40% ST & Phép).";
                 menu.setItem(15, MenuHolder.makeIcon(plugin, Material.NETHER_STAR,
                         "<gold><bold>Đã Đạt Cấp Tối Đa (+10)!</bold></gold>",
-                        List.of("<green>Trang bị này đã đạt đỉnh phong cường hóa (+40% ST & Phép)."), true), null);
+                        List.of(maxLine), true), null);
             } else if (curLvl >= chapterCap) {
                 menu.setItem(15, MenuHolder.makeIcon(plugin, Material.IRON_BARS,
                         "<red><bold>🔒 Đạt Trần Chương (+" + chapterCap + ")</bold></red>",
@@ -84,7 +89,13 @@ public class ForgeGui {
 
                 List<String> lore = new ArrayList<>();
                 lore.add("<gray>Cấp hiện tại: <yellow>+" + curLvl + "</yellow> ▸ <green>+" + (curLvl + 1) + "</green> <dark_gray>(Trần chương: +" + chapterCap + ")</dark_gray>");
-                lore.add("<gray>Hiệu lực sau khi rèn: <aqua>+" + forge.getBonusDamagePercent(curLvl + 1) + "% ST & Phép</aqua>");
+                if (isMagic) {
+                    lore.add("<gray>Hiệu lực sau khi rèn: <aqua>+" + forge.getBonusDamagePercent(curLvl + 1)
+                            + "% ST & Phép</aqua> <light_purple>| -" + ForgeManager.getBonusCooldownReductionPercent(curLvl + 1)
+                            + "% Hồi Chiêu</light_purple>");
+                } else {
+                    lore.add("<gray>Hiệu lực sau khi rèn: <aqua>+" + forge.getBonusDamagePercent(curLvl + 1) + "% ST & Phép</aqua>");
+                }
                 lore.add("<gray>Tỉ lệ thành công: <aqua>" + chance + "%</aqua> <dark_gray>(Thất bại mất đá, đồ an toàn)</dark_gray>");
                 lore.add("");
                 lore.add("<gray>Chi phí:");

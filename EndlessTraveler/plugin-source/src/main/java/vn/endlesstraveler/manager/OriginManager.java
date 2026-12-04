@@ -339,7 +339,9 @@ public class OriginManager implements Listener {
             profile.setMana(profile.getMana() - origin.activeManaCost());
             plugin.getSpellManager().sendManaActionBar(player, profile);
         }
-        activeCooldowns.put(player.getUniqueId(), now + origin.activeCooldownSec() * 1000L);
+        double crownCdr = plugin.getCrownManager() != null ? plugin.getCrownManager().getCooldownReduction(player) : 0.0;
+        long effectiveCdMs = SpellManager.computeEffectiveCooldownMs(origin.activeCooldownSec(), crownCdr);
+        activeCooldowns.put(player.getUniqueId(), now + effectiveCdMs);
 
         Location loc = player.getLocation();
         Vector dir = loc.getDirection().normalize();
