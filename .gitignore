@@ -29,3 +29,6 @@ desktop.ini
 *.db
 *.db-journal
 *.db-wal
+
+# Local planning specification (keep locally, untrack from git)
+/ENDLESSTRAVELER_HIDDEN_RECIPES_FISH_TROPHY_SPEC.md
