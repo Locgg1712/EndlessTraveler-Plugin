@@ -23,6 +23,7 @@
       label: "EndlessTraveler",
       items: [
         { id: "items", label: "Kho Trang Bị & Chế Tạo", badge: `${DATA.meta.counts.recipes} CT` },
+        { id: "tierlist", label: "Xếp Hạng Vũ Khí & Nâng Cấp", badge: "Tier S+" },
         { id: "bosses", label: "18 Đại Thủ Lĩnh", badge: DATA.meta.counts.bosses },
         { id: "origins", label: "9 Chủng Tộc Origins", badge: DATA.meta.counts.origins },
         { id: "elements", label: "Ngũ Hành MU & Luân Hồi", badge: "5 Hệ" },
@@ -63,6 +64,8 @@
     shopQuery: "",
     shopCategory: "ALL",
     shopSort: { col: "buyVault", asc: true },
+    tierFilter: "ALL",
+    tierSource: "ALL",
     biomeQuery: "",
     calcAtk: "WATER",
     calcMode: "BOSS",
@@ -1586,11 +1589,127 @@
       }`;
   }
 
+  const WEAPON_TIER_DATA = [
+    { tier: "S+", source: "Plugin", name: "Đại Kiếm Vô Tận Lữ Khách", sub: "et_greatsword_endless · Bậc T5", icon: "assets/icons/et_greatsword_endless.png", dmg: "12.0 → 16.8 ST", spd: "1.0/s", note: "Sát thương nền cao nhất game; Vô Tận Trảm 18 ST AOE r6 + hồi máu mỗi mục tiêu." },
+    { tier: "S+", source: "Stellarity", name: "Lưỡi Kiếm Rồng Thiêng (Dragonblade)", sub: "Tế Đàn The End sau khi hạ Rồng", icon: "assets/stellarity/dragonblade.png", dmg: "9.0 → 12.6 ST (Boss ×1.75)", spd: "1.0/s", note: "Vua săn Boss (×1.75 ST Boss), bất hoại; tích 3 cộng dồn rồi Shift+Đánh tung Long Quyền đập tường gây 24+ ST xuyên giáp." },
+    { tier: "S+", source: "Plugin", name: "Thần Chùy Mjolnir", sub: "et_hammer_mjolnir · Bậc T4-B", icon: "assets/icons/et_hammer_mjolnir.png", dmg: "11.0 → 15.4 ST", spd: "0.8/s", note: "Sát thương nền cực khủng + Sấm Sét AOE r5 gây 12 ST, choáng 1s & hất văng." },
+    { tier: "S+", source: "Incendium", name: "Firestorm (Nỏ Bão Sét)", sub: "Rương Forbidden Castle / Sanctum", icon: "", dmg: "Tầm xa (Piercing V)", spd: "Nhanh", note: "Nỏ mạnh nhất: biến Mũi Tên Phát Sáng thành bão sét giật; đã mở khóa Enchant trên Đe." },
+    { tier: "S", source: "Plugin", name: "Hỏa Kiếm Surtr Luyện Ngục", sub: "et_greatsword_surtr · Bậc T4", icon: "assets/icons/et_greatsword_surtr.png", dmg: "10.0 → 14.0 ST", spd: "1.0/s", note: "Sát thương cận chiến cao + Sóng Lửa 12 ST xuyên 8 block & thiêu đốt 3s." },
+    { tier: "S", source: "Stellarity", name: "Lưỡi Hái Sát Tinh (Starless Scythe)", sub: "Tế Đàn The End", icon: "", dmg: "10.0 → 14.0 ST", spd: "0.9/s", note: "Đánh lan nhiều mục tiêu + hút máu theo sát thương; đã hỗ trợ /et forge & Enchant Kiếm." },
+    { tier: "S", source: "Stellarity", name: "Rìu Vạn Hoa (Kaleidoscope)", sub: "Tế Đàn The End", icon: "assets/stellarity/kaleidoscope.png", dmg: "10.0 → 14.0 ST", spd: "0.8/s", note: "Tích năng lượng mặt trời 4 mốc (Tảng Sáng), xả 1 nhát bùng nổ cực mạnh." },
+    { tier: "S", source: "Stellarity", name: "Tiếng Gọi Hư Không (Call of The Void)", sub: "Tế Đàn The End · Cung", icon: "assets/stellarity/call_of_the_void.png", dmg: "Tầm xa (Cung)", spd: "Vừa", note: "Mũi tên Hư Không giảm máu tối đa kẻ địch + vỡ mảnh nổ lan." },
+    { tier: "S", source: "Stellarity", name: "Nỏ Tất Sát (Slayer Crossbow)", sub: "Tế Đàn The End · Nỏ", icon: "", dmg: "Tầm xa (Xuyên vô hạn)", spd: "Vừa", note: "Bắn tia năng lượng sát thương lớn xuyên vô hạn mục tiêu trên đường thẳng." },
+    { tier: "S", source: "Incendium", name: "Greatsword of Sacrifice", sub: "Công trình Nether", icon: "", dmg: "8.0 → 11.2 ST (+Hy sinh)", spd: "1.15/s", note: "Đổi máu bản thân lấy sát thương bùng nổ cực lớn (hợp đi kèm Nhẫn Huyết Nguyệt)." },
+    { tier: "S", source: "Plugin", name: "5 Sách Phép (Hỏa/Băng/Lôi/Hư Vô/Thánh)", sub: "et_spellbook_* · /et craft", icon: "assets/icons/et_spellbook_fire.png", dmg: "+40% Phép & -30% Hồi Chiêu (+10)", spd: "Phép", note: "Mỗi cuốn 3 chiêu; kết hợp Mũ Phù Thủy (-15% CD) đạt tối đa -45% Thời Gian Hồi Chiêu!" },
+    { tier: "A", source: "Stellarity", name: "Búa Mềm Mại Công Lý (Fluffy Hammer)", sub: "Stellarity", icon: "assets/stellarity/fluffy_hammer.png", dmg: "15.0 → 21.0 ST", spd: "0.2/s", note: "1 nhát sát thương cao nhất game nhưng tốc đánh siêu chậm (0.2/s)." },
+    { tier: "A", source: "Plugin", name: "Đinh Ba Hải Thần Aegir", sub: "et_trident_aegir · Bậc T4", icon: "assets/icons/et_trident_aegir.png", dmg: "9.0 → 12.6 ST", spd: "1.1/s", note: "Xoáy Nước gom quái bán kính 4 + 8 ST + Chậm II 3s." },
+    { tier: "A", source: "Plugin", name: "Thương Thần Valkyrie", sub: "et_spear_valkyrie · Bậc T4", icon: "assets/icons/et_spear_valkyrie.png", dmg: "8.0 → 11.2 ST", spd: "1.3/s", note: "Tốc đánh tốt + Phóng Thương 12 ST xuyên 8 block." },
+    { tier: "A", source: "Plugin", name: "Lưỡi Hái Tử Thần Hel", sub: "et_scythe_reaper · Bậc T2", icon: "assets/icons/et_scythe_reaper.png", dmg: "8.0 → 11.2 ST", spd: "1.0/s", note: "Huyết Trảm AOE r4.5 gây 10 ST & hồi 25% ST gây ra; đã mở Enchant Kiếm bình thường." },
+    { tier: "A", source: "Stellarity", name: "Đao Hào Quang (Prismember) & Tinh Phạt Kiếm", sub: "Tế Đàn The End", icon: "assets/stellarity/prismember.png", dmg: "8.0 → 11.2 ST", spd: "1.2–1.6/s", note: "Ngồi xoay lửa (Lửa Lăng Kính) / tích sao phóng đạn sao." },
+    { tier: "A", source: "Stellarity", name: "Rìu Shulker & Kiếm Shulker", sub: "Tế Đàn The End", icon: "", dmg: "8.5–10.5 → 11.9–14.7 ST", spd: "1.0–1.6/s", note: "Chỉ số nền vượt Netherite, bền bỉ, dễ enchant mọi sách." },
+    { tier: "A", source: "Stellarity", name: "Hấp Hồn Kiếm (Harvester)", sub: "Stellarity · Tăng vô hạn", icon: "", dmg: "4.0+ ST (Tăng vĩnh viễn)", spd: "1.0/s", note: "Hạ quái hấp thụ linh hồn tăng vĩnh viễn sát thương + tự mở khóa 4 kỹ năng băng giá!" },
+    { tier: "A", source: "Incendium", name: "Scarlet Dagger · Blazing Hatchet · Voltaic Trident", sub: "Công trình Nether", icon: "", dmg: "8.0–9.0 → 11.2–12.6 ST", spd: "1.1–1.65/s", note: "Hút máu khi hạ địch / rìu lửa / đinh ba sét có Loyalty I." },
+    { tier: "A", source: "Incendium", name: "Sentry's Wrath · Ragnarok · Prismatic Punch", sub: "Nether / End · Tầm xa", icon: "assets/stellarity/prismatic_punch.png", dmg: "Tầm xa (Piercing VI / Sét)", spd: "Vừa", note: "Các cung/nỏ dồn sát thương sét và vụ nổ ánh sáng tầm xa." },
+    { tier: "B", source: "Plugin", name: "Kiếm Huyết Nguyệt Mộ Quang", sub: "et_blade_twilight · Bậc T2", icon: "assets/icons/et_blade_twilight.png", dmg: "7.0 → 9.8 ST", spd: "1.6/s", note: "Nhanh, dễ dùng, Trảm Mộ Quang 8 ST + Chậm I, mạnh ở Chương II–III." },
+    { tier: "B", source: "Plugin", name: "Đoản Đao Hắc Ám & Tamaris", sub: "Plugin T3 / Stellarity", icon: "assets/icons/et_dagger_shadow.png", dmg: "5.0–7.0 → 7.0–9.8 ST", spd: "1.6–2.4/s", note: "Lối chơi sát thủ tốc đánh cao, tàng hình / dịch chuyển kết liễu mục tiêu yếu máu." },
+    { tier: "B", source: "Plugin", name: "Quyền Trượng Bất Tử", sub: "et_staff_lich · Bậc T2", icon: "assets/icons/et_staff_lich.png", dmg: "3.0 → 4.2 ST (-30% CD ở +10)", spd: "1.2/s", note: "Trượng phép spam Cầu Tử Linh cực nhanh; nâng /et forge giảm hồi chiêu -3%/cấp." },
+    { tier: "C", source: "Plugin", name: "Kiếm Khởi Nguyên Lữ Khách", sub: "et_blade_origin · Bậc T1", icon: "assets/icons/et_blade_origin.png", dmg: "6.0 → 8.4 ST", spd: "1.6/s", note: "Vũ khí khởi đầu Chương I từ Hộ Vệ Rừng Sâu." },
+  ];
+
+  function renderTierList() {
+    const tiers = ["ALL", "S+", "S", "A", "B", "C"];
+    const sources = ["ALL", "Plugin", "Stellarity", "Incendium"];
+    const tierColors = { "S+": "#ff4d6d", S: "#f59e0b", A: "#a855f7", B: "#38bdf8", C: "#94a3b8" };
+    const list = WEAPON_TIER_DATA.filter((w) => {
+      if (state.tierFilter !== "ALL" && w.tier !== state.tierFilter) return false;
+      if (state.tierSource !== "ALL" && w.source !== state.tierSource) return false;
+      return true;
+    });
+
+    return `
+      <div class="article-header">
+        <div class="article-kicker">EndlessTraveler v2.4.0 · Plugin + Datapack</div>
+        <h1 class="article-title">Bảng Xếp Hạng Vũ Khí &amp; Hướng Dẫn Nâng Cấp</h1>
+        <p class="article-lead">So sánh toàn bộ vũ khí từ <strong>Plugin EndlessTraveler</strong>, <strong>Stellarity (The End)</strong> và <strong>Incendium (The Nether)</strong> kèm sát thương thực trước/sau cường hóa <code>/et forge +10</code> và hướng dẫn nâng cấp cả theo bản gốc Datapack lẫn hệ thống server.</p>
+      </div>
+
+      <div class="filter-bar" style="margin-bottom:14px">
+        <div class="tab-pills">
+          ${tiers.map((t) => `<button class="tab-btn ${state.tierFilter === t ? "active" : ""}" data-tfilter="${t}" type="button">${t === "ALL" ? "Tất cả Hạng" : "Hạng " + t}</button>`).join("")}
+        </div>
+        <div class="tab-pills" style="margin-top:8px">
+          ${sources.map((s) => `<button class="tab-btn ${state.tierSource === s ? "active" : ""}" data-tsrc="${s}" type="button">${s === "ALL" ? "Mọi Nguồn" : s}</button>`).join("")}
+        </div>
+      </div>
+
+      <div class="table-wrap" style="margin-bottom:22px">
+        <table>
+          <thead>
+            <tr>
+              <th>Hạng</th>
+              <th>Vũ Khí</th>
+              <th>Nguồn</th>
+              <th>ST Gốc → +10</th>
+              <th>Tốc Đánh</th>
+              <th>Kỹ Năng &amp; Điểm Mạnh</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${list
+              .map(
+                (w) => `
+              <tr>
+                <td><span class="badge" style="background:${tierColors[w.tier] || "#64748b"};color:#fff;font-weight:700">${esc(w.tier)}</span></td>
+                <td>
+                  <div style="display:flex;align-items:center;gap:10px">
+                    ${itemSlot(w.icon, w.name, "sm")}
+                    <div>
+                      <strong>${esc(w.name)}</strong>
+                      <div style="font-size:0.78rem;color:var(--text-muted)">${esc(w.sub)}</div>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="badge">${esc(w.source)}</span></td>
+                <td><strong>${esc(w.dmg)}</strong></td>
+                <td>${esc(w.spd)}</td>
+                <td style="font-size:0.86rem">${esc(w.note)}</td>
+              </tr>`
+              )
+              .join("")}
+          </tbody>
+        </table>
+      </div>
+
+      <h2>1. Cơ Chế Nâng Cấp Bản Gốc Datapack (Không Dùng Đe / Forge)</h2>
+      <div class="callout info" style="margin-bottom:18px">
+        <h4>Dragonblade (Kiếm sau khi đánh Rồng End) nâng cấp kiểu gì trong bản gốc Stellarity?</h4>
+        <ul style="margin:6px 0 0 18px">
+          <li><strong>Bản gốc Stellarity không có công thức nâng bậc cho Dragonblade</strong> — khi bạn rút nó từ <em>Tế Đàn Nguyền Rủa (Altar of the Accursed)</em> sau khi hạ Ender Dragon, nó đã là vũ khí bậc cuối, <strong>Bất Hoại (Unbreakable)</strong> và mang sẵn <code>Rồng Thiêng (Draconic)</code> gây <strong>×1.75 sát thương lên Boss</strong>.</li>
+          <li><strong>Sức mạnh thật của Dragonblade nằm ở combo nội tại:</strong> chém quái thường tích đủ <strong>3 cộng dồn tím</strong> (tồn tại ~16s) → giữ <strong>Shift + Đánh</strong> tung <strong>Long Quyền (Dragon Punch)</strong> hất văng kẻ địch; nếu <strong>đập kẻ địch vào tường/khối cứng</strong> sẽ nổ <strong>24+ sát thương chuẩn xuyên 40% giáp</strong> + <em>Hư Không 12s</em> + <em>Chậm VII</em>!</li>
+          <li><strong>Với các vũ khí Stellarity khác:</strong> khi rèn trên <em>Tế Đàn Nguyền Rủa</em> (ném vũ khí gốc + nguyên liệu End), Tế Đàn <strong>tự giữ nguyên toàn bộ Enchant</strong> của vũ khí gốc chuyển sang vũ khí mới. Riêng <strong>Hấp Hồn Kiếm (Harvester)</strong> tự nâng sát thương vĩnh viễn &amp; mở 4 kỹ năng băng khi bạn hạ quái bằng chính nó.</li>
+        </ul>
+      </div>
+
+      <h2>2. Lộ Trình Đẩy Max Sức Mạnh Trên Server EndlessTraveler (3 Tầng Cộng Dồn)</h2>
+      <div class="table-wrap" style="margin-bottom:18px">
+        <table>
+          <thead><tr><th>Tầng</th><th>Hệ Thống</th><th>Hiệu Quả</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Tầng 1</strong></td><td><strong>Cơ chế gốc Datapack</strong></td><td>Rèn vũ khí trên Tế Đàn End (Stellarity), khảm 9 <em>Void Pendant</em>, săn rương Nether (Incendium).</td></tr>
+            <tr><td><strong>Tầng 2</strong></td><td><strong>Lò Rèn <code>/et forge</code> (+1 → +10)</strong></td><td>Áp dụng cho <strong>cả vũ khí Plugin lẫn Datapack</strong>: <code>+4% ST/cấp</code> (tối đa <strong>+40%</strong>, hiện rõ ST Thực). <strong>Sách Phép &amp; Quyền Trượng</strong> còn tăng <strong>-3% Giảm Hồi Chiêu/cấp</strong> (tối đa -30%).</td></tr>
+            <tr><td><strong>Tầng 3</strong></td><td><strong>Phù Phép + Rương Cổ Vật <code>/et acc</code></strong></td><td>Ép phù phép Vanilla + Datapack (<em>Nhát Chém Chí Mạng III, Nhát Chém Hư Không, Tẩm Khô Héo III</em>) lên mọi vũ khí &amp; 12 Mũ 3D; đội <strong>Mũ Phù Thủy (-15% Hồi Chiêu)</strong> hoặc <strong>Vương Miện Vô Tận</strong> và cất cổ vật Datapack vào <strong>Rương Cổ Vật 18 ô</strong> trong <code>/et acc</code>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
   function renderMain() {
     const map = {
       portal: renderPortal,
       guide: renderGuide,
       items: renderItems,
+      tierlist: renderTierList,
       bosses: renderBosses,
       origins: renderOrigins,
       elements: renderElements,
@@ -1636,6 +1755,8 @@
     if (ss) ss.addEventListener("input", (e) => { state.shopQuery = e.target.value; renderMain(); focusKeep("shopSearchInput", e.target.selectionStart); });
     const sc = document.getElementById("shopCatSelect");
     if (sc) sc.addEventListener("change", (e) => { state.shopCategory = e.target.value; renderMain(); });
+    document.querySelectorAll("[data-tfilter]").forEach((b) => b.addEventListener("click", () => { state.tierFilter = b.dataset.tfilter; renderMain(); }));
+    document.querySelectorAll("[data-tsrc]").forEach((b) => b.addEventListener("click", () => { state.tierSource = b.dataset.tsrc; renderMain(); }));
     document.querySelectorAll("th[data-sort]").forEach((th) =>
       th.addEventListener("click", () => {
         const col = th.dataset.sort;

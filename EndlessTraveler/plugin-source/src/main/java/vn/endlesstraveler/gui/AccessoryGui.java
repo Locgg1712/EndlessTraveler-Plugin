@@ -90,11 +90,34 @@ public class AccessoryGui {
             certLore.add("<yellow>Tiến độ: " + ownedCerts + "/5 Chứng Nhận</yellow>");
         }
         ItemStack chronicleIcon = plugin.getOraxenHook().createGuiIcon("et_emblem_chronicle", Material.NETHER_STAR);
-        menu.setItem(22, MenuHolder.makeIcon(plugin, chronicleIcon,
+        menu.setItem(21, MenuHolder.makeIcon(plugin, chronicleIcon,
                 "<gradient:#00F5D4:#FFD700><bold>✦ Hợp Thành Thánh Ấn Biên Niên</bold></gradient>",
                 certLore, ownedCerts == RecipeManager.CHRONICLE_CERTIFICATES.size()), (p, c) -> {
             plugin.getAccessoryManager().tryCraftChronicleEmblem(p);
             open(plugin, p);
+        });
+
+        // Datapack Relic Pouch button (slot 23)
+        int storedRelics = plugin.getDatapackRelicManager() != null
+                ? plugin.getDatapackRelicManager().countStoredItems(profile) : 0;
+        int activeRelics = plugin.getDatapackRelicManager() != null
+                ? plugin.getDatapackRelicManager().countActiveEffects(player.getUniqueId()) : 0;
+        menu.setItem(23, MenuHolder.makeIcon(plugin, Material.ENDER_CHEST,
+                "<aqua><bold>🧰 Rương Cổ Vật Datapack</bold></aqua>",
+                List.of(
+                        "<gray>Kho lưu trữ <yellow>18 ô</yellow> dành cho các cổ vật/bùa",
+                        "<gray>của Datapack cần mang trong người để nhận hiệu ứng.",
+                        "",
+                        "<aqua>• Đang cất: <white>" + storedRelics + "/18 ô</white></aqua>",
+                        "<green>• Hiệu ứng đang kích hoạt: <gold>" + activeRelics + "</gold></green>",
+                        "<dark_gray>Hỗ trợ: 9 Mặt Dây Chuyền Hư Không, Mắt Rồng, Huy Hiệu Bay,",
+                        "<dark_gray>Pha Lê Sinh Mệnh, Cỏ May Mắn, Bùa Lửa & cổ vật chỉ số.</dark_gray>",
+                        "",
+                        "<gold>▸ Click để mở Rương Cổ Vật!</gold>"
+                ), activeRelics > 0), (p, c) -> {
+            if (plugin.getDatapackRelicManager() != null) {
+                plugin.getDatapackRelicManager().open(p);
+            }
         });
 
         menu.setBottomClickHandler((p, clicked) -> {

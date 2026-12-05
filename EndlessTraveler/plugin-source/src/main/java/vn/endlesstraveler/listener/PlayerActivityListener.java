@@ -98,6 +98,9 @@ public class PlayerActivityListener implements Listener {
         plugin.getOriginManager().applyOriginStats(player, profile);
         plugin.getCrownManager().applyCrownStats(player);
         plugin.getAccessoryManager().applyStats(player, profile);
+        if (plugin.getDatapackRelicManager() != null) {
+            plugin.getDatapackRelicManager().refreshPlayerRelics(player, profile);
+        }
         if (plugin.getCookingManager() != null) {
             plugin.getCookingManager().restoreBuffsOnJoin(player);
         }
@@ -153,6 +156,9 @@ public class PlayerActivityListener implements Listener {
         Player player = event.getPlayer();
         lastEntityInteractMs.remove(player.getUniqueId());
         plugin.getAccessoryManager().clearLight(player);
+        if (plugin.getDatapackRelicManager() != null) {
+            plugin.getDatapackRelicManager().cleanup(player);
+        }
         plugin.getCompanionManager().dismiss(player, false);
         plugin.getCombatManager().cleanup(player.getUniqueId());
         plugin.getCrownManager().cleanup(player.getUniqueId());
@@ -169,6 +175,9 @@ public class PlayerActivityListener implements Listener {
     public void onWorldChange(PlayerChangedWorldEvent event) {
         Player player = event.getPlayer();
         plugin.getAccessoryManager().clearLight(player);
+        if (plugin.getDatapackRelicManager() != null) {
+            plugin.getDatapackRelicManager().cleanup(player);
+        }
         PlayerProfile profile = plugin.getDatabaseManager().getOrLoad(player.getUniqueId(), player.getName());
         Bukkit.getScheduler().runTaskLater(plugin, () -> {
             if (player.isOnline() && !player.isDead() && player.getHealth() > 0.0) {
@@ -176,6 +185,9 @@ public class PlayerActivityListener implements Listener {
                 plugin.getOriginManager().applyOriginStats(player, profile);
                 plugin.getCrownManager().applyCrownStats(player);
                 plugin.getAccessoryManager().applyStats(player, profile);
+        if (plugin.getDatapackRelicManager() != null) {
+            plugin.getDatapackRelicManager().refreshPlayerRelics(player, profile);
+        }
                 plugin.getCompanionManager().spawnOrRespawn(player, profile);
             }
         }, 5L);
@@ -222,6 +234,9 @@ public class PlayerActivityListener implements Listener {
                 plugin.getOriginManager().applyOriginStats(player, profile);
                 plugin.getCrownManager().applyCrownStats(player);
                 plugin.getAccessoryManager().applyStats(player, profile);
+        if (plugin.getDatapackRelicManager() != null) {
+            plugin.getDatapackRelicManager().refreshPlayerRelics(player, profile);
+        }
                 plugin.getCompanionManager().spawnOrRespawn(player, profile);
             }
         }, 5L);

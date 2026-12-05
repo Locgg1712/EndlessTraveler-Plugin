@@ -67,7 +67,8 @@ public class DatabaseManager {
                         backpack_rows INTEGER NOT NULL DEFAULT 1,
                         waystone_slots INTEGER NOT NULL DEFAULT 2,
                         secondary_element_type TEXT NOT NULL DEFAULT '',
-                        title_font_scale INTEGER NOT NULL DEFAULT 0
+                        title_font_scale INTEGER NOT NULL DEFAULT 0,
+                        relic_pouch_data TEXT NOT NULL DEFAULT ''
                     )
                     """);
             }
@@ -89,6 +90,7 @@ public class DatabaseManager {
             ensureColumn("waystone_slots", "INTEGER NOT NULL DEFAULT 2");
             ensureColumn("secondary_element_type", "TEXT NOT NULL DEFAULT ''");
             ensureColumn("title_font_scale", "INTEGER NOT NULL DEFAULT 0");
+            ensureColumn("relic_pouch_data", "TEXT NOT NULL DEFAULT ''");
 
             try (Statement st = connection.createStatement()) {
                 st.executeUpdate("""
@@ -448,6 +450,7 @@ public class DatabaseManager {
                     profile.setSecondaryElementType(rs.getString("secondary_element_type"));
                     int fontScale = rs.getInt("title_font_scale");
                     profile.setTitleFontScale(!rs.wasNull() ? fontScale : 0);
+                    profile.setRelicPouchData(rs.getString("relic_pouch_data"));
                     profile.clearDirty();
                 } else {
                     profile.markDirty();
@@ -468,8 +471,8 @@ public class DatabaseManager {
                 claimed_quests, bosses_slain, unlocked_titles, unlocked_realms,
                 accessories, pet_type, pet_level, pet_active, discovered_biomes,
                 backpack_data, waystones, origin_type, element_type, owned_pets, pet_revive_at,
-                backpack_rows, waystone_slots, secondary_element_type, title_font_scale
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                backpack_rows, waystone_slots, secondary_element_type, title_font_scale, relic_pouch_data
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             ON CONFLICT(uuid) DO UPDATE SET
                 name = excluded.name,
                 coins = excluded.coins,
@@ -499,7 +502,8 @@ public class DatabaseManager {
                 backpack_rows = excluded.backpack_rows,
                 waystone_slots = excluded.waystone_slots,
                 secondary_element_type = excluded.secondary_element_type,
-                title_font_scale = excluded.title_font_scale
+                title_font_scale = excluded.title_font_scale,
+                relic_pouch_data = excluded.relic_pouch_data
             """;
         try (PreparedStatement ps = connection.prepareStatement(sql)) {
             ps.setString(1, profile.getUuid().toString());
@@ -532,6 +536,7 @@ public class DatabaseManager {
             ps.setInt(28, profile.getWaystoneSlots());
             ps.setString(29, profile.getSecondaryElementType());
             ps.setInt(30, profile.getTitleFontScale());
+            ps.setString(31, profile.getRelicPouchData());
             ps.executeUpdate();
             profile.clearDirty();
         } catch (SQLException e) {

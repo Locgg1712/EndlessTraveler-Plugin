@@ -21,7 +21,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 public class WaystoneManager implements Listener {
     public static final int DEFAULT_WAYSTONE_SLOTS = 2;
-    public static final int MAX_WAYSTONES = 12;
+    public static final int MAX_WAYSTONES = 30;
     public static final int EXPAND_STEP = 2;
     public static final int MAX_NAME_LENGTH = 32;
     private static final double TELEPORT_MANA_COST = 20.0;

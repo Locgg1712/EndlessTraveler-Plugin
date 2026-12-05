@@ -11,6 +11,7 @@ import org.bukkit.World;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.enchantments.Enchantment;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.FishHook;
 import org.bukkit.entity.Player;
 import org.bukkit.event.player.PlayerFishEvent;
@@ -441,7 +442,7 @@ public class FishingManager {
         if (event.getState() == PlayerFishEvent.State.REEL_IN) {
             if (Boolean.TRUE.equals(lavaBiteReady.remove(uuid))) {
                 cancelLavaTask(uuid);
-                processCatch(player, rodItem, rodStats, true);
+                processCatch(player, rodItem, rodStats, true, null);
                 return;
             }
             cancelLavaTask(uuid);
@@ -457,7 +458,7 @@ public class FishingManager {
         if (event.getState() != PlayerFishEvent.State.CAUGHT_FISH) return;
 
         cancelLavaTask(uuid);
-        processCatch(player, rodItem, rodStats, false);
+        processCatch(player, rodItem, rodStats, false, event.getCaught());
     }
 
     private void scheduleLavaFishingCheck(Player player, FishHook hook, EffectiveRodStats rodStats, BaitSpec bait) {
@@ -507,7 +508,16 @@ public class FishingManager {
         if (prev != null) prev.cancel();
     }
 
-    private void processCatch(Player player, ItemStack rodItem, EffectiveRodStats rodStats, boolean isLava) {
+    private void deliverCatchItem(Player player, ItemStack reward, Entity caughtEntity) {
+        if (reward == null || reward.getType().isAir()) return;
+        if (caughtEntity instanceof org.bukkit.entity.Item itemEntity) {
+            itemEntity.setItemStack(reward);
+        } else {
+            InventoryUtil.giveOrDrop(plugin, player, reward);
+        }
+    }
+
+    private void processCatch(Player player, ItemStack rodItem, EffectiveRodStats rodStats, boolean isLava, Entity caughtEntity) {
         UUID uuid = player.getUniqueId();
         plugin.getQuestManager().handleProgress(player, QuestType.FISH_COUNT, "ANY", 1);
 
@@ -559,7 +569,7 @@ public class FishingManager {
         if (!isLava && rnd.nextDouble() < chestChance) {
             ItemStack chest = plugin.getOraxenHook().createItem("et_abyss_chest", 1);
             if (chest != null) {
-                InventoryUtil.giveOrDrop(plugin, player, chest);
+                deliverCatchItem(player, chest, caughtEntity);
                 manaGain = 25.0;
                 player.playSound(player.getLocation(), Sound.UI_TOAST_CHALLENGE_COMPLETE, 0.9f, 1.3f);
                 player.getWorld().spawnParticle(Particle.TOTEM_OF_UNDYING, player.getLocation().add(0, 1.0, 0), 18, 0.4, 0.4, 0.4, 0.08);
@@ -571,13 +581,9 @@ public class FishingManager {
             }
         }
 
-        // 2. Roll Custom Fish from Weighted Pool (with safe vanilla fallback)
-        double customChance = isLava ? 1.0 : Math.min(customFishMaxChance,
-                customFishBaseChance + rareBonus * 0.35 + (rodStats != null ? rodStats.base().tier() * 0.03 : 0.0)
-                        + (usedBait != null ? 0.12 : 0.0) + foodLuck * 0.5);
-
+        // 2. Roll Custom RPG Fish (100% replaces the vanilla caught item so players receive exactly 1 fish!)
         List<FishSpec> validPool = filterValidFish(ctx, fishById.values());
-        if (!validPool.isEmpty() && rnd.nextDouble() < customChance) {
+        if (!validPool.isEmpty()) {
             FishSpec caught = selectWeightedSpecies(validPool, rarities, ctx, rnd);
             if (caught != null) {
                 double sizeBonus = Math.min(maxSizeBonus,
@@ -601,7 +607,7 @@ public class FishingManager {
                 ItemStack fishItem = createFishItem(caught, weightKg, quality, true,
                         uuid, player.getName(), now, isRecord);
                 if (fishItem != null) {
-                    InventoryUtil.giveOrDrop(plugin, player, fishItem);
+                    deliverCatchItem(player, fishItem, caughtEntity);
                 }
 
                 // Record Codex & Stats (legitimate catch only!)

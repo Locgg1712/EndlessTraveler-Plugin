@@ -29,6 +29,7 @@ public class EndlessTravelerPlugin extends JavaPlugin {
     private AchievementManager achievementManager;
     private BossVisualManager bossVisualManager;
     private AccessoryManager accessoryManager;
+    private DatapackRelicManager datapackRelicManager;
     private ForgeManager forgeManager;
     private CompanionManager companionManager;
     private SpellManager spellManager;
@@ -69,6 +70,7 @@ public class EndlessTravelerPlugin extends JavaPlugin {
         this.achievementManager = new AchievementManager(this);
         this.bossVisualManager = new BossVisualManager(this);
         this.accessoryManager = new AccessoryManager(this);
+        this.datapackRelicManager = new DatapackRelicManager(this);
         this.forgeManager = new ForgeManager(this);
         this.companionManager = new CompanionManager(this);
         this.spellManager = new SpellManager(this);
@@ -104,6 +106,7 @@ public class EndlessTravelerPlugin extends JavaPlugin {
         pm.registerEvents(combatManager, this);
         pm.registerEvents(companionManager, this);
         pm.registerEvents(backpackManager, this);
+        pm.registerEvents(datapackRelicManager, this);
         pm.registerEvents(waystoneManager, this);
         pm.registerEvents(elementManager, this);
         pm.registerEvents(originManager, this);
@@ -145,6 +148,7 @@ public class EndlessTravelerPlugin extends JavaPlugin {
     public void onDisable() {
         if (companionManager != null) companionManager.shutdown();
         if (accessoryManager != null) accessoryManager.shutdown();
+        if (datapackRelicManager != null) datapackRelicManager.shutdown();
         if (crownManager != null) crownManager.shutdown();
         if (regionTitleManager != null) regionTitleManager.shutdown();
         if (worldBossManager != null) worldBossManager.shutdown();
@@ -199,6 +203,7 @@ public class EndlessTravelerPlugin extends JavaPlugin {
     public AchievementManager getAchievementManager() { return achievementManager; }
     public BossVisualManager getBossVisualManager() { return bossVisualManager; }
     public AccessoryManager getAccessoryManager() { return accessoryManager; }
+    public DatapackRelicManager getDatapackRelicManager() { return datapackRelicManager; }
     public ForgeManager getForgeManager() { return forgeManager; }
     public CompanionManager getCompanionManager() { return companionManager; }
     public SpellManager getSpellManager() { return spellManager; }

@@ -24,6 +24,7 @@ import org.bukkit.inventory.view.AnvilView;
 import org.bukkit.inventory.view.EnchantmentView;
 import vn.endlesstraveler.EndlessTravelerPlugin;
 import vn.endlesstraveler.manager.CombatManager;
+import vn.endlesstraveler.manager.ForgeManager;
 
 import java.util.*;
 import java.util.concurrent.ThreadLocalRandom;
@@ -94,6 +95,53 @@ public class CustomEnchantListener implements Listener {
         return null;
     }
 
+    public static boolean isTechnicalDatapackEnchant(Enchantment ench) {
+        if (ench == null) return false;
+        String key = ench.getKey().asString().toLowerCase(Locale.ROOT);
+        return key.contains("_technical/") || key.contains("function_only");
+    }
+
+    public static boolean hasOnlyTechnicalEnchants(ItemStack item) {
+        if (item == null || item.getType().isAir()) return false;
+        Map<Enchantment, Integer> enchants = item.getEnchantments();
+        if (enchants.isEmpty()) return false;
+        for (Enchantment e : enchants.keySet()) {
+            if (!isTechnicalDatapackEnchant(e)) return false;
+        }
+        return true;
+    }
+
+    public static boolean isDatapackAnvilRescueNeeded(ItemStack first) {
+        if (first == null || first.getType().isAir()) return false;
+        // 1. Datapack melee weapon built on a Hoe (e.g. Stellarity Starless Scythe)
+        if (first.getType().name().endsWith("_HOE") && ForgeManager.hasCustomMeleeDamage(first)) {
+            return true;
+        }
+        // 2. Datapack item with inflated repair_cost >= 40 (e.g. Incendium Firestorm / Sentry's Wrath rc=1000)
+        ItemMeta meta = first.getItemMeta();
+        if (meta instanceof Repairable rep && rep.getRepairCost() >= 40) {
+            return true;
+        }
+        // 3. Datapack weapon carrying _technical/* enchantments (e.g. Stellarity Dragonblade/Harvester/Kaleidoscope/Prismember)
+        for (Enchantment e : first.getEnchantments().keySet()) {
+            if (isTechnicalDatapackEnchant(e)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static boolean hasConflictIgnoringTechnical(Enchantment candidate, Set<Enchantment> existing, boolean ignoreTechnical) {
+        for (Enchantment other : existing) {
+            if (other.equals(candidate)) continue;
+            if (ignoreTechnical && isTechnicalDatapackEnchant(other)) continue;
+            if (candidate.conflictsWith(other) || other.conflictsWith(candidate)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public static boolean isZeroDurability(Material mat) {
         if (mat == null) return true;
         if (org.bukkit.Bukkit.getServer() != null) {
@@ -138,9 +186,11 @@ public class CustomEnchantListener implements Listener {
 
         String firstId = plugin.getOraxenHook().getCustomItemId(first);
         Material proxyMat = resolveEnchantProxyMaterial(firstId, first.getType());
-        if (proxyMat == null) return;
+        boolean datapackRescue = (proxyMat == null) && !CustomItemProtectionListener.isCustomEtId(firstId)
+                && isDatapackAnvilRescueNeeded(first);
+        if (proxyMat == null && !datapackRescue) return;
 
-        // Only handle Enchanted Book merging here; vanilla handles plain renaming or hoe repair
+        // Only handle Enchanted Book merging here; vanilla handles plain renaming or repair
         if (second == null || second.getType() != Material.ENCHANTED_BOOK) return;
         if (CustomItemProtectionListener.isCustomEtId(plugin.getOraxenHook().getCustomItemId(second))) {
             event.setResult(null);
@@ -150,7 +200,12 @@ public class CustomEnchantListener implements Listener {
         Map<Enchantment, Integer> stored = bookMeta.getStoredEnchants();
         if (stored.isEmpty()) return;
 
-        ItemStack proxy = new ItemStack(proxyMat);
+        Material effectiveProxyMat = proxyMat != null
+                ? proxyMat
+                : (first.getType().name().endsWith("_HOE") && ForgeManager.hasCustomMeleeDamage(first)
+                        ? Material.DIAMOND_SWORD
+                        : first.getType());
+        ItemStack proxy = new ItemStack(effectiveProxyMat);
         ItemStack result = first.clone();
         Map<Enchantment, Integer> current = new LinkedHashMap<>(result.getEnchantments());
 
@@ -161,7 +216,7 @@ public class CustomEnchantListener implements Listener {
             Enchantment ench = entry.getKey();
             int bookLvl = entry.getValue();
             if (!canApplyToProxy(ench, proxy, first.getType())) continue;
-            if (hasConflict(ench, current.keySet())) {
+            if (hasConflictIgnoringTechnical(ench, current.keySet(), datapackRescue)) {
                 enchantCost += 1;
                 continue;
             }
@@ -183,7 +238,7 @@ public class CustomEnchantListener implements Listener {
             changed = true;
         }
 
-        // Handle optional rename while preserving MiniMessage display name when unchanged
+        // Handle optional rename while preserving MiniMessage/datapack display name when unchanged
         AnvilView view = event.getView();
         String renameText = view.getRenameText();
         boolean renamed = false;
@@ -199,18 +254,22 @@ public class CustomEnchantListener implements Listener {
         }
 
         if (!changed && !renamed) {
-            event.setResult(null);
+            if (proxyMat != null) {
+                event.setResult(null);
+            }
             return;
         }
 
-        int prior1 = (first.getItemMeta() instanceof Repairable r1) ? Math.max(0, r1.getRepairCost()) : 0;
-        int prior2 = (bookMeta instanceof Repairable r2) ? Math.max(0, r2.getRepairCost()) : 0;
+        int rawPrior1 = (first.getItemMeta() instanceof Repairable r1) ? Math.max(0, r1.getRepairCost()) : 0;
+        // Clamp datapack anti-anvil repair_cost (e.g. Incendium rc=1000) so players can enchant normally
+        int prior1 = datapackRescue && rawPrior1 >= 40 ? 4 : Math.min(31, rawPrior1);
+        int prior2 = (bookMeta instanceof Repairable r2) ? Math.min(31, Math.max(0, r2.getRepairCost())) : 0;
         int totalCost = prior1 + prior2 + enchantCost + (renamed ? 1 : 0);
         if (totalCost < 1) totalCost = 1;
-        if (totalCost > 39) totalCost = 39;
+        if (totalCost > 35) totalCost = 35;
 
         if (resMeta instanceof Repairable rep) {
-            int nextPrior = Math.min(31, Math.max(prior1, prior2) * 2 + 1);
+            int nextPrior = Math.min(20, Math.max(prior1, prior2) * 2 + 1);
             rep.setRepairCost(nextPrior);
         }
         if (resMeta != null) {
@@ -222,14 +281,29 @@ public class CustomEnchantListener implements Listener {
         view.setRepairItemCountCost(1);
     }
 
+    private Material resolveTableProxy(ItemStack item) {
+        if (item == null || item.getType().isAir()) return null;
+        String itemId = plugin.getOraxenHook().getCustomItemId(item);
+        Material etProxy = resolveEnchantProxyMaterial(itemId, item.getType());
+        if (etProxy != null) {
+            return item.getEnchantments().isEmpty() ? etProxy : null;
+        }
+        if (!CustomItemProtectionListener.isCustomEtId(itemId)) {
+            boolean isMeleeHoe = item.getType().name().endsWith("_HOE") && ForgeManager.hasCustomMeleeDamage(item);
+            if (isMeleeHoe && (item.getEnchantments().isEmpty() || hasOnlyTechnicalEnchants(item))) {
+                return Material.DIAMOND_SWORD;
+            }
+            if (hasOnlyTechnicalEnchants(item)) {
+                return item.getType();
+            }
+        }
+        return null;
+    }
+
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = false)
     public void onPrepareItemEnchant(PrepareItemEnchantEvent event) {
         ItemStack item = event.getItem();
-        if (item == null || item.getType().isAir()) return;
-        if (!item.getEnchantments().isEmpty()) return;
-
-        String itemId = plugin.getOraxenHook().getCustomItemId(item);
-        Material proxyMat = resolveEnchantProxyMaterial(itemId, item.getType());
+        Material proxyMat = resolveTableProxy(item);
         if (proxyMat == null) return;
 
         EnchantmentOffer[] rolled;
@@ -273,10 +347,7 @@ public class CustomEnchantListener implements Listener {
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = false)
     public void onEnchantItem(EnchantItemEvent event) {
         ItemStack item = event.getItem();
-        if (item == null || item.getType().isAir()) return;
-
-        String itemId = plugin.getOraxenHook().getCustomItemId(item);
-        Material proxyMat = resolveEnchantProxyMaterial(itemId, item.getType());
+        Material proxyMat = resolveTableProxy(item);
         if (proxyMat == null) return;
 
         Player player = event.getEnchanter();

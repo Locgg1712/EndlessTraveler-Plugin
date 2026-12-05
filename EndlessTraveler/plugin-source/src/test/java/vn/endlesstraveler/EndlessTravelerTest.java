@@ -417,7 +417,7 @@ class EndlessTravelerTest {
         assertEquals(1, BackpackManager.DEFAULT_ROWS);
         assertEquals(6, BackpackManager.MAX_ROWS);
         assertEquals(2, WaystoneManager.DEFAULT_WAYSTONE_SLOTS);
-        assertEquals(12, WaystoneManager.MAX_WAYSTONES);
+        assertEquals(30, WaystoneManager.MAX_WAYSTONES);
 
         PlayerProfile profile = new PlayerProfile(UUID.randomUUID(), "SlotTester", 5, 100.0, true);
         assertEquals(1, profile.getBackpackRows());
@@ -430,8 +430,8 @@ class EndlessTravelerTest {
 
         profile.setWaystoneSlots(1);
         assertEquals(2, profile.getWaystoneSlots());
-        profile.setWaystoneSlots(20);
-        assertEquals(12, profile.getWaystoneSlots());
+        profile.setWaystoneSlots(50);
+        assertEquals(30, profile.getWaystoneSlots());
     }
 
     @Test
@@ -841,6 +841,13 @@ class EndlessTravelerTest {
         assertEquals(2, CookingManager.computeCookCoinReward("GOOD", false));
         assertEquals(3, CookingManager.computeCookCoinReward("EXCELLENT", false));
         assertEquals(5, CookingManager.computeCookCoinReward("LEGENDARY", false));
+
+        // 6. Forge vanilla/datapack base damage resolution & Relic Pouch sizing
+        assertEquals(8.0, ForgeManager.resolveVanillaBaseDamage(Material.NETHERITE_SWORD), 0.001);
+        assertEquals(10.0, ForgeManager.resolveVanillaBaseDamage(Material.NETHERITE_AXE), 0.001);
+        assertEquals(9.0, ForgeManager.resolveVanillaBaseDamage(Material.TRIDENT), 0.001);
+        assertEquals(0.0, ForgeManager.resolveVanillaBaseDamage(Material.BOW), 0.001);
+        assertEquals(18, vn.endlesstraveler.manager.DatapackRelicManager.RELIC_POUCH_SIZE);
     }
 
     @Test

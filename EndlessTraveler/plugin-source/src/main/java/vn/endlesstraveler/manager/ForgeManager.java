@@ -6,6 +6,8 @@ import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
+import org.bukkit.attribute.Attribute;
+import org.bukkit.attribute.AttributeModifier;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
@@ -15,6 +17,7 @@ import vn.endlesstraveler.model.PlayerProfile;
 import vn.endlesstraveler.model.QuestType;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -46,11 +49,83 @@ public class ForgeManager {
             return true;
         }
         String name = item.getType().name();
-        return name.endsWith("_SWORD") || name.endsWith("_AXE")
+        if (name.endsWith("_SWORD") || name.endsWith("_AXE")
+                || name.endsWith("_SPEAR")
                 || item.getType() == Material.TRIDENT
                 || item.getType() == Material.MACE
                 || item.getType() == Material.BOW
-                || item.getType() == Material.CROSSBOW;
+                || item.getType() == Material.CROSSBOW) {
+            return true;
+        }
+        // Datapack custom melee weapons built on hoes/tools (e.g. Stellarity Starless Scythe)
+        return name.endsWith("_HOE") && hasCustomMeleeDamage(item);
+    }
+
+    public static boolean hasCustomMeleeDamage(ItemStack item) {
+        if (item == null || item.getType() == Material.AIR) return false;
+        ItemMeta meta = item.getItemMeta();
+        if (meta == null || !meta.hasAttributeModifiers()) return false;
+        Collection<AttributeModifier> mods = meta.getAttributeModifiers(Attribute.ATTACK_DAMAGE);
+        if (mods == null || mods.isEmpty()) return false;
+        double sum = 0.0;
+        for (AttributeModifier mod : mods) {
+            if (mod.getOperation() == AttributeModifier.Operation.ADD_NUMBER) {
+                sum += mod.getAmount();
+            }
+        }
+        return sum > 1.5;
+    }
+
+    public static double resolveVanillaBaseDamage(Material mat) {
+        if (mat == null) return 0.0;
+        return switch (mat) {
+            case WOODEN_SWORD, GOLDEN_SWORD -> 4.0;
+            case STONE_SWORD -> 5.0;
+            case IRON_SWORD -> 6.0;
+            case DIAMOND_SWORD -> 7.0;
+            case NETHERITE_SWORD -> 8.0;
+            case WOODEN_AXE, GOLDEN_AXE -> 7.0;
+            case STONE_AXE, IRON_AXE, DIAMOND_AXE -> 9.0;
+            case NETHERITE_AXE -> 10.0;
+            case TRIDENT -> 9.0;
+            case MACE -> 6.0;
+            default -> {
+                String n = mat.name();
+                if (n.endsWith("_SPEAR")) yield 7.0;
+                yield 0.0;
+            }
+        };
+    }
+
+    /**
+     * Resolves the true base melee Attack Damage of any weapon (EndlessTraveler, Datapack, or Vanilla).
+     * Returns 0.0 for ranged/spellbook items that do not have melee attack damage.
+     */
+    public double resolveBaseAttackDamage(ItemStack item) {
+        if (item == null || item.getType() == Material.AIR) return 0.0;
+        String id = plugin.getOraxenHook().getItemId(item);
+        CombatManager.WeaponSpec etSpec = CombatManager.getWeaponSpec(id);
+        if (etSpec != null) {
+            return etSpec.isShield() ? 0.0 : etSpec.actualBaseDamage();
+        }
+        ItemMeta meta = item.getItemMeta();
+        if (meta != null && meta.hasAttributeModifiers()) {
+            Collection<AttributeModifier> mods = meta.getAttributeModifiers(Attribute.ATTACK_DAMAGE);
+            if (mods != null && !mods.isEmpty()) {
+                double base = 1.0; // player fist base damage
+                double scalar = 0.0;
+                for (AttributeModifier mod : mods) {
+                    if (mod.getOperation() == AttributeModifier.Operation.ADD_NUMBER) {
+                        base += mod.getAmount();
+                    } else if (mod.getOperation() == AttributeModifier.Operation.ADD_SCALAR) {
+                        scalar += mod.getAmount();
+                    }
+                }
+                double total = base * (1.0 + scalar);
+                if (total > 0.5) return Math.round(total * 10.0) / 10.0;
+            }
+        }
+        return resolveVanillaBaseDamage(item.getType());
     }
 
     public int getEnhanceLevel(ItemStack item) {
@@ -229,6 +304,28 @@ public class ForgeManager {
             }
         }
         if (!updated) lore.add(line);
+
+        // For Datapack & Vanilla melee weapons (non-ET weapon specs), also display true boosted damage clearly!
+        if (CombatManager.getWeaponSpec(itemId) == null) {
+            double baseDmg = resolveBaseAttackDamage(item);
+            if (baseDmg > 0.0) {
+                double boostedDmg = baseDmg * getDamageMultiplier(newLevel);
+                Component dmgLine = plugin.getMessages().parse(String.format(Locale.US,
+                        "<red>✦ Sát Thương Thực: <white>%.1f → <gold>%.1f ST</gold></white> <gray>(+%d%%)</gray></red>",
+                        baseDmg, boostedDmg, bonusPct));
+                boolean dmgUpdated = false;
+                for (int i = 0; i < lore.size(); i++) {
+                    String p = PlainTextComponentSerializer.plainText().serialize(lore.get(i));
+                    if (p.contains("Sát Thương Thực:")) {
+                        lore.set(i, dmgLine);
+                        dmgUpdated = true;
+                        break;
+                    }
+                }
+                if (!dmgUpdated) lore.add(dmgLine);
+            }
+        }
+
         meta.lore(lore);
         item.setItemMeta(meta);
         if (plugin.getCombatManager() != null && CombatManager.getWeaponSpec(itemId) != null) {

@@ -30,7 +30,7 @@ public class GuideBookGui {
         meta.displayName(plugin.getMessages().parse("<gradient:#FFD700:#55FFFF><bold>📖 Cẩm Nang Hướng Dẫn Chơi</bold></gradient>"));
         meta.lore(plugin.getMessages().parseList(List.of(
                 "<gray>Sách hướng dẫn toàn tập dành cho Lữ Khách mới.",
-                "<yellow>▸ Chuột phải để lật đọc 12 trang hướng dẫn!",
+                "<yellow>▸ Chuột phải để lật đọc 14 trang hướng dẫn & Bảng Xếp Hạng!",
                 "<aqua>✦ Linh Hồn Gắn Kết: <gray>Không bị rơi khi chết"
         )));
         meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES);
@@ -99,18 +99,18 @@ public class GuideBookGui {
                         "<dark_green><bold>7. PHỤ KIỆN, RÈN & PET</bold></dark_green>\n"
                                 + "<dark_gray>------------------</dark_gray>\n"
                                 + "<dark_purple>▸ Phụ Kiện (/et acc):</dark_purple>\n"
-                                + "<black>4 ô + hợp thành <dark_blue>Thánh Ấn Biên Niên</dark_blue> từ 5 Chứng Nhận Chương!\n\n"
+                                + "<black>4 ô + <dark_aqua>Rương Cổ Vật Datapack (18 ô)</dark_aqua> kích hoạt bùa thụ động!\n\n"
                                 + "<gold>▸ Lò Rèn (/et forge):</gold>\n"
-                                + "<black>Mỗi cấp +4% ST/Phép. Trần theo Chương: I(+2) · II(+3) · III(+5) · IV(+7) · V(+10).\n\n"
-                                + "<dark_aqua>▸ Pet (/et pet):</dark_aqua> Có Máu riêng (chết chờ 120s)."
+                                + "<black>Nâng cả đồ Plugin & Datapack (+4% ST/cấp; đồ Phép thêm -3% Hồi Chiêu/cấp).\n"
+                                + "<dark_gray>Trần: I(+2)·II(+3)·III(+5)·IV(+7)·V(+10)"
                 ),
                 page(plugin,
                         "<gold><bold>8. SINH TỒN & TIỆN ÍCH</bold></gold>\n"
                                 + "<dark_gray>------------------</dark_gray>\n"
                                 + "<black>• <dark_blue>Ba Lô (/et bp):</dark_blue> 9 → 54 ô an toàn.\n"
-                                + "<black>• <dark_blue>Waystone (/et ws):</dark_blue> 2 → 12 điểm dịch chuyển (-20 Mana).\n"
+                                + "<black>• <dark_blue>Waystone (/et ws):</dark_blue> 2 → 30 điểm dịch chuyển (-20 Mana).\n"
                                 + "<black>• <dark_blue>Shop 1 (/et shop)</dark_blue> & <dark_purple>Shop 2 P2P (/et market)</dark_purple>.\n"
-                                + "<black>• Xem <dark_aqua>Trang 9</dark_aqua> để học Câu Cá RPG & <dark_green>Trang 10</dark_green> để học Nấu Ăn 3D!"
+                                + "<black>• Xem <dark_aqua>Trang 13–14</dark_aqua>: Bảng Xếp Hạng Vũ Khí & Cách Nâng Cấp!"
                 ),
                 page(plugin,
                         "<dark_aqua><bold>9. HƯỚNG DẪN CÂU CÁ RPG</bold></dark_aqua>\n"
@@ -147,6 +147,29 @@ public class GuideBookGui {
                                 + "• <dark_blue>/et origin</dark_blue> | <dark_blue>/et power</dark_blue> : Tộc & Chiêu\n"
                                 + "• <dark_blue>/et acc</dark_blue> | <dark_blue>/et forge</dark_blue> | <dark_blue>/et pet</dark_blue>\n"
                                 + "• <dark_blue>/et bp</dark_blue> | <dark_blue>/et ws</dark_blue> | <dark_blue>/et shop</dark_blue> | <dark_blue>/et market</dark_blue>"
+                ),
+                page(plugin,
+                        "<dark_red><bold>13. XẾP HẠNG VŨ KHÍ</bold></dark_red>\n"
+                                + "<dark_gray>------------------</dark_gray>\n"
+                                + "<dark_red><bold>Hạng S+:</bold></dark_red>\n"
+                                + "<black>• Đại Kiếm Vô Tận (12→16.8)\n"
+                                + "• Dragonblade (9→12.6, Boss ×1.75)\n"
+                                + "• Mjolnir (11→15.4) · Firestorm\n\n"
+                                + "<gold><bold>Hạng S:</bold></gold>\n"
+                                + "<black>• Hỏa Kiếm Surtr · Starless Scythe\n"
+                                + "• Kaleidoscope · Call of The Void\n"
+                                + "• Slayer Crossbow · 5 Sách Phép\n"
+                                + "<dark_purple>Mũ S+: Vương Miện Vô Tận, Mũ Phù Thủy (-15% Hồi Chiêu)</dark_purple>"
+                ),
+                page(plugin,
+                        "<dark_purple><bold>14. CÁCH NÂNG CẤP MAX</bold></dark_purple>\n"
+                                + "<dark_gray>------------------</dark_gray>\n"
+                                + "<black><bold>1. Tế Đàn End (Stellarity):</bold>\n"
+                                + "Hạ Rồng mở Tế Đàn giữa đảo End để rèn Dragonblade, khảm 9 Void Pendant & đổi sách hiếm.\n\n"
+                                + "<bold>2. Lò Rèn (/et forge):</bold>\n"
+                                + "Nâng +1→+10 cho CẢ đồ Plugin & Datapack (+40% ST, đồ phép -30% CD).\n\n"
+                                + "<bold>3. Enchant (Bàn & Đe):</bold>\n"
+                                + "Ép Sắc Bén/Chí Mạng, Hư Không, Tẩm Khô Héo, Sửa Chữa lên mọi vũ khí & Mũ 3D!"
                 )
         );
 

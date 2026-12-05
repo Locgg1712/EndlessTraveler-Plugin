@@ -10,6 +10,7 @@ import vn.endlesstraveler.model.PlayerProfile;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 public class ForgeGui {
     public static void open(EndlessTravelerPlugin plugin, Player player) {
@@ -67,9 +68,17 @@ public class ForgeGui {
                 String maxLine = isMagic
                         ? "<green>Trang bị phép đã đạt đỉnh phong (+40% ST & Phép | -30% Hồi Chiêu)."
                         : "<green>Trang bị này đã đạt đỉnh phong cường hóa (+40% ST & Phép).";
+                List<String> maxLore = new ArrayList<>();
+                maxLore.add(maxLine);
+                double baseDmg = forge.resolveBaseAttackDamage(target);
+                if (baseDmg > 0.0) {
+                    maxLore.add(String.format(Locale.US,
+                            "<red>✦ Sát Thương Thực: <white>%.1f → <gold>%.1f ST</gold></white> <gray>(+40%%)</gray></red>",
+                            baseDmg, baseDmg * forge.getDamageMultiplier(curLvl)));
+                }
                 menu.setItem(15, MenuHolder.makeIcon(plugin, Material.NETHER_STAR,
                         "<gold><bold>Đã Đạt Cấp Tối Đa (+10)!</bold></gold>",
-                        List.of(maxLine), true), null);
+                        maxLore, true), null);
             } else if (curLvl >= chapterCap) {
                 menu.setItem(15, MenuHolder.makeIcon(plugin, Material.IRON_BARS,
                         "<red><bold>🔒 Đạt Trần Chương (+" + chapterCap + ")</bold></red>",
@@ -95,6 +104,14 @@ public class ForgeGui {
                             + "% Hồi Chiêu</light_purple>");
                 } else {
                     lore.add("<gray>Hiệu lực sau khi rèn: <aqua>+" + forge.getBonusDamagePercent(curLvl + 1) + "% ST & Phép</aqua>");
+                }
+                double baseDmg = forge.resolveBaseAttackDamage(target);
+                if (baseDmg > 0.0) {
+                    double curDmg = baseDmg * forge.getDamageMultiplier(curLvl);
+                    double nextDmg = baseDmg * forge.getDamageMultiplier(curLvl + 1);
+                    lore.add(String.format(Locale.US,
+                            "<red>Sát Thương Thực: <white>%.1f</white> ▸ <gold>%.1f ST</gold> <dark_gray>(Gốc: %.1f)</dark_gray></red>",
+                            curDmg, nextDmg, baseDmg));
                 }
                 lore.add("<gray>Tỉ lệ thành công: <aqua>" + chance + "%</aqua> <dark_gray>(Thất bại mất đá, đồ an toàn)</dark_gray>");
                 lore.add("");

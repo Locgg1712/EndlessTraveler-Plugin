@@ -28,6 +28,7 @@ public class PlayerProfile {
     private boolean petActive = false;
     private long petReviveAt = 0L;
     private String backpackData = "";
+    private String relicPouchData = "";
     private int backpackRows = 1;
     private int waystoneSlots = 2;
     private String originType = "";
@@ -65,6 +66,12 @@ public class PlayerProfile {
     public String getBackpackData() { return backpackData; }
     public void setBackpackData(String backpackData) {
         this.backpackData = backpackData == null ? "" : backpackData;
+        this.dirty = true;
+    }
+
+    public String getRelicPouchData() { return relicPouchData; }
+    public void setRelicPouchData(String relicPouchData) {
+        this.relicPouchData = relicPouchData == null ? "" : relicPouchData;
         this.dirty = true;
     }
 
@@ -158,7 +165,7 @@ public class PlayerProfile {
 
     public int getWaystoneSlots() { return waystoneSlots; }
     public void setWaystoneSlots(int waystoneSlots) {
-        this.waystoneSlots = Math.max(2, Math.min(12, waystoneSlots));
+        this.waystoneSlots = Math.max(2, Math.min(vn.endlesstraveler.manager.WaystoneManager.MAX_WAYSTONES, waystoneSlots));
         this.dirty = true;
     }
 
