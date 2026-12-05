@@ -1,4 +1,4 @@
-# Hướng Dẫn Cài Đặt Server Pack — EndlessTraveler (Vô Tận Lữ Khách) v2.2.1 cho Paper 26.3
+# Hướng Dẫn Cài Đặt Server Pack — EndlessTraveler (Vô Tận Lữ Khách) v2.4.0 cho Paper 26.3
 
 Gói server này được xây dựng riêng cho **PaperMC 26.3 (Java 25)**, kết hợp **Oraxen 1.221.0**, **MythicMobs Free 5.14.0**, **EssentialsX + VaultUnlocked**, **PlaceholderAPI**, **Chunky**, **SkinsRestorer**, cùng bộ **10 Datapack địa hình & hầm ngục chuẩn MC 26.3**.
 
@@ -13,12 +13,15 @@ Gói server này được xây dựng riêng cho **PaperMC 26.3 (Java 25)**, k�
 ## 2. Danh sách Plugin & Datapack đã tải sẵn
 
 ### Trong `server-pack/plugins/`:
-1. `EndlessTraveler-2.2.1.jar` — Plugin RPG cốt truyện chính:
-   - Sổ Tay Lữ Khách & Cẩm Nang 10 Trang Soulbound, **9 Chủng Tộc Origins (`Shift+F`)**, **5 Hệ Ngũ Hành MU + Ngọc Luân Hồi**.
-   - **16 Chương / 39 Nhiệm vụ** + **5 Chứng Nhận Chương I–V** hợp thành **`Thánh Ấn Biên Niên Lữ Khách` (`et_emblem_chronicle`)** với 3 hiệu ứng đặc biệt.
-   - **18 Boss Công Trình** (hồi 6 giờ, khóa theo Chương, chống one-hit 35%/50%, giới hạn Minion ≤ 4) & **12 Vũ khí / Khiên 3D rơi độc quyền 1 Boss = 1 món**.
+1. `EndlessTraveler-2.4.0.jar` — Plugin RPG cốt truyện chính:
+   - Sổ Tay Lữ Khách & Cẩm Nang Soulbound, **9 Chủng Tộc Origins (`Shift+F`, Human có Song Hệ MU)**, **5 Hệ Ngũ Hành MU + Ngọc Luân Hồi**, **236 vật phẩm Oraxen**.
+   - **17 Chương / 45 Nhiệm vụ** + **5 Chứng Nhận Chương I–V** hợp thành **`Thánh Ấn Biên Niên Lữ Khách` (`et_emblem_chronicle`)** với 3 hiệu ứng đặc biệt.
+   - **18 Boss Công Trình** (hồi 6 giờ, khóa theo Chương, `Bản Đồ Du Hành Thủ Lĩnh` + `/et ritual`, chống one-hit 35%/50%, giới hạn Minion ≤ 4) & **12 Vũ khí / Khiên 3D rơi độc quyền 1 Boss = 1 món**.
    - **19 Công thức chế tạo** + **bảo vệ chống dùng item `et_*` làm nguyên liệu vanilla** (`CustomItemProtectionListener`).
-   - **Lò Rèn `+1~+10`** (+4%/cấp, trần theo Chương), **Khoang Phụ Kiện 4 ô** (áp trần chỉ số), **5 Sách Phép**, **Nồi Nấu 5 món**, **Pet có Máu riêng**, **Ba Lô 27 ô**, **Waystones (6 điểm)**, **Cửa Hàng 9 món tiện ích**, SQLite & PlaceholderAPI.
+   - **Câu Cá & Trưng Bày 3D:** 25 loài cá (gồm **4 loài Easter Egg 3D**), 6 Cần Câu RPG (4 nhánh nâng cấp), 5 Mồi, **Giá Trưng Bày Cá 3D đứng sàn & treo tường (`/et fish trophy`)**.
+   - **Nấu Ăn Thực Tế, Công Thức Bí Mật & Đại Tiệc 3D:** 3 Trạm Bếp 3D (`Nồi Nấu`, `Vỉ Nướng`, `Thớt`), **28 công thức** (gồm **5 Công Thức Bí Mật** & **4 món Farm-to-Table**), Cooking Lv.1–20, 6 nhóm Buff, **4 Đại Tiệc 3D đặt xuống bàn ăn 4 phần kiểu bánh kem**.
+   - **Nông Trại & Chăn Nuôi 3D Mở Chung:** 10 giống cây × 5 giai đoạn 3D (`s0..s4`), 4 Máy Tưới 3D, Thùng Ủ Phân 3D (`/et farm`); 5 loài gia súc (tách biệt 100% với 4 Pet), 3 Máng 3D (`/et ranch`) — hoạt động ở chế độ **Mở Chung không khóa chủ**.
+   - **Lò Rèn `+1~+10`** (+4%/cấp, trần theo Chương), **Khoang Phụ Kiện 4 ô** (áp trần chỉ số), **5 Sách Phép**, **4 Pet có Máu riêng**, **Ba Lô 9→54 ô**, **Waystones 2→12 điểm**, **Cửa Hàng 270 mặt hàng (`/et shop`) + Chợ P2P (`/et market`, `/et sell`)**, **bảo vệ Dân Làng miễn nhiễm kỹ năng/phép/AOE**, SQLite & PlaceholderAPI.
 2. `MythicMobs-5.14.0.jar` — Bản Free (18 Boss công trình + 6 quái hỗ trợ + BossBar + Skill không `ignoreArmor`).
 3. `VaultUnlocked-2.20.3.jar` — API Kinh tế tương thích Vault cho Paper 26.3.
 4. `EssentialsX-2.22.0.jar` — Cung cấp hệ thống tiền tệ cho Vault & các lệnh cơ bản (`/bal`, `/pay`, `/spawn`, `/home`...).
@@ -68,6 +71,7 @@ Gói server này được xây dựng riêng cho **PaperMC 26.3 (Java 25)**, k�
 
 ---
 
-## 5. Lệnh trong game
-- **Người chơi:** `/et`, `/et guide [give]`, `/et origin`, `/et power` (`Shift+F`), `/et rebirth`, `/et quests`, `/et shop`, `/et titles`, `/et acc`, `/et forge`, `/et cook`, `/et pet`, `/et progress`, `/et bp`, `/et ws`, `/et top`, `/et hud`, `/et regiontitle`, `/et handbook`.
-- **Admin (`endlesstraveler.admin`):** `/et admin <reload | give | summon | worldboss | unlock | coins | setorigin | setelement | fixend [awaken]>` và `/function stellarity:_cmd/fix_dragon_altar`.
+## 5. Lệnh & Phân Quyền Trong Game
+- **Người chơi:** `/et`, `/et guide [give]`, `/et origin`, `/et power` (`Shift+F`), `/et rebirth`, `/et quests`, `/et shop`, `/et market`, `/et sell <giá>`, `/et titles`, `/et acc`, `/et forge`, `/et cook`, `/et cooking`, `/et fish [stats|rod|sell|trophy]`, `/et farm [level|crops|guide]`, `/et ranch [level|animals]`, `/et pet`, `/et progress`, `/et bp`, `/et ws [save|rename]`, `/et ritual`, `/et top`, `/et hud`, `/et regiontitle`, `/et fontsize`, `/et handbook`.
+- **Quyền người chơi (mặc định `true`):** `endlesstraveler.use`, `endlesstraveler.trophy.{use,place,remove}`, `endlesstraveler.farm.{use,plant,harvest,machine}`, `endlesstraveler.ranch.{use,feed,breed,collect}`. *(Nông Trại & Chăn Nuôi mở chung cho tất cả người chơi có các quyền cơ bản này.)*
+- **Admin (`endlesstraveler.admin`, `endlesstraveler.trophy.admin`, `endlesstraveler.farm.admin`):** `/et admin <reload | give | summon | worldboss | unlock | coins | setorigin | setelement | fixend [awaken] | fish <reload|give> | cooking <reload|give> | trophy <reload|list|remove|restore> | recipe-discovery <status|unlock|reset> | farm <reload|give|remove> | ranch <reload|give|remove>>` và `/function stellarity:_cmd/fix_dragon_altar`.

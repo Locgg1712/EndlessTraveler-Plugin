@@ -35,6 +35,6 @@
 
 ## 3. Lưu Ý Khi Dùng Song Song Với Server EndlessTraveler (Oraxen)
 
-1. Server đã thiết lập `pack.dispatch.layer: "endlesstraveler"`, `predicates: false` và tắt `font.yml` / `sounds.yml` trong `plugins/Oraxen/`, nên Resource Pack của Oraxen **không xóa** các pack trang trí ở Client.
+1. Server đã thiết lập `pack.dispatch.layer: "endlesstraveler"`, `predicates: false` và tắt `font.yml` / `sounds.yml` trong `plugins/Oraxen/`, nên Resource Pack của Oraxen **không xóa** các pack trang trí ở Client; đồng thời bảo toàn toàn bộ **236 vật phẩm v2.4.0** (vũ khí 3D, vương miện 3D, 3 trạm bếp 3D, giá trưng bày cá & 4 cá Easter Egg 3D, 4 đại tiệc 3D đặt bàn, 50 giai đoạn cây nông trại 3D và thiết bị tưới tiêu/chăn nuôi 3D).
 2. Nếu bạn dùng `Fresh Animations` ở Client, hãy cài thêm **Entity Model Features (EMF)** và **Entity Texture Features (ETF)** trên client Fabric/NeoForge 26.3 để hoạt ảnh 3D của Mob hoạt động đầy đủ.
 3. Thứ tự ưu tiên gợi ý trên Client: đặt pack trang trí Vanilla (`Fresh Animations`, `RAY's 3D...`, `Drigo 3D Lanterns`) ở trên pack mặc định; pack Server của Oraxen dùng namespace riêng `oraxen:*` nên luôn hiển thị bình thường không xung đột.

@@ -359,6 +359,7 @@ public class OriginManager implements Listener {
                 for (Entity e : player.getWorld().getNearbyEntities(loc, 5.0, 3.5, 5.0)) {
                     if (e instanceof LivingEntity le && !e.equals(player)
                             && !(e instanceof Player p2 && p2.getGameMode() == GameMode.CREATIVE)
+                            && !SpellManager.isProtectedVillager(le)
                             && !plugin.getCompanionManager().isCompanionEntity(le)) {
                         le.damage(10.0, player);
                         le.setFireTicks(80);
@@ -375,7 +376,9 @@ public class OriginManager implements Listener {
                 player.playSound(loc, Sound.ITEM_TRIDENT_RIPTIDE_3, 1.0f, 1.1f);
                 player.getWorld().spawnParticle(Particle.SPLASH, loc.clone().add(0, 1, 0), 40, 0.8, 0.6, 0.8, 0.15);
                 for (Entity e : player.getWorld().getNearbyEntities(loc, 4.0, 3.0, 4.0)) {
-                    if (e instanceof LivingEntity le && !e.equals(player) && !plugin.getCompanionManager().isCompanionEntity(le)) {
+                    if (e instanceof LivingEntity le && !e.equals(player)
+                            && !SpellManager.isProtectedVillager(le)
+                            && !plugin.getCompanionManager().isCompanionEntity(le)) {
                         le.damage(8.0, player);
                         le.setVelocity(dir.clone().multiply(0.9).setY(0.25));
                     }
@@ -391,7 +394,9 @@ public class OriginManager implements Listener {
             case ARACHNID -> {
                 player.playSound(loc, Sound.ENTITY_SPIDER_AMBIENT, 1.0f, 0.8f);
                 RayTraceResult rt = player.getWorld().rayTraceEntities(player.getEyeLocation(), dir, 12.0,
-                        e -> e instanceof LivingEntity && !e.equals(player) && !plugin.getCompanionManager().isCompanionEntity(e));
+                        e -> e instanceof LivingEntity && !e.equals(player)
+                                && !SpellManager.isProtectedVillager(e)
+                                && !plugin.getCompanionManager().isCompanionEntity(e));
                 Location targetLoc = rt != null && rt.getHitEntity() != null
                         ? rt.getHitEntity().getLocation().add(0, 1, 0)
                         : player.getEyeLocation().add(dir.clone().multiply(8));

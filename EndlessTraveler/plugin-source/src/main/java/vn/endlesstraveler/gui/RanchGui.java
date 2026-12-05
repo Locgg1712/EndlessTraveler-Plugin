@@ -21,6 +21,7 @@ public class RanchGui {
         FarmingStats st = plugin.getFarmingManager().getStats(player.getUniqueId());
         int needXp = RanchingManager.computeXpForNextLevel(st.ranchingLevel);
         int animals = rm.countOwnerAnimals(player.getUniqueId());
+        int totalAnimals = rm.countTotalAnimals();
         int stations = rm.countOwnerStations(player.getUniqueId());
 
         MenuHolder menu = new MenuHolder(plugin, 27, "<gold><bold>🐄 Trang Trại Chăn Nuôi</bold></gold>");
@@ -31,9 +32,10 @@ public class RanchGui {
                 List.of(
                         "<gray>• Cấp Chăn Nuôi: <yellow>Lv." + st.ranchingLevel + "/" + rm.getMaxLevel() + "</yellow>",
                         "<gray>• Kinh Nghiệm (XP): <aqua>" + st.ranchingXp + "/" + needXp + "</aqua>",
-                        "<gray>• Vật nuôi đã đăng ký: <white>" + animals + "/" + rm.getMaxAnimalsPerOwner() + "</white>",
-                        "<gray>• Máng ăn & máng nước đang đặt: <aqua>" + stations + "</aqua>",
-                        "<gray>• Cooldown sinh sản: <yellow>" + rm.getBreedingCooldownMinutes() + " phút</yellow>"
+                        "<gray>• Vật nuôi bạn đăng ký: <white>" + animals + "/" + rm.getMaxAnimalsPerOwner() + "</white> <dark_gray>(Toàn server: " + totalAnimals + ")</dark_gray>",
+                        "<gray>• Máng ăn & máng nước bạn đặt: <aqua>" + stations + "</aqua>",
+                        "<gray>• Cooldown sinh sản: <yellow>" + rm.getBreedingCooldownMinutes() + " phút</yellow>",
+                        "<green>• Chế độ Mở Chung: ai cũng có thể chăm sóc & thu hoạch!</green>"
                 ), true), null);
 
         menu.setItem(13, MenuHolder.makeIcon(plugin, Material.BOOK,
@@ -58,7 +60,7 @@ public class RanchGui {
 
     public static void openAnimalBook(EndlessTravelerPlugin plugin, Player player) {
         RanchingManager rm = plugin.getRanchingManager();
-        Map<EntityType, Integer> owned = rm.countOwnerAnimalsByType(player.getUniqueId());
+        Map<EntityType, Integer> sharedCount = rm.countAllAnimalsByType();
 
         MenuHolder menu = new MenuHolder(plugin, 27, "<gold><bold>📖 Sổ Tay Vật Nuôi Hỗ Trợ</bold></gold>");
         menu.fillBorder(plugin, Material.YELLOW_STAINED_GLASS_PANE);
@@ -79,11 +81,11 @@ public class RanchGui {
             String prod = sp.produceItemId().isEmpty()
                     ? "<gray>Thu thịt/nguyên liệu & sinh sản</gray>"
                     : "<green>" + plugin.getOraxenHook().friendlyName(sp.produceItemId()) + "</green>";
-            int count = owned.getOrDefault(sp.type(), 0);
+            int count = sharedCount.getOrDefault(sp.type(), 0);
             menu.setItem(slots[i], MenuHolder.makeIcon(plugin, icon,
                     "<gold><bold>" + sp.displayName() + "</bold></gold>",
                     List.of(
-                            "<gray>• Đang sở hữu: <white>" + count + "</white> con",
+                            "<gray>• Đang nuôi trong trang trại: <white>" + count + "</white> con",
                             "<gray>• Thức ăn hợp lệ: <yellow>" + feeds + "</yellow>",
                             "<gray>• Sản phẩm chăm sóc: " + prod,
                             "<gray>• XP: <aqua>+" + sp.xpCare() + " chăm sóc / +" + sp.xpBreed() + " sinh sản</aqua>"

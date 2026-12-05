@@ -785,8 +785,8 @@ public class FarmingManager implements Listener {
 
             // 1. Apply Fertilizer?
             if (handId != null && fertilizers.containsKey(handId.toLowerCase(Locale.ROOT))) {
-                if (!canModifyCrop(player, crop)) {
-                    plugin.getMessages().sendRaw(player, "<red>Đây là cây trồng của người khác!");
+                if (!player.hasPermission("endlesstraveler.farm.plant") && !player.hasPermission("endlesstraveler.farm.harvest")) {
+                    plugin.getMessages().sendRaw(player, "<red>Bạn không có quyền bón phân cho cây trồng.");
                     return;
                 }
                 if (!crop.fertilizerId.isEmpty()) {
@@ -833,16 +833,12 @@ public class FarmingManager implements Listener {
                     plugin.getMessages().sendRaw(player, "<red>Bạn không có quyền thu hoạch.");
                     return;
                 }
-                if (!canModifyCrop(player, crop)) {
-                    plugin.getMessages().sendRaw(player, "<red>Bạn không thể thu hoạch cây trồng của người khác!");
-                    return;
-                }
                 harvestCrop(player, crop, spec, now);
                 return;
             }
 
             // 4. Sneak right-click immature crop to safely uproot
-            if (player.isSneaking() && canModifyCrop(player, crop)) {
+            if (player.isSneaking() && (player.hasPermission("endlesstraveler.farm.plant") || player.hasPermission("endlesstraveler.farm.harvest"))) {
                 if (!deleteCropSync(crop.cropId)) return;
                 cropsById.remove(crop.cropId);
                 cropsByBlockKey.remove(blockKey(crop.worldName, crop.x, crop.y, crop.z));
@@ -1018,7 +1014,7 @@ public class FarmingManager implements Listener {
     }
 
     public void toggleSprinklerFromGui(Player player, FarmMachine m) {
-        if (m == null || !canModifyMachine(player, m)) return;
+        if (m == null || !player.hasPermission("endlesstraveler.farm.machine")) return;
         m.enabled = !m.enabled;
         updateMachineSync(m);
         updateMachineHologram(m);
@@ -1093,8 +1089,9 @@ public class FarmingManager implements Listener {
     }
 
     public boolean pickupMachine(Player player, FarmMachine m) {
-        if (m == null || !canModifyMachine(player, m)) {
-            plugin.getMessages().sendRaw(player, "<red>Chỉ chủ sở hữu hoặc Admin mới được tháo thiết bị này!");
+        if (m == null) return false;
+        if (!player.hasPermission("endlesstraveler.farm.machine")) {
+            plugin.getMessages().sendRaw(player, "<red>Bạn không có quyền tháo thiết bị nông trại.");
             return false;
         }
         ItemStack item = plugin.getOraxenHook().createItem(m.machineType, 1);
@@ -1442,12 +1439,8 @@ public class FarmingManager implements Listener {
         return (g == null || g.isBlank()) ? "COMMON" : g;
     }
 
-    private boolean canModifyCrop(Player p, PlantedCrop c) {
-        return p.hasPermission("endlesstraveler.farm.admin") || c.ownerUuid.equals(p.getUniqueId());
-    }
-
-    private boolean canModifyMachine(Player p, FarmMachine m) {
-        return p.hasPermission("endlesstraveler.farm.admin") || m.ownerUuid.equals(p.getUniqueId());
+    public static boolean isOpenCollaborativeFarm() {
+        return true;
     }
 
     private int countCropsInChunk(String world, int cx, int cz) {

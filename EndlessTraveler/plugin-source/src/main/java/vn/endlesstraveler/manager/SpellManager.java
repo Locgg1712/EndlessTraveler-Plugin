@@ -780,8 +780,17 @@ public class SpellManager {
         }
     }
 
+    public static boolean isProtectedVillager(Entity e) {
+        return e instanceof AbstractVillager || (e != null && isProtectedVillagerType(e.getType()));
+    }
+
+    public static boolean isProtectedVillagerType(EntityType type) {
+        return type == EntityType.VILLAGER || type == EntityType.WANDERING_TRADER;
+    }
+
     private boolean isValidEnemy(Player caster, Entity e) {
         if (!(e instanceof LivingEntity) || e instanceof Player || e.equals(caster)) return false;
+        if (isProtectedVillager(e)) return false;
         return !plugin.getCompanionManager().isCompanionEntity(e);
     }
 

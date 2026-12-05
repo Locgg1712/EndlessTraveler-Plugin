@@ -304,6 +304,22 @@ public class RanchingManager implements Listener {
     public int getMaxAnimalsPerChunk() { return maxAnimalsPerChunk; }
     public long getBreedingCooldownMinutes() { return breedingCooldownMs / 60_000L; }
 
+    public static boolean isOpenCollaborativeRanch() {
+        return true;
+    }
+
+    public int countTotalAnimals() {
+        return animalsByUuid.size();
+    }
+
+    public Map<EntityType, Integer> countAllAnimalsByType() {
+        Map<EntityType, Integer> map = new EnumMap<>(EntityType.class);
+        for (RegisteredAnimal ra : animalsByUuid.values()) {
+            map.merge(ra.animalType, 1, Integer::sum);
+        }
+        return map;
+    }
+
     public int countOwnerAnimals(UUID ownerUuid) {
         int c = 0;
         for (RegisteredAnimal ra : animalsByUuid.values()) {
@@ -500,10 +516,6 @@ public class RanchingManager implements Listener {
         }
         RegisteredAnimal existing = animalsByUuid.get(entity.getUniqueId());
         if (existing != null) {
-            if (!existing.ownerUuid.equals(player.getUniqueId()) && !player.hasPermission("endlesstraveler.farm.admin")) {
-                plugin.getMessages().sendRaw(player, "<red>Vật nuôi này thuộc quyền quản lý của <white>" + existing.ownerName + "</white>!");
-                return;
-            }
             if (player.isSneaking()) {
                 if (deleteAnimalSync(entity.getUniqueId())) {
                     animalsByUuid.remove(entity.getUniqueId());
@@ -550,17 +562,16 @@ public class RanchingManager implements Listener {
         entity.getPersistentDataContainer().set(keyRanchOwner, PersistentDataType.STRING, player.getUniqueId().toString());
         AnimalSpec spec = animalSpecs.get(entity.getType());
         String aName = spec != null ? spec.displayName() : entity.getType().name();
-        entity.customName(plugin.getMessages().parse("<yellow>✦ " + aName + " <gray>(" + player.getName() + ")</gray>"));
+        entity.customName(plugin.getMessages().parse("<yellow>✦ " + aName + " Trang Trại</yellow>"));
         entity.setCustomNameVisible(true);
         player.playSound(entity.getLocation(), Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 0.9f, 1.25f);
         entity.getWorld().spawnParticle(Particle.HEART, entity.getLocation().add(0, 0.8, 0), 5, 0.3, 0.2, 0.3);
-        plugin.getMessages().sendRaw(player, "<green>✔ Đã đăng ký <gold>" + aName + "</gold> vào trang trại của bạn!</green>");
+        plugin.getMessages().sendRaw(player, "<green>✔ Đã đăng ký <gold>" + aName + "</gold> vào trang trại chung!</green>");
     }
 
     private void tryCollectCareProduce(Player player, RegisteredAnimal ra, Entity entity) {
         AnimalSpec spec = animalSpecs.get(ra.animalType);
         if (spec == null || spec.produceItemId().isEmpty()) return;
-        if (!ra.ownerUuid.equals(player.getUniqueId()) && !player.hasPermission("endlesstraveler.farm.admin")) return;
         long now = System.currentTimeMillis();
         if ((now - ra.lastFedAt) > fedDurationMs || (now - ra.lastWateredAt) > wateredDurationMs) return;
         if ((now - ra.lastProduceAt) < produceCooldownMs) return;
@@ -670,7 +681,7 @@ public class RanchingManager implements Listener {
     }
 
     public void toggleStationFromGui(Player player, RanchStation st) {
-        if (!canModifyStation(player, st)) return;
+        if (st == null || !player.hasPermission("endlesstraveler.ranch.use")) return;
         st.enabled = !st.enabled;
         updateStationSync(st);
         updateStationHologram(st);
@@ -681,8 +692,9 @@ public class RanchingManager implements Listener {
     }
 
     public boolean pickupStation(Player player, RanchStation st) {
-        if (!canModifyStation(player, st)) {
-            plugin.getMessages().sendRaw(player, "<red>Chỉ chủ sở hữu hoặc Admin mới được tháo thiết bị này!");
+        if (st == null) return false;
+        if (!player.hasPermission("endlesstraveler.ranch.use")) {
+            plugin.getMessages().sendRaw(player, "<red>Bạn không có quyền tháo thiết bị chăn nuôi.");
             return false;
         }
         ItemStack item = plugin.getOraxenHook().createItem(st.stationType, 1);
@@ -733,7 +745,6 @@ public class RanchingManager implements Listener {
                     if (st.storedAmount <= 0) break;
                     RegisteredAnimal ra = animalsByUuid.get(e.getUniqueId());
                     if (ra == null) continue;
-                    if (!ra.ownerUuid.equals(st.ownerUuid)) continue;
 
                     if ("FEEDER".equals(spec.kind()) && (now - ra.lastFedAt) > fedDurationMs) {
                         st.storedAmount--;
@@ -759,7 +770,7 @@ public class RanchingManager implements Listener {
 
         // 2. Controlled breeding for well-fed & watered adult pairs on loaded worlds
         if (!autoBreedingEnabled) return;
-        Map<String, List<RegisteredAnimal>> byOwnerAndType = new HashMap<>();
+        Map<String, List<RegisteredAnimal>> byWorldAndType = new HashMap<>();
         for (RegisteredAnimal ra : animalsByUuid.values()) {
             World w = Bukkit.getWorld(ra.worldName);
             if (w == null) continue;
@@ -767,11 +778,11 @@ public class RanchingManager implements Listener {
             if (!(ent instanceof Animals animal) || !animal.isValid() || animal.isDead()) continue;
             if (!w.isChunkLoaded(ent.getLocation().getBlockX() >> 4, ent.getLocation().getBlockZ() >> 4)) continue;
 
-            String grpKey = ra.ownerUuid + "::" + ra.animalType.name();
-            byOwnerAndType.computeIfAbsent(grpKey, k -> new ArrayList<>()).add(ra);
+            String grpKey = ra.worldName + "::" + ra.animalType.name();
+            byWorldAndType.computeIfAbsent(grpKey, k -> new ArrayList<>()).add(ra);
         }
 
-        for (List<RegisteredAnimal> list : byOwnerAndType.values()) {
+        for (List<RegisteredAnimal> list : byWorldAndType.values()) {
             if (list.size() < 2) continue;
             RegisteredAnimal a = null;
             Entity entA = null;
@@ -786,9 +797,12 @@ public class RanchingManager implements Listener {
                     entA = e;
                 } else {
                     if (entA.getWorld().equals(e.getWorld()) && entA.getLocation().distanceSquared(e.getLocation()) <= 64.0) {
-                        int ownerCount = countOwnerAnimals(a.ownerUuid);
+                        int chunkCount = 0;
+                        for (Entity chEnt : entA.getLocation().getChunk().getEntities()) {
+                            if (animalsByUuid.containsKey(chEnt.getUniqueId())) chunkCount++;
+                        }
                         if (canBreedPair(true, true, true, true, true, true,
-                                now, a.lastBredAt, cand.lastBredAt, breedingCooldownMs, ownerCount, maxAnimalsPerOwner)) {
+                                now, a.lastBredAt, cand.lastBredAt, breedingCooldownMs, chunkCount, maxAnimalsPerChunk)) {
                             spawnOffspring(a, cand, entA.getLocation(), now);
                             break;
                         }
@@ -815,7 +829,7 @@ public class RanchingManager implements Listener {
         AnimalSpec spec = animalSpecs.get(a.animalType);
         String aName = spec != null ? spec.displayName() : a.animalType.name();
         baby.getPersistentDataContainer().set(keyRanchOwner, PersistentDataType.STRING, a.ownerUuid.toString());
-        baby.customName(plugin.getMessages().parse("<yellow>✦ " + aName + " Non <gray>(" + a.ownerName + ")</gray>"));
+        baby.customName(plugin.getMessages().parse("<yellow>✦ " + aName + " Non</yellow>"));
         baby.setCustomNameVisible(true);
 
         RegisteredAnimal child = new RegisteredAnimal(baby.getUniqueId(), a.ownerUuid, a.ownerName,
@@ -831,13 +845,30 @@ public class RanchingManager implements Listener {
         w.spawnParticle(Particle.HEART, spawnLoc.clone().add(0, 1.0, 0), 10, 0.4, 0.3, 0.4);
         w.playSound(spawnLoc, Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 0.8f, 1.4f);
 
-        Player owner = Bukkit.getPlayer(a.ownerUuid);
-        if (owner != null && owner.isOnline()) {
-            addRanchingXp(owner, spec != null ? spec.xpBreed() : 20);
-            if (plugin.getQuestManager() != null) {
-                plugin.getQuestManager().handleProgress(owner, QuestType.RANCH_BREED, "ANY", 1);
+        int xpReward = spec != null ? spec.xpBreed() : 20;
+        List<Player> nearbyPlayers = new ArrayList<>();
+        for (Player p : w.getPlayers()) {
+            if (p.isOnline() && p.getLocation().distanceSquared(spawnLoc) <= 576.0) {
+                nearbyPlayers.add(p);
             }
-            plugin.getMessages().sendRaw(owner, "<green>🐣 Đàn <gold>" + aName + "</gold> của bạn vừa sinh sản thành công 1 con non!</green>");
+        }
+        if (!nearbyPlayers.isEmpty()) {
+            for (Player p : nearbyPlayers) {
+                addRanchingXp(p, xpReward);
+                if (plugin.getQuestManager() != null) {
+                    plugin.getQuestManager().handleProgress(p, QuestType.RANCH_BREED, "ANY", 1);
+                }
+                plugin.getMessages().sendRaw(p, "<green>🐣 Đàn <gold>" + aName + "</gold> trong trang trại vừa sinh sản thành công 1 con non!</green>");
+            }
+        } else {
+            Player owner = Bukkit.getPlayer(a.ownerUuid);
+            if (owner != null && owner.isOnline()) {
+                addRanchingXp(owner, xpReward);
+                if (plugin.getQuestManager() != null) {
+                    plugin.getQuestManager().handleProgress(owner, QuestType.RANCH_BREED, "ANY", 1);
+                }
+                plugin.getMessages().sendRaw(owner, "<green>🐣 Đàn <gold>" + aName + "</gold> trong trang trại vừa sinh sản thành công 1 con non!</green>");
+            }
         }
     }
 
@@ -998,10 +1029,6 @@ public class RanchingManager implements Listener {
             if (e != null) e.remove();
             st.interactionUuid = null;
         }
-    }
-
-    private boolean canModifyStation(Player p, RanchStation st) {
-        return p.hasPermission("endlesstraveler.farm.admin") || st.ownerUuid.equals(p.getUniqueId());
     }
 
     private int countStationsInChunk(String world, int cx, int cz) {

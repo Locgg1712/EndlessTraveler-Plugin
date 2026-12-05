@@ -1,6 +1,6 @@
-# CỐT TRUYỆN & BIÊN NIÊN SỬ THẾ GIỚI **VÔ TẬN LỮ KHÁCH (EndlessTraveler)** — v2.2.1
+# CỐT TRUYỆN & BIÊN NIÊN SỬ THẾ GIỚI **VÔ TẬN LỮ KHÁCH (EndlessTraveler)** — v2.4.0
 
-> Tài liệu tổng hợp toàn bộ mạch truyện, tiến trình **16 Chương (39 Nhiệm Vụ)**, **18 Đại Thủ Lĩnh (Boss Công Trình)**, **12 Vũ Khí Độc Quyền (1 Boss = 1 Món)**, **5 Chứng Nhận Chương → `Thánh Ấn Biên Niên Lữ Khách`**, hệ thống Sách Phép – Phụ Kiện – Bạn Đồng Hành trong **EndlessTraveler v2.2.1**.
+> Tài liệu tổng hợp toàn bộ mạch truyện, tiến trình **17 Chương (45 Nhiệm Vụ)**, **18 Đại Thủ Lĩnh (Boss Công Trình)**, **12 Vũ Khí Độc Quyền (1 Boss = 1 Món)**, **5 Chứng Nhận Chương → `Thánh Ấn Biên Niên Lữ Khách`**, hệ thống Sách Phép – Phụ Kiện – Bạn Đồng Hành – Câu Cá/Nấu Ăn/Nông Trại & Chăn Nuôi 3D trong **EndlessTraveler v2.4.0**.
 
 ---
 
@@ -24,7 +24,7 @@ flowchart TD
     CH1 --> CH2["Chương II: Rừng Mộ Quang (ch2_twilight)"]
     CH1 --> CH2B["Chương II-B: Thế Giới Mật Ngọt (ch2b_bumblezone)"]
     CH1 -.-> COMBAT1["Khảo Nghiệm (combat_trials)"]
-    CH1 -.-> LEISURE["Câu Cá / Nấu Ăn / Pet"]
+    CH1 -.-> LEISURE["Câu Cá / Nấu Ăn / Nông Trại / Pet"]
     CH2 --> CH3["Chương III: Vườn Địa Hạ & Viễn Cổ (ch3_undergarden)"]
     CH2 --> CH2C["Chương II-C: Hầm Ngục Tế Bào (ch2c_minecells)"]
     CH2 -.-> COMBAT2["Tam Vương / Trấn Áp"]
@@ -110,12 +110,22 @@ flowchart TD
 
 ---
 
-## 5. Tuyến Lưu Thủy Chi Âm (`LEISURE` — 4 Chương)
+> *Lưu ý v2.2.1+:* Các nhiệm vụ cốt truyện không còn phát Đá Triệu Hồi (`et_summon_*` đã được thu hồi & bồi hoàn). Người chơi dùng **`Bản Đồ Du Hành Thủ Lĩnh` (`et_boss_map`)** để dò công trình Boss kế tiếp và thực hiện **Nghi Thức (`/et ritual` hoặc chuột phải Bản Đồ trong công trình)** với lễ vật + Mana.
 
-1. **Sinh Tồn (`leisure_life` — mặc định):** Chế 12 Bánh Mì, ăn 10 món → Nhận `et_honey_cake`, `et_herb_vital`, `et_stew_traveler`, `[Lữ Khách Thảnh Thơi]`.
-2. **Thời Gian Câu Cá (`leisure_fishing` — sau Chương I):** Câu 10 & 30 lần → Cá Ánh Sao, Cá Chép Mộ Quang, Rương Vực Sâu, `[Ngư Phủ Huyền Thoại]`.
-3. **Mỹ Thực & Thần Nông (`leisure_cooking` — sau Chương I):** Nấu 2 Canh Thảo Dược & 1 Yến Tiệc Cá Ánh Sao → **Nhẫn Ma Lực (`et_ring_mana`)**, Mũ Đầu Bếp, `[Thần Nông Mỹ Thực]`.
+## 5. Tuyến Lưu Thủy Chi Âm (`LEISURE` — 5 Chương)
+
+1. **Sinh Tồn (`leisure_life` — mặc định):** Chế 12 Bánh Mì, ăn 10 món → Nhận `et_honey_cake`, `et_herb_vital`, `et_stew_traveler`, `et_station_cooking_pot`, `et_station_cutting_board`, `et_cooking_tool_knife`, `[Lữ Khách Thảnh Thơi]`.
+2. **Thời Gian Câu Cá (`leisure_fishing` — sau Chương I):** Câu 10 & 30 lần (tổng **25 loài cá**, gồm 4 cá Easter Egg 3D & Giá Trưng Bày Cá 3D `/et fish trophy`) → Cá Ánh Sao, Rương Vực Sâu, Cần Câu Lữ Khách/Đại Dương, Mồi Câu, `[Ngư Phủ Huyền Thoại]`.
+3. **Mỹ Thực & Thần Nông (`leisure_cooking` — sau Chương I):** Nấu 2 Canh Thảo Dược & 1 Yến Tiệc Cá Ánh Sao trên trạm 3D → **Nhẫn Ma Lực (`et_ring_mana`)**, Vỉ Nướng, Muôi Bếp, Mũ Đầu Bếp, `[Thần Nông Mỹ Thực]`.
 4. **Bạn Đồng Hành (`leisure_companions` — sau Chương I):** Nâng cấp Pet 1 lần → **Dây Chuyền Phong Thần (`et_amulet_wind`)**, `[Tri Kỷ Lữ Khách]`.
+5. **Điền Viên & Chăn Nuôi (`leisure_farming` — sau Chương I, 6 nhiệm vụ):**
+   - `ql_farm_first_seed`: Gieo 1 hạt giống Nông Trại (`/et farm`) → hạt Bắp Cải, Cà Tím, Phân Hữu Cơ.
+   - `ql_farm_harvest_10`: Thu hoạch 10 cây trồng Nông Trại → Phân Dinh Dưỡng, hạt Dâu Tây.
+   - `ql_farm_quality`: Thu hoạch 1 nông sản phẩm chất **Cao Cấp (`EXCELLENT`)** hoặc **Hoàn Hảo (`PERFECT`)** → Hạt Hoa Ánh Sao, Phân Tinh Tú.
+   - `ql_farm_sprinkler`: Đặt 1 Máy Tưới Tự Động ngoài trang trại → Thùng Ủ Phân, Sổ Đăng Ký Trang Trại.
+   - `ql_ranch_first_feeder`: Đặt 1 Máng Thức Ăn cho vật nuôi (`/et ranch`) → Sổ Đăng Ký Trang Trại, Máng Nước Vật Nuôi.
+   - `ql_ranch_breed`: Sinh sản thành công 1 cặp vật nuôi trang trại → **`[Điền Chủ Lữ Khách]`**, Máng Thức Ăn Sắt (`et_feeder_iron`).
+   - *(Nông Trại & Chăn Nuôi hoạt động ở chế độ **Mở Chung không khóa chủ**: mọi người chơi có thể cùng chăm sóc, tưới nước, thu hoạch và nuôi đàn vật nuôi chung!)*
 
 ---
 

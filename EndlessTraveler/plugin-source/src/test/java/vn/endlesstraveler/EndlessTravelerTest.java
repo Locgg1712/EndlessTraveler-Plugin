@@ -1051,6 +1051,7 @@ class EndlessTravelerTest {
             if ("EXCELLENT".equals(g) || "PERFECT".equals(g)) highGrades++;
         }
         assertTrue(highGrades >= 40, "Đủ nước + phân Tinh Tú + Lv.9 phải cho nhiều nông sản Cao Cấp/Hoàn Hảo, thực tế=" + highGrades);
+        assertTrue(FarmingManager.isOpenCollaborativeFarm(), "Nông trại phải bật chế độ mở chung (không khóa chủ sở hữu).");
     }
 
     @Test
@@ -1110,5 +1111,16 @@ class EndlessTravelerTest {
         assertFalse(RanchingManager.canBreedPair(true, true, true, true, false, true, now, 0L, 0L, 1_500_000L, 6, 16));
         assertFalse(RanchingManager.canBreedPair(true, true, true, true, true, true, now, now - 10_000L, 0L, 1_500_000L, 6, 16));
         assertFalse(RanchingManager.canBreedPair(true, true, true, true, true, true, now, 0L, 0L, 1_500_000L, 16, 16));
+        assertTrue(RanchingManager.isOpenCollaborativeRanch(), "Chăn nuôi phải bật chế độ mở chung (không khóa chủ sở hữu).");
+    }
+
+    @Test
+    void villagersAreProtectedFromSkillsWhileHostileUndeadAreNot() {
+        assertTrue(SpellManager.isProtectedVillagerType(org.bukkit.entity.EntityType.VILLAGER));
+        assertTrue(SpellManager.isProtectedVillagerType(org.bukkit.entity.EntityType.WANDERING_TRADER));
+        assertFalse(SpellManager.isProtectedVillagerType(org.bukkit.entity.EntityType.ZOMBIE_VILLAGER));
+        assertFalse(SpellManager.isProtectedVillagerType(org.bukkit.entity.EntityType.PILLAGER));
+        assertFalse(SpellManager.isProtectedVillagerType(org.bukkit.entity.EntityType.ZOMBIE));
+        assertFalse(SpellManager.isProtectedVillagerType(null));
     }
 }

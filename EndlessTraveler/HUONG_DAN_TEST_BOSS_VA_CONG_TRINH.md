@@ -1,6 +1,6 @@
-# HƯỚNG DẪN TEST BOSS, CÔNG TRÌNH KHỔNG LỒ & KHO VŨ KHÍ 3D (v2.2.1)
+# HƯỚNG DẪN TEST BOSS, CÔNG TRÌNH KHỔNG LỒ & HỆ THỐNG v2.4.0
 
-> Tài liệu giúp bạn kiểm tra toàn bộ **18 Boss Công Trình (khóa theo Chương, hồi 6 giờ)**, **Stellarity The End**, **12 Vũ Khí Độc Quyền (1 Boss = 1 Món)**, **5 Chứng Nhận Chương → Thánh Ấn Biên Niên (`et_emblem_chronicle`)**, **Chống Chế Tạo Item Custom**, **Chủng Tộc Origins + Ngũ Hành MU**, và **Lò Rèn Khóa Chương** của **EndlessTraveler v2.2.1**.
+> Tài liệu giúp bạn kiểm tra toàn bộ **18 Boss Công Trình (khóa theo Chương, hồi 6 giờ)**, **Stellarity The End**, **12 Vũ Khí Độc Quyền (1 Boss = 1 Món)**, **5 Chứng Nhận Chương → Thánh Ấn Biên Niên (`et_emblem_chronicle`)**, **Chống Chế Tạo Item Custom**, **Chủng Tộc Origins + Ngũ Hành MU**, **Lò Rèn Khóa Chương**, cũng như **Fishing Trophy 3D, Công Thức Bí Mật, Đại Tiệc 3D kiểu bánh kem, Nông Trại & Chăn Nuôi 3D Mở Chung & Miễn Nhiễm Kỹ Năng Cho Dân Làng** của **EndlessTraveler v2.4.0**.
 
 ---
 
@@ -16,7 +16,7 @@ Chạy `/datapack list` để xác nhận đủ 10 datapack sạch (0 xung độ
 ## 2. Bảng `/locate structure` & Boss Công Trình Cố Định (18/18 Đã Xác Minh)
 
 > [!IMPORTANT]
-> Từ v2.2.1, **World Boss ngẫu nhiên đã tắt**. Boss chỉ xuất hiện tại công trình khi người chơi đã mở khóa Chương tương ứng (hồi lại sau **360 phút / 6 giờ**, tối đa **1 Boss/người**, **3 Boss/server**, tự despawn nếu không có người trong **120 giây**). **Đá Triệu Hồi** cũng chỉ kích hoạt được khi đứng bên trong công trình đúng loại.
+> Từ v2.2.1+, **World Boss ngẫu nhiên đã tắt**. Boss chỉ xuất hiện tại công trình khi người chơi đã mở khóa Chương tương ứng (hồi lại sau **360 phút / 6 giờ**, tối đa **1 Boss/người**, **3 Boss/server**, tự despawn nếu không có người trong **120 giây**). **Đá Triệu Hồi cũ (`et_summon_*`) đã ngừng lưu hành và được tự động thu hồi** — thay bằng **`Bản Đồ Du Hành Thủ Lĩnh` (`et_boss_map`)** + nghi thức `/et ritual` bên trong công trình đúng loại.
 
 | Bậc / Chương | Boss ID | Vũ Khí Độc Quyền | Công Trình Xác Minh (`/locate structure ...`) |
 | :-: | :--- | :--- | :--- |
@@ -96,10 +96,51 @@ Chạy `/datapack list` để xác nhận đủ 10 datapack sạch (0 xung độ
 
 ---
 
-## 5. Checklist Test Nhanh v2.2.1
+## 5. Checklist Test Nhanh Cốt Lõi
 
-1. **Chống chế tạo item custom:** Bỏ `et_staff_lich` (BLAZE_ROD), `et_ring_mana` (PAPER), `et_summon_naga` (EMERALD) vào bàn chế tạo, lò nung, dân làng, anvil sacrifice → **phải bị chặn hoàn toàn**; riêng ghép 5 Chứng Nhận Chương thành `et_emblem_chronicle` hoạt động bình thường sau `q5_overlord`.
+1. **Chống chế tạo item custom:** Bỏ `et_staff_lich` (`BLAZE_ROD`), `et_ring_mana` (`PAPER`), `et_seed_eggplant` vào bàn chế tạo vanilla, lò nung, dân làng, anvil sacrifice → **phải bị chặn hoàn toàn**; riêng công thức plugin (`et_orb_rebirth`, `et_emblem_chronicle`, Trạm Bếp 3D, Cần Câu...) hoạt động bình thường.
 2. **Đo sát thương Boss (chống one-hit):** Bật `boss-damage-cap.debug-log: true` trong `config.yml`, mặc giáp sắt / kim cương / netherite đứng tank `ET_AncientEcho` và `ET_EndlessOverlord` → không đòn nào vượt trần **35% đánh thường / 50% skill**, không còn `ignoreArmor` hay `SONIC_BOOM`.
-3. **1 Boss = 1 Vũ Khí & Shop sạch:** Kiểm tra `/et shop` chỉ có 9 món tiện ích/phụ kiện cơ bản; hạ thử Boss hoặc xem `EndlessTraveler_Drops.yml`.
+3. **1 Boss = 1 Vũ Khí & Shop sạch:** Kiểm tra `/et shop` có **270 mặt hàng** (tài nguyên, nguyên liệu nấu ăn, hạt giống, phân bón, máy tưới, máng chăn nuôi, bản đồ Boss — tuyệt đối không bán Vũ Khí Boss hay Đá Tinh Luyện); hạ thử Boss hoặc xem `EndlessTraveler_Drops.yml`.
 4. **Lò Rèn khóa theo Chương:** Ở Chương I chỉ rèn được tối đa `+2`; dùng `/et admin unlock <ten> ch2_twilight` mở lên `+3`, ..., Chương V mở lên `+10`.
 5. **Thánh Ấn Biên Niên:** Đeo `et_emblem_chronicle` ở `/et acc`, nhận sát thương chí tử để kiểm tra **Bất Diệt Biên Niên** (hồi `+6 HP`, `+40 Mana`, Hấp Thụ II, đẩy lùi quái, hồi 90s).
+
+---
+
+## 6. Lệnh & Checklist Test Nhanh v2.4.0 (Trophy, Hidden Recipes, 3D Feasts, Farm/Ranch Mở Chung & Bảo Vệ Dân Làng)
+
+```text
+# Cá Easter Egg 3D & Giá Trưng Bày Cá 3D
+/et admin fish give <ten> et_fish_easter_crown_koi 1
+/et admin fish give <ten> et_fish_easter_lantern_angler 1
+/et admin fish give <ten> et_fish_easter_crystal_octopus 1
+/et admin fish give <ten> et_fish_easter_phoenix_betta 1
+/et admin fish give <ten> et_fish_trophy_stand 1
+/et admin fish give <ten> et_fish_trophy_wall 1
+/et admin trophy list
+
+# Công Thức Bí Mật & 4 Đại Tiệc 3D Đặt Bàn (Shift + Chuột phải)
+/et admin recipe-discovery status <ten>
+/et admin recipe-discovery unlock <ten> star_feast_secret
+/et admin cooking give <ten> et_food_star_feast_secret 1
+/et admin cooking give <ten> et_food_twilight_banquet_secret 1
+/et admin cooking give <ten> et_food_galaxy_banquet_secret 1
+/et admin cooking give <ten> et_food_abyss_dragonfish_secret 1
+
+# Nông Trại 3D & Chăn Nuôi 3D Mở Chung
+/et admin farm give <ten> et_seed_cabbage 8
+/et admin farm give <ten> et_seed_starlight_bloom 4
+/et admin farm give <ten> et_seed_twilight_lotus 4
+/et admin farm give <ten> et_fertilizer_arcane 4
+/et admin farm give <ten> et_sprinkler_crystal 1
+/et admin farm give <ten> et_compost_bin 1
+/et admin ranch give <ten> et_farm_registry 1
+/et admin ranch give <ten> et_feeder_iron 1
+/et admin ranch give <ten> et_animal_water_trough 1
+```
+
+- **Kiểm tra Trang Trại Mở Chung (2 tài khoản thường `A` và `B`):**
+  1. Người `A` trồng cây, đặt `et_sprinkler_crystal`, `et_compost_bin`, đăng ký `COW`/`CHICKEN` bằng `et_farm_registry` và đặt `et_feeder_iron` + `et_animal_water_trough`.
+  2. Người `B` (không OP) có thể trực tiếp **tưới nước, bón phân, thu hoạch cây Stage 4, nhổ cây non, bật/tắt/nạp/tháo Máy Tưới & Thùng Ủ Phân, xem/hủy đăng ký gia súc, nạp máng và thu Sữa/Trứng/Len** mà **không** bị chặn bởi khóa chủ sở hữu.
+  3. Đặt `et_food_galaxy_banquet_secret` xuống mặt bàn bằng `Shift + Chuột phải`, ăn hết **4 khẩu phần** và xác nhận model 3D thu nhỏ theo từng lần ăn.
+  4. Kiểm tra `/et pet`: Pet (`ALLAY`, `WOLF`, `FOX`, `BREEZE`) **không** thể bị đăng ký bằng `et_farm_registry`.
+  5. **Bảo vệ Dân Làng trước chiêu thức:** Đứng cạnh Dân Làng (`Villager` / `WanderingTrader`) và dùng kỹ năng vũ khí (`et_greatsword_endless`, `et_scythe_reaper`, `et_staff_lich`...), phép Sách Phép (`fire_barrage`, `frost_nova_book`...), quét lan Combo 3 đòn / Sweep, hoặc chiêu Chủng Tộc (`Blazeborn`, `Merling`, `Arachnid`) → Dân Làng **không nhận sát thương và không cháy**.

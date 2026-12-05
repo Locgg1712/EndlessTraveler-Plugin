@@ -1,6 +1,7 @@
 # Hướng dẫn chuyển Mod Minecraft → Plugin (MythicMobs + Oraxen)
 
-> Tài liệu này dùng làm "kế hoạch làm việc" cho dự án. Điền vào các bảng, tick các checkbox, và dùng phần **Kiểm thử** để nghiệm thu.
+> **Ghi chú:** Đây là tài liệu hướng dẫn phương pháp chuyển đổi Mod → Plugin dùng chung để tham khảo kỹ thuật (bảng mẫu bên dưới dùng ví dụ `ruby`). Để xem tài liệu thực tế của **EndlessTraveler v2.4.0** (236 item Oraxen, 29 MythicMobs, Nông Trại/Chăn Nuôi/Câu Cá/Nấu Ăn 3D), hãy xem [`README.md`](README.md).  
+> Tài liệu này dùng làm "kế hoạch làm việc" mẫu. Điền vào các bảng, tick các checkbox, và dùng phần **Kiểm thử** để nghiệm thu.
 
 ---
 

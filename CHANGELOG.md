@@ -4,6 +4,28 @@ Mọi thay đổi đáng chú ý của plugin và server-pack **EndlessTraveler*
 
 ---
 
+## [2.4.0] - 2026-12-05
+
+### Mở Rộng Thế Giới Sống Động, Trang Trại 3D Mở Chung & Bảo Vệ Dân Làng Khỏi Kỹ Năng
+- **Khám Phá Công Thức Bí Mật & 4 Đại Tiệc 3D Kiểu Bánh Kem (`cooking/hidden_recipes.yml`, `FeastDisplayManager`):**
+  - Bổ sung **5 công thức bí mật** chỉ mở khóa khi đạt đồng thời Cooking Level + điều kiện câu cá/nông sản (không tiêu thụ nguyên liệu khi mở khóa): *Bí Mật Ánh Sao*, *Tiệc Mộ Quang Bí Ẩn*, *Đại Tiệc Ngân Hà*, *Long Ngư Vô Vực* và *Salad Ánh Sao*.
+  - Riêng **4 món Đại Tiệc Bí Mật 3D** có thể **đặt trực tiếp xuống bàn ăn** (`Shift + Chuột phải` vào mặt trên khối) với **4 phần ăn**, thu nhỏ model theo số phần còn lại và bảo vệ chống nổ/piston.
+- **Giá Trưng Bày Cá 3D & 4 Loài Cá Easter Egg 3D (`FishTrophyManager`, `FishTrophyGui`, `fishing/trophy.yml`):**
+  - Bổ sung **Giá Trưng Bày Đứng Sàn (`et_fish_trophy_stand`)** & **Treo Tường (`et_fish_trophy_wall`)**, giao diện `/et fish trophy`, giữ nguyên metadata cân nặng/phẩm chất/rarity/người câu.
+  - Thêm **4 loài cá Easter Egg 3D** (`et_fish_easter_crown_koi`, `et_fish_easter_lantern_angler`, `et_fish_easter_crystal_octopus`, `et_fish_easter_phoenix_betta`) nâng tổng số loài cá lên **25 loài**.
+- **Nông Trại 3D 5 Giai Đoạn (`FarmingManager`, `FarmGui`, `farming/*.yml`):**
+  - Thêm **10 giống cây trồng** (`Cà Tím`, `Bắp Cải`, `Ớt Chuông`, `Súp Lơ`, `Dâu Tây` regrow, `Hành Tím`, `Tỏi`, `Hương Thảo`, `Hoa Ánh Sao` ban đêm, `Sen Mộ Quang` thủy sinh) — mỗi giống có đủ **5 model 3D sinh trưởng `s0..s4` (50 model Blockbench)**, **5 bậc phẩm chất** (`WILTED..PERFECT`), **3 loại phân bón**, **4 Máy Tưới 3D** (`Cấp I–IV`) và **Thùng Ủ Phân 3D**, lệnh `/et farm` & `/et admin farm`.
+- **Chăn Nuôi 3D & Farm-to-Table (`RanchingManager`, `RanchGui`, `ranching/ranching.yml`):**
+  - Hỗ trợ **5 loài gia súc** (`COW`, `SHEEP`, `PIG`, `CHICKEN`, `RABBIT`) tách biệt 100% với **4 Pet (`CompanionManager`)**; **Sổ Đăng Ký Trang Trại (`et_farm_registry`)**, **Máng Thức Ăn Gỗ/Sắt 3D**, **Máng Nước Vật Nuôi 3D**, **3 sản phẩm chăm sóc** (`et_animal_egg`, `et_animal_milk`, `et_animal_wool`), sinh sản có kiểm soát theo chu kỳ 45s (chunk/population cap).
+  - Thêm **4 món Farm-to-Table** nâng tổng công thức nấu ăn lên **28**; chương LEISURE **`leisure_farming`** (**6 nhiệm vụ** → tổng **17 Chương / 45 Nhiệm vụ**), tổng **236 vật phẩm Oraxen** & **270 mặt hàng `/et shop`**.
+- **Trang Trại & Chăn Nuôi Mở Chung (Không Khóa Chủ Sở Hữu):**
+  - Gỡ bỏ toàn bộ khóa chủ sở hữu trên cây trồng, Máy Tưới, Thùng Ủ Phân, Máng Thức Ăn, Máng Nước và vật nuôi đã đăng ký — bất kỳ người chơi nào có quyền `endlesstraveler.farm.*` / `endlesstraveler.ranch.*` đều có thể cùng tưới, bón phân, thu hoạch, nạp/tháo thiết bị, thu sản phẩm và chăm sóc trang trại chung; máng ăn/máng nước & cơ chế sinh sản phục vụ toàn bộ đàn vật nuôi lân cận (giữ nguyên bảo vệ chống nổ/piston/đập khối đỡ & chống dupe SQLite).
+- **Bảo Vệ Dân Làng Khỏi Kỹ Năng Vũ Khí, Phép Thuật & Combo (`SpellManager`, `CombatManager`, `OriginManager`):**
+  - Miễn nhiễm cho **`Villager` & `WanderingTrader`** (kiểm tra `AbstractVillager` / `EntityType`, không ảnh hưởng `ZombieVillager` hay `Pillager`) trước toàn bộ **14 kỹ năng vũ khí, 15 phép Sách Phép, đạn phép `SmallFireball`, quét lan Combo 3 đòn, Sweep vũ khí custom, đẩy lùi Thánh Ấn Biên Niên và chiêu Chủng Tộc (`Blazeborn`, `Merling`, `Arachnid`)**.
+- **Lệnh & Quyền Mới:** `/et admin trophy`, `/et admin recipe-discovery`, `/et admin farm`, `/et admin ranch`, `/et fontsize`, và quyền `endlesstraveler.trophy.*`, `endlesstraveler.farm.*`, `endlesstraveler.ranch.*`.
+
+---
+
 ## [2.3.0] - 2026-12-03
 
 ### Mở Rộng Toàn Diện Hệ Thống Câu Cá & Nấu Ăn Thực Tế (Fishing & Cooking Expansion)

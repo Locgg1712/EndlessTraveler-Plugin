@@ -417,6 +417,13 @@ public class CombatManager implements Listener {
     public void onEntityDamage(EntityDamageByEntityEvent event) {
         if (event.getDamager() instanceof Projectile proj
                 && proj.getPersistentDataContainer().has(spellProjDmgKey, org.bukkit.persistence.PersistentDataType.DOUBLE)) {
+            if (SpellManager.isProtectedVillager(event.getEntity())
+                    || plugin.getCompanionManager().isCompanionEntity(event.getEntity())) {
+                event.setCancelled(true);
+                event.getEntity().setFireTicks(0);
+                proj.remove();
+                return;
+            }
             double spellDmg = proj.getPersistentDataContainer().getOrDefault(spellProjDmgKey, org.bukkit.persistence.PersistentDataType.DOUBLE, event.getDamage());
             event.setDamage(spellDmg);
             int witherTicks = proj.getPersistentDataContainer().getOrDefault(spellProjWitherKey, org.bukkit.persistence.PersistentDataType.INTEGER, 0);
@@ -467,6 +474,11 @@ public class CombatManager implements Listener {
 
         ItemStack weapon = attacker.getInventory().getItemInMainHand();
         String weaponId = plugin.getOraxenHook().getCustomItemId(weapon);
+        if (weaponId != null && event.getCause() == EntityDamageEvent.DamageCause.ENTITY_SWEEP_ATTACK
+                && SpellManager.isProtectedVillager(target)) {
+            event.setCancelled(true);
+            return;
+        }
         if (weaponId != null && !checkWeaponChapterUnlocked(attacker, weaponId, true)) {
             event.setDamage(Math.min(event.getDamage(), 4.0));
             return;
@@ -519,6 +531,7 @@ public class CombatManager implements Listener {
                     for (Entity e : hitLoc.getWorld().getNearbyEntities(hitLoc, 3.2, 2.2, 3.2)) {
                         if (e instanceof LivingEntity other && !other.equals(target)
                                 && !(other instanceof Player)
+                                && !SpellManager.isProtectedVillager(other)
                                 && !plugin.getCompanionManager().isCompanionEntity(other)) {
                             other.damage(sweepDmg, attacker);
                         }
@@ -642,7 +655,9 @@ public class CombatManager implements Listener {
 
         Location loc = player.getLocation();
         for (Entity e : player.getWorld().getNearbyEntities(loc, 5.0, 3.5, 5.0)) {
-            if (e instanceof LivingEntity le && !(le instanceof Player) && !plugin.getCompanionManager().isCompanionEntity(le)) {
+            if (e instanceof LivingEntity le && !(le instanceof Player)
+                    && !SpellManager.isProtectedVillager(le)
+                    && !plugin.getCompanionManager().isCompanionEntity(le)) {
                 Vector kb = le.getLocation().toVector().subtract(loc.toVector());
                 if (kb.lengthSquared() < 0.01) kb = new Vector(1, 0, 0);
                 le.setVelocity(kb.setY(0).normalize().multiply(1.15).setY(0.35));

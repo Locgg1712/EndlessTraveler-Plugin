@@ -1,22 +1,22 @@
-# 🎣🍲 DANH MỤC ĐẦY ĐỦ CÂU CÁ & NẤU ĂN + HƯỚNG DẪN TỰ THÊM NỘI DUNG
+# 🎣🍲🌾 DANH MỤC ĐẦY ĐỦ CÂU CÁ, NẤU ĂN, NÔNG TRẠI & CHĂN NUÔI + HƯỚNG DẪN TỰ THÊM NỘI DUNG
 
-> **Phiên bản:** EndlessTraveler v2.3.0  
-> **Mục đích:** Bảng tra cứu toàn bộ **Cá (21)**, **Cần Câu (6)**, **Mồi Câu (5)**, **Trạm Bếp & Dụng Cụ (5)**, **Nguyên Liệu Sơ Chế/Gia Vị (6)** và **Món Ăn (16 món + 4 sơ chế = 20 công thức)** kèm đầy đủ chỉ số, công dụng, hiệu ứng Buff và **mẫu YAML copy-paste** để bạn tự tay thêm cá, cần, mồi, nguyên liệu và món ăn mới mà không cần sửa code Java.
+> **Phiên bản:** EndlessTraveler v2.4.0  
+> **Mục đích:** Bảng tra cứu toàn bộ **Cá (25, gồm 4 loài Easter Egg 3D)**, **Giá Trưng Bày Cá 3D (2)**, **Cần Câu (6)**, **Mồi Câu (5)**, **Trạm Bếp & Dụng Cụ (5)**, **Nguyên Liệu Sơ Chế/Gia Vị (6)**, **Món Ăn (28 công thức = 4 sơ chế + 16 thường + 5 Bí Mật + 3 Farm-to-Table thường)** và **Nông Sản / Chăn Nuôi Mở Chung (10 giống cây 5 giai đoạn 3D · 5 loài gia súc)** kèm **mẫu YAML copy-paste** để tự mở rộng nội dung mà không cần sửa code Java.
 
 ---
 
 ## MỤC LỤC NHANH
-1. [Danh sách 21 loài cá](#1-danh-sách-21-loài-cá-fishingfishyml)
-2. [Danh sách 6 Cần Câu RPG & 4 nhánh nâng cấp](#2-danh-sách-6-cần-câu-rpg--4-nhánh-nâng-cấp-fishingrodsyml)
-3. [Danh sách 5 loại Mồi Câu](#3-danh-sách-5-loại-mồi-câu-fishingbaitsyml)
+1. [Danh sách 25 loài cá & Giá Trưng Bày 3D (`fishing/fish.yml`, `trophy.yml`)](#1-danh-sách-25-loài-cá--giá-trưng-bày-3d-fishingfishyml-trophyyml)
+2. [Danh sách 6 Cần Câu RPG & 4 nhánh nâng cấp (`fishing/rods.yml`)](#2-danh-sách-6-cần-câu-rpg--4-nhánh-nâng-cấp-fishingrodsyml)
+3. [Danh sách 5 loại Mồi Câu (`fishing/baits.yml`)](#3-danh-sách-5-loại-mồi-câu-fishingbaitsyml)
 4. [Trạm Bếp 3D, Dụng Cụ & Công Thức Chế Tạo Bàn 3×3](#4-trạm-bếp-3d-dụng-cụ--công-thức-chế-tạo-bàn-33)
-5. [Nguyên Liệu Sơ Chế, Gia Vị & Tag Nguyên Liệu](#5-nguyên-liệu-sơ-chế-gia-vị--tag-nguyên-liệu-cookingingredientsyml)
-6. [Bảng 20 Công Thức Nấu Ăn & Chi Tiết Công Dụng / Buff](#6-bảng-20-công-thức-nấu-ăn--chi-tiết-công-dụng--buff)
+5. [Nguyên Liệu Sơ Chế, Gia Vị & Tag Nguyên Liệu (`cooking/ingredients.yml`)](#5-nguyên-liệu-sơ-chế-gia-vị--tag-nguyên-liệu-cookingingredientsyml)
+6. [Bảng 28 Công Thức Nấu Ăn, 5 Công Thức Bí Mật, 4 Đại Tiệc 3D & Nông Sản / Chăn Nuôi](#6-bảng-28-công-thức-nấu-ăn--chi-tiết-công-dụng--buff)
 7. [Hướng Dẫn Tự Tay Thêm Cá, Cần, Mồi & Món Ăn Mới (Mẫu Copy-Paste)](#7-hướng-dẫn-tự-tay-thêm-cá-cần-mồi--món-ăn-mới-mẫu-copy-paste)
 
 ---
 
-## 1. Danh sách 21 loài cá (`fishing/fish.yml`)
+## 1. Danh sách 25 loài cá & Giá Trưng Bày 3D (`fishing/fish.yml`, `trophy.yml`)
 
 > **Phẩm chất cá (roll tự động khi câu):** `POOR` (Kém: giá ×0.75, nấu `-10đ`) · `NORMAL` (Thường: ×1.0, `0đ`) · `FINE` (Tốt: ×1.25, `+6đ`) · `EXCELLENT` (Xuất Sắc: ×1.60, `+12đ`) · `PRISTINE` (Hoàn Hảo: ×2.10, `+18đ`).  
 > **Thưởng theo độ hiếm:** `COMMON` (+4 XP, +5 Mana) · `UNCOMMON` (+8 XP, +7 Mana) · `RARE` (+15 XP, +10 Mana) · `EPIC` (+25 XP, +15 Mana) · `LEGENDARY` (+45 XP, +25 Mana).
@@ -42,10 +42,15 @@
 | 17 | `et_fish_gilded_carp` | Cá Chép Dát Vàng | Epic | Địa Ngục | Nether · Nước hoặc **Dung Nham** (thưởng **+60 Vault**) | 4.0 – 12.5 | 300 | `fish_nether`, `fish_epic` → Lẩu Dung Nham Địa Ngục |
 | 18 | `et_fish_chorus_cod` | Cá Tuyết Điệp Khúc | Rare | The End | The End · Hồ nước | 2.0 – 7.0 | 185 | `fish_end`, `fish_rare` → Yến Tiệc Hư Không Nướng |
 | 19 | `et_fish_ender_eel` | Lươn Hư Không | Epic | The End | The End · Hồ nước (thưởng **+70 Vault**) | 3.8 – 11.5 | 325 | `fish_end`, `fish_epic` → Yến Tiệc Hư Không Nướng |
-| 20 | `et_fish_galaxy_starfish` | **Sao Biển Ngân Hà** | **Legendary** | Đặc Biệt | Overworld hoặc The End (**Ban Đêm ×1.8**, thưởng **+150 Vault**) | 5.0 – 18.0 | 650 | `fish_legendary`, `fish_star` → **Đại Tiệc Biển Sâu** |
-| 21 | `et_fish_dragonfish` | **Long Ngư Hư Vô** | **Legendary** | The End | Nether hoặc The End · Nước/Dung Nham (thưởng **+200 Vault**) | 6.0 – 22.0 | 750 | `fish_legendary`, `fish_nether`, `fish_end` → **Đại Tiệc Biển Sâu** |
+| 20 | `et_fish_galaxy_starfish` | **Sao Biển Ngân Hà** | **Legendary** | Đặc Biệt | Overworld hoặc The End (**Ban Đêm ×1.8**, thưởng **+150 Vault**) | 5.0 – 18.0 | 650 | `fish_legendary`, `fish_star` → **Đại Tiệc Biển Sâu**, **Đại Tiệc Ngân Hà** |
+| 21 | `et_fish_dragonfish` | **Long Ngư Hư Vô** | **Legendary** | The End | Nether hoặc The End · Nước/Dung Nham (thưởng **+200 Vault**) | 6.0 – 22.0 | 750 | `fish_legendary`, `fish_nether`, `fish_end` → **Đại Tiệc Biển Sâu**, **Long Ngư Vô Vực** |
+| 22 | `et_fish_easter_crown_koi` | **Cá Koi Vương Miện** *(Easter Egg 3D)* | Epic | Đặc Biệt | Overworld · `river`, `cherry`, `meadow`, `flower` (**Chỉ Ban Ngày**, thưởng **+45 Vault**) | 2.8 – 9.5 | 340 | `fish_epic`, `fish_river` · model 3D trưng bày |
+| 23 | `et_fish_easter_lantern_angler` | **Cá Đèn Lồng Vực Sâu** *(Easter Egg 3D)* | **Legendary** | Hang Động | Overworld · hang sâu **`Y ≤ 40`** (thưởng **+140 Vault**) | 4.5 – 15.0 | 620 | `fish_legendary`, `fish_cave` · model 3D phát sáng |
+| 24 | `et_fish_easter_crystal_octopus` | **Bạch Tuộc Pha Lê Biển** *(Easter Egg 3D)* | **Legendary** | Đại Dương | Overworld · `ocean`, `deep`, `warm_ocean` (**Trời mưa ×1.8**, thưởng **+160 Vault**) | 5.5 – 17.5 | 680 | `fish_legendary`, `fish_ocean` · model 3D 8 xúc tu |
+| 25 | `et_fish_easter_phoenix_betta` | **Cá Phượng Hoàng Dung Nham** *(Easter Egg 3D)* | **Legendary** | Địa Ngục | Nether · Nước hoặc **Dung Nham** (cần chịu nhiệt, thưởng **+180 Vault**) | 4.2 – 14.0 | 720 | `fish_legendary`, `fish_nether` · model 3D đuôi lửa 5 tầng |
 
-> **Vật phẩm kho báu câu được bổ sung:** `et_abyss_chest` (**Rương Kho Báu Vực Sâu**) — rơi ở vùng biển sâu/Y<55/Nether/End hoặc khi chuỗi combo `≥ 6`; chuột phải mở nhận `2–5 Xu` + `1–2` vật phẩm (`et_upgrade_stone`, `et_mana_elixir`, `et_star_fish`, `et_boss_map`) + `25%` rơi Phụ Kiện Curios.
+> **Vật phẩm kho báu câu được bổ sung:** `et_abyss_chest` (**Rương Kho Báu Vực Sâu**) — rơi ở vùng biển sâu/Y<55/Nether/End hoặc khi chuỗi combo `≥ 6`; chuột phải mở nhận `2–5 Xu` + `1–2` vật phẩm (`et_upgrade_stone`, `et_mana_elixir`, `et_star_fish`, `et_boss_map`) + `25%` rơi Phụ Kiện Curios.  
+> **Giá Trưng Bày Cá 3D (`/et fish trophy`):** Gồm **`et_fish_trophy_stand`** *(Bục Gỗ Đứng Sàn)* và **`et_fish_trophy_wall`** *(Bảng Gỗ Treo Tường)* (`fishing/trophy.yml`). Đặt xuống thế giới rồi cầm cá custom chuột phải để gắn trưng bày 3D nguyên cân nặng, phẩm chất, rarity và tên người câu (4 loài Easter Egg hiển thị đúng hình khối 3D Blockbench!).
 
 ---
 
@@ -115,7 +120,7 @@ Tất cả các công thức dưới đây đều mở sẵn từ **Lv.1** (khô
 
 ---
 
-## 6. Bảng 20 Công Thức Nấu Ăn & Chi Tiết Công Dụng / Buff
+## 6. Bảng 28 Công Thức Nấu Ăn & Chi Tiết Công Dụng / Buff
 
 > **Quy tắc Buff:** Cùng **Nhóm Buff** sẽ thay thế nhau (không cộng dồn vô hạn); khác Nhóm Buff có thể dùng song song. Phẩm chất món nhân sức mạnh/thời lượng (`POOR` ×0.65/0.70 · `NORMAL` ×1.0 · `GOOD` ×1.12/1.15 · `EXCELLENT` ×1.25/1.30 · `LEGENDARY` ×1.40/1.45 · `BURNT` không buff). Đội **Mũ Đầu Bếp (`et_hat_chef`)** nhân thêm `×1.5` thời lượng (trần tối đa **15 phút**).
 
@@ -153,6 +158,34 @@ Tất cả các công thức dưới đây đều mở sẵn từ **Lv.1** (khô
 | 18 | `dish_dragon_steak`<br>`et_dish_dragon_steak` | **Bít Tết Long Hỏa** | 6 | Lửa Cao · 26–**40**–58s · Lật `2` | `COOKED_BEEF` → `BLAZE_POWDER` → `et_herb_vital` | **`COMBAT` (10 phút):** Sức Mạnh II (10p) + Kháng Lửa I (10p) + Tăng Máu I (+4 HP, 10p) | 82 |
 | 19 | `food_smoked_cave_trout`<br>`et_food_smoked_cave_trout` | **Cá Hang Xông Khói Phát Sáng** | 7 | Lửa Nhỏ · 32–**48**–70s · Lật `1` | `tag:fish_cave` → `et_ingredient_spice_mix` → `GLOW_BERRIES` | **`EXPLORATION` (9 phút):** Đào Nhanh Haste II (9p) + Nhìn Đêm I (9p) + Kháng Cự I (6p) + **+10% Câu Cá** | 90 |
 | 20 | `food_void_feast`<br>`et_food_void_feast` | **Yến Tiệc Hư Không Nướng** | 9 | Lửa Cao · 38–**55**–78s · Lật `2` | `tag:fish_end` → `et_ingredient_spice_mix` → `CHORUS_FRUIT` → `et_herb_vital` | **`COMBAT` (11 phút):** Sức Mạnh II (11p) + Tốc Độ II (11p) + Hấp Thụ II (11p) + **+3.5 Mana/s** + **+8% Kháng Nguyên Tố** | 125 |
+
+### 6.4. 5 Công Thức Bí Mật (`cooking/hidden_recipes.yml` — ẩn trong `/et cook` tới khi khám phá)
+
+> **Cơ chế mở khóa:** Không tiêu thụ cá/nông sản. Hệ thống tự mở vĩnh viễn (lưu SQLite) khi bạn đạt đồng thời **Cooking Level** và đã từng câu/thu hoạch đạt phẩm chất tối thiểu. Riêng **4 món Đại Tiệc Bí Mật (21–24)** có model 3D đặt xuống mặt bàn ăn như Bánh Kem (`Shift + Chuột phải`, **4 khẩu phần**, thu nhỏ dần theo phần còn lại)!
+
+| # | Recipe ID / Item ID | Tên món ăn | Trạm / Lv | Điều kiện mở khóa bí mật | Thứ tự nguyên liệu | Nhóm Buff & Công dụng chi tiết | XP |
+| :-: | :--- | :--- | :---: | :--- | :--- | :--- | :-: |
+| 21 | `star_feast_secret`<br>`et_food_star_feast_secret` *(Đặt 3D 4 phần)* | **Bí Mật Ánh Sao** | Nồi Nấu · Lv.5 | Cooking Lv.5 + `et_star_fish` (`RARE`, ≥ `NORMAL`) | `et_star_fish` → `et_ingredient_sea_salt` → `GLOW_BERRIES` → `HONEY_BOTTLE` | **`EXPLORATION` (10p):** Nhìn Đêm I + May Mắn I + Tốc Độ I + **+3.5 Mana/s** + **+14% Câu Cá** | 95 |
+| 22 | `twilight_banquet_secret`<br>`et_food_twilight_banquet_secret` *(Đặt 3D 4 phần)* | **Tiệc Mộ Quang Bí Ẩn** | Vỉ Nướng · Lv.7 | Cooking Lv.7 + `et_twilight_carp` (`EPIC`, ≥ `FINE`) | `et_twilight_carp` → `et_ingredient_spice_mix` → `GLOW_BERRIES` → `GOLDEN_CARROT` | **`COMBAT` (10p):** Sức Mạnh II (10p) + Nhìn Đêm I + Kháng Cự I (8p) + **+2.5 Mana/s** + **+8% Kháng Nguyên Tố** | 115 |
+| 23 | `galaxy_banquet_secret`<br>`et_food_galaxy_banquet_secret` *(Đặt 3D 4 phần)* | **Đại Tiệc Ngân Hà** | Nồi Nấu · Lv.9 | Cooking Lv.9 + `et_fish_galaxy_starfish` (`LEGENDARY`, ≥ `NORMAL`) | `et_fish_galaxy_starfish` → `et_ingredient_herb_blend` → `CHORUS_FRUIT` → `HONEY_BOTTLE` | **`EXPLORATION` (12p):** May Mắn II (12p) + Cá Heo I (7p) + Nhìn Đêm I + **+4.0 Mana/s** + **+20% Câu Cá** + **+6% Kháng NT** | 145 |
+| 24 | `abyss_dragonfish_secret`<br>`et_food_abyss_dragonfish_secret` *(Đặt 3D 4 phần)* | **Long Ngư Vô Vực** | Vỉ Nướng · Lv.10 | Cooking Lv.10 + `et_fish_dragonfish` (`LEGENDARY`, ≥ `EXCELLENT`) | `et_fish_dragonfish` → `et_ingredient_spice_mix` → `BLAZE_POWDER` → `GOLDEN_CARROT` | **`ELEMENTAL_RES` (12p):** Kháng Lửa I + Kháng Cự I + Hấp Thụ II (12p) + Sức Mạnh II (10p) + **+4.5 Mana/s** + **+14% Kháng NT** | 165 |
+| 25 | `starlight_salad_secret`<br>`et_food_starlight_salad_secret` | **Salad Ánh Sao** | Thớt · Lv.6 | Cooking Lv.6 + **Farming Lv.8** + `et_crop_starlight_bloom` (≥ `FINE`) | `et_crop_starlight_bloom` → `et_crop_strawberry` → `HONEY_BOTTLE` | **`EXPLORATION` (10p):** Tốc Độ II + May Mắn II + Nhìn Đêm I + **+4.5 Mana/s** + **+10% Câu Cá** + **+4% Kháng NT** | 120 |
+
+### 6.5. 3 Công Thức Farm-to-Table Thường (Kết Hợp Nông Trại & Chăn Nuôi)
+
+| # | Recipe ID / Item ID | Tên món ăn | Trạm / Lv | Nhiệt / Thời gian / Lật-Khuấy | Thứ tự nguyên liệu | Nhóm Buff & Công dụng chi tiết | XP |
+| :-: | :--- | :--- | :---: | :--- | :--- | :--- | :-: |
+| 26 | `food_cabbage_soup`<br>`et_food_cabbage_soup` | **Súp Bắp Cải Đồng Quê** | Nồi Nấu · Lv.1 | Lửa Nhỏ · 18–**26**–40s · Khuấy `1` *(Bát)* | `et_crop_cabbage` → `POTATO` → `et_ingredient_sea_salt` | **`SURVIVAL` (6p):** Hồi Phục I (6p) + Bảo Hòa I (20s) + **+1.5 Mana/s** | 28 |
+| 27 | `food_herb_omelette`<br>`et_food_herb_omelette` | **Trứng Cuộn Thảo Mộc** | Vỉ Nướng · Lv.3 | Lửa Vừa · 18–**28**–44s · Lật `1` | `tag:animal_egg` → `et_crop_shallot` → `et_crop_rosemary` | **`MOBILITY` (7p):** Tốc Độ I (7p) + Nhảy Cao I (5p) + **+2.0 Mana/s** | 44 |
+| 28 | `food_farm_steak`<br>`et_food_farm_steak` | **Bít Tết Gia Vị Trang Trại** | Vỉ Nướng · Lv.5 | Lửa Cao · 26–**38**–56s · Lật `2` | `COOKED_BEEF` → `et_crop_garlic` → `et_crop_rosemary` → `et_crop_bell_pepper` | **`COMBAT` (9p):** Sức Mạnh II (9p) + Kháng Cự I (6p) + **+1.5 Mana/s** + **+6% Kháng NT** | 75 |
+
+### 6.6. Nông Trại 3D & Chăn Nuôi 3D Mở Chung (`farming/*.yml`, `ranching/ranching.yml`)
+
+> **Chế độ Mở Chung (Không Khóa Chủ Sở Hữu):** Bất kỳ người chơi nào có quyền `endlesstraveler.farm.*` / `endlesstraveler.ranch.*` đều có thể cùng tưới nước, bón phân, thu hoạch, nạp/bật/tháo Máy Tưới & Thùng Ủ Phân, đăng ký/kiểm tra/hủy đăng ký gia súc, nạp Máng Thức Ăn/Máng Nước và thu Trứng/Sữa/Len.
+
+- **10 Giống Cây Trồng 3D (5 giai đoạn `s0..s4`, 5 bậc phẩm chất `Kém → Hoàn Hảo`):** `et_crop_eggplant` (Cà Tím, Lv.1), `et_crop_cabbage` (Bắp Cải, Lv.1), `et_crop_bell_pepper` (Ớt Chuông, Lv.2), `et_crop_cauliflower` (Súp Lơ, Lv.2), `et_crop_shallot` (Hành Tím, Lv.2), `et_crop_strawberry` (Dâu Tây regrow 3 lần, Lv.3), `et_crop_garlic` (Tỏi, Lv.4), `et_crop_rosemary` (Hương Thảo, Lv.6), `et_crop_starlight_bloom` (Hoa Ánh Sao đêm, Lv.8), `et_crop_twilight_lotus` (Sen Mộ Quang thủy sinh trồng trên Nước, Lv.10).
+- **Thiết bị & Phân Bón (`/et farm`):** `et_fertilizer_basic` (+20% tốc độ, +8% phẩm chất), `et_fertilizer_rich` (+35%/+20%), `et_fertilizer_arcane` (+45%/+35%), **4 Máy Tưới 3D** (`et_sprinkler_wood/copper/crystal/starlight`, bán kính 2–5 block), **Thùng Ủ Phân 3D (`et_compost_bin`)**.
+- **5 Loài Gia Súc & Thiết bị Chăn Nuôi (`/et ranch` — tách biệt 100% với 4 Pet):** `COW` (`et_animal_milk` — Sữa Tươi Trang Trại), `SHEEP` (`et_animal_wool` — Len Mịn Trang Trại), `CHICKEN` (`et_animal_egg` — Trứng Gà Tươi), `PIG`, `RABBIT`; Sổ Đăng Ký `et_farm_registry`, `et_feeder_wood`, `et_feeder_iron`, `et_animal_water_trough`.
 
 ---
 

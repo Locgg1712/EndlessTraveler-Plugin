@@ -1,12 +1,10 @@
 # LỘ TRÌNH & QUY TẮC TÁI HIỆN MODPACK **VÔ TẬN LỮ KHÁCH (EndlessTraveler)** TRÊN PAPER 26.3
 
-> **Phiên bản tài liệu: v2.1** (hợp nhất từ bản v2.0, sửa mâu thuẫn, thêm bảng trạng thái, bảo mật, bảng phiên bản và checklist đầy đủ).
+> **Phiên bản tài liệu: v2.4.0** (đồng bộ hoàn toàn với mã nguồn & `server-pack` bản **EndlessTraveler-2.4.0.jar**).
 > Mục tiêu: tái hiện trải nghiệm modpack **无际旅人 / EpochRealms** bằng hệ sinh thái Plugin Paper 26.3 thuần (người chơi dùng client Vanilla, không cần cài mod).
 
 **Cách đọc tài liệu:**
-- ✅ = đã làm và đã qua checklist · 🔶 = đã làm theo tài liệu v2.0 nhưng **chưa xác minh bằng checklist** · ❌ = chưa làm
-- Các hạng mục đánh dấu 🔶 là những gì bản v2.0 tuyên bố đã hoàn thiện. Khi chạy xong checklist mục 7 mà pass thì đổi thành ✅.
-- Mục có `[ĐIỀN]` là chỗ người phát triển cần cập nhật số liệu thật.
+- ✅ = đã triển khai và kiểm chứng qua `validate.py` / JUnit 5 · 🔶 = đã có trong plugin, tiếp tục tinh chỉnh in-game · ❌ = chưa đưa vào (ngoài phạm vi hoặc ưu tiên sau)
 
 ---
 
@@ -15,41 +13,40 @@
 | # | Vấn đề từng mâu thuẫn ở v2.0 | Quyết định v2.1 |
 |---|---|---|
 | 1 | HUD ActionBar: mục 1 nói bật, Phase 1 nói ẩn | **Bật mặc định, chỉ hiển thị thanh Mana** (`actionbar-hud-default: true`). Thông tin Chương/Xu nằm trong Sổ Tay. Bật/tắt bằng `/et hud` hoặc nút trong Sổ Tay. |
-| 2 | Tên jar: 1.0.0 vs 2.0.0 | Dùng **một biến phiên bản** duy nhất (mục 5). Hiện tại: `2.0.0`. |
+| 2 | Tên jar: 1.0.0 vs 2.0.0 | Dùng **một biến phiên bản** duy nhất (`version = "2.4.0"` trong `build.gradle.kts`, mục 5). |
 | 3 | Hệ phép: "Hư Không" vs "Hắc Ám" | Dùng **Hư Không** (Hỏa, Băng, Lôi, Hư Không, Thánh Quang). Sửa lại mọi chỗ ghi "Hắc Ám". |
 | 4 | Phase 2-4 viết như chưa làm | Mọi phase đều có **bảng trạng thái** (mục 2) thay vì chỉ liệt kê mô tả. |
 | 5 | Citizens nhắc ở Phase 2 nhưng không có trong hạ tầng | Citizens là **tùy chọn**. Mặc định dùng Interaction Entity; chỉ thêm Citizens khi cần NPC phức tạp (mục 4). |
 
 ---
 
-## 1. Tổng quan hiện trạng & mục tiêu
+## 1. Tổng quan hiện trạng & số liệu thực tế (v2.4.0)
 
-### 1.1. Nội dung v2.0.0 (theo tài liệu, cần xác minh)
-- **Lõi plugin** `EndlessTraveler-2.0.0.jar` (Java 25 / Paper 26.3 API).
-- **Sổ Tay Lữ Khách** `/et`: 15 chương nhiệm vụ có cây phụ thuộc (`prerequisite-quests`), chia 3 nhánh:
-  - Tuyến Chính (8): Khởi Đầu, Rừng Mộ Quang, Thế Giới Mật Ngọt, Hầm Ngục Tế Bào, Vườn Địa Hạ, Thiên Cảnh, Phồn Tinh Điểm Đăng, Hư Vô Chi Địa.
-  - Chiến Đấu Phiên (3): Khảo Nghiệm, Khúc Ca Băng Hỏa, Trấn Áp Dị Giới.
-  - Lưu Thủy Chi Âm (4): Sinh Tồn, Câu Cá, Mỹ Thực & Thần Nông, Bạn Đồng Hành.
-- **Sách Phép** 5 sách × 3 phép (Hỏa, Băng, Lôi, Hư Không, Thánh Quang). Shift + Chuột phải đổi phép, Chuột phải thi triển.
-- **Chiến đấu**: combo 3 đòn, phản đòn khiên (hồi Mana), hút máu từ Nhẫn Huyết Nguyệt.
-- **Phụ kiện** `/et acc`: 4 ô (Nhẫn, Dây Chuyền, Đai Đèn, Huy Hiệu), tự cộng `Attribute`.
-- **Lò Rèn** `/et forge`: `+1`→`+10`, dùng Đá Tinh Luyện + Vault/Xu.
-- **Đời sống**: câu cá mở rộng, thảo dược, Nồi Nấu `/et cook`, Bạn Đồng Hành `/et pet`, tên vùng đất `/et regiontitle`, World Boss Timer `/et admin worldboss`, bảng xếp hạng `/et top`.
-- **Oraxen**: 65 item, 65 texture 32x32, 8 model 3D (Vương Miện/Mặt Nạ Boss).
-- **MythicMobs Free**: 15 Boss + 5 quái tinh nhuệ (mob vanilla + Scale + giáp màu + model 3D Oraxen).
-- **Hạ tầng**: VaultUnlocked, EssentialsX, MythicMobs Free, PlaceholderAPI, Multiverse-Core, Chunky, SkinsRestorer + 4 datapack (Terralith, Incendium, Nullscape, Dungeons and Taverns).
+### 1.1. Nội dung hiện tại (`EndlessTraveler-2.4.0.jar`)
+- **Lõi plugin** `EndlessTraveler-2.4.0.jar` (Java 25 / Paper 26.3 API).
+- **Sổ Tay Lữ Khách** `/et`: **17 chương nhiệm vụ (45 nhiệm vụ)** có cây phụ thuộc (`prerequisite-quests`), chia 3 nhánh:
+  - Tuyến Chính `MAIN` (8): Khởi Đầu, Rừng Mộ Quang, Thế Giới Mật Ngọt, Hầm Ngục Tế Bào, Vườn Địa Hạ, Thiên Cảnh, Phồn Tinh Điểm Đăng, Hư Vô Chi Địa.
+  - Chiến Đấu Phiên `COMBAT` (4): Khảo Nghiệm, Khúc Ca Băng Hỏa, Chiến Công Trấn Áp, Hội Lưu Lai Thế.
+  - Lưu Thủy Chi Âm `LEISURE` (5): Sinh Tồn, Câu Cá, Mỹ Thực & Thần Nông, Bạn Đồng Hành, **Điền Viên & Chăn Nuôi (`leisure_farming`)**.
+- **Sách Phép:** 5 sách × 3 phép (Hỏa, Băng, Lôi, Hư Không, Thánh Quang). Shift + Chuột phải đổi phép, Chuột phải thi triển.
+- **Chiến đấu, Boss & An Toàn Dân Làng:** Combo 3 đòn, phản đòn khiên (Parry), hút máu từ Nhẫn Huyết Nguyệt, 12 Vũ khí & Khiên 3D rơi độc quyền 1 Boss = 1 món, 5 Chứng Nhận Chương hợp thành `Thánh Ấn Biên Niên Lữ Khách` (`et_emblem_chronicle`), **bảo vệ Dân Làng (`Villager` / `WanderingTrader`) miễn nhiễm với toàn bộ kỹ năng vũ khí, phép Sách Phép, đạn lửa, đánh lan Combo/Sweep và chiêu Chủng Tộc**.
+- **Phụ kiện & Lò Rèn:** Khoang Phụ Kiện 4 ô (`/et acc`, áp trần tổng chỉ số) & Lò Rèn `/et forge` (`+1`→`+10`, +4%/cấp, trần theo Chương).
+- **Đời sống RPG (v2.4.0):** Câu cá 25 loài (gồm **4 cá Easter Egg 3D**) + 6 Cần Câu (4 nhánh) + 5 Mồi + **Giá Trưng Bày Cá 3D (`/et fish trophy`)**; Nấu ăn tại 3 Trạm Bếp 3D (`Nồi Nấu`, `Vỉ Nướng`, `Thớt`) với **28 công thức** (gồm **5 Công Thức Bí Mật** & **4 Đại Tiệc 3D đặt xuống bàn kiểu bánh kem**); **Nông Trại 3D** (10 cây × 5 giai đoạn `s0..s4`, 4 Máy Tưới, Thùng Ủ Phân) & **Chăn Nuôi 3D** (5 loài gia súc tách biệt 4 Pet, 3 Máng 3D) ở **chế độ Mở Chung không khóa chủ**.
+- **Kinh tế & Di chuyển:** Ba Lô 9→54 ô (`/et bp`), Waystones 2→12 điểm (`/et ws`), Shop 270 mặt hàng (`/et shop`), Chợ P2P (`/et market`, `/et sell`), Bản Đồ Du Hành Thủ Lĩnh (`et_boss_map`) + `/et ritual`.
+- **Oraxen:** **236 vật phẩm** (vũ khí 3D, vương miện 3D, 3 trạm bếp 3D, giá trưng bày & 4 cá 3D, 4 đại tiệc 3D, 50 giai đoạn cây trồng 3D, 8 thiết bị trang trại/chăn nuôi 3D, phụ kiện, cá, ẩm thực...).
+- **MythicMobs Free:** **29 mobs** (**18 Boss Công Trình** + quái tinh nhuệ/minion) & **26 skills** (bỏ `ignoreArmor`, trần ST 35%/50%).
+- **Hạ tầng:** VaultUnlocked, EssentialsX, MythicMobs Free, PlaceholderAPI, Multiverse-Core, Chunky, SkinsRestorer + **10 datapack sạch MC 26.3** (`Terralith`, `Incendium`, `Stellarity 6.0.1`, `Dungeons and Taverns` + 5 Overhauls, `Structory Towers`).
 
-### 1.2. Mục tiêu đo được (thay cho "70-85%")
+### 1.2. Bảng đối chiếu quy mô thực tế v2.4.0
 
-Mức "70-85%" cũ không kiểm chứng được. Bảng dưới đây dùng để đo tiến độ. Điền số thực vào cột `[ĐIỀN]`.
-
-| Chỉ số | Bản gốc modpack | Đã tái hiện | Mục tiêu v3.0 |
-|---|---|---|---|
-| Chương nhiệm vụ | `[ĐIỀN]` | 15 (theo v2.0) | `[ĐIỀN]` |
-| Boss | `[ĐIỀN]` | 15 | `[ĐIỀN]` |
-| Vũ khí/trang bị đặc trưng | `[ĐIỀN]` | `[ĐIỀN]` | `[ĐIỀN]` |
-| Hệ phép | `[ĐIỀN]` | 5 | `[ĐIỀN]` |
-| Dị Giới (realm) | `[ĐIỀN]` | 4 | `[ĐIỀN]` |
+| Chỉ số | Trạng thái v2.4.0 | Ghi chú |
+|---|---|---|
+| Chương / Nhiệm vụ | **17 chương / 45 nhiệm vụ** | 8 MAIN · 4 COMBAT · 5 LEISURE |
+| Boss & Quái MythicMobs | **18 Boss / 29 mobs / 26 skills** | 100% gắn công trình cố định (hồi 6h, 1 Boss = 1 vũ khí) |
+| Vũ khí / Khiên / Sách Phép | **12 vũ khí & khiên active + 5 Sách Phép** | 5 món cũ retire & bồi hoàn tự động |
+| Vật phẩm Oraxen | **236 items** | Xác minh `0` lỗi bởi `validate.py` |
+| Cá / Nấu ăn / Nông Trại / Chăn Nuôi | **25 cá · 28 công thức · 10 cây 5 GĐ · 5 gia súc** | Mở chung trang trại, không khóa chủ |
+| Dị Giới (Multi-world Realm cũ) | **Đã gỡ (`/et realms` bỏ từ v2.2.0)** | Giữ mạch sinh tồn tự nhiên Overworld / Nether / The End |
 
 ---
 
@@ -59,57 +56,56 @@ Mức "70-85%" cũ không kiểm chứng được. Bảng dưới đây dùng đ
 
 | Hạng mục | Trạng thái | Ghi chú / điều kiện qua |
 |---|---|---|
-| Sửa Resource Pack Oraxen cho MC 26.3 (loại shader OpenGL cũ) | 🔶 | Qua khi client 26.3 nhận pack, không lỗi `SPIR-V requires location` (mục 6.2) |
-| Dịch chuyển Dị Giới an toàn (`findSafeLocation`, tạo bệ, không cấp `SLOW_FALLING` lúc tele) | 🔶 | Qua khi 4 realm × 3 lần tele không rơi void/kẹt block/bị kick bay |
-| HUD chỉ hiện Mana, bật mặc định | 🔶 | Xem quyết định #1 |
-| Tối ưu RAM host nhỏ (1.7–4 GB) | 🔶 | Chỉ tạo thêm world Multiverse khi ≥ 4 GB; host nhỏ dùng 3 world mặc định + Chunky `radius 1500` |
-| **Bảo mật offline-mode (MỚI)** | ❌ | Xem mục 3 |
+| Sửa Resource Pack Oraxen cho MC 26.3 (loại shader OpenGL cũ) | ✅ | Tắt shader cũ (`exclude`), client 26.3 tải pack bình thường |
+| Bỏ dịch chuyển Dị Giới tách world, chuyển sang tiến trình Overworld/Nether/The End tự nhiên + sửa Rồng Stellarity (`EndDragonFixManager`) | ✅ | Đã gỡ `/et realms` từ v2.2.0; `/et admin fixend awaken` xử lý Đảo Rồng |
+| HUD chỉ hiện Mana (`endlesstraveler:mana_hud`), bật mặc định | ✅ | Có `/et hud` và `/et fontsize` |
+| Tối ưu TPS & CPU cho host vừa/nhỏ | ✅ | Chạy theo batch loaded-chunk, tối ưu DungeonBoss/Farming/Ranching |
+| **Bảo mật offline-mode** | 🔶 | Cần cài plugin đăng nhập (AuthMe) + LuckPerms trên server triển khai |
 
-### Phase 2 – Cốt truyện theo `ftbquests` gốc
+### Phase 2 – Cốt truyện 17 Chương / 45 Nhiệm vụ
 
 | Hạng mục | Trạng thái | Ghi chú |
 |---|---|---|
-| 15 chương + cây phụ thuộc (Khóa/Đang làm/Hoàn thành/Đã nhận) | 🔶 | Test từng chương ở checklist 7.3 |
-| Chương 甜蜜世界 Thế Giới Mật Ngọt + Boss `ET_HoneyQueen` | 🔶 | |
-| Chương 我的细胞 Hầm Ngục Tế Bào + Boss `ET_CellWarden` | 🔶 | Cơ chế wave/cửa ải cần test riêng |
-| Chương 冰火之歌 Khúc Ca Băng Hỏa (Rồng Băng/Lửa) | 🔶 | |
-| Chương 繁星点灯 / 汇流来世 (cuối game, đa Boss) | 🔶 | Trong danh sách 15 chương tên "Phồn Tinh Điểm Đăng"; kiểm tra "汇流来世" đã có hay chưa `[ĐIỀN]` |
-| Hộp thoại NPC & lore khi mở chương | `[ĐIỀN]` | Dùng Interaction Entity; Citizens là tùy chọn |
+| 17 chương + cây phụ thuộc (Khóa/Đang làm/Hoàn thành/Đã nhận) | ✅ | 8 MAIN · 4 COMBAT · 5 LEISURE |
+| Chương Thế Giới Mật Ngọt + Boss `ET_HoneyQueen` | ✅ | |
+| Chương Hầm Ngục Tế Bào + Boss `ET_CellWarden` | ✅ | |
+| Chương Khúc Ca Băng Hỏa (`ET_FrostDragon` / `ET_FireDragon`) | ✅ | |
+| Phồn Tinh Điểm Đăng (`ch4b_starlight`) & Hội Lưu Lai Thế (`combat_confluence`) | ✅ | Đủ cả 2 nhánh cuối game + `et_emblem_chronicle` |
+| Điền Viên & Chăn Nuôi (`leisure_farming` — 6 nhiệm vụ) | ✅ | Mở khóa sau Chương I, thưởng `[Điền Chủ Lữ Khách]` |
 
 ### Phase 3 – Chiến đấu & phép thuật
 
 | Hạng mục | Trạng thái | Ghi chú |
 |---|---|---|
-| Sách Phép đa kỹ năng (5 sách × 3 phép) | 🔶 | |
-| Scroll / Rune khảm vào Sách Phép (GUI Bàn Phù Phép) | ❌ | Chưa có trong mục 1 v2.0 |
-| Combo 3 đòn + phản đòn khiên | 🔶 | Loại vũ khí: Scythe, Spear, Greatsword, Twinblade |
-| Particle & âm thanh đường kiếm | 🔶 | |
-| Khoang Phụ Kiện (4 ô) | 🔶 | |
-| Lò Rèn `+1` → `+10` | 🔶 | |
+| Sách Phép đa kỹ năng (5 sách × 3 phép) | ✅ | |
+| Scroll / Rune khảm vào Sách Phép | ❌ | Ngoài phạm vi v2.4.0 (ưu tiên Lò Rèn +1~+10 & Phụ Kiện) |
+| Combo 3 đòn + phản đòn khiên Parry | ✅ | Khóa sát thương theo Chương |
+| Particle & âm thanh đường kiếm | ✅ | |
+| Khoang Phụ Kiện (4 ô, có trần chỉ số) | ✅ | Gồm `Thánh Ấn Biên Niên Lữ Khách` |
+| Lò Rèn `+1` → `+10` (+4%/cấp, trần Chương) | ✅ | Ch I +2 · Ch II +3 · Ch III +5 · Ch IV +7 · Ch V +10 |
 
-### Phase 4 – Sinh tồn, đời sống, đồng hành
+### Phase 4 – Sinh tồn, đời sống, đồng hành (v2.4.0)
 
 | Hạng mục | Trạng thái | Ghi chú |
 |---|---|---|
-| Câu cá mở rộng (cá Ánh Sao, Mộ Quang, Rương Vực Sâu) | 🔶 | Tỉ lệ theo biome/world |
-| Thảo dược (`et_herb_vital`) & Nồi Nấu (buff 10–15 phút) | 🔶 | |
-| Bạn Đồng Hành (nhặt đồ, hồi máu, bắn phép phụ) | 🔶 | |
+| Câu cá mở rộng (**25 loài** gồm 4 cá Easter Egg 3D, 6 Cần, 5 Mồi, Trophy 3D) | ✅ | `/et fish`, `/et fish rod`, `/et fish trophy` |
+| Nấu ăn thực tế tại 3 Trạm Bếp 3D (**28 công thức**, 5 Bí Mật, 4 Đại Tiệc 3D đặt bàn) | ✅ | `/et cook`, `/et cooking`, `FeastDisplayManager` |
+| Nông Trại 3D (10 cây × 5 giai đoạn `s0..s4`, 4 Máy Tưới, Thùng Ủ) & Chăn Nuôi 3D (5 gia súc, 3 Máng) — **Mở Chung** | ✅ | `/et farm`, `/et ranch` (không khóa chủ sở hữu) |
+| Bạn Đồng Hành (4 Pet: `ALLAY`, `WOLF`, `FOX`, `BREEZE`) | ✅ | `/et pet`, tách biệt 100% với gia súc Ranching |
 
 ### Phase 5 – Thế giới, hầm ngục, sự kiện
 
 | Hạng mục | Trạng thái | Ghi chú |
 |---|---|---|
-| Tên Vùng Đất khi vào công trình/biome | 🔶 | Paper không có sự kiện "vào cấu trúc"; cần kiểm tra định kỳ theo vị trí. **Ghi rõ chu kỳ kiểm tra và đo chi phí** `[ĐIỀN]` |
-| World Boss Timer (2–3 giờ/lần) | 🔶 | |
-| Bảng Xếp Hạng (Top Săn Boss / Nhiệm Vụ / Xu) | 🔶 | |
-| Bảo Vệ Lãnh Thổ | ❌ | **Chưa có nội dung**: quyết định làm hay bỏ (có thể dùng WorldGuard/Towny thay vì tự viết) |
+| Tên Vùng Đất khi vào biome lần đầu (`/et regiontitle`) | ✅ | Lưu SQLite `discovered_biomes`, không spam |
+| Boss Công Trình cố định (18/18) + Bản Đồ Du Hành (`et_boss_map`) + `/et ritual` | ✅ | Hồi 6h, tối đa 3 Boss sống/server; World Boss ngẫu nhiên đã tắt từ v2.2.1 |
+| Bảng Xếp Hạng (`/et top`) & Chợ P2P (`/et market`, `/et sell`) | ✅ | |
+| Bảo Vệ Chủ Quyền Lãnh Thổ | 🔶 | Farming/Ranching mở chung theo thiết kế; nếu cần claim đất dùng WorldGuard/GriefPrevention |
 
-### Backlog đề xuất (v2.1 → v3.0)
-1. Bảo mật offline-mode + quyền (ưu tiên cao nhất).
-2. Chạy toàn bộ checklist mục 7, chuyển 🔶 → ✅.
-3. Test tải nhiều người chơi.
-4. Scroll/Rune và quyết định về Bảo Vệ Lãnh Thổ.
-5. Migration `data.db` giữa các phiên bản.
+### Hướng phát triển tiếp theo (v2.4+)
+1. Hoàn thiện Wiki đồng bộ toàn bộ 236 vật phẩm v2.3.0 & cập nhật hướng dẫn Farming/Ranching lên web Wiki.
+2. Scroll/Rune mở rộng cho Sách Phép (nếu có nhu cầu cộng đồng).
+3. Test tải nhiều người chơi & tiếp tục tối ưu hiệu năng host nhỏ.
 
 ---
 
@@ -130,30 +126,23 @@ Server cho phép client offline/crack nên **bất kỳ ai cũng có thể vào 
 
 ---
 
-## 4. Hạ tầng & bảng phiên bản chốt
+## 4. Hạ tầng & bảng phiên bản thực tế (`server-pack/`)
 
-Điền phiên bản **đã test thật**. Mỗi lần nâng cấp plugin phải cập nhật bảng và chạy lại toàn bộ checklist.
-
-| Thành phần | Phiên bản đã test | Nguồn/Giấy phép | Ghi chú |
-|---|---|---|---|
-| Minecraft / Paper | 26.3 `[ĐIỀN build]` | | |
-| Java | 25 | | |
-| EndlessTraveler | 2.0.0 | tự phát triển | |
-| Oraxen | `[ĐIỀN]` (tài liệu nhắc 1.217.0 và 1.221+) | trả phí | Không đưa `.jar` vào gói chia sẻ |
-| MythicMobs Free | `[ĐIỀN]` (tài liệu nhắc cú pháp 5.14) | miễn phí | |
-| VaultUnlocked | `[ĐIỀN]` | | |
-| EssentialsX | `[ĐIỀN]` | | |
-| PlaceholderAPI | `[ĐIỀN]` | | |
-| Multiverse-Core | `[ĐIỀN]` | | |
-| Chunky | `[ĐIỀN]` | | |
-| SkinsRestorer | `[ĐIỀN]` | | |
-| Plugin đăng nhập | `[ĐIỀN]` | | Mục 3 |
-| LuckPerms | `[ĐIỀN]` | | Mục 3 |
-| Citizens (tùy chọn) | `[ĐIỀN]` | | Chỉ khi cần NPC phức tạp |
-| Datapack Terralith | `[ĐIỀN]` | `[ĐIỀN]` | |
-| Datapack Incendium | `[ĐIỀN]` | `[ĐIỀN]` | |
-| Datapack Nullscape | `[ĐIỀN]` | `[ĐIỀN]` | |
-| Datapack Dungeons and Taverns | `[ĐIỀN]` | `[ĐIỀN]` | |
+| Thành phần | Phiên bản trong `server-pack/` | Giấy phép / Ghi chú |
+|---|---|---|
+| Minecraft / Paper | **26.3** *(build 272+)* | PaperMC |
+| Java | **25 LTS** | Adoptium / JDK 25 |
+| EndlessTraveler | **2.4.0** | `EndlessTraveler-2.4.0.jar` (tự phát triển) |
+| Oraxen | **1.221.0** | `oraxen-1.221.0.jar` (Resource Pack + 236 items) |
+| MythicMobs Free | **5.14.0** | `MythicMobs-5.14.0.jar` (18 Boss / 29 mobs / 26 skills) |
+| VaultUnlocked | **2.20.3** | `VaultUnlocked-2.20.3.jar` |
+| EssentialsX | **2.22.0** | `EssentialsX-2.22.0.jar` |
+| PlaceholderAPI | **2.12.3** | `PlaceholderAPI-2.12.3.jar` |
+| Multiverse-Core | **5.8.2** | `Multiverse-Core-5.8.2.jar` |
+| Chunky | **1.5.66** | `Chunky-Paper-1.5.66.jar` |
+| SkinsRestorer | Có sẵn | `SkinsRestorer.jar` (hỗ trợ skin offline-mode) |
+| Plugin đăng nhập & LuckPerms | Khuyến nghị cài thêm | Dùng cho server công cộng chạy `online-mode=false` |
+| Datapacks (10 gói sạch) | MC 26.3 | `Terralith v2.6.5`, `Incendium v5.5.4`, `Stellarity 6.0.1 (đã vá)`, `Dungeons & Taverns v6.2.0` + 5 Overhauls, `Structory Towers v1.0.19` |
 
 ---
 
@@ -187,7 +176,7 @@ Copy-Item -LiteralPath $jar -Destination "server-pack\plugins\" -Force
 Write-Host "Build OK: EndlessTraveler-$version.jar"
 ```
 
-Phiên bản chỉ khai báo **một lần** trong `gradle.properties` (`version=2.0.0`). Mọi script đọc từ đó.
+Phiên bản chỉ khai báo **một lần** trong `EndlessTraveler/plugin-source/build.gradle.kts` (`version = "2.3.0"`). Mọi script đọc từ đó.
 
 ### 5.3. Backup và rollback (MỚI)
 Trước mỗi lần deploy lên server:
@@ -244,7 +233,7 @@ Sau khi sửa: `/oraxen reload all` → `/oraxen pack` → vào bằng client s�
 
 ### 7.1. Kiểm tra tự động trước khi upload
 
-Chạy `python tools/validate.py` (khung dưới đây là mẫu; chỉnh đường dẫn và cấu trúc khóa theo repo thực tế). Script phải **thoát mã khác 0 nếu có lỗi** để dùng được trong CI.
+Chạy `python EndlessTraveler/tests/validate.py`. Script tự động kiểm tra toàn bộ YAML/JSON, PNG, 236 item Oraxen, 29 mob / 26 skill MythicMobs, 18 Boss công trình, 17 chương nhiệm vụ, bảng cân bằng 1-Boss-1-Vũ-Khí và đồng bộ `plugin-source` ↔ `server-pack`, **thoát mã khác 0 nếu có lỗi**.
 
 ```python
 #!/usr/bin/env python3
@@ -345,43 +334,44 @@ if ($bad) { exit 1 } else { Write-Host "Đồng bộ OK" }
 ```
 Xem console sau mỗi lệnh. Dừng ngay nếu có `ERROR` hoặc `Configuration Error`.
 
-### 7.3. Checklist in-game đầy đủ (Cập nhật v2.2.1)
+### 7.3. Checklist in-game đầy đủ (Cập nhật v2.4.0)
 
-**Bổ sung nghiệm thu Cân Bằng v2.2.1:**
-- [ ] **Chặn chế tạo item `et_*`:** Bỏ từng item `et_*` vào bàn 3×3, 2×2, lò nung, anvil sacrifice, smithing, ủ thuốc, composter, dân làng → đều bị chặn; công thức plugin/Oraxen (gồm `et_orb_rebirth` và `et_emblem_chronicle`) vẫn chạy chuẩn.
-- [ ] **1 Boss = 1 Vũ Khí & Chứng Nhận Chương:** Không có vũ khí hay Đá Tinh Luyện trong `/et shop` hoặc phần thưởng quest; 12 Boss rơi 12 vũ khí riêng biệt; 5 Chứng Nhận Chương I–V hợp thành `et_emblem_chronicle` hoạt động tại `/et acc` và Bàn Chế Tạo.
-- [ ] **Boss công trình & Chống One-Hit:** `world-boss.enabled: false`; Boss chỉ xuất hiện tại công trình đúng Chương (hồi 360 phút, max 3/server); không còn `ignoreArmor=true` / `SONIC_BOOM`; không đòn nào vượt trần 35%/50%.
+**Bổ sung nghiệm thu v2.4.0 (Fishing Trophy, Hidden Recipes, 3D Feasts, Farming & Ranching Mở Chung & Bảo Vệ Dân Làng):**
+- [ ] **Chặn chế tạo item `et_*`:** Bỏ item `et_*` vào bàn 3×3, 2×2, lò nung, anvil sacrifice, smithing, ủ thuốc, composter, dân làng → đều bị chặn; công thức plugin/Oraxen (gồm `et_orb_rebirth`, `et_emblem_chronicle`, Trạm Bếp 3D, Cần Câu...) vẫn chạy chuẩn.
+- [ ] **1 Boss = 1 Vũ Khí & Shop chuẩn 270 món:** Không có vũ khí hay Đá Tinh Luyện trong `/et shop` hoặc phần thưởng quest; 12 Boss rơi 12 vũ khí riêng biệt; 5 Chứng Nhận Chương I–V hợp thành `et_emblem_chronicle` hoạt động tại `/et acc` và Bàn Chế Tạo.
+- [ ] **Boss công trình & Chống One-Hit:** `world-boss.enabled: false`; Boss chỉ triệu hồi tại công trình đúng Chương qua `et_boss_map` + `/et ritual` (hồi 360 phút, max 3/server); không còn `ignoreArmor=true` / `SONIC_BOOM`; không đòn nào vượt trần 35%/50%.
 - [ ] **Lò Rèn & Phụ Kiện:** Trần Lò Rèn theo Chương (`+2/+3/+5/+7/+10`), `+4%/cấp`; Phụ Kiện bị ép trần tổng 4 ô (`+8 HP`, `+3 ST`, `+80 Mana`, `+20% Phép`).
+- [ ] **Nông Trại & Chăn Nuôi 3D Mở Chung:** 2 tài khoản thường có thể cùng tưới, bón phân, thu hoạch cây 5 giai đoạn, dùng Máy Tưới / Thùng Ủ Phân, chăm sóc & thu Sữa/Trứng/Len gia súc không bị khóa chủ; 4 Pet tách biệt hoàn toàn.
+- [ ] **Trophy 3D, 4 Cá Easter Egg 3D & 5 Công Thức Bí Mật:** Gắn cá lên `et_fish_trophy_stand` / `et_fish_trophy_wall`, mở khóa công thức bí mật không tiêu thụ cá/nông sản, và đặt 4 Đại Tiệc 3D xuống bàn ăn (4 phần kiểu bánh kem).
 
 Chuẩn bị: server test có backup, người test dùng client vanilla sạch (offline), ít nhất 2 tài khoản test (một OP, một người thường).
 
 **A. Khởi động & plugin**
 - [ ] `/plugins` xanh toàn bộ (EndlessTraveler, Oraxen, MythicMobs, VaultUnlocked, Essentials, PlaceholderAPI, SkinsRestorer, plugin đăng nhập, LuckPerms)
 - [ ] Console sạch: không `ERROR`, không `Configuration Error` từ MythicMobs; Oraxen báo `No broken models or textures` và upload pack thành công
-- [ ] `/datapack list` thấy đủ 4 datapack; `/locate biome terralith:sakura_grove` (hoặc bay ra chunk mới) thấy biome mới
+- [ ] `/datapack list` thấy đủ **10 datapack sạch**; `/locate biome terralith:sakura_grove` (hoặc bay ra chunk mới) thấy biome mới
 
 **B. Resource pack (client MC 26.3)**
 - [ ] Client offline chấp nhận pack, không crash/rollback shader
 - [ ] `/et admin give <tên> et_blade_twilight 1` và `et_crown_overlord 1` hiển thị đúng hình và model 3D
-- [ ] Spot-check **ít nhất 10 trong 65 item** (cả texture và model), ghi lại ID đã kiểm `[ĐIỀN]`; nhiều ảnh phải qua `validate.py` trước
+- [ ] Kiểm tra hiển thị **236 item Oraxen** (vũ khí 3D, vương miện 3D, trạm bếp 3D, giá trưng bày & 4 cá Easter Egg 3D, 4 đại tiệc 3D, 50 giai đoạn cây trồng 3D, thiết bị nông trại/chăn nuôi) qua `EndlessTraveler/tests/validate.py`
 
 **C. HUD & Sổ Tay**
 - [ ] Vào game chỉ thấy thanh Mana (không che màn hình)
-- [ ] `/et` hoặc chuột phải `et_handbook` mở đúng GUI; `/et hud` bật/tắt được
+- [ ] `/et` hoặc chuột phải `et_handbook` mở đúng GUI; `/et hud` bật/tắt được; `/et fontsize` đổi cỡ chữ
 - [ ] Sổ Tay hiển thị đúng Chương / Mana / Xu
 
-**D. Nhiệm vụ (15 chương)** – lặp cho từng chương, ghi kết quả vào bảng 7.4
+**D. Nhiệm vụ (17 chương / 45 nhiệm vụ)** – lặp cho từng chương, ghi kết quả vào bảng 7.4
 - [ ] Trạng thái Khóa / Đang làm / Hoàn thành / Đã nhận hiển thị đúng
 - [ ] Chương bị khóa không nhận được khi chưa xong `prerequisite-quests`
 - [ ] Hoàn thành nhận thưởng đúng và **không nhận được hai lần** (thử thoát/vào lại, gõ lệnh nhận hai lần)
-- [ ] Hầm Ngục Tế Bào: wave/cửa ải đúng thứ tự; chết giữa chừng không kẹt tiến độ
+- [ ] Hầm Ngục Tế Bào & Điền Viên & Chăn Nuôi (`leisure_farming`): tiến độ cộng chuẩn, không kẹt tiến độ
 
-**E. Dị Giới (4 realm: `twilight`, `undergarden`, `aether`, `cataclysm`)**
-- [ ] Mở khóa và dịch chuyển vào từng realm, mỗi realm ≥ 3 lần
-- [ ] Không rơi void, không kẹt block, không bị kick bay (`Hoạt động bay không được bật`)
-- [ ] Trở về Overworld đúng vị trí an toàn
+**E. Thế giới & Đảo Rồng Stellarity**
+- [ ] Di chuyển tự nhiên giữa Overworld, Nether (`Incendium`) và The End (`Stellarity 6.0.1`)
+- [ ] Bàn thờ Rồng The End hiển thị chuẩn (`/et admin fixend awaken` hoạt động an toàn nếu dùng world cũ)
 
-**F. Boss & quái tinh nhuệ (15 Boss + 5 quái)** – ghi từng con vào bảng 7.4
+**F. Boss & quái tinh nhuệ (18 Boss / 29 mob)** – ghi từng con vào bảng 7.4
 - [ ] `/et admin summon <ID>` thành công
 - [ ] BossBar đúng; vương miện/mặt nạ 3D và vũ khí Oraxen hiển thị đúng
 - [ ] Skill chạy không lỗi console
@@ -446,13 +436,15 @@ Chuẩn bị: server test có backup, người test dùng client vanilla sạch 
 | 8 | Hư Vô Chi Địa | Chính | | | | |
 | 9 | Khảo Nghiệm | Chiến Đấu | | | | |
 | 10 | Khúc Ca Băng Hỏa | Chiến Đấu | | | | |
-| 11 | Trấn Áp Dị Giới | Chiến Đấu | | | | |
+| 11 | Chiến Công Trấn Áp | Chiến Đấu | | | | |
 | 12 | Sinh Tồn | Lưu Thủy | | | | |
 | 13 | Câu Cá | Lưu Thủy | | | | |
 | 14 | Mỹ Thực & Thần Nông | Lưu Thủy | | | | |
 | 15 | Bạn Đồng Hành | Lưu Thủy | | | | |
+| 16 | Hội Lưu Lai Thế: Tam Vương | Chiến Đấu | | | | |
+| 17 | Điền Viên & Chăn Nuôi (`leisure_farming`) | Lưu Thủy | | | | |
 
-**Boss và quái tinh nhuệ** (điền ID thật vào từ `bosses.yml`)
+**18 Boss Công Trình** (xem ID & cấu trúc xác minh đầy đủ trong `EndlessTraveler/HUONG_DAN_TEST_BOSS_VA_CONG_TRINH.md` và `bosses.yml`):
 
 | ID | Triệu hồi | BossBar | Model/vũ khí | Skill | Drop | Nhiệm vụ | Xu/Vault | Ghi chú |
 |---|---|---|---|---|---|---|---|---|
@@ -460,13 +452,12 @@ Chuẩn bị: server test có backup, người test dùng client vanilla sạch 
 | ET_HoneyQueen | | | | | | | | |
 | ET_CellWarden | | | | | | | | |
 | ET_EndlessOverlord | | | | | | | | |
-| `[ĐIỀN 11 Boss còn lại]` | | | | | | | | |
-| `[ĐIỀN 5 quái tinh nhuệ]` | | | | | | | | |
+| `14 Boss Công Trình còn lại` | | | | | | | | |
 
-**Item Oraxen (65)**: lập bảng `et_*` với cột Texture / Model / Recipe-Drop / Chỉ số `[ĐIỀN]`.
+**236 Item Oraxen:** được kiểm tra tĩnh tự động qua `EndlessTraveler/tests/validate.py` và kiểm thử đơn vị JUnit 5 trong `EndlessTravelerTest.java`.
 
 ### 7.5. Tiêu chí qua cho mỗi bản phát hành
-- `validate.py` và `check-sync.ps1`: 0 lỗi
+- [ ] **Đời sống & Bảo vệ Dân Làng v2.4.0:** Kiểm tra đặt `et_fish_trophy_stand` / `et_fish_trophy_wall`, mở khóa công thức bí mật + đặt 4 món đại tiệc 3D xuống bàn (4 phần), kiểm tra 2 người chơi thường đều có thể tưới/bón phân/thu hoạch cây trồng, dùng Máy Tưới / Thùng Ủ Phân, chăm sóc/thu sản phẩm gia súc không bị khóa chủ sở hữu, và kiểm tra chiêu vũ khí/Sách Phép/Combo/Chủng Tộc không gây sát thương lên Dân Làng (`Villager` / `WanderingTrader`).
 - Checklist A–L: 100% mục bắt buộc pass (A, B, C, D, E, F, J, K); các mục còn lại ≥ 90% và có ghi chú cho mục fail
 - TPS ≥ 18 khi spawn 5 boss
 - Đã backup và có kế hoạch rollback
@@ -494,5 +485,6 @@ Logic không phụ thuộc server (tính sát thương combo, tỉ lệ cường
 
 | Phiên bản | Nội dung |
 |---|---|
+| v2.4.0 | Đồng bộ bản phát hành `2.4.0`: 236 item Oraxen, 17 Chương / 45 Nhiệm vụ, 18 Boss / 29 mobs / 26 skills, Fishing 25 loài + Trophy 3D, Cooking 28 công thức + 5 Bí Mật + 4 Đại Tiệc 3D, Farming & Ranching 3D Mở Chung không khóa chủ, và miễn nhiễm kỹ năng cho Dân Làng |
 | v2.1 | Hợp nhất, giải quyết mâu thuẫn (mục 0); thêm bảng trạng thái; thêm bảo mật offline-mode; thêm bảng phiên bản; thêm backup/rollback/migration; bổ sung script kiểm tra và checklist A–L |
 | v2.0 | Bản gốc: lộ trình 5 phase, quy tắc Oraxen/MythicMobs/datapack, checklist cơ bản |

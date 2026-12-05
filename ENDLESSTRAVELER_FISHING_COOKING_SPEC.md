@@ -1,9 +1,9 @@
 # ĐẶC TẢ MỞ RỘNG FISHING & COOKING
 
-## EndlessTraveler RPG Plugin --- đề xuất nâng cấp từ v2.2.1
+## EndlessTraveler RPG Plugin --- Đặc tả gốc từ v2.2.1 (Đã triển khai v2.3.0 & mở rộng tại v2.4.0)
 
-> **Trạng thái tài liệu:** Đặc tả đề xuất, chưa phải xác nhận tính năng
-> đã được lập trình.\
+> **Trạng thái tài liệu:** **Đã triển khai hoàn chỉnh từ `v2.3.0` và mở rộng toàn diện ở `EndlessTraveler v2.4.0`** lên **25 loài cá** (gồm 4 cá Easter Egg 3D), **Giá Trưng Bày Cá 3D**, **28 công thức nấu ăn** (gồm **5 Công Thức Bí Mật**, **4 Đại Tiệc 3D đặt bàn**, **4 món Farm-to-Table**) cùng **Nông Trại & Chăn Nuôi 3D Mở Chung**.\
+> **Tài liệu tra cứu trực tiếp bản sống:** [`EndlessTraveler/DANH_MUC_CAU_CA_VA_NAU_AN.md`](EndlessTraveler/DANH_MUC_CAU_CA_VA_NAU_AN.md)\
 > **Nền tảng dự án:** Paper 26.3 · Java 25 · Oraxen 1.221.0 · MythicMobs
 > Free 5.14.0\
 > **Phạm vi:** Nâng cấp trực tiếp EndlessTraveler, không tạo plugin độc
