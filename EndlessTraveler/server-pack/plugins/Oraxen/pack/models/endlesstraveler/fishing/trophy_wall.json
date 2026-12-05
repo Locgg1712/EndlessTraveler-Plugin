@@ -1,0 +1,63 @@
+{
+  "format_version": "1.9.0",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "endlesstraveler/fishing/trophy_wall",
+    "plaque": "endlesstraveler/fishing/trophy_wall"
+  },
+  "elements": [
+    {
+      "name": "wall_board",
+      "from": [1, 2, 14],
+      "to": [15, 14, 16],
+      "faces": {
+        "north": {"uv": [0, 0, 16, 16], "texture": "#plaque"},
+        "east": {"uv": [0, 0, 2, 16], "texture": "#plaque"},
+        "south": {"uv": [0, 0, 16, 16], "texture": "#plaque"},
+        "west": {"uv": [14, 0, 16, 16], "texture": "#plaque"},
+        "up": {"uv": [0, 0, 16, 2], "texture": "#plaque"},
+        "down": {"uv": [0, 14, 16, 16], "texture": "#plaque"}
+      }
+    },
+    {
+      "name": "gold_bevel",
+      "from": [2, 3, 13.5],
+      "to": [14, 13, 14],
+      "faces": {
+        "north": {"uv": [1, 1, 15, 15], "texture": "#plaque"},
+        "east": {"uv": [1, 1, 2, 15], "texture": "#plaque"},
+        "south": {"uv": [1, 1, 15, 15], "texture": "#plaque"},
+        "west": {"uv": [14, 1, 15, 15], "texture": "#plaque"},
+        "up": {"uv": [1, 1, 15, 2], "texture": "#plaque"},
+        "down": {"uv": [1, 14, 15, 15], "texture": "#plaque"}
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [20, 210, 0],
+      "translation": [0, 0, 0],
+      "scale": [0.7, 0.7, 0.7]
+    },
+    "ground": {
+      "rotation": [0, 0, 0],
+      "translation": [0, 3, 0],
+      "scale": [0.35, 0.35, 0.35]
+    },
+    "fixed": {
+      "rotation": [0, 0, 0],
+      "translation": [0, 0, 0],
+      "scale": [1.0, 1.0, 1.0]
+    },
+    "thirdperson_righthand": {
+      "rotation": [75, 45, 0],
+      "translation": [0, 2.5, 0],
+      "scale": [0.45, 0.45, 0.45]
+    },
+    "firstperson_righthand": {
+      "rotation": [0, 45, 0],
+      "translation": [0, 2.5, 0],
+      "scale": [0.5, 0.5, 0.5]
+    }
+  }
+}

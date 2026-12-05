@@ -1,0 +1,66 @@
+# ==============================================================================
+# EndlessTraveler - Fish Trophy Display Configuration
+# Hệ thống giá trưng bày cá đặt sàn & treo tường giữ nguyên metadata lần câu
+# ==============================================================================
+
+fish-trophy:
+  enabled: true
+
+  stands:
+    floor:
+      item-id: "et_fish_trophy_stand"
+      enabled: true
+    wall:
+      item-id: "et_fish_trophy_wall"
+      enabled: true
+
+  interaction:
+    place: "RIGHT_CLICK"
+    remove: "RIGHT_CLICK"
+    owner-only-remove: true
+    allow-admin-remove: true
+    drop-on-full-inventory: false
+
+  display:
+    show-fish-name: true
+    show-catcher: true
+    show-weight: true
+    show-rarity: true
+    show-quality: true
+    show-caught-date: true
+    show-record-label: true
+
+  protection:
+    prevent-explosion-damage: true
+    prevent-piston-movement: true
+    prevent-hopper-transfer: true
+    protect-contained-fish: true
+
+  limits:
+    max-stands-per-player: 30
+    max-displays-per-chunk: 40
+
+# Hỗ trợ transform/scale riêng cho các loài Easter Egg 3D được duyệt sau này
+easter-egg-fish-models:
+  enabled: true
+  fish:
+    et_fish_easter_crown_koi:
+      display-model: "endlesstraveler/fishing/easter_crown_koi"
+      scale-display: 1.05
+      rotation-floor: 90.0
+      rotation-wall: 90.0
+    et_fish_easter_lantern_angler:
+      display-model: "endlesstraveler/fishing/easter_lantern_angler"
+      scale-display: 1.15
+      rotation-floor: 90.0
+      rotation-wall: 90.0
+    et_fish_easter_crystal_octopus:
+      display-model: "endlesstraveler/fishing/easter_crystal_octopus"
+      scale-display: 1.05
+      rotation-floor: 0.0
+      rotation-wall: 0.0
+    et_fish_easter_phoenix_betta:
+      display-model: "endlesstraveler/fishing/easter_phoenix_betta"
+      scale-display: 1.10
+      rotation-floor: 90.0
+      rotation-wall: 90.0

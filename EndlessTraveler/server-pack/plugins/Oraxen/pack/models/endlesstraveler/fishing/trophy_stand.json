@@ -1,0 +1,88 @@
+{
+  "format_version": "1.9.0",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "endlesstraveler/fishing/trophy_stand",
+    "wood": "endlesstraveler/fishing/trophy_stand"
+  },
+  "elements": [
+    {
+      "name": "pedestal_base",
+      "from": [2, 0, 2],
+      "to": [14, 2, 14],
+      "faces": {
+        "north": {"uv": [2, 0, 14, 2], "texture": "#wood"},
+        "east": {"uv": [2, 2, 14, 4], "texture": "#wood"},
+        "south": {"uv": [2, 0, 14, 2], "texture": "#wood"},
+        "west": {"uv": [2, 2, 14, 4], "texture": "#wood"},
+        "up": {"uv": [1, 1, 14, 11], "texture": "#wood"},
+        "down": {"uv": [1, 1, 14, 11], "texture": "#wood"}
+      }
+    },
+    {
+      "name": "pillar",
+      "from": [6, 2, 6],
+      "to": [10, 6, 10],
+      "faces": {
+        "north": {"uv": [6, 4, 10, 8], "texture": "#wood"},
+        "east": {"uv": [6, 4, 10, 8], "texture": "#wood"},
+        "south": {"uv": [6, 4, 10, 8], "texture": "#wood"},
+        "west": {"uv": [6, 4, 10, 8], "texture": "#wood"},
+        "up": {"uv": [6, 4, 10, 8], "texture": "#wood"}
+      }
+    },
+    {
+      "name": "cradle_plate",
+      "from": [4, 6, 4],
+      "to": [12, 7, 12],
+      "faces": {
+        "north": {"uv": [4, 8, 12, 9], "texture": "#wood"},
+        "east": {"uv": [4, 8, 12, 9], "texture": "#wood"},
+        "south": {"uv": [4, 8, 12, 9], "texture": "#wood"},
+        "west": {"uv": [4, 8, 12, 9], "texture": "#wood"},
+        "up": {"uv": [3, 2, 11, 10], "texture": "#wood"},
+        "down": {"uv": [3, 2, 11, 10], "texture": "#wood"}
+      }
+    },
+    {
+      "name": "gold_nameplate",
+      "from": [4, 0.5, 1.5],
+      "to": [12, 1.8, 2],
+      "faces": {
+        "north": {"uv": [0, 12, 8, 16], "texture": "#wood"},
+        "east": {"uv": [0, 12, 1, 16], "texture": "#wood"},
+        "south": {"uv": [0, 12, 8, 16], "texture": "#wood"},
+        "west": {"uv": [7, 12, 8, 16], "texture": "#wood"},
+        "up": {"uv": [0, 12, 8, 13], "texture": "#wood"},
+        "down": {"uv": [0, 15, 8, 16], "texture": "#wood"}
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [30, 225, 0],
+      "translation": [0, 1, 0],
+      "scale": [0.75, 0.75, 0.75]
+    },
+    "ground": {
+      "rotation": [0, 0, 0],
+      "translation": [0, 3, 0],
+      "scale": [0.35, 0.35, 0.35]
+    },
+    "fixed": {
+      "rotation": [0, 0, 0],
+      "translation": [0, 0, 0],
+      "scale": [1.0, 1.0, 1.0]
+    },
+    "thirdperson_righthand": {
+      "rotation": [75, 45, 0],
+      "translation": [0, 2.5, 0],
+      "scale": [0.45, 0.45, 0.45]
+    },
+    "firstperson_righthand": {
+      "rotation": [0, 45, 0],
+      "translation": [0, 2.5, 0],
+      "scale": [0.5, 0.5, 0.5]
+    }
+  }
+}

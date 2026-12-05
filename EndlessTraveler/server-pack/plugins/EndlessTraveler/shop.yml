@@ -659,6 +659,26 @@ shop:
     sell-vault: 55.0
     icon-material: "OAK_SLAB"
 
+  fish_trophy_stand:
+    category: "FOOD"
+    item-id: "et_fish_trophy_stand"
+    amount: 1
+    buyable: true
+    vault-price: 260.0
+    coins-price: 0
+    sell-vault: 80.0
+    icon-material: "OAK_SLAB"
+
+  fish_trophy_wall:
+    category: "FOOD"
+    item-id: "et_fish_trophy_wall"
+    amount: 1
+    buyable: true
+    vault-price: 240.0
+    coins-price: 0
+    sell-vault: 75.0
+    icon-material: "OAK_SIGN"
+
   cook_tool_knife:
     category: "FOOD"
     item-id: "et_cooking_tool_knife"
@@ -2392,6 +2412,177 @@ shop:
     coins-price: 8
     sell-vault: 750.0
     icon-material: "GOLDEN_HELMET"
+
+  # --- HẠT GIỐNG, PHÂN BÓN & THIẾT BỊ NÔNG TRẠI (FARMING) ---
+  farm_seed_eggplant:
+    category: "FOOD"
+    item-id: "et_seed_eggplant"
+    amount: 4
+    buyable: true
+    vault-price: 80.0
+    coins-price: 0
+    sell-vault: 8.0
+    icon-material: "WHEAT_SEEDS"
+
+  farm_seed_cabbage:
+    category: "FOOD"
+    item-id: "et_seed_cabbage"
+    amount: 4
+    buyable: true
+    vault-price: 80.0
+    coins-price: 0
+    sell-vault: 8.0
+    icon-material: "WHEAT_SEEDS"
+
+  farm_seed_bell_pepper:
+    category: "FOOD"
+    item-id: "et_seed_bell_pepper"
+    amount: 4
+    buyable: true
+    vault-price: 120.0
+    coins-price: 0
+    sell-vault: 12.0
+    icon-material: "WHEAT_SEEDS"
+
+  farm_seed_cauliflower:
+    category: "FOOD"
+    item-id: "et_seed_cauliflower"
+    amount: 4
+    buyable: true
+    vault-price: 140.0
+    coins-price: 0
+    sell-vault: 14.0
+    icon-material: "WHEAT_SEEDS"
+
+  farm_seed_strawberry:
+    category: "FOOD"
+    item-id: "et_seed_strawberry"
+    amount: 2
+    buyable: true
+    vault-price: 180.0
+    coins-price: 0
+    sell-vault: 30.0
+    icon-material: "WHEAT_SEEDS"
+
+  farm_seed_shallot:
+    category: "FOOD"
+    item-id: "et_seed_shallot"
+    amount: 4
+    buyable: true
+    vault-price: 100.0
+    coins-price: 0
+    sell-vault: 10.0
+    icon-material: "WHEAT_SEEDS"
+
+  farm_seed_garlic:
+    category: "FOOD"
+    item-id: "et_seed_garlic"
+    amount: 4
+    buyable: true
+    vault-price: 160.0
+    coins-price: 0
+    sell-vault: 16.0
+    icon-material: "WHEAT_SEEDS"
+
+  farm_seed_rosemary:
+    category: "FOOD"
+    item-id: "et_seed_rosemary"
+    amount: 2
+    buyable: true
+    vault-price: 220.0
+    coins-price: 0
+    sell-vault: 35.0
+    icon-material: "WHEAT_SEEDS"
+
+  farm_fertilizer_basic:
+    category: "FOOD"
+    item-id: "et_fertilizer_basic"
+    amount: 4
+    buyable: true
+    vault-price: 140.0
+    coins-price: 0
+    sell-vault: 14.0
+    icon-material: "BONE_MEAL"
+
+  farm_fertilizer_rich:
+    category: "FOOD"
+    item-id: "et_fertilizer_rich"
+    amount: 2
+    buyable: true
+    vault-price: 240.0
+    coins-price: 0
+    sell-vault: 40.0
+    icon-material: "BONE_MEAL"
+
+  farm_compost_bin:
+    category: "UTILITY"
+    item-id: "et_compost_bin"
+    amount: 1
+    buyable: true
+    vault-price: 450.0
+    coins-price: 0
+    sell-vault: 150.0
+    icon-material: "COMPOSTER"
+
+  farm_sprinkler_wood:
+    category: "UTILITY"
+    item-id: "et_sprinkler_wood"
+    amount: 1
+    buyable: true
+    vault-price: 680.0
+    coins-price: 2
+    sell-vault: 220.0
+    icon-material: "OAK_SLAB"
+
+  farm_sprinkler_copper:
+    category: "UTILITY"
+    item-id: "et_sprinkler_copper"
+    amount: 1
+    buyable: true
+    vault-price: 1450.0
+    coins-price: 4
+    sell-vault: 450.0
+    icon-material: "COPPER_INGOT"
+
+  ranch_farm_registry:
+    category: "UTILITY"
+    item-id: "et_farm_registry"
+    amount: 1
+    buyable: true
+    vault-price: 220.0
+    coins-price: 0
+    sell-vault: 70.0
+    icon-material: "BOOK"
+
+  ranch_feeder_wood:
+    category: "UTILITY"
+    item-id: "et_feeder_wood"
+    amount: 1
+    buyable: true
+    vault-price: 520.0
+    coins-price: 1
+    sell-vault: 160.0
+    icon-material: "OAK_SLAB"
+
+  ranch_feeder_iron:
+    category: "UTILITY"
+    item-id: "et_feeder_iron"
+    amount: 1
+    buyable: true
+    vault-price: 1280.0
+    coins-price: 3
+    sell-vault: 400.0
+    icon-material: "IRON_INGOT"
+
+  ranch_water_trough:
+    category: "UTILITY"
+    item-id: "et_animal_water_trough"
+    amount: 1
+    buyable: true
+    vault-price: 480.0
+    coins-price: 1
+    sell-vault: 150.0
+    icon-material: "CAULDRON"
 
   # --- THU MUA CHIẾN LỢI PHẨM BOSS (BOSS_SELL - CHỈ BÁN, KHÔNG BÁN RA) ---
   boss_sell_upgrade_stone:

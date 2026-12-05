@@ -245,7 +245,11 @@ public class PlayerActivityListener implements Listener {
         Player player = event.getPlayer();
         boolean isStation = plugin.getCookingStationManager() != null
                 && plugin.getCookingStationManager().isStationInteraction(event.getRightClicked());
-        if (isStation || (!event.isCancelled() && !player.isSneaking() && isInteractiveEntity(event.getRightClicked()))) {
+        boolean isTrophy = plugin.getFishTrophyManager() != null
+                && plugin.getFishTrophyManager().isTrophyInteraction(event.getRightClicked());
+        boolean isFeast = plugin.getFeastDisplayManager() != null
+                && plugin.getFeastDisplayManager().isFeastInteraction(event.getRightClicked());
+        if (isStation || isTrophy || isFeast || (!event.isCancelled() && !player.isSneaking() && isInteractiveEntity(event.getRightClicked()))) {
             lastEntityInteractMs.put(player.getUniqueId(), System.currentTimeMillis());
         }
     }
@@ -255,7 +259,11 @@ public class PlayerActivityListener implements Listener {
         Player player = event.getPlayer();
         boolean isStation = plugin.getCookingStationManager() != null
                 && plugin.getCookingStationManager().isStationInteraction(event.getRightClicked());
-        if (isStation || (!event.isCancelled() && !player.isSneaking() && isInteractiveEntity(event.getRightClicked()))) {
+        boolean isTrophy = plugin.getFishTrophyManager() != null
+                && plugin.getFishTrophyManager().isTrophyInteraction(event.getRightClicked());
+        boolean isFeast = plugin.getFeastDisplayManager() != null
+                && plugin.getFeastDisplayManager().isFeastInteraction(event.getRightClicked());
+        if (isStation || isTrophy || isFeast || (!event.isCancelled() && !player.isSneaking() && isInteractiveEntity(event.getRightClicked()))) {
             lastEntityInteractMs.put(player.getUniqueId(), System.currentTimeMillis());
         }
     }
@@ -271,6 +279,14 @@ public class PlayerActivityListener implements Listener {
             Block clicked = event.getClickedBlock();
             if (clicked != null && plugin.getCookingStationManager() != null
                     && plugin.getCookingStationManager().isStationBlock(clicked)) {
+                return;
+            }
+            if (clicked != null && plugin.getFishTrophyManager() != null
+                    && plugin.getFishTrophyManager().isTrophyBlock(clicked)) {
+                return;
+            }
+            if (clicked != null && plugin.getFeastDisplayManager() != null
+                    && plugin.getFeastDisplayManager().isFeastBlock(clicked)) {
                 return;
             }
             if (!player.isSneaking() && clicked != null && isInteractiveBlock(clicked.getType())) {

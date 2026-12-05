@@ -296,6 +296,21 @@ public class RecipeManager implements Listener {
                         'C', Material.COPPER_INGOT
                 ), false);
 
+        register("et_fish_trophy_stand", 1, CraftingBookCategory.MISC, "",
+                new String[]{"   ", "SSS", "PGP"},
+                Map.of(
+                        'S', Material.OAK_SLAB,
+                        'P', Material.OAK_PLANKS,
+                        'G', Material.GOLD_INGOT
+                ), false);
+
+        register("et_fish_trophy_wall", 1, CraftingBookCategory.MISC, "",
+                new String[]{"PPP", "PGP", "PPP"},
+                Map.of(
+                        'P', Material.OAK_PLANKS,
+                        'G', Material.GOLD_INGOT
+                ), false);
+
         for (Player online : Bukkit.getOnlinePlayers()) {
             PlayerProfile profile = plugin.getDatabaseManager().getOrLoad(online.getUniqueId(), online.getName());
             syncUnlockedRecipes(online, profile);

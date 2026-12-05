@@ -34,3 +34,42 @@ permissions:
   endlesstraveler.admin:
     description: Quyền quản trị viên EndlessTraveler.
     default: op
+  endlesstraveler.trophy.use:
+    description: Cho phép xem và đặt cá lên Giá Trưng Bày Cá của bản thân.
+    default: true
+  endlesstraveler.trophy.place:
+    description: Cho phép đặt Giá Trưng Bày Cá trong thế giới.
+    default: true
+  endlesstraveler.trophy.remove:
+    description: Cho phép tháo cá khỏi Giá Trưng Bày Cá của bản thân.
+    default: true
+  endlesstraveler.trophy.admin:
+    description: Quyền quản trị, tháo và khôi phục mọi Giá Trưng Bày Cá.
+    default: op
+  endlesstraveler.farm.use:
+    description: Cho phép mở sổ tay và xem trạng thái Nông Trại.
+    default: true
+  endlesstraveler.farm.plant:
+    description: Cho phép gieo trồng cây nông trại.
+    default: true
+  endlesstraveler.farm.harvest:
+    description: Cho phép thu hoạch nông sản.
+    default: true
+  endlesstraveler.farm.machine:
+    description: Cho phép đặt và dùng máy tưới, thùng ủ phân.
+    default: true
+  endlesstraveler.farm.admin:
+    description: Quyền quản trị toàn bộ cây trồng & máy nông trại.
+    default: op
+  endlesstraveler.ranch.use:
+    description: Cho phép mở sổ tay, đăng ký vật nuôi & dùng máng chăn nuôi.
+    default: true
+  endlesstraveler.ranch.feed:
+    description: Cho phép nạp thức ăn vào máng chăn nuôi.
+    default: true
+  endlesstraveler.ranch.breed:
+    description: Cho phép sinh sản vật nuôi trang trại.
+    default: true
+  endlesstraveler.ranch.collect:
+    description: Cho phép thu sản phẩm chăm sóc từ vật nuôi trang trại.
+    default: true

@@ -184,6 +184,18 @@ public class FishCodexGui {
             open(plugin, p, category, rarityFilter);
         });
 
+        menu.setItem(51, MenuHolder.makeIcon(plugin, Material.ITEM_FRAME,
+                "<gold><bold>🏆 Giá Trưng Bày Cá (Trophy)</bold></gold>",
+                List.of(
+                        "<gray>Xem bộ sưu tập giá cá đặt sàn & treo tường của bạn.",
+                        "<aqua>▸ Giữ nguyên cân nặng, phẩm chất & nhãn Kỷ Lục cá đã câu!</aqua>",
+                        "",
+                        "<yellow>▸ Click để mở (/et fish trophy)"
+                ), false), (p, c) -> {
+            p.playSound(p.getLocation(), Sound.UI_BUTTON_CLICK, 0.7f, 1.15f);
+            FishTrophyGui.open(plugin, p);
+        });
+
         menu.setItem(52, MenuHolder.makeIcon(plugin, Material.TROPICAL_FISH,
                 "<light_purple><bold>🪱 Thông Tin Mồi Câu</bold></light_purple>",
                 List.of(

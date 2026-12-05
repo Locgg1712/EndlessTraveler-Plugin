@@ -214,6 +214,47 @@ et_fish_dragonfish:
     textures:
       - endlesstraveler/fishing/fish_dragonfish.png
 
+# ==================== CÁ EASTER EGG 3D (4 LOÀI) ====================
+et_fish_easter_crown_koi:
+  displayname: "<light_purple><bold>Cá Koi Vương Miện</bold></light_purple>"
+  material: SALMON
+  lore:
+    - "<light_purple>✦ Sử Thi 3D — Thân vảy ngọc trai uốn dải đỏ Kohaku đội vương miện ngọc."
+    - "<gray>Câu tại sông & hồ hoa anh đào vào ban ngày · Có thể trưng bày 3D."
+  Pack:
+    generate_model: false
+    model: endlesstraveler/fishing/easter_crown_koi
+
+et_fish_easter_lantern_angler:
+  displayname: "<gold><bold>Cá Đèn Lồng Vực Sâu</bold></gold>"
+  material: COD
+  lore:
+    - "<gold>✦ Huyền Thoại 3D — Quái ngư hang sâu (Y ≤ 40) với hàm nanh khổng lồ & đèn câu."
+    - "<gray>Chiến lợi phẩm trưng bày 3D cực hiếm dưới lòng đất."
+  Pack:
+    generate_model: false
+    model: endlesstraveler/fishing/easter_lantern_angler
+
+et_fish_easter_crystal_octopus:
+  displayname: "<gradient:#38BDF8:#A855F7><bold>Bạch Tuộc Pha Lê Biển</bold></gradient>"
+  material: TROPICAL_FISH
+  lore:
+    - "<aqua>✦ Huyền Thoại 3D — Bát trảo pha lê mana 8 xúc tu dài tại đại dương sâu."
+    - "<gray>Ưu tiên xuất hiện khi trời mưa · Báu vật trưng bày 3D độc đáo."
+  Pack:
+    generate_model: false
+    model: endlesstraveler/fishing/easter_crystal_octopus
+
+et_fish_easter_phoenix_betta:
+  displayname: "<gradient:#F97316:#EF4444><bold>Cá Phượng Hoàng Dung Nham</bold></gradient>"
+  material: SALMON
+  lore:
+    - "<gold>✦ Huyền Thoại 3D — Bộ đuôi lửa 5 lớp & vảy hắc diện thạch rực cháy tại Nether."
+    - "<gray>Câu trong dung nham Địa Ngục · Chiến lợi phẩm 3D hệ Hỏa tối thượng."
+  Pack:
+    generate_model: false
+    model: endlesstraveler/fishing/easter_phoenix_betta
+
 # ==================== CẦN CÂU RPG (6 BẬC) ====================
 et_rod_traveler:
   displayname: "<white><bold>Cần Câu Lữ Khách</bold></white>"
@@ -341,3 +382,26 @@ et_bait_arcane:
     parent_model: "item/generated"
     textures:
       - endlesstraveler/fishing/bait_arcane.png
+
+# ==================== GIÁ TRƯNG BÀY CÁ (FISH TROPHY) ====================
+et_fish_trophy_stand:
+  displayname: "<gold><bold>Giá Trưng Bày Cá (Đặt Sàn)</bold></gold>"
+  material: OAK_SLAB
+  lore:
+    - "<gray>Đế gỗ sồi khắc bảng vàng để trưng bày chiến lợi phẩm câu cá."
+    - "<yellow>• Chuột phải xuống mặt sàn để đặt giá."
+    - "<aqua>• Cầm cá chuột phải lên giá để trưng bày giữ nguyên cân nặng & kỷ lục!"
+  Pack:
+    generate_model: false
+    model: endlesstraveler/fishing/trophy_stand
+
+et_fish_trophy_wall:
+  displayname: "<gold><bold>Khung Treo Cá Tường</bold></gold>"
+  material: OAK_SIGN
+  lore:
+    - "<gray>Bảng gỗ viền vàng gắn tường để trưng bày cá quý."
+    - "<yellow>• Chuột phải vào mặt tường để gắn khung."
+    - "<aqua>• Cầm cá chuột phải lên khung để treo & hiển thị thông tin lần câu!"
+  Pack:
+    generate_model: false
+    model: endlesstraveler/fishing/trophy_wall

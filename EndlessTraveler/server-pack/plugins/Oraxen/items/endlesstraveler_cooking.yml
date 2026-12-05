@@ -252,3 +252,93 @@ et_food_void_feast:
     parent_model: "item/generated"
     textures:
       - endlesstraveler/cooking/food_void_feast.png
+
+# ==================== MÓN BÍ MẬT (HIDDEN RECIPES — FULL 3D MODELS) ====================
+et_food_star_feast_secret:
+  displayname: "<aqua><bold>Bí Mật Ánh Sao</bold></aqua>"
+  material: COOKED_SALMON
+  lore:
+    - "<gray>Công thức thất truyền nấu từ Cá Ánh Sao, muối biển và mật ngọt."
+    - "<aqua>• Buff Khám Phá: Nhìn Đêm + May Mắn + Tốc Độ + +14% Câu Cá."
+  Pack:
+    generate_model: false
+    model: endlesstraveler/cooking/food_star_feast_secret
+
+et_food_twilight_banquet_secret:
+  displayname: "<light_purple><bold>Tiệc Mộ Quang Bí Ẩn</bold></light_purple>"
+  material: COOKED_SALMON
+  lore:
+    - "<gray>Cá Chép Mộ Quang nướng ngũ vị rưới quả mọng phát sáng."
+    - "<red>• Buff Chiến Đấu: Sức Mạnh II + Kháng Cự + Nhìn Đêm + +8% Kháng Nguyên Tố."
+  Pack:
+    generate_model: false
+    model: endlesstraveler/cooking/food_twilight_banquet_secret
+
+et_food_galaxy_banquet_secret:
+  displayname: "<gradient:#A855F7:#38BDF8><bold>Đại Tiệc Ngân Hà</bold></gradient>"
+  material: RABBIT_STEW
+  lore:
+    - "<gray>Tinh hoa Sao Biển Ngân Hà ninh cùng Quả Điệp Khúc & thảo mộc."
+    - "<aqua>• Buff Khám Phá tối thượng: May Mắn II + Cá Heo + +20% May Mắn Câu Cá."
+  Pack:
+    generate_model: false
+    model: endlesstraveler/cooking/food_galaxy_banquet_secret
+
+et_food_abyss_dragonfish_secret:
+  displayname: "<gradient:#F97316:#DC2626><bold>Long Ngư Vô Vực</bold></gradient>"
+  material: COOKED_BEEF
+  lore:
+    - "<gray>Tuyệt tác ẩn thế chế biến từ Long Ngư Hư Vô trên lửa Địa Ngục."
+    - "<light_purple>• Buff Kháng Nguyên Tố tối thượng: Kháng Lửa + Sức Mạnh II + +14% Kháng Nguyên Tố."
+  Pack:
+    generate_model: false
+    model: endlesstraveler/cooking/food_abyss_dragonfish_secret
+
+# ==================== 4 MÓN FARM-TO-TABLE (NÔNG TRẠI & CHĂN NUÔI) ====================
+et_food_cabbage_soup:
+  displayname: "<green><bold>Súp Bắp Cải Đồng Quê</bold></green>"
+  material: MUSHROOM_STEW
+  lore:
+    - "<gray>Nấu từ Bắp Cải cuộn, Khoai Tây và Muối Biển tinh khiết."
+    - "<green>• Buff Sinh Tồn: Hồi Máu + Bão Hòa + +1.5/s Hồi Mana."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/cooking/food_cabbage_soup.png
+
+et_food_herb_omelette:
+  displayname: "<yellow><bold>Trứng Cuộn Thảo Mộc</bold></yellow>"
+  material: COOKED_COD
+  lore:
+    - "<gray>Chế biến từ Trứng Tươi Trang Trại, Hành Tím và Nhánh Hương Thảo."
+    - "<aqua>• Buff Cơ Động: Tốc Độ + Nhảy Cao + +2/s Hồi Mana."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/cooking/food_herb_omelette.png
+
+et_food_farm_steak:
+  displayname: "<red><bold>Bít Tết Gia Vị Trang Trại</bold></red>"
+  material: COOKED_BEEF
+  lore:
+    - "<gray>Thịt bò áp chảo cùng Tỏi Trắng, Hương Thảo và Ớt Chuông Ngọt."
+    - "<red>• Buff Chiến Đấu: Sức Mạnh II + Kháng Cự + +6% Kháng Nguyên Tố."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/cooking/food_farm_steak.png
+
+et_food_starlight_salad_secret:
+  displayname: "<gradient:#38BDF8:#FACC15><bold>Salad Ánh Sao</bold></gradient>"
+  material: BEETROOT_SOUP
+  lore:
+    - "<gold>✦ Công Thức Bí Mật Nông Trại (Mở khóa từ Hoa Ánh Sao Tươi Tốt + Farming Lv.8)"
+    - "<aqua>• Buff Ma Lực & Thám Hiểm: Tốc Độ II + May Mắn II + Nhìn Đêm + +4.5/s Hồi Mana."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/cooking/food_starlight_salad_secret.png

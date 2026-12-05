@@ -16,6 +16,10 @@ import vn.endlesstraveler.manager.BackpackManager;
 import vn.endlesstraveler.manager.CombatManager;
 import vn.endlesstraveler.manager.CookingManager;
 import vn.endlesstraveler.manager.CookingStationManager;
+import vn.endlesstraveler.manager.FarmingManager;
+import vn.endlesstraveler.manager.FeastDisplayManager;
+import vn.endlesstraveler.manager.FishTrophyManager;
+import vn.endlesstraveler.manager.RanchingManager;
 import vn.endlesstraveler.manager.CrownManager;
 import vn.endlesstraveler.manager.DungeonBossManager;
 import vn.endlesstraveler.manager.ElementManager;
@@ -837,5 +841,274 @@ class EndlessTravelerTest {
         assertEquals(2, CookingManager.computeCookCoinReward("GOOD", false));
         assertEquals(3, CookingManager.computeCookCoinReward("EXCELLENT", false));
         assertEquals(5, CookingManager.computeCookCoinReward("LEGENDARY", false));
+    }
+
+    @Test
+    void hiddenRecipeDiscoveryAndFishTrophySystem() throws Exception {
+        // 1. Validate 24 recipes, 20 buffs, 4 hidden recipes & zero multiset collisions
+        try (InputStream ris = getClass().getClassLoader().getResourceAsStream("cooking/recipes.yml");
+             InputStream bis = getClass().getClassLoader().getResourceAsStream("cooking/buffs.yml");
+             InputStream his = getClass().getClassLoader().getResourceAsStream("cooking/hidden_recipes.yml");
+             InputStream fis = getClass().getClassLoader().getResourceAsStream("fishing/fish.yml");
+             InputStream tis = getClass().getClassLoader().getResourceAsStream("fishing/trophy.yml")) {
+            assertNotNull(ris);
+            assertNotNull(bis);
+            assertNotNull(his);
+            assertNotNull(fis);
+            assertNotNull(tis);
+
+            YamlConfiguration recCfg = YamlConfiguration.loadConfiguration(new InputStreamReader(ris, StandardCharsets.UTF_8));
+            YamlConfiguration buffCfg = YamlConfiguration.loadConfiguration(new InputStreamReader(bis, StandardCharsets.UTF_8));
+            YamlConfiguration hidCfg = YamlConfiguration.loadConfiguration(new InputStreamReader(his, StandardCharsets.UTF_8));
+            YamlConfiguration fishCfg = YamlConfiguration.loadConfiguration(new InputStreamReader(fis, StandardCharsets.UTF_8));
+            YamlConfiguration trpCfg = YamlConfiguration.loadConfiguration(new InputStreamReader(tis, StandardCharsets.UTF_8));
+
+            ConfigurationSection rSec = recCfg.getConfigurationSection("recipes");
+            ConfigurationSection bSec = buffCfg.getConfigurationSection("buffs");
+            ConfigurationSection hSec = hidCfg.getConfigurationSection("hidden-recipes");
+            ConfigurationSection fSec = fishCfg.getConfigurationSection("fish");
+            assertNotNull(rSec);
+            assertNotNull(bSec);
+            assertNotNull(hSec);
+            assertNotNull(fSec);
+
+            assertTrue(rSec.getKeys(false).size() >= 28, "Phải có đủ >= 28 công thức (24 cá/truyền thống + 4 Farm-to-Table).");
+            assertTrue(bSec.getKeys(false).size() >= 24, "Phải có đủ >= 24 buff ẩm thực.");
+            assertTrue(hSec.getKeys(false).size() >= 5, "Phải có đủ >= 5 công thức bí mật (4 cá + Salad Ánh Sao).");
+
+            Set<String> signatures = new HashSet<>();
+            for (String rid : rSec.getKeys(false)) {
+                String station = rSec.getString(rid + ".station", "COOKING_POT");
+                List<String> ings = new ArrayList<>(rSec.getStringList(rid + ".ingredients"));
+                Collections.sort(ings);
+                String sig = station + "::" + String.join("+", ings);
+                assertTrue(signatures.add(sig), "Trùng tổ hợp nguyên liệu ở công thức: " + rid);
+            }
+
+            for (String hid : hSec.getKeys(false)) {
+                String recId = hSec.getString(hid + ".recipe-id", "");
+                String resId = hSec.getString(hid + ".result-item-id", "");
+                assertTrue(rSec.contains(recId), "Hidden recipe " + hid + " phải tồn tại trong recipes.yml");
+                assertTrue(rSec.getBoolean(recId + ".hidden", false), "Recipe " + recId + " phải bật hidden: true");
+                assertFalse(OraxenHook.resolveFriendlyName(resId).contains("_"), "Thiếu tên tiếng Việt cho " + resId);
+                for (Map<?, ?> reqFish : hSec.getMapList(hid + ".discovery.required-fish")) {
+                    String fid = String.valueOf(reqFish.get("item-id"));
+                    assertTrue(fSec.contains(fid), "Hidden recipe " + hid + " tham chiếu cá không hợp lệ: " + fid);
+                }
+            }
+
+            assertTrue(trpCfg.getBoolean("fish-trophy.enabled", false));
+            assertEquals("et_fish_trophy_stand", trpCfg.getString("fish-trophy.stands.floor.item-id"));
+            assertEquals("et_fish_trophy_wall", trpCfg.getString("fish-trophy.stands.wall.item-id"));
+
+            for (String easterId : List.of(
+                    "et_fish_easter_crown_koi", "et_fish_easter_lantern_angler",
+                    "et_fish_easter_crystal_octopus", "et_fish_easter_phoenix_betta")) {
+                assertTrue(fSec.contains(easterId), "Thiếu loài cá Easter Egg 3D trong fish.yml: " + easterId);
+                assertTrue(trpCfg.contains("easter-egg-fish-models.fish." + easterId),
+                        "Thiếu cấu hình trưng bày 3D trong trophy.yml: " + easterId);
+                String vnName = OraxenHook.resolveFriendlyName(easterId);
+                assertNotEquals(easterId, vnName);
+                assertFalse(vnName.contains("_"), "Tên có gạch dưới: " + vnName);
+                assertNotEquals(Material.BOOK, OraxenHook.resolveFallbackMaterial(easterId));
+            }
+        }
+
+        // 2. Verify Vietnamese names & fallback materials for all 6 new Oraxen items
+        for (String id : List.of(
+                "et_food_star_feast_secret", "et_food_twilight_banquet_secret",
+                "et_food_galaxy_banquet_secret", "et_food_abyss_dragonfish_secret",
+                "et_fish_trophy_stand", "et_fish_trophy_wall")) {
+            String vn = OraxenHook.resolveFriendlyName(id);
+            assertNotEquals(id, vn);
+            assertFalse(vn.contains("_"), "Tên có gạch dưới: " + vn);
+            assertNotEquals(Material.BOOK, OraxenHook.resolveFallbackMaterial(id), "Phải có fallback material riêng cho " + id);
+        }
+
+        // 3. Test Hidden Recipe AND condition evaluator (level + target fish + quality + biome/time/weather)
+        var twilightRule = new CookingManager.HiddenRecipeRule(
+                "twilight_banquet_secret", "et_food_twilight_banquet_secret", "Tiệc Mộ Quang Bí Ẩn",
+                true, 7,
+                List.of(new CookingManager.FishRequirement("et_twilight_carp", "EPIC", "FINE")),
+                "", "", List.of(), List.of(), "ANY", "ANY", "",
+                true, true, "hint", "title", "msg", true
+        );
+        var fineCarp = new FishingManager.CodexEntry("et_twilight_carp", 1000L, 1, 6.5, "FINE");
+        var poorCarp = new FishingManager.CodexEntry("et_twilight_carp", 1000L, 1, 4.0, "POOR");
+
+        assertFalse(CookingManager.evaluateHiddenRule(twilightRule, 6, Map.of("et_twilight_carp", fineCarp), null, Set.of()),
+                "Không được mở khóa khi chưa đủ Cooking Level 7.");
+        assertFalse(CookingManager.evaluateHiddenRule(twilightRule, 8, Map.of(), null, Set.of()),
+                "Không được mở khóa khi đủ Level nhưng chưa câu được cá mục tiêu.");
+        assertFalse(CookingManager.evaluateHiddenRule(twilightRule, 8, Map.of("et_twilight_carp", poorCarp), null, Set.of()),
+                "Không được mở khóa khi cá chưa đạt phẩm chất tối thiểu FINE.");
+        assertTrue(CookingManager.evaluateHiddenRule(twilightRule, 7, Map.of("et_twilight_carp", fineCarp), null, Set.of()),
+                "Phải mở khóa khi đủ đồng thời Cooking Level 7 và từng câu cá đạt FINE.");
+
+        var nightSwampRule = new CookingManager.HiddenRecipeRule(
+                "test_cond", "et_food_test", "Test", true, 5,
+                List.of(new CookingManager.FishRequirement("et_star_fish", "RARE", "NORMAL")),
+                "RARE", "NORMAL", List.of("swamp"), List.of("NORMAL"), "NIGHT", "RAIN", "",
+                true, true, "", "", "", true
+        );
+        var validCtx = new CookingManager.DiscoveryCheckContext("et_star_fish", "RARE", "NORMAL", "NORMAL", "mangrove_swamp", true, true);
+        var dayCtx = new CookingManager.DiscoveryCheckContext("et_star_fish", "RARE", "NORMAL", "NORMAL", "mangrove_swamp", false, true);
+        assertTrue(CookingManager.evaluateHiddenRule(nightSwampRule, 5, Map.of(), validCtx, Set.of()));
+        assertFalse(CookingManager.evaluateHiddenRule(nightSwampRule, 5, Map.of(), dayCtx, Set.of()));
+
+        // 4. Test FishTrophyManager geometry, permissions & safe fallback serialization
+        assertEquals(0.501, FishTrophyManager.standDisplayYOffset(FishTrophyManager.StandType.FLOOR), 0.0001);
+        assertTrue(FishTrophyManager.isHorizontalFace(org.bukkit.block.BlockFace.NORTH));
+        assertFalse(FishTrophyManager.isHorizontalFace(org.bukkit.block.BlockFace.UP));
+        assertEquals(180f, FishTrophyManager.facingYawDegrees(org.bukkit.block.BlockFace.NORTH));
+        assertEquals(-90f, FishTrophyManager.facingYawDegrees(org.bukkit.block.BlockFace.EAST));
+
+        UUID owner = UUID.randomUUID();
+        UUID stranger = UUID.randomUUID();
+        UUID admin = UUID.randomUUID();
+        var stand = new FishTrophyManager.TrophyStand("trp_test", "world", 10, 64, 10,
+                org.bukkit.block.BlockFace.NORTH, FishTrophyManager.StandType.FLOOR, owner, "Owner", 1000L);
+        assertTrue(FishTrophyManager.canModifyStand(stand, owner, false, true, true));
+        assertFalse(FishTrophyManager.canModifyStand(stand, stranger, false, true, true));
+        assertTrue(FishTrophyManager.canModifyStand(stand, admin, true, true, true));
+        assertFalse(FishTrophyManager.canModifyStand(stand, admin, true, true, false));
+        assertNull(FishTrophyManager.deserializeMetadata(""));
+        assertNull(FishTrophyManager.deserializeMetadata("corrupt_base64!"));
+
+        // 5. Test Cake-style placeable 3D Feast helper math
+        assertTrue(FeastDisplayManager.isPlaceableFeast("et_food_star_feast_secret"));
+        assertTrue(FeastDisplayManager.isPlaceableFeast("et_food_twilight_banquet_secret"));
+        assertTrue(FeastDisplayManager.isPlaceableFeast("et_food_galaxy_banquet_secret"));
+        assertTrue(FeastDisplayManager.isPlaceableFeast("et_food_abyss_dragonfish_secret"));
+        assertFalse(FeastDisplayManager.isPlaceableFeast("et_fish_dragonfish"));
+        assertEquals(1.0f, FeastDisplayManager.scaleForServings(4, 4), 0.001f);
+        assertEquals(0.775f, FeastDisplayManager.scaleForServings(1, 4), 0.001f);
+        for (int s = 1; s <= 4; s++) {
+            float sc = FeastDisplayManager.scaleForServings(s, 4);
+            double yOff = FeastDisplayManager.displayYOffset(s, 4);
+            assertTrue(yOff - 0.5 * sc >= 0.0, "Đĩa thức ăn phải nằm sát mặt bàn với s=" + s);
+        }
+    }
+
+    @Test
+    void farmingSystemConfigsGrowthGradesAndSprinklers() throws Exception {
+        try (InputStream cis = getClass().getClassLoader().getResourceAsStream("farming/crops.yml");
+             InputStream mis = getClass().getClassLoader().getResourceAsStream("farming/machines.yml")) {
+            assertNotNull(cis, "farming/crops.yml phải tồn tại");
+            assertNotNull(mis, "farming/machines.yml phải tồn tại");
+
+            YamlConfiguration cropCfg = YamlConfiguration.loadConfiguration(new InputStreamReader(cis, StandardCharsets.UTF_8));
+            YamlConfiguration machCfg = YamlConfiguration.loadConfiguration(new InputStreamReader(mis, StandardCharsets.UTF_8));
+
+            ConfigurationSection cSec = cropCfg.getConfigurationSection("crops");
+            ConfigurationSection gSec = cropCfg.getConfigurationSection("grades");
+            ConfigurationSection fSec = cropCfg.getConfigurationSection("fertilizers");
+            ConfigurationSection sSec = machCfg.getConfigurationSection("sprinklers");
+            assertNotNull(cSec);
+            assertNotNull(gSec);
+            assertNotNull(fSec);
+            assertNotNull(sSec);
+
+            assertEquals(10, cSec.getKeys(false).size(), "Phase 1 phải có đủ 10 giống cây.");
+            assertEquals(5, gSec.getKeys(false).size(), "Phải có đúng 5 bậc chất lượng nông sản.");
+            assertEquals(3, fSec.getKeys(false).size(), "Phải có đúng 3 loại phân bón.");
+            assertEquals(4, sSec.getKeys(false).size(), "Phải có đúng 4 cấp máy tưới.");
+
+            for (String cid : cSec.getKeys(false)) {
+                String seedId = cSec.getString(cid + ".seed-item-id", "");
+                String prodId = cSec.getString(cid + ".produce-item-id", "");
+                assertFalse(OraxenHook.resolveFriendlyName(seedId).contains("_"), "Seed thiếu tên VN: " + seedId);
+                assertFalse(OraxenHook.resolveFriendlyName(prodId).contains("_"), "Produce thiếu tên VN: " + prodId);
+                assertNotEquals(Material.BOOK, OraxenHook.resolveFallbackMaterial(seedId));
+                assertNotEquals(Material.BOOK, OraxenHook.resolveFallbackMaterial(prodId));
+            }
+            for (String sid : List.of("et_sprinkler_wood", "et_sprinkler_copper", "et_sprinkler_crystal", "et_sprinkler_starlight", "et_compost_bin")) {
+                assertFalse(OraxenHook.resolveFriendlyName(sid).contains("_"), "Machine thiếu tên VN: " + sid);
+                assertNotEquals(Material.BOOK, OraxenHook.resolveFallbackMaterial(sid));
+            }
+        }
+
+        long t0 = 1_000_000L;
+        assertEquals(0, FarmingManager.computeStage(t0, t0, 400L, true, 0.0, 0, false));
+        assertEquals(1, FarmingManager.computeStage(t0 + 100_000L, t0, 400L, true, 0.0, 0, false));
+        assertEquals(2, FarmingManager.computeStage(t0 + 200_000L, t0, 400L, true, 0.0, 0, false));
+        assertEquals(3, FarmingManager.computeStage(t0 + 300_000L, t0, 400L, true, 0.0, 0, false));
+        assertEquals(4, FarmingManager.computeStage(t0 + 400_000L, t0, 400L, true, 0.0, 0, false));
+        assertEquals(2, FarmingManager.computeStage(t0, t0, 400L, true, 0.0, 2, true),
+                "Cây regrow sau khi hái không được lùi thấp hơn regrowStage.");
+
+        assertTrue(FarmingManager.isWithinSprinklerRadius(10, 10, 12, 8, 2));
+        assertFalse(FarmingManager.isWithinSprinklerRadius(10, 10, 13, 10, 2));
+        assertTrue(FarmingManager.isValidSoilForWaterGroup(Material.WATER, "AQUATIC"));
+        assertFalse(FarmingManager.isValidSoilForWaterGroup(Material.FARMLAND, "AQUATIC"));
+        assertTrue(FarmingManager.isValidSoilForWaterGroup(Material.FARMLAND, "NORMAL_WATER"));
+        assertTrue(FarmingManager.computeXpForNextLevel(5) > FarmingManager.computeXpForNextLevel(1));
+
+        Random rng = new Random(42L);
+        int highGrades = 0;
+        for (int i = 0; i < 100; i++) {
+            String g = FarmingManager.rollCropGrade(true, true, 0.35, 9, rng);
+            if ("EXCELLENT".equals(g) || "PERFECT".equals(g)) highGrades++;
+        }
+        assertTrue(highGrades >= 40, "Đủ nước + phân Tinh Tú + Lv.9 phải cho nhiều nông sản Cao Cấp/Hoàn Hảo, thực tế=" + highGrades);
+    }
+
+    @Test
+    void ranchingSystemFarmDishesAndLeisureQuests() throws Exception {
+        try (InputStream ris = getClass().getClassLoader().getResourceAsStream("ranching/ranching.yml");
+             InputStream recIs = getClass().getClassLoader().getResourceAsStream("cooking/recipes.yml");
+             InputStream qIs = getClass().getClassLoader().getResourceAsStream("quests.yml")) {
+            assertNotNull(ris, "ranching/ranching.yml phải tồn tại");
+            assertNotNull(recIs);
+            assertNotNull(qIs);
+
+            YamlConfiguration ranchCfg = YamlConfiguration.loadConfiguration(new InputStreamReader(ris, StandardCharsets.UTF_8));
+            YamlConfiguration recCfg = YamlConfiguration.loadConfiguration(new InputStreamReader(recIs, StandardCharsets.UTF_8));
+            YamlConfiguration qCfg = YamlConfiguration.loadConfiguration(new InputStreamReader(qIs, StandardCharsets.UTF_8));
+
+            ConfigurationSection aSec = ranchCfg.getConfigurationSection("animals");
+            ConfigurationSection sSec = ranchCfg.getConfigurationSection("stations");
+            assertNotNull(aSec);
+            assertNotNull(sSec);
+            assertEquals(5, aSec.getKeys(false).size(), "Phải hỗ trợ đúng 5 loài vật nuôi vanilla.");
+            assertEquals(3, sSec.getKeys(false).size(), "Phải có 3 thiết bị chăn nuôi 3D (2 Máng ăn + 1 Máng nước).");
+
+            for (String dishId : List.of("food_cabbage_soup", "food_herb_omelette", "food_farm_steak", "starlight_salad_secret")) {
+                assertTrue(recCfg.contains("recipes." + dishId), "Thiếu công thức Farm-to-Table: " + dishId);
+            }
+            for (String itemId : List.of("et_farm_registry", "et_feeder_wood", "et_feeder_iron", "et_animal_water_trough",
+                    "et_animal_egg", "et_animal_milk", "et_animal_wool",
+                    "et_food_cabbage_soup", "et_food_herb_omelette", "et_food_farm_steak", "et_food_starlight_salad_secret")) {
+                String vn = OraxenHook.resolveFriendlyName(itemId);
+                assertFalse(vn.contains("_"), "Thiếu tên tiếng Việt cho " + itemId);
+            }
+
+            ConfigurationSection farmQuests = qCfg.getConfigurationSection("chapters.leisure_farming.quests");
+            assertNotNull(farmQuests, "Phải có chương LEISURE leisure_farming trong quests.yml.");
+            assertEquals(6, farmQuests.getKeys(false).size(), "Phải có đủ 6 nhiệm vụ LEISURE Farming/Ranching.");
+        }
+
+        // Strict Pet vs Livestock separation
+        for (var animal : List.of(org.bukkit.entity.EntityType.COW, org.bukkit.entity.EntityType.SHEEP,
+                org.bukkit.entity.EntityType.PIG, org.bukkit.entity.EntityType.CHICKEN, org.bukkit.entity.EntityType.RABBIT)) {
+            assertTrue(RanchingManager.isSupportedLivestock(animal));
+        }
+        for (var pet : List.of(org.bukkit.entity.EntityType.ALLAY, org.bukkit.entity.EntityType.WOLF,
+                org.bukkit.entity.EntityType.FOX, org.bukkit.entity.EntityType.BREEZE)) {
+            assertFalse(RanchingManager.isSupportedLivestock(pet), "Không được biến Pet " + pet + " thành gia súc.");
+        }
+
+        // Species feed whitelist
+        assertTrue(RanchingManager.isValidFeedForAnimal(org.bukkit.entity.EntityType.COW, Material.WHEAT));
+        assertFalse(RanchingManager.isValidFeedForAnimal(org.bukkit.entity.EntityType.COW, Material.CARROT));
+        assertTrue(RanchingManager.isValidFeedForAnimal(org.bukkit.entity.EntityType.CHICKEN, Material.WHEAT_SEEDS));
+        assertTrue(RanchingManager.isValidFeedForAnimal(org.bukkit.entity.EntityType.PIG, Material.CARROT));
+
+        // Controlled breeding constraints (fed + watered + off cooldown + below cap)
+        long now = 5_000_000L;
+        assertTrue(RanchingManager.canBreedPair(true, true, true, true, true, true, now, 0L, 0L, 1_500_000L, 6, 16));
+        assertFalse(RanchingManager.canBreedPair(true, true, true, true, false, true, now, 0L, 0L, 1_500_000L, 6, 16));
+        assertFalse(RanchingManager.canBreedPair(true, true, true, true, true, true, now, now - 10_000L, 0L, 1_500_000L, 6, 16));
+        assertFalse(RanchingManager.canBreedPair(true, true, true, true, true, true, now, 0L, 0L, 1_500_000L, 16, 16));
     }
 }

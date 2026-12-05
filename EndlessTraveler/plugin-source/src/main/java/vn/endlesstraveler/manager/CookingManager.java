@@ -1,9 +1,11 @@
 package vn.endlesstraveler.manager;
 
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.title.Title;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
+import org.bukkit.Particle;
 import org.bukkit.Sound;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
@@ -23,6 +25,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.time.Duration;
 import java.time.LocalDate;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
@@ -89,7 +92,46 @@ public class CookingManager {
             String buffId,
             String harvestContainer,
             List<String> ingredients,
-            String hint
+            String hint,
+            boolean hidden
+    ) {}
+
+    public record FishRequirement(
+            String itemId,
+            String minRarity,
+            String minQuality
+    ) {}
+
+    public record HiddenRecipeRule(
+            String recipeId,
+            String resultItemId,
+            String displayName,
+            boolean enabled,
+            int requiredLevel,
+            List<FishRequirement> requiredFish,
+            String requiredRarity,
+            String requiredQuality,
+            List<String> requiredBiomes,
+            List<String> requiredWorlds,
+            String requiredTime,
+            String requiredWeather,
+            String requiredAchievement,
+            boolean hideUntilDiscovered,
+            boolean hideRequirements,
+            String hint,
+            String notifyTitle,
+            String notifyMessage,
+            boolean permanent
+    ) {}
+
+    public record DiscoveryCheckContext(
+            String caughtFishId,
+            String caughtRarity,
+            String caughtQuality,
+            String worldEnv,
+            String biomeKey,
+            boolean isNight,
+            boolean storming
     ) {}
 
     public record QualityTierSpec(
@@ -130,6 +172,12 @@ public class CookingManager {
             boolean spoiled
     ) {}
 
+    public record FarmingHiddenRequirement(
+            int requiredFarmingLevel,
+            String requiredCropId,
+            String minCropGrade
+    ) {}
+
     public record QualityEvaluation(
             double score,
             QualityTierSpec tier,
@@ -162,6 +210,8 @@ public class CookingManager {
 
     private final Map<String, CookingRecipe> recipesById = new LinkedHashMap<>();
     private final Map<String, CookingRecipe> recipesByResult = new LinkedHashMap<>();
+    private final Map<String, HiddenRecipeRule> hiddenRulesById = new LinkedHashMap<>();
+    private final Map<String, FarmingHiddenRequirement> farmingHiddenReqs = new LinkedHashMap<>();
     private final List<QualityTierSpec> qualityTiers = new ArrayList<>();
     private final Map<String, QualityTierSpec> qualityById = new LinkedHashMap<>();
     private final Map<String, FoodBuffSpec> buffsById = new LinkedHashMap<>();
@@ -200,6 +250,7 @@ public class CookingManager {
     private final Map<UUID, PlayerCookingStats> statsCache = new ConcurrentHashMap<>();
     private final Map<UUID, Map<String, ActiveFoodBuff>> activeBuffsCache = new ConcurrentHashMap<>();
     private final Map<UUID, Set<String>> unlockedRecipesCache = new ConcurrentHashMap<>();
+    private final Map<UUID, Set<String>> discoveredRecipesCache = new ConcurrentHashMap<>();
 
     public CookingManager(EndlessTravelerPlugin plugin) {
         this.plugin = plugin;
@@ -216,6 +267,8 @@ public class CookingManager {
         stationItems.clear();
         recipesById.clear();
         recipesByResult.clear();
+        hiddenRulesById.clear();
+        farmingHiddenReqs.clear();
         qualityTiers.clear();
         qualityById.clear();
         buffsById.clear();
@@ -224,8 +277,10 @@ public class CookingManager {
         loadQuality(plugin.getConfigManager().getCookingQuality());
         loadBuffs(plugin.getConfigManager().getCookingBuffs());
         loadRecipes(plugin.getConfigManager().getCookingRecipes());
+        loadHiddenRecipes(plugin.getConfigManager().getCookingHiddenRecipes());
 
-        plugin.getLogger().info("[Cooking] Đã nạp " + recipesById.size() + " công thức nấu ăn, "
+        plugin.getLogger().info("[Cooking] Đã nạp " + recipesById.size() + " công thức nấu ăn ("
+                + hiddenRulesById.size() + " bí mật), "
                 + buffsById.size() + " buff ẩm thực, " + qualityTiers.size() + " bậc chất lượng.");
     }
 
@@ -366,10 +421,100 @@ public class CookingManager {
                     s.getString("buff-id", "").toLowerCase(Locale.ROOT),
                     s.getString("harvest-container", "").toUpperCase(Locale.ROOT),
                     ings,
-                    s.getString("hint", "")
+                    s.getString("hint", ""),
+                    s.getBoolean("hidden", false)
             );
             recipesById.put(recipe.id(), recipe);
             recipesByResult.put(resId, recipe);
+        }
+    }
+
+    private void loadHiddenRecipes(YamlConfiguration cfg) {
+        if (cfg == null) return;
+        ConfigurationSection hSec = cfg.getConfigurationSection("hidden-recipes");
+        if (hSec == null) return;
+        for (String key : hSec.getKeys(false)) {
+            ConfigurationSection s = hSec.getConfigurationSection(key);
+            if (s == null) continue;
+            String rid = s.getString("recipe-id", key).toLowerCase(Locale.ROOT);
+            boolean enabled = s.getBoolean("enabled", true);
+            if (!enabled) continue;
+            if (!recipesById.containsKey(rid)) {
+                plugin.getLogger().warning("[Cooking] Công thức bí mật '" + rid + "' chưa được khai báo trong cooking/recipes.yml!");
+            }
+
+            ConfigurationSection disc = s.getConfigurationSection("discovery");
+            int reqLevel = disc != null ? Math.max(1, disc.getInt("required-level", 1)) : 1;
+            List<FishRequirement> reqFish = new ArrayList<>();
+            if (disc != null) {
+                for (Map<?, ?> rawMap : disc.getMapList("required-fish")) {
+                    Object idObj = rawMap.get("item-id");
+                    String fid = idObj != null ? String.valueOf(idObj).trim().toLowerCase(Locale.ROOT) : "";
+                    if (fid.isEmpty()) continue;
+                    if (plugin.getFishingManager() != null && plugin.getFishingManager().getFish(fid) == null) {
+                        plugin.getLogger().warning("[Cooking] Công thức bí mật '" + rid + "' tham chiếu loài cá không hợp lệ: " + fid);
+                    }
+                    Object mrObj = rawMap.get("min-rarity");
+                    Object mqObj = rawMap.get("min-quality");
+                    String minR = mrObj != null ? String.valueOf(mrObj).trim().toUpperCase(Locale.ROOT) : "";
+                    String minQ = mqObj != null ? String.valueOf(mqObj).trim().toUpperCase(Locale.ROOT) : "NORMAL";
+                    reqFish.add(new FishRequirement(fid, minR, minQ));
+                }
+            }
+            String reqRarity = disc != null ? disc.getString("required-rarity", "").trim().toUpperCase(Locale.ROOT) : "";
+            String reqQuality = disc != null ? disc.getString("required-quality", "").trim().toUpperCase(Locale.ROOT) : "";
+            List<String> reqBiomes = disc != null
+                    ? disc.getStringList("required-biome").stream().map(b -> b.toLowerCase(Locale.ROOT).trim()).filter(b -> !b.isEmpty()).toList()
+                    : List.of();
+            List<String> reqWorlds = disc != null
+                    ? disc.getStringList("required-world").stream().map(w -> w.toUpperCase(Locale.ROOT).trim()).filter(w -> !w.isEmpty()).toList()
+                    : List.of();
+            String reqTime = disc != null ? disc.getString("required-time", "ANY").trim().toUpperCase(Locale.ROOT) : "ANY";
+            String reqWeather = disc != null ? disc.getString("required-weather", "ANY").trim().toUpperCase(Locale.ROOT) : "ANY";
+            String reqAch = disc != null ? disc.getString("required-achievement", "").trim() : "";
+            int reqFarmLvl = disc != null ? Math.max(0, disc.getInt("required-farming-level", 0)) : 0;
+            String reqCrop = disc != null ? disc.getString("required-crop", "").trim().toLowerCase(Locale.ROOT) : "";
+            String minCropGrade = disc != null ? disc.getString("min-crop-grade", "COMMON").trim().toUpperCase(Locale.ROOT) : "COMMON";
+
+            ConfigurationSection vis = s.getConfigurationSection("visibility");
+            boolean hideUntil = vis == null || vis.getBoolean("hide-until-discovered", true);
+            boolean hideReq = vis == null || vis.getBoolean("hide-requirements", true);
+            String hint = vis != null ? vis.getString("hint", "") : "";
+
+            ConfigurationSection notif = s.getConfigurationSection("notification");
+            String title = notif != null ? notif.getString("title", "<aqua><bold>Công Thức Bí Mật!</bold></aqua>")
+                    : "<aqua><bold>Công Thức Bí Mật!</bold></aqua>";
+            String msg = notif != null ? notif.getString("message", "<green>Bạn đã khám phá: " + s.getString("display-name", rid))
+                    : "<green>Bạn đã khám phá: " + s.getString("display-name", rid);
+
+            ConfigurationSection pers = s.getConfigurationSection("persistence");
+            boolean permanent = pers == null || pers.getBoolean("permanent", true);
+
+            HiddenRecipeRule rule = new HiddenRecipeRule(
+                    rid,
+                    s.getString("result-item-id", rid).toLowerCase(Locale.ROOT),
+                    s.getString("display-name", rid),
+                    enabled,
+                    reqLevel,
+                    Collections.unmodifiableList(reqFish),
+                    reqRarity,
+                    reqQuality,
+                    reqBiomes,
+                    reqWorlds,
+                    reqTime,
+                    reqWeather,
+                    reqAch,
+                    hideUntil,
+                    hideReq,
+                    hint,
+                    title,
+                    msg,
+                    permanent
+            );
+            hiddenRulesById.put(rid, rule);
+            if (reqFarmLvl > 0 || !reqCrop.isEmpty()) {
+                farmingHiddenReqs.put(rid, new FarmingHiddenRequirement(reqFarmLvl, reqCrop, minCropGrade));
+            }
         }
     }
 
@@ -418,6 +563,18 @@ public class CookingManager {
             double fishBonus = plugin.getFishingManager().getFishCookingScoreBonus(stack);
             if (Math.abs(fishBonus) > 0.001) return fishBonus;
         }
+        if (plugin.getFarmingManager() != null) {
+            String itemId = plugin.getOraxenHook().getCustomItemId(stack);
+            if (itemId != null && itemId.toLowerCase(Locale.ROOT).startsWith("et_crop_")) {
+                return switch (plugin.getFarmingManager().getCropGrade(stack).toUpperCase(Locale.ROOT)) {
+                    case "PERFECT" -> 12.0;
+                    case "EXCELLENT" -> 8.0;
+                    case "FINE" -> 4.0;
+                    case "WILTED" -> -6.0;
+                    default -> 0.0;
+                };
+            }
+        }
         ItemMeta meta = stack.getItemMeta();
         if (meta != null) {
             Double stored = meta.getPersistentDataContainer().get(keyIngredientQuality, PersistentDataType.DOUBLE);
@@ -443,18 +600,29 @@ public class CookingManager {
 
     /**
      * Finds a recipe matching the station & unordered multiset of provided ingredients.
-     * Order accuracy is scored separately in QualityEvaluation.
+     * Exact-item-ID recipes take precedence over tag-wildcard recipes so secret recipes are never shadowed.
      */
     public CookingRecipe matchRecipe(StationType station, List<CookingInput> inputs) {
         if (inputs == null || inputs.isEmpty()) return null;
+        CookingRecipe best = null;
+        int bestExactCount = -1;
         for (CookingRecipe recipe : recipesById.values()) {
             if (recipe.station() != station) continue;
             if (recipe.ingredients().size() != inputs.size()) continue;
             if (matchesMultiset(inputs, recipe.ingredients())) {
-                return recipe;
+                int exactCount = 0;
+                for (String ing : recipe.ingredients()) {
+                    if (!ing.toLowerCase(Locale.ROOT).startsWith("tag:")) {
+                        exactCount++;
+                    }
+                }
+                if (best == null || exactCount > bestExactCount) {
+                    best = recipe;
+                    bestExactCount = exactCount;
+                }
             }
         }
-        return null;
+        return best;
     }
 
     private boolean matchesMultiset(List<CookingInput> inputs, List<String> reqs) {
@@ -651,9 +819,10 @@ public class CookingManager {
                 plugin.getMessages().sendRaw(player,
                         "<gold><bold>🍲 LÊN CẤP ĐẦU BẾP!</bold></gold> <green>Cooking Level <yellow>"
                                 + oldLevel + " → " + stats.cookingLevel + "</yellow></green> <gold>(+" + levelUpCoins + " Xu)</gold>!");
-                // Notify newly unlocked recipes in Cookbook
+                // Notify newly unlocked recipes in Cookbook (exclude hidden secret recipes unless already discovered)
                 List<String> newlyUnlocked = new ArrayList<>();
                 for (CookingRecipe r : recipesById.values()) {
+                    if (isHiddenRecipe(r.id()) && !isHiddenRecipeDiscovered(player.getUniqueId(), r.id())) continue;
                     if (r.requiredLevel() > oldLevel && r.requiredLevel() <= stats.cookingLevel) {
                         newlyUnlocked.add(r.displayName());
                     }
@@ -662,9 +831,13 @@ public class CookingManager {
                     plugin.getMessages().sendRaw(player,
                             "<aqua>📖 Sổ Tay Nấu Ăn (/et cook) mở khóa công thức mới: " + String.join("<gray>, </gray>", newlyUnlocked));
                 }
+                // Also re-check hidden recipes in case player already caught the required fish earlier!
+                checkHiddenRecipeDiscoveries(player, null);
             }
         }
-        recordRecipeUnlock(player.getUniqueId(), recipe.id());
+        if (!isHiddenRecipe(recipe.id())) {
+            recordRecipeUnlock(player.getUniqueId(), recipe.id());
+        }
         saveStatsAsync(player.getUniqueId(), stats);
         return gained;
     }
@@ -718,6 +891,40 @@ public class CookingManager {
         return stack;
     }
 
+    public String getFoodQualityId(ItemStack item) {
+        if (item != null && item.getItemMeta() != null) {
+            String q = item.getItemMeta().getPersistentDataContainer().get(keyFoodQuality, PersistentDataType.STRING);
+            if (q != null && qualityById.containsKey(q.toUpperCase(Locale.ROOT))) {
+                return q.toUpperCase(Locale.ROOT);
+            }
+        }
+        return "NORMAL";
+    }
+
+    public String getFoodBuffId(ItemStack item, String itemId) {
+        if (item != null && item.getItemMeta() != null) {
+            String b = item.getItemMeta().getPersistentDataContainer().get(keyFoodBuffId, PersistentDataType.STRING);
+            if (b != null && !b.isBlank()) return b.toLowerCase(Locale.ROOT);
+        }
+        if (itemId != null) {
+            CookingRecipe r = recipesByResult.get(itemId.toLowerCase(Locale.ROOT));
+            if (r != null && !r.buffId().isEmpty()) return r.buffId();
+        }
+        return "";
+    }
+
+    public String getFoodRecipeId(ItemStack item, String itemId) {
+        if (item != null && item.getItemMeta() != null) {
+            String rid = item.getItemMeta().getPersistentDataContainer().get(keyFoodRecipeId, PersistentDataType.STRING);
+            if (rid != null && !rid.isBlank()) return rid.toLowerCase(Locale.ROOT);
+        }
+        if (itemId != null) {
+            CookingRecipe r = recipesByResult.get(itemId.toLowerCase(Locale.ROOT));
+            if (r != null) return r.id();
+        }
+        return "";
+    }
+
     public void handleConsume(PlayerItemConsumeEvent event) {
         Player player = event.getPlayer();
         ItemStack item = event.getItem();
@@ -725,35 +932,40 @@ public class CookingManager {
         plugin.getQuestManager().handleProgress(player, QuestType.CONSUME_ITEM, id, 1);
         if (id == null) return;
 
-        ItemMeta meta = item.getItemMeta();
-        String qualityId = "NORMAL";
-        String buffId = null;
-        if (meta != null) {
-            PersistentDataContainer pdc = meta.getPersistentDataContainer();
-            String q = pdc.get(keyFoodQuality, PersistentDataType.STRING);
-            if (q != null && qualityById.containsKey(q.toUpperCase(Locale.ROOT))) {
-                qualityId = q.toUpperCase(Locale.ROOT);
-            }
-            buffId = pdc.get(keyFoodBuffId, PersistentDataType.STRING);
-        }
-        if (buffId == null || buffId.isEmpty()) {
-            CookingRecipe r = recipesByResult.get(id.toLowerCase(Locale.ROOT));
-            if (r != null && !r.buffId().isEmpty()) {
-                buffId = r.buffId();
-            }
-        }
-        if (buffId == null || buffId.isEmpty()) return;
+        String qualityId = getFoodQualityId(item);
+        String buffId = getFoodBuffId(item, id);
+        activateFoodBuffForPlayer(player, buffId, qualityId, false);
+    }
 
-        FoodBuffSpec buff = buffsById.get(buffId.toLowerCase(Locale.ROOT));
-        if (buff == null) return;
+    public boolean applyFeastServingBuff(Player player, String itemId, String buffId, String qualityId) {
+        if (player == null) return false;
+        if (itemId != null && !itemId.isBlank()) {
+            plugin.getQuestManager().handleProgress(player, QuestType.CONSUME_ITEM, itemId, 1);
+        }
+        String resolvedBuff = (buffId != null && !buffId.isBlank()) ? buffId : getFoodBuffId(null, itemId);
+        return activateFoodBuffForPlayer(player, resolvedBuff, qualityId, true);
+    }
 
-        QualityTierSpec qTier = qualityById.getOrDefault(qualityId,
+    private boolean activateFoodBuffForPlayer(Player player, String buffId, String qualityId, boolean addBaseServingHunger) {
+        QualityTierSpec qTier = qualityById.getOrDefault(
+                qualityId != null ? qualityId.toUpperCase(Locale.ROOT) : "NORMAL",
                 new QualityTierSpec("NORMAL", 45, "<white>Thường</white>", "<white>", 1.0, 1.0, 1, 1.0));
+
+        if (addBaseServingHunger) {
+            int baseHunger = "BURNT".equals(qTier.id()) ? 2 : 5;
+            int totalAdd = baseHunger + Math.max(0, qTier.foodBonus());
+            player.setFoodLevel(Math.min(20, player.getFoodLevel() + totalAdd));
+            player.setSaturation(Math.min(player.getFoodLevel(), player.getSaturation() + Math.max(1.0f, totalAdd * 0.65f)));
+        }
+
+        if (buffId == null || buffId.isEmpty()) return addBaseServingHunger;
+        FoodBuffSpec buff = buffsById.get(buffId.toLowerCase(Locale.ROOT));
+        if (buff == null) return addBaseServingHunger;
 
         if ("BURNT".equals(qTier.id()) || qTier.buffDurationMultiplier() <= 0.0) {
             // Never poison or harm player for burnt food (per spec 4.6)
             plugin.getMessages().sendRaw(player, "<gray>Món ăn hơi khét nên không mang lại hiệu ứng buff.");
-            return;
+            return true;
         }
 
         double chefMult = (plugin.getCrownManager() != null && plugin.getCrownManager().hasChefHat(player))
@@ -762,7 +974,7 @@ public class CookingManager {
                 (int) Math.round(buff.durationSeconds() * qTier.buffDurationMultiplier() * chefMult));
         double powerMult = qTier.buffPowerMultiplier();
 
-        if (qTier.foodBonus() > 0) {
+        if (!addBaseServingHunger && qTier.foodBonus() > 0) {
             player.setFoodLevel(Math.min(20, player.getFoodLevel() + qTier.foodBonus()));
             player.setSaturation(Math.min(player.getFoodLevel(), player.getSaturation() + qTier.foodBonus() * 0.6f));
         }
@@ -778,6 +990,7 @@ public class CookingManager {
         plugin.getMessages().sendRaw(player,
                 "<green>🍽 Đã kích hoạt buff <gold>" + buff.displayName() + "</gold> <dark_gray>["
                         + formatBuffGroup(buff.group()) + " · " + formatDuration(effDurSec) + "]</dark_gray>!");
+        return true;
     }
 
     private void applyBuffEffects(Player player, FoodBuffSpec buff, QualityTierSpec qTier, double powerMult, int effDurSec) {
@@ -872,9 +1085,258 @@ public class CookingManager {
         return unlockedRecipesCache.computeIfAbsent(uuid, this::loadUnlockedRecipesFromDb);
     }
 
+    public Set<String> getDiscoveredHiddenRecipeIds(UUID uuid) {
+        return discoveredRecipesCache.computeIfAbsent(uuid, this::loadDiscoveredRecipesFromDb);
+    }
+
+    public boolean isHiddenRecipe(String recipeId) {
+        if (recipeId == null) return false;
+        String low = recipeId.toLowerCase(Locale.ROOT);
+        if (hiddenRulesById.containsKey(low)) return true;
+        CookingRecipe r = recipesById.get(low);
+        return r != null && r.hidden();
+    }
+
+    public boolean isHiddenRecipeDiscovered(UUID uuid, String recipeId) {
+        if (uuid == null || recipeId == null) return false;
+        return getDiscoveredHiddenRecipeIds(uuid).contains(recipeId.toLowerCase(Locale.ROOT));
+    }
+
     public boolean isRecipeUnlockedForPlayer(UUID uuid, CookingRecipe recipe) {
+        if (recipe == null) return false;
+        if (recipe.hidden() || isHiddenRecipe(recipe.id())) {
+            return isHiddenRecipeDiscovered(uuid, recipe.id());
+        }
         PlayerCookingStats stats = getStats(uuid);
         return stats.cookingLevel >= recipe.requiredLevel() || getUnlockedRecipeIds(uuid).contains(recipe.id());
+    }
+
+    /**
+     * Evaluates whether ALL configured AND conditions for a hidden recipe are satisfied.
+     * Pure static method — zero side effects and unit-testable.
+     */
+    public static boolean evaluateHiddenRule(HiddenRecipeRule rule, int cookingLevel,
+                                             Map<String, FishingManager.CodexEntry> codex,
+                                             DiscoveryCheckContext ctx,
+                                             Set<String> completedQuestsOrAchievements) {
+        if (rule == null || !rule.enabled()) return false;
+        if (cookingLevel < rule.requiredLevel()) return false;
+
+        Map<String, FishingManager.CodexEntry> safeCodex = codex != null ? codex : Map.of();
+
+        // 1. Required specific fish (satisfied via valid Codex catch history OR current catch event)
+        for (FishRequirement req : rule.requiredFish()) {
+            String targetId = req.itemId().toLowerCase(Locale.ROOT);
+            int minQ = FishingManager.qualityRank(req.minQuality());
+            int minR = FishingManager.rarityRank(req.minRarity());
+
+            boolean metByHistory = false;
+            FishingManager.CodexEntry entry = safeCodex.get(targetId);
+            if (entry != null) {
+                int bestQ = FishingManager.qualityRank(entry.bestQuality());
+                if (bestQ >= minQ) {
+                    metByHistory = true;
+                }
+            }
+
+            boolean metByCurrent = false;
+            if (ctx != null && targetId.equalsIgnoreCase(ctx.caughtFishId())) {
+                int curQ = FishingManager.qualityRank(ctx.caughtQuality());
+                int curR = FishingManager.rarityRank(ctx.caughtRarity());
+                if (curQ >= minQ && curR >= minR) {
+                    metByCurrent = true;
+                }
+            }
+
+            if (!metByHistory && !metByCurrent) return false;
+        }
+
+        // 2. General rarity requirement (any valid caught fish or current event)
+        if (!rule.requiredRarity().isEmpty()) {
+            int reqR = FishingManager.rarityRank(rule.requiredRarity());
+            boolean ok = false;
+            if (ctx != null && FishingManager.rarityRank(ctx.caughtRarity()) >= reqR) {
+                ok = true;
+            }
+            if (!ok) return false;
+        }
+
+        // 3. General quality requirement
+        if (!rule.requiredQuality().isEmpty()) {
+            int reqQ = FishingManager.qualityRank(rule.requiredQuality());
+            boolean ok = ctx != null && FishingManager.qualityRank(ctx.caughtQuality()) >= reqQ;
+            if (!ok) {
+                for (FishingManager.CodexEntry e : safeCodex.values()) {
+                    if (FishingManager.qualityRank(e.bestQuality()) >= reqQ) {
+                        ok = true;
+                        break;
+                    }
+                }
+            }
+            if (!ok) return false;
+        }
+
+        // 4. Contextual catch conditions (world / biome / time / weather) when specified
+        if (!rule.requiredWorlds().isEmpty()) {
+            if (ctx == null || ctx.worldEnv() == null || !rule.requiredWorlds().contains(ctx.worldEnv().toUpperCase(Locale.ROOT))) {
+                return false;
+            }
+        }
+        if (!rule.requiredBiomes().isEmpty()) {
+            if (ctx == null || ctx.biomeKey() == null) return false;
+            String bLow = ctx.biomeKey().toLowerCase(Locale.ROOT);
+            boolean biomeOk = false;
+            for (String reqB : rule.requiredBiomes()) {
+                if (bLow.contains(reqB.toLowerCase(Locale.ROOT))) {
+                    biomeOk = true;
+                    break;
+                }
+            }
+            if (!biomeOk) return false;
+        }
+        if ("NIGHT".equalsIgnoreCase(rule.requiredTime())) {
+            if (ctx == null || !ctx.isNight()) return false;
+        } else if ("DAY".equalsIgnoreCase(rule.requiredTime())) {
+            if (ctx == null || ctx.isNight()) return false;
+        }
+        if ("RAIN".equalsIgnoreCase(rule.requiredWeather()) || "STORM".equalsIgnoreCase(rule.requiredWeather())) {
+            if (ctx == null || !ctx.storming()) return false;
+        }
+        if (!rule.requiredAchievement().isEmpty()) {
+            if (completedQuestsOrAchievements == null || !completedQuestsOrAchievements.contains(rule.requiredAchievement())) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /**
+     * Checks all enabled hidden recipes for a player without consuming any fish items.
+     */
+    public List<HiddenRecipeRule> checkHiddenRecipeDiscoveries(Player player, DiscoveryCheckContext ctx) {
+        if (player == null || hiddenRulesById.isEmpty()) return List.of();
+        UUID uuid = player.getUniqueId();
+        int level = getStats(uuid).cookingLevel;
+        Map<String, FishingManager.CodexEntry> codex = plugin.getFishingManager() != null
+                ? plugin.getFishingManager().getCodex(uuid)
+                : Map.of();
+        PlayerProfile profile = plugin.getDatabaseManager().getOrLoad(uuid, player.getName());
+        Set<String> completed = profile != null ? profile.getCompletedQuests() : Set.of();
+
+        List<HiddenRecipeRule> newlyDiscovered = new ArrayList<>();
+        for (HiddenRecipeRule rule : hiddenRulesById.values()) {
+            if (!rule.enabled()) continue;
+            if (farmingHiddenReqs.containsKey(rule.recipeId())) continue;
+            if (isHiddenRecipeDiscovered(uuid, rule.recipeId())) continue;
+            if (!evaluateHiddenRule(rule, level, codex, ctx, completed)) continue;
+
+            String source = ctx != null && ctx.caughtFishId() != null ? ctx.caughtFishId() : "cooking_level_up";
+            if (grantHiddenRecipeDiscovery(uuid, rule.recipeId(), source)) {
+                newlyDiscovered.add(rule);
+                player.playSound(player.getLocation(), Sound.UI_TOAST_CHALLENGE_COMPLETE, 0.9f, 1.35f);
+                player.getWorld().spawnParticle(Particle.ENCHANT, player.getLocation().add(0, 1.2, 0), 22, 0.45, 0.4, 0.45, 0.15);
+                player.showTitle(Title.title(
+                        plugin.getMessages().parse(rule.notifyTitle()),
+                        plugin.getMessages().parse("<yellow>" + rule.displayName() + "</yellow>"),
+                        Title.Times.times(Duration.ofMillis(250), Duration.ofMillis(2600), Duration.ofMillis(500))
+                ));
+                plugin.getMessages().sendRaw(player, rule.notifyMessage());
+            }
+        }
+        return newlyDiscovered;
+    }
+
+    public static int cropGradeRank(String grade) {
+        if (grade == null) return 1;
+        return switch (grade.toUpperCase(Locale.ROOT)) {
+            case "WILTED" -> 0;
+            case "COMMON" -> 1;
+            case "FINE" -> 2;
+            case "EXCELLENT" -> 3;
+            case "PERFECT" -> 4;
+            default -> 1;
+        };
+    }
+
+    public List<HiddenRecipeRule> checkFarmingHiddenDiscovery(Player player, String cropProduceId, String cropGrade, int farmingLevel) {
+        if (player == null || farmingHiddenReqs.isEmpty()) return List.of();
+        UUID uuid = player.getUniqueId();
+        int cookLevel = getStats(uuid).cookingLevel;
+        List<HiddenRecipeRule> unlocked = new ArrayList<>();
+        for (Map.Entry<String, FarmingHiddenRequirement> e : farmingHiddenReqs.entrySet()) {
+            HiddenRecipeRule rule = hiddenRulesById.get(e.getKey());
+            FarmingHiddenRequirement req = e.getValue();
+            if (rule == null || !rule.enabled()) continue;
+            if (isHiddenRecipeDiscovered(uuid, rule.recipeId())) continue;
+            if (cookLevel < rule.requiredLevel()) continue;
+            if (farmingLevel < req.requiredFarmingLevel()) continue;
+            if (!req.requiredCropId().isEmpty() && !req.requiredCropId().equalsIgnoreCase(cropProduceId)) continue;
+            if (cropGradeRank(cropGrade) < cropGradeRank(req.minCropGrade())) continue;
+
+            if (grantHiddenRecipeDiscovery(uuid, rule.recipeId(), "farm:" + cropProduceId)) {
+                unlocked.add(rule);
+                player.playSound(player.getLocation(), Sound.UI_TOAST_CHALLENGE_COMPLETE, 0.9f, 1.35f);
+                player.getWorld().spawnParticle(Particle.ENCHANT, player.getLocation().add(0, 1.2, 0), 22, 0.45, 0.4, 0.45, 0.15);
+                player.showTitle(Title.title(
+                        plugin.getMessages().parse(rule.notifyTitle()),
+                        plugin.getMessages().parse("<yellow>" + rule.displayName() + "</yellow>"),
+                        Title.Times.times(Duration.ofMillis(250), Duration.ofMillis(2600), Duration.ofMillis(500))
+                ));
+                plugin.getMessages().sendRaw(player, rule.notifyMessage());
+            }
+        }
+        return unlocked;
+    }
+
+    public boolean grantHiddenRecipeDiscovery(UUID uuid, String recipeId, String source) {
+        if (uuid == null || recipeId == null || recipeId.isBlank()) return false;
+        String lowId = recipeId.toLowerCase(Locale.ROOT);
+        Set<String> set = getDiscoveredHiddenRecipeIds(uuid);
+        if (!set.add(lowId)) return false;
+
+        long now = System.currentTimeMillis();
+        String safeSource = source != null ? source : "";
+        Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> {
+            Connection conn = plugin.getDatabaseManager().getConnection();
+            if (conn == null) return;
+            try (PreparedStatement ps = conn.prepareStatement(
+                    "INSERT OR IGNORE INTO discovered_recipes (player_uuid, recipe_id, discovered_at, discovery_source) VALUES (?, ?, ?, ?)")) {
+                ps.setString(1, uuid.toString());
+                ps.setString(2, lowId);
+                ps.setLong(3, now);
+                ps.setString(4, safeSource);
+                ps.executeUpdate();
+            } catch (SQLException e) {
+                plugin.getLogger().warning("[Cooking] Lỗi lưu discovered_recipes: " + e.getMessage());
+            }
+        });
+        return true;
+    }
+
+    public boolean resetHiddenRecipeDiscovery(UUID uuid, String recipeId) {
+        if (uuid == null || recipeId == null || recipeId.isBlank()) return false;
+        String lowId = recipeId.toLowerCase(Locale.ROOT);
+        boolean removed = getDiscoveredHiddenRecipeIds(uuid).remove(lowId);
+        Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> {
+            Connection conn = plugin.getDatabaseManager().getConnection();
+            if (conn == null) return;
+            try (PreparedStatement ps = conn.prepareStatement(
+                    "DELETE FROM discovered_recipes WHERE player_uuid = ? AND recipe_id = ?")) {
+                ps.setString(1, uuid.toString());
+                ps.setString(2, lowId);
+                ps.executeUpdate();
+            } catch (SQLException ignored) {
+            }
+        });
+        return removed;
+    }
+
+    public HiddenRecipeRule getHiddenRule(String recipeId) {
+        return recipeId == null ? null : hiddenRulesById.get(recipeId.toLowerCase(Locale.ROOT));
+    }
+
+    public Map<String, HiddenRecipeRule> getAllHiddenRules() {
+        return Collections.unmodifiableMap(hiddenRulesById);
     }
 
     private void recordRecipeUnlock(UUID uuid, String recipeId) {
@@ -1042,10 +1504,27 @@ public class CookingManager {
         return set;
     }
 
+    private Set<String> loadDiscoveredRecipesFromDb(UUID uuid) {
+        Set<String> set = ConcurrentHashMap.newKeySet();
+        Connection conn = plugin.getDatabaseManager().getConnection();
+        if (conn == null) return set;
+        try (PreparedStatement ps = conn.prepareStatement("SELECT recipe_id FROM discovered_recipes WHERE player_uuid = ?")) {
+            ps.setString(1, uuid.toString());
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    set.add(rs.getString("recipe_id").toLowerCase(Locale.ROOT));
+                }
+            }
+        } catch (SQLException ignored) {
+        }
+        return set;
+    }
+
     public void cleanup(UUID uuid) {
         statsCache.remove(uuid);
         activeBuffsCache.remove(uuid);
         unlockedRecipesCache.remove(uuid);
+        discoveredRecipesCache.remove(uuid);
     }
 
     // =========================================================================

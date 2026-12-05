@@ -15,7 +15,7 @@ import java.util.*;
  * Toàn bộ thao tác chế biến thực hiện trực tiếp tại Trạm Nấu đặt trong thế giới (Nồi Nấu / Vỉ Nướng / Thớt Sơ Chế).
  */
 public class CookingGui {
-    private static final List<String> TABS = List.of("ALL", "COOKING_POT", "GRILL", "CUTTING_BOARD");
+    private static final List<String> TABS = List.of("ALL", "COOKING_POT", "GRILL", "CUTTING_BOARD", "HIDDEN");
 
     public static void open(EndlessTravelerPlugin plugin, Player player) {
         open(plugin, player, "ALL");
@@ -30,10 +30,10 @@ public class CookingGui {
                 "<green><bold>📖 Sổ Tay Nấu Ăn</bold></green> <dark_gray>(Lv." + stats.cookingLevel + ")</dark_gray>");
         menu.fillBorder(plugin, Material.LIME_STAINED_GLASS_PANE);
 
-        // Top tabs: slots 1, 2, 3, 4
-        int[] tabSlots = {1, 2, 3, 4};
-        Material[] tabMats = {Material.BOOK, Material.CAULDRON, Material.CAMPFIRE, Material.OAK_PRESSURE_PLATE};
-        String[] tabNames = {"Tất Cả Công Thức", "Nồi Nấu (Súp/Hầm)", "Vỉ Nướng (Nướng/Chiên)", "Thớt Sơ Chế"};
+        // Top tabs: slots 1, 2, 3, 4, 5
+        int[] tabSlots = {1, 2, 3, 4, 5};
+        Material[] tabMats = {Material.BOOK, Material.CAULDRON, Material.CAMPFIRE, Material.OAK_PRESSURE_PLATE, Material.NETHER_STAR};
+        String[] tabNames = {"Tất Cả Công Thức", "Nồi Nấu (Súp/Hầm)", "Vỉ Nướng (Nướng/Chiên)", "Thớt Sơ Chế", "Công Thức Bí Mật"};
         for (int i = 0; i < TABS.size(); i++) {
             String t = TABS.get(i);
             boolean active = t.equalsIgnoreCase(tab);
@@ -46,7 +46,7 @@ public class CookingGui {
                     });
         }
 
-        // Slot 6: Cooking Level & Active Buffs card
+        // Slot 7: Cooking Level & Active Buffs card
         List<String> statLore = new ArrayList<>();
         statLore.add("<gray>• Cấp Đầu Bếp: <gold>Lv." + stats.cookingLevel + " / " + cm.getMaxCookingLevel() + "</gold>");
         if (stats.cookingLevel < cm.getMaxCookingLevel()) {
@@ -56,6 +56,8 @@ public class CookingGui {
         }
         statLore.add("<gray>• Tổng món đã nấu: <green>" + stats.totalCooked + "</green>");
         statLore.add("<gray>• Tuyệt Phẩm (Legendary): <gold>" + stats.legendaryDishes + "</gold>");
+        statLore.add("<gray>• Bí Mật Đã Khám Phá: <light_purple>" + cm.getDiscoveredHiddenRecipeIds(player.getUniqueId()).size()
+                + " / " + cm.getAllHiddenRules().size() + "</light_purple>");
         statLore.add("");
         statLore.add("<yellow>✦ Buff Ẩm Thực Đang Kích Hoạt:</yellow>");
         long now = System.currentTimeMillis();
@@ -72,11 +74,11 @@ public class CookingGui {
         if (activeCount == 0) {
             statLore.add("  <dark_gray>Chưa có buff món ăn nào đang chạy.</dark_gray>");
         }
-        menu.setItem(6, MenuHolder.makeIcon(plugin, Material.EXPERIENCE_BOTTLE,
+        menu.setItem(7, MenuHolder.makeIcon(plugin, Material.EXPERIENCE_BOTTLE,
                 "<gold><bold>👨‍🍳 Hồ Sơ Đầu Bếp</bold></gold>", statLore, true), null);
 
-        // Slot 7: Station How-To Guide
-        menu.setItem(7, MenuHolder.makeIcon(plugin, Material.KNOWLEDGE_BOOK,
+        // Slot 8: Station How-To Guide
+        menu.setItem(8, MenuHolder.makeIcon(plugin, Material.KNOWLEDGE_BOOK,
                 "<aqua><bold>🔥 Hướng Dẫn Trạm Nấu Thế Giới</bold></aqua>",
                 List.of(
                         "<gold>1. Thớt Sơ Chế:</gold> <gray>Đặt xuống → thả cá/rau → dùng <yellow>Dao Bếp</yellow> cắt.</gray>",
@@ -99,16 +101,27 @@ public class CookingGui {
 
         List<CookingRecipe> list = new ArrayList<>();
         for (CookingRecipe r : cm.getAllRecipes()) {
-            if (!"ALL".equalsIgnoreCase(tab) && !r.station().name().equalsIgnoreCase(tab)) continue;
+            boolean isHidden = cm.isHiddenRecipe(r.id());
+            if ("HIDDEN".equalsIgnoreCase(tab)) {
+                if (!isHidden) continue;
+            } else if (!"ALL".equalsIgnoreCase(tab)) {
+                if (!r.station().name().equalsIgnoreCase(tab)) continue;
+            }
             list.add(r);
         }
-        list.sort(Comparator.comparingInt(CookingRecipe::requiredLevel).thenComparing(CookingRecipe::id));
+        list.sort(Comparator.comparing((CookingRecipe r) -> cm.isHiddenRecipe(r.id()))
+                .thenComparingInt(CookingRecipe::requiredLevel)
+                .thenComparing(CookingRecipe::id));
 
         for (int i = 0; i < list.size() && i < innerSlots.length; i++) {
             CookingRecipe r = list.get(i);
+            boolean isHidden = cm.isHiddenRecipe(r.id());
             boolean unlocked = cm.isRecipeUnlockedForPlayer(player.getUniqueId(), r);
             if (unlocked) {
                 List<String> lore = new ArrayList<>();
+                if (isHidden) {
+                    lore.add("<light_purple><bold>✦ CÔNG THỨC BÍ MẬT ĐÃ KHÁM PHÁ</bold></light_purple>");
+                }
                 lore.add("<gray>• Trạm: <gold>" + r.station().displayName() + "</gold> <dark_gray>·</dark_gray> <gray>Yêu cầu: <yellow>Lv." + r.requiredLevel() + "</yellow>");
                 if (r.station() != StationType.CUTTING_BOARD) {
                     lore.add("<gray>• Nhiệt chuẩn: " + r.heat().displayName()
@@ -141,7 +154,27 @@ public class CookingGui {
                 lore.add("<dark_gray>+" + r.cookingXp() + " Cooking XP · Chất lượng dựa trên kỹ thuật nấu</dark_gray>");
 
                 ItemStack icon = plugin.getOraxenHook().createGuiIcon(r.resultItemId(), Material.MUSHROOM_STEW);
-                menu.setItem(innerSlots[i], MenuHolder.makeIcon(plugin, icon, r.displayName(), lore, r.requiredLevel() >= 8), null);
+                menu.setItem(innerSlots[i], MenuHolder.makeIcon(plugin, icon, r.displayName(), lore, isHidden || r.requiredLevel() >= 8), null);
+            } else if (isHidden) {
+                HiddenRecipeRule rule = cm.getHiddenRule(r.id());
+                List<String> lore = new ArrayList<>();
+                lore.add("<light_purple>🔒 Công Thức Bí Mật — Chưa Khám Phá</light_purple>");
+                if (rule != null && !rule.hideRequirements()) {
+                    lore.add("<gray>• Yêu cầu Đầu Bếp: <yellow>Lv." + rule.requiredLevel() + "</yellow>");
+                } else {
+                    lore.add(stats.cookingLevel >= r.requiredLevel()
+                            ? "<green>✔ Đã đạt ngưỡng tay nghề Đầu Bếp</green>"
+                            : "<gray>• Cần nâng cao <yellow>Cấp Đầu Bếp</yellow> và khám phá đại dương</gray>");
+                }
+                lore.add("");
+                if (rule != null && !rule.hint().isEmpty()) {
+                    lore.add("<aqua>✦ Manh mối:</aqua>");
+                    lore.add("<gray><italic>\"" + rule.hint() + "\"</italic></gray>");
+                }
+                lore.add("");
+                lore.add("<dark_gray>Nguyên liệu & cách chế biến được giữ bí mật cho đến khi khám phá!</dark_gray>");
+                menu.setItem(innerSlots[i], MenuHolder.makeIcon(plugin, Material.NETHER_STAR,
+                        "<dark_purple><bold>??? — Công Thức Bí Mật</bold></dark_purple>", lore, false), null);
             } else {
                 List<String> lore = new ArrayList<>();
                 lore.add("<red>🔒 Mở khóa ở Cooking Level " + r.requiredLevel() + "</red>");

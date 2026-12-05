@@ -13,5 +13,10 @@ public enum QuestType {
     COOK_DISH,
     DISCOVER_BIOME,
     KILL_WORLD_BOSS,
-    UPGRADE_PET
+    UPGRADE_PET,
+    FARM_PLANT,
+    FARM_HARVEST,
+    FARM_MACHINE,
+    RANCH_FEEDER,
+    RANCH_BREED
 }

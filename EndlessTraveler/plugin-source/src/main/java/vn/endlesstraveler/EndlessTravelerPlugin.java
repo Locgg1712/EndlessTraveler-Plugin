@@ -34,8 +34,12 @@ public class EndlessTravelerPlugin extends JavaPlugin {
     private SpellManager spellManager;
     private CombatManager combatManager;
     private FishingManager fishingManager;
+    private FishTrophyManager fishTrophyManager;
     private CookingManager cookingManager;
     private CookingStationManager cookingStationManager;
+    private FeastDisplayManager feastDisplayManager;
+    private FarmingManager farmingManager;
+    private RanchingManager ranchingManager;
     private SurvivalManager survivalManager;
     private RegionTitleManager regionTitleManager;
     private WorldBossManager worldBossManager;
@@ -70,8 +74,12 @@ public class EndlessTravelerPlugin extends JavaPlugin {
         this.spellManager = new SpellManager(this);
         this.combatManager = new CombatManager(this);
         this.fishingManager = new FishingManager(this);
+        this.fishTrophyManager = new FishTrophyManager(this);
         this.cookingManager = new CookingManager(this);
         this.cookingStationManager = new CookingStationManager(this);
+        this.feastDisplayManager = new FeastDisplayManager(this);
+        this.farmingManager = new FarmingManager(this);
+        this.ranchingManager = new RanchingManager(this);
         this.survivalManager = new SurvivalManager(this);
         this.regionTitleManager = new RegionTitleManager(this);
         this.worldBossManager = new WorldBossManager(this);
@@ -102,6 +110,10 @@ public class EndlessTravelerPlugin extends JavaPlugin {
         pm.registerEvents(recipeManager, this);
         pm.registerEvents(crownManager, this);
         pm.registerEvents(cookingStationManager, this);
+        pm.registerEvents(fishTrophyManager, this);
+        pm.registerEvents(feastDisplayManager, this);
+        pm.registerEvents(farmingManager, this);
+        pm.registerEvents(ranchingManager, this);
         pm.registerEvents(new CustomItemProtectionListener(this), this);
         pm.registerEvents(new CustomEnchantListener(this), this);
         pm.registerEvents(endDragonFixManager, this);
@@ -140,6 +152,10 @@ public class EndlessTravelerPlugin extends JavaPlugin {
         if (originManager != null) originManager.shutdown();
         if (endDragonFixManager != null) endDragonFixManager.shutdown();
         if (fishingManager != null) fishingManager.shutdown();
+        if (fishTrophyManager != null) fishTrophyManager.shutdown();
+        if (feastDisplayManager != null) feastDisplayManager.shutdown();
+        if (farmingManager != null) farmingManager.shutdown();
+        if (ranchingManager != null) ranchingManager.shutdown();
         if (cookingStationManager != null) cookingStationManager.shutdown();
         if (recipeManager != null) recipeManager.clearRegistered();
         if (databaseManager != null) {
@@ -154,7 +170,16 @@ public class EndlessTravelerPlugin extends JavaPlugin {
         achievementManager.reload();
         bossVisualManager.reload();
         if (fishingManager != null) fishingManager.reload();
+        if (fishTrophyManager != null) fishTrophyManager.reload();
         if (cookingManager != null) cookingManager.reload();
+        if (farmingManager != null) {
+            farmingManager.reload();
+            farmingManager.restartTask();
+        }
+        if (ranchingManager != null) {
+            ranchingManager.reload();
+            ranchingManager.restartTask();
+        }
         shopManager.reload();
         spellManager.restartTask();
         worldBossManager.restartTimer();
@@ -179,8 +204,12 @@ public class EndlessTravelerPlugin extends JavaPlugin {
     public SpellManager getSpellManager() { return spellManager; }
     public CombatManager getCombatManager() { return combatManager; }
     public FishingManager getFishingManager() { return fishingManager; }
+    public FishTrophyManager getFishTrophyManager() { return fishTrophyManager; }
     public CookingManager getCookingManager() { return cookingManager; }
     public CookingStationManager getCookingStationManager() { return cookingStationManager; }
+    public FeastDisplayManager getFeastDisplayManager() { return feastDisplayManager; }
+    public FarmingManager getFarmingManager() { return farmingManager; }
+    public RanchingManager getRanchingManager() { return ranchingManager; }
     public SurvivalManager getSurvivalManager() { return survivalManager; }
     public RegionTitleManager getRegionTitleManager() { return regionTitleManager; }
     public WorldBossManager getWorldBossManager() { return worldBossManager; }

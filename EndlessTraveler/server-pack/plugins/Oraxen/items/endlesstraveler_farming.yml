@@ -1,0 +1,710 @@
+# ==============================================================================
+# EndlessTraveler v2.4.0 - Farming Core Oraxen Items (Phase 1)
+# 10 Hạt Giống + 10 Nông Sản (2 Cây Quý 3D) + 3 Phân Bón + 5 Máy 3D + 50 Giai Đoạn Cây 3D
+# ==============================================================================
+
+# ==================== 10 HẠT GIỐNG NÔNG TRẠI ====================
+et_seed_eggplant:
+  displayname: "<light_purple><bold>Hạt Giống Cà Tím</bold></light_purple>"
+  material: WHEAT_SEEDS
+  lore:
+    - "<gray>Yêu cầu: <yellow>Farming Lv.1</yellow> · Đất cày ẩm (<aqua>NORMAL_WATER</aqua>)"
+    - "<gray>Chuột phải lên đất cày để gieo trồng qua 5 giai đoạn 3D."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/farming/seed_eggplant.png
+
+et_seed_cabbage:
+  displayname: "<green><bold>Hạt Giống Bắp Cải</bold></green>"
+  material: WHEAT_SEEDS
+  lore:
+    - "<gray>Yêu cầu: <yellow>Farming Lv.1</yellow> · Đất cày ẩm (<aqua>NORMAL_WATER</aqua>)"
+    - "<gray>Giống rau dễ trồng, thích hợp chế biến Súp Bắp Cải Đồng Quê."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/farming/seed_cabbage.png
+
+et_seed_bell_pepper:
+  displayname: "<red><bold>Hạt Giống Ớt Chuông</bold></red>"
+  material: WHEAT_SEEDS
+  lore:
+    - "<gray>Yêu cầu: <yellow>Farming Lv.2</yellow> · Đất cày ẩm (<aqua>NORMAL_WATER</aqua>)"
+    - "<gray>Ra quả đỏ & vàng rực rỡ ở giai đoạn chín."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/farming/seed_bell_pepper.png
+
+et_seed_cauliflower:
+  displayname: "<white><bold>Hạt Giống Súp Lơ</bold></white>"
+  material: WHEAT_SEEDS
+  lore:
+    - "<gray>Yêu cầu: <yellow>Farming Lv.2</yellow> · Cần nhiều nước (<blue>HIGH_WATER</blue>)"
+    - "<gray>Ưa đất ẩm thường xuyên, cho sản lượng cao cấp."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/farming/seed_cauliflower.png
+
+et_seed_strawberry:
+  displayname: "<#FB7185><bold>Hạt Giống Dâu Tây</bold></#FB7185>"
+  material: WHEAT_SEEDS
+  lore:
+    - "<gray>Yêu cầu: <yellow>Farming Lv.3</yellow> · Thu hoạch lại <green>3 lần</green> (Regrow)"
+    - "<gray>Sau khi hái sẽ tự quay về Giai Đoạn 2 để tiếp tục ra quả."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/farming/seed_strawberry.png
+
+et_seed_shallot:
+  displayname: "<#E879F9><bold>Củ Giống Hành Tím</bold></#E879F9>"
+  material: WHEAT_SEEDS
+  lore:
+    - "<gray>Yêu cầu: <yellow>Farming Lv.2</yellow> · Ít cần nước (<green>LOW_WATER</green>)"
+    - "<gray>Gia vị thơm nồng dùng trong nhiều món nướng và chiên xào."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/farming/seed_shallot.png
+
+et_seed_garlic:
+  displayname: "<#FDE68A><bold>Tép Giống Tỏi</bold></#FDE68A>"
+  material: WHEAT_SEEDS
+  lore:
+    - "<gray>Yêu cầu: <yellow>Farming Lv.4</yellow> · Ít cần nước (<green>LOW_WATER</green>)"
+    - "<gray>Tăng hương vị đậm đà cho các món thịt và súp chiến đấu."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/farming/seed_garlic.png
+
+et_seed_rosemary:
+  displayname: "<aqua><bold>Hạt Giống Hương Thảo</bold></aqua>"
+  material: WHEAT_SEEDS
+  lore:
+    - "<gray>Yêu cầu: <yellow>Farming Lv.6</yellow> · Ít cần nước (<green>LOW_WATER</green>)"
+    - "<gray>Thảo mộc quý lá kim xanh bạc nở hoa tím."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/farming/seed_rosemary.png
+
+et_seed_starlight_bloom:
+  displayname: "<gradient:#38BDF8:#FACC15><bold>Hạt Giống Hoa Ánh Sao</bold></gradient>"
+  material: WHEAT_SEEDS
+  lore:
+    - "<gold>✦ Easter Egg 3D · Yêu cầu: Farming Lv.8 · Nở vào ban đêm"
+    - "<gray>Phát triển tốt dưới ánh trăng và độ ẩm cao (<blue>HIGH_WATER</blue>)."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/farming/seed_starlight_bloom.png
+
+et_seed_twilight_lotus:
+  displayname: "<gradient:#C084FC:#38BDF8><bold>Hạt Giống Sen Mộ Quang</bold></gradient>"
+  material: WHEAT_SEEDS
+  lore:
+    - "<light_purple>✦ Easter Egg 3D · Yêu cầu: Farming Lv.10 · Thủy sinh & Đêm"
+    - "<gray>Chuột phải thẳng lên mặt <aqua>Nước (WATER)</aqua> để gieo mầm sen."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/farming/seed_twilight_lotus.png
+
+# ==================== 10 NÔNG SẢN THU HOẠCH ====================
+et_crop_eggplant:
+  displayname: "<light_purple><bold>Cà Tím Tươi</bold></light_purple>"
+  material: POTATO
+  lore:
+    - "<gray>Nông sản trang trại giàu dinh dưỡng · Dùng cho Cooking hoặc bán Shop."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/farming/produce_eggplant.png
+
+et_crop_cabbage:
+  displayname: "<green><bold>Bắp Cải Cuộn</bold></green>"
+  material: POTATO
+  lore:
+    - "<gray>Lá xanh giòn ngọt · Nguyên liệu nấu Súp Bắp Cải Đồng Quê."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/farming/produce_cabbage.png
+
+et_crop_bell_pepper:
+  displayname: "<red><bold>Ớt Chuông Ngọt</bold></red>"
+  material: CARROT
+  lore:
+    - "<gray>Quả mọng giòn thơm dịu · Nguyên liệu món nướng trang trại."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/farming/produce_bell_pepper.png
+
+et_crop_cauliflower:
+  displayname: "<white><bold>Bông Súp Lơ Trắng</bold></white>"
+  material: POTATO
+  lore:
+    - "<gray>Nông sản cao cấp giá trị cao · Dùng chế biến món ăn hoặc bán Shop."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/farming/produce_cauliflower.png
+
+et_crop_strawberry:
+  displayname: "<#FB7185><bold>Dâu Tây Chín Mọng</bold></#FB7185>"
+  material: SWEET_BERRIES
+  lore:
+    - "<gray>Trái cây đỏ mọng ngọt thanh · Nguyên liệu Salad Ánh Sao."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/farming/produce_strawberry.png
+
+et_crop_shallot:
+  displayname: "<#E879F9><bold>Củ Hành Tím</bold></#E879F9>"
+  material: CARROT
+  lore:
+    - "<gray>Gia vị đồng quê dậy mùi thơm đặc trưng."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/farming/produce_shallot.png
+
+et_crop_garlic:
+  displayname: "<#FDE68A><bold>Củ Tỏi Trắng</bold></#FDE68A>"
+  material: POTATO
+  lore:
+    - "<gray>Gia vị thiết yếu tăng hương vị cho Bít Tết Gia Vị Trang Trại."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/farming/produce_garlic.png
+
+et_crop_rosemary:
+  displayname: "<aqua><bold>Nhánh Hương Thảo</bold></aqua>"
+  material: KELP
+  lore:
+    - "<gray>Thảo mộc quý dùng ướp thịt & thảo dược hồi phục."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/farming/produce_rosemary.png
+
+et_crop_starlight_bloom:
+  displayname: "<gradient:#38BDF8:#FACC15><bold>Hoa Ánh Sao</bold></gradient>"
+  material: AMETHYST_SHARD
+  lore:
+    - "<gold>✦ Báu Vật Nông Nghiệp 3D — Phát sáng nhẹ trong đêm."
+    - "<gray>Nguyên liệu mở khóa & chế biến công thức bí mật <aqua>Salad Ánh Sao</aqua>."
+  Pack:
+    generate_model: false
+    model: endlesstraveler/farming/crop_starlight_bloom_s4
+
+et_crop_twilight_lotus:
+  displayname: "<gradient:#C084FC:#F472B6><bold>Sen Mộ Quang</bold></gradient>"
+  material: AMETHYST_SHARD
+  lore:
+    - "<light_purple>✦ Báu Vật Thủy Sinh 3D — Bông sen tím phát quang tối thượng."
+    - "<gray>Nông sản quý hiếm Lv.10 mang tinh hoa đêm Mộ Quang."
+  Pack:
+    generate_model: false
+    model: endlesstraveler/farming/crop_twilight_lotus_s4
+
+# ==================== 3 PHÂN BÓN NÔNG TRẠI ====================
+et_fertilizer_basic:
+  displayname: "<green><bold>Phân Hữu Cơ</bold></green>"
+  material: BONE_MEAL
+  lore:
+    - "<gray>Chuột phải vào cây đang trồng để bón."
+    - "<green>• +20% tốc độ phát triển & +8% cơ hội đạt phẩm chất cao."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/farming/fertilizer_basic.png
+
+et_fertilizer_rich:
+  displayname: "<gold><bold>Phân Dinh Dưỡng</bold></gold>"
+  material: BONE_MEAL
+  lore:
+    - "<gray>Chuột phải vào cây đang trồng để bón."
+    - "<gold>• +35% tốc độ phát triển & +20% cơ hội đạt EXCELLENT/PERFECT."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/farming/fertilizer_rich.png
+
+et_fertilizer_arcane:
+  displayname: "<aqua><bold>Phân Tinh Tú</bold></aqua>"
+  material: BONE_MEAL
+  lore:
+    - "<gray>Phân bón ma thuật chuyên dùng cho cây hiếm."
+    - "<aqua>• +45% tốc độ phát triển & +35% cơ hội đạt phẩm chất đỉnh cao."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/farming/fertilizer_arcane.png
+
+# ==================== 5 MÁY NÔNG NGHIỆP 3D (MÁY TƯỚI & THÙNG Ủ PHÂN) ====================
+et_sprinkler_wood:
+  displayname: "<yellow><bold>Máy Tưới Gỗ (Cấp I)</bold></yellow>"
+  material: OAK_SLAB
+  lore:
+    - "<gray>Yêu cầu: <yellow>Farming Lv.4</yellow> · Bán kính tưới: <aqua>2 block (5×5)</aqua>"
+    - "<green>• Đặt xuống đất, nạp xô nước để tự động tưới mỗi 30 giây."
+  Pack:
+    generate_model: false
+    model: endlesstraveler/farming/sprinkler_wood
+
+et_sprinkler_copper:
+  displayname: "<gold><bold>Máy Tưới Đồng (Cấp II)</bold></gold>"
+  material: COPPER_INGOT
+  lore:
+    - "<gray>Yêu cầu: <yellow>Farming Lv.5</yellow> · Bán kính tưới: <aqua>3 block (7×7)</aqua>"
+    - "<gold>• Bình chứa áp suất lớn gấp đôi, tưới ổn định cả vùng trồng."
+  Pack:
+    generate_model: false
+    model: endlesstraveler/farming/sprinkler_copper
+
+et_sprinkler_crystal:
+  displayname: "<aqua><bold>Máy Tưới Pha Lê (Cấp III)</bold></aqua>"
+  material: PRISMARINE_SHARD
+  lore:
+    - "<gray>Yêu cầu: <yellow>Farming Lv.7</yellow> · Bán kính tưới: <aqua>4 block (9×9)</aqua>"
+    - "<aqua>• Lõi tinh thể mana duy trì lượng nước lớn cho trang trại rộng."
+  Pack:
+    generate_model: false
+    model: endlesstraveler/farming/sprinkler_crystal
+
+et_sprinkler_starlight:
+  displayname: "<gradient:#FACC15:#38BDF8><bold>Máy Tưới Ánh Sao (Cấp IV)</bold></gradient>"
+  material: NETHER_STAR
+  lore:
+    - "<gray>Yêu cầu: <yellow>Farming Lv.9</yellow> · Bán kính tưới: <aqua>5 block (11×11)</aqua>"
+    - "<gold>• Tuyệt tác thiên văn tối thượng bảo phủ toàn bộ khu canh tác."
+  Pack:
+    generate_model: false
+    model: endlesstraveler/farming/sprinkler_starlight
+
+et_compost_bin:
+  displayname: "<green><bold>Thùng Ủ Phân Hữu Cơ</bold></green>"
+  material: COMPOSTER
+  lore:
+    - "<gray>Yêu cầu: <yellow>Farming Lv.1</yellow> · Chuyển nông sản thừa thành Phân Bón."
+    - "<green>• Nạp 8 nguyên liệu hữu cơ và đợi 120s để nhận Phân Hữu Cơ / Dinh Dưỡng."
+  Pack:
+    generate_model: false
+    model: endlesstraveler/farming/compost_bin
+
+# ==================== 7 VẬT PHẨM & MÁY CHĂN NUÔI (RANCHING 3D) ====================
+et_farm_registry:
+  displayname: "<gold><bold>Sổ Đăng Ký Trang Trại</bold></gold>"
+  material: BOOK
+  lore:
+    - "<gray>Cầm cuốn sổ này <yellow>Chuột Phải</yellow> vào Bò, Cừu, Lợn, Gà hoặc Thỏ"
+    - "<gray>để đăng ký vật nuôi vào trang trại của bạn (tách biệt với Pet)."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/farming/farm_registry.png
+
+et_feeder_wood:
+  displayname: "<yellow><bold>Máng Thức Ăn Gỗ (Cấp I)</bold></yellow>"
+  material: OAK_SLAB
+  lore:
+    - "<gray>Yêu cầu: <yellow>Ranching Lv.1</yellow> · Phạm vi: <aqua>6 block</aqua> · Chứa 64 thức ăn"
+    - "<green>• Tự phân phối thức ăn phù hợp cho vật nuôi đã đăng ký."
+  Pack:
+    generate_model: false
+    model: endlesstraveler/farming/feeder_wood
+
+et_feeder_iron:
+  displayname: "<white><bold>Máng Thức Ăn Sắt (Cấp II)</bold></white>"
+  material: IRON_INGOT
+  lore:
+    - "<gray>Yêu cầu: <yellow>Ranching Lv.5</yellow> · Phạm vi: <aqua>10 block</aqua> · Chứa 192 thức ăn"
+    - "<aqua>• Có phễu cấp ngũ cốc công suất lớn cho trang trại rộng."
+  Pack:
+    generate_model: false
+    model: endlesstraveler/farming/feeder_iron
+
+et_animal_water_trough:
+  displayname: "<aqua><bold>Máng Nước Vật Nuôi</bold></aqua>"
+  material: CAULDRON
+  lore:
+    - "<gray>Yêu cầu: <yellow>Ranching Lv.2</yellow> · Phạm vi: <aqua>8 block</aqua> · Chứa 80 nước"
+    - "<aqua>• Nạp Xô Nước để cấp nước sạch giúp vật nuôi đủ điều kiện sinh sản."
+  Pack:
+    generate_model: false
+    model: endlesstraveler/farming/water_trough
+
+et_animal_egg:
+  displayname: "<yellow><bold>Trứng Tươi Trang Trại</bold></yellow>"
+  material: EGG
+  lore:
+    - "<gray>Trứng thu hoạch từ Gà được chăm sóc đủ ăn đủ uống."
+    - "<green>• Nguyên liệu làm <yellow>Trứng Cuộn Thảo Mộc</yellow> ở /et cook."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/farming/animal_egg.png
+
+et_animal_milk:
+  displayname: "<white><bold>Sữa Tươi Trang Trại</bold></white>"
+  material: MILK_BUCKET
+  lore:
+    - "<gray>Sữa thơm ngọt thu từ Bò được chăm sóc cẩn thận."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/farming/animal_milk.png
+
+et_animal_wool:
+  displayname: "<gray><bold>Len Mịn Trang Trại</bold></gray>"
+  material: WHITE_WOOL
+  lore:
+    - "<gray>Sợi len mềm mượt từ Cừu được chăm sóc đủ dinh dưỡng."
+  Pack:
+    generate_model: true
+    parent_model: "item/generated"
+    textures:
+      - endlesstraveler/farming/animal_wool.png
+
+# ==================== 50 MODEL HIỂN THỊ GIAI ĐOẠN CÂY 3D (S0 -> S4) ====================
+et_crop_stage_eggplant_s0:
+  displayname: "<gray>Cà Tím 3D (Giai Đoạn 0)</gray>"
+  material: PAPER
+  Pack:
+    generate_model: false
+    model: endlesstraveler/farming/crop_eggplant_s0
+et_crop_stage_eggplant_s1:
+  displayname: "<gray>Cà Tím 3D (Giai Đoạn 1)</gray>"
+  material: PAPER
+  Pack:
+    generate_model: false
+    model: endlesstraveler/farming/crop_eggplant_s1
+et_crop_stage_eggplant_s2:
+  displayname: "<gray>Cà Tím 3D (Giai Đoạn 2)</gray>"
+  material: PAPER
+  Pack:
+    generate_model: false
+    model: endlesstraveler/farming/crop_eggplant_s2
+et_crop_stage_eggplant_s3:
+  displayname: "<gray>Cà Tím 3D (Giai Đoạn 3)</gray>"
+  material: PAPER
+  Pack:
+    generate_model: false
+    model: endlesstraveler/farming/crop_eggplant_s3
+et_crop_stage_eggplant_s4:
+  displayname: "<gray>Cà Tím 3D (Giai Đoạn 4)</gray>"
+  material: PAPER
+  Pack:
+    generate_model: false
+    model: endlesstraveler/farming/crop_eggplant_s4
+
+et_crop_stage_cabbage_s0:
+  displayname: "<gray>Bắp Cải 3D (Giai Đoạn 0)</gray>"
+  material: PAPER
+  Pack:
+    generate_model: false
+    model: endlesstraveler/farming/crop_cabbage_s0
+et_crop_stage_cabbage_s1:
+  displayname: "<gray>Bắp Cải 3D (Giai Đoạn 1)</gray>"
+  material: PAPER
+  Pack:
+    generate_model: false
+    model: endlesstraveler/farming/crop_cabbage_s1
+et_crop_stage_cabbage_s2:
+  displayname: "<gray>Bắp Cải 3D (Giai Đoạn 2)</gray>"
+  material: PAPER
+  Pack:
+    generate_model: false
+    model: endlesstraveler/farming/crop_cabbage_s2
+et_crop_stage_cabbage_s3:
+  displayname: "<gray>Bắp Cải 3D (Giai Đoạn 3)</gray>"
+  material: PAPER
+  Pack:
+    generate_model: false
+    model: endlesstraveler/farming/crop_cabbage_s3
+et_crop_stage_cabbage_s4:
+  displayname: "<gray>Bắp Cải 3D (Giai Đoạn 4)</gray>"
+  material: PAPER
+  Pack:
+    generate_model: false
+    model: endlesstraveler/farming/crop_cabbage_s4
+
+et_crop_stage_bell_pepper_s0:
+  displayname: "<gray>Ớt Chuông 3D (Giai Đoạn 0)</gray>"
+  material: PAPER
+  Pack:
+    generate_model: false
+    model: endlesstraveler/farming/crop_bell_pepper_s0
+et_crop_stage_bell_pepper_s1:
+  displayname: "<gray>Ớt Chuông 3D (Giai Đoạn 1)</gray>"
+  material: PAPER
+  Pack:
+    generate_model: false
+    model: endlesstraveler/farming/crop_bell_pepper_s1
+et_crop_stage_bell_pepper_s2:
+  displayname: "<gray>Ớt Chuông 3D (Giai Đoạn 2)</gray>"
+  material: PAPER
+  Pack:
+    generate_model: false
+    model: endlesstraveler/farming/crop_bell_pepper_s2
+et_crop_stage_bell_pepper_s3:
+  displayname: "<gray>Ớt Chuông 3D (Giai Đoạn 3)</gray>"
+  material: PAPER
+  Pack:
+    generate_model: false
+    model: endlesstraveler/farming/crop_bell_pepper_s3
+et_crop_stage_bell_pepper_s4:
+  displayname: "<gray>Ớt Chuông 3D (Giai Đoạn 4)</gray>"
+  material: PAPER
+  Pack:
+    generate_model: false
+    model: endlesstraveler/farming/crop_bell_pepper_s4
+
+et_crop_stage_cauliflower_s0:
+  displayname: "<gray>Súp Lơ 3D (Giai Đoạn 0)</gray>"
+  material: PAPER
+  Pack:
+    generate_model: false
+    model: endlesstraveler/farming/crop_cauliflower_s0
+et_crop_stage_cauliflower_s1:
+  displayname: "<gray>Súp Lơ 3D (Giai Đoạn 1)</gray>"
+  material: PAPER
+  Pack:
+    generate_model: false
+    model: endlesstraveler/farming/crop_cauliflower_s1
+et_crop_stage_cauliflower_s2:
+  displayname: "<gray>Súp Lơ 3D (Giai Đoạn 2)</gray>"
+  material: PAPER
+  Pack:
+    generate_model: false
+    model: endlesstraveler/farming/crop_cauliflower_s2
+et_crop_stage_cauliflower_s3:
+  displayname: "<gray>Súp Lơ 3D (Giai Đoạn 3)</gray>"
+  material: PAPER
+  Pack:
+    generate_model: false
+    model: endlesstraveler/farming/crop_cauliflower_s3
+et_crop_stage_cauliflower_s4:
+  displayname: "<gray>Súp Lơ 3D (Giai Đoạn 4)</gray>"
+  material: PAPER
+  Pack:
+    generate_model: false
+    model: endlesstraveler/farming/crop_cauliflower_s4
+
+et_crop_stage_strawberry_s0:
+  displayname: "<gray>Dâu Tây 3D (Giai Đoạn 0)</gray>"
+  material: PAPER
+  Pack:
+    generate_model: false
+    model: endlesstraveler/farming/crop_strawberry_s0
+et_crop_stage_strawberry_s1:
+  displayname: "<gray>Dâu Tây 3D (Giai Đoạn 1)</gray>"
+  material: PAPER
+  Pack:
+    generate_model: false
+    model: endlesstraveler/farming/crop_strawberry_s1
+et_crop_stage_strawberry_s2:
+  displayname: "<gray>Dâu Tây 3D (Giai Đoạn 2)</gray>"
+  material: PAPER
+  Pack:
+    generate_model: false
+    model: endlesstraveler/farming/crop_strawberry_s2
+et_crop_stage_strawberry_s3:
+  displayname: "<gray>Dâu Tây 3D (Giai Đoạn 3)</gray>"
+  material: PAPER
+  Pack:
+    generate_model: false
+    model: endlesstraveler/farming/crop_strawberry_s3
+et_crop_stage_strawberry_s4:
+  displayname: "<gray>Dâu Tây 3D (Giai Đoạn 4)</gray>"
+  material: PAPER
+  Pack:
+    generate_model: false
+    model: endlesstraveler/farming/crop_strawberry_s4
+
+et_crop_stage_shallot_s0:
+  displayname: "<gray>Hành Tím 3D (Giai Đoạn 0)</gray>"
+  material: PAPER
+  Pack:
+    generate_model: false
+    model: endlesstraveler/farming/crop_shallot_s0
+et_crop_stage_shallot_s1:
+  displayname: "<gray>Hành Tím 3D (Giai Đoạn 1)</gray>"
+  material: PAPER
+  Pack:
+    generate_model: false
+    model: endlesstraveler/farming/crop_shallot_s1
+et_crop_stage_shallot_s2:
+  displayname: "<gray>Hành Tím 3D (Giai Đoạn 2)</gray>"
+  material: PAPER
+  Pack:
+    generate_model: false
+    model: endlesstraveler/farming/crop_shallot_s2
+et_crop_stage_shallot_s3:
+  displayname: "<gray>Hành Tím 3D (Giai Đoạn 3)</gray>"
+  material: PAPER
+  Pack:
+    generate_model: false
+    model: endlesstraveler/farming/crop_shallot_s3
+et_crop_stage_shallot_s4:
+  displayname: "<gray>Hành Tím 3D (Giai Đoạn 4)</gray>"
+  material: PAPER
+  Pack:
+    generate_model: false
+    model: endlesstraveler/farming/crop_shallot_s4
+
+et_crop_stage_garlic_s0:
+  displayname: "<gray>Tỏi 3D (Giai Đoạn 0)</gray>"
+  material: PAPER
+  Pack:
+    generate_model: false
+    model: endlesstraveler/farming/crop_garlic_s0
+et_crop_stage_garlic_s1:
+  displayname: "<gray>Tỏi 3D (Giai Đoạn 1)</gray>"
+  material: PAPER
+  Pack:
+    generate_model: false
+    model: endlesstraveler/farming/crop_garlic_s1
+et_crop_stage_garlic_s2:
+  displayname: "<gray>Tỏi 3D (Giai Đoạn 2)</gray>"
+  material: PAPER
+  Pack:
+    generate_model: false
+    model: endlesstraveler/farming/crop_garlic_s2
+et_crop_stage_garlic_s3:
+  displayname: "<gray>Tỏi 3D (Giai Đoạn 3)</gray>"
+  material: PAPER
+  Pack:
+    generate_model: false
+    model: endlesstraveler/farming/crop_garlic_s3
+et_crop_stage_garlic_s4:
+  displayname: "<gray>Tỏi 3D (Giai Đoạn 4)</gray>"
+  material: PAPER
+  Pack:
+    generate_model: false
+    model: endlesstraveler/farming/crop_garlic_s4
+
+et_crop_stage_rosemary_s0:
+  displayname: "<gray>Hương Thảo 3D (Giai Đoạn 0)</gray>"
+  material: PAPER
+  Pack:
+    generate_model: false
+    model: endlesstraveler/farming/crop_rosemary_s0
+et_crop_stage_rosemary_s1:
+  displayname: "<gray>Hương Thảo 3D (Giai Đoạn 1)</gray>"
+  material: PAPER
+  Pack:
+    generate_model: false
+    model: endlesstraveler/farming/crop_rosemary_s1
+et_crop_stage_rosemary_s2:
+  displayname: "<gray>Hương Thảo 3D (Giai Đoạn 2)</gray>"
+  material: PAPER
+  Pack:
+    generate_model: false
+    model: endlesstraveler/farming/crop_rosemary_s2
+et_crop_stage_rosemary_s3:
+  displayname: "<gray>Hương Thảo 3D (Giai Đoạn 3)</gray>"
+  material: PAPER
+  Pack:
+    generate_model: false
+    model: endlesstraveler/farming/crop_rosemary_s3
+et_crop_stage_rosemary_s4:
+  displayname: "<gray>Hương Thảo 3D (Giai Đoạn 4)</gray>"
+  material: PAPER
+  Pack:
+    generate_model: false
+    model: endlesstraveler/farming/crop_rosemary_s4
+
+et_crop_stage_starlight_bloom_s0:
+  displayname: "<gray>Hoa Ánh Sao 3D (Giai Đoạn 0)</gray>"
+  material: PAPER
+  Pack:
+    generate_model: false
+    model: endlesstraveler/farming/crop_starlight_bloom_s0
+et_crop_stage_starlight_bloom_s1:
+  displayname: "<gray>Hoa Ánh Sao 3D (Giai Đoạn 1)</gray>"
+  material: PAPER
+  Pack:
+    generate_model: false
+    model: endlesstraveler/farming/crop_starlight_bloom_s1
+et_crop_stage_starlight_bloom_s2:
+  displayname: "<gray>Hoa Ánh Sao 3D (Giai Đoạn 2)</gray>"
+  material: PAPER
+  Pack:
+    generate_model: false
+    model: endlesstraveler/farming/crop_starlight_bloom_s2
+et_crop_stage_starlight_bloom_s3:
+  displayname: "<gray>Hoa Ánh Sao 3D (Giai Đoạn 3)</gray>"
+  material: PAPER
+  Pack:
+    generate_model: false
+    model: endlesstraveler/farming/crop_starlight_bloom_s3
+et_crop_stage_starlight_bloom_s4:
+  displayname: "<gray>Hoa Ánh Sao 3D (Giai Đoạn 4)</gray>"
+  material: PAPER
+  Pack:
+    generate_model: false
+    model: endlesstraveler/farming/crop_starlight_bloom_s4
+
+et_crop_stage_twilight_lotus_s0:
+  displayname: "<gray>Sen Mộ Quang 3D (Giai Đoạn 0)</gray>"
+  material: PAPER
+  Pack:
+    generate_model: false
+    model: endlesstraveler/farming/crop_twilight_lotus_s0
+et_crop_stage_twilight_lotus_s1:
+  displayname: "<gray>Sen Mộ Quang 3D (Giai Đoạn 1)</gray>"
+  material: PAPER
+  Pack:
+    generate_model: false
+    model: endlesstraveler/farming/crop_twilight_lotus_s1
+et_crop_stage_twilight_lotus_s2:
+  displayname: "<gray>Sen Mộ Quang 3D (Giai Đoạn 2)</gray>"
+  material: PAPER
+  Pack:
+    generate_model: false
+    model: endlesstraveler/farming/crop_twilight_lotus_s2
+et_crop_stage_twilight_lotus_s3:
+  displayname: "<gray>Sen Mộ Quang 3D (Giai Đoạn 3)</gray>"
+  material: PAPER
+  Pack:
+    generate_model: false
+    model: endlesstraveler/farming/crop_twilight_lotus_s3
+et_crop_stage_twilight_lotus_s4:
+  displayname: "<gray>Sen Mộ Quang 3D (Giai Đoạn 4)</gray>"
+  material: PAPER
+  Pack:
+    generate_model: false
+    model: endlesstraveler/farming/crop_twilight_lotus_s4

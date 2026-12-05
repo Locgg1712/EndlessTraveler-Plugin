@@ -903,6 +903,129 @@ chapters:
           items:
             - "et_amulet_wind:1"
 
+  leisure_farming:
+    branch: LEISURE
+    order: 5
+    title: "<green><bold>Điền Viên & Chăn Nuôi</bold></green>"
+    subtitle: "<gray>Canh tác 3D qua 5 giai đoạn & gây dựng trang trại (/et farm · /et ranch)</gray>"
+    story-lore:
+      - "<gray>Gieo hạt 10 giống cây 3D, chế tạo Máy Tưới và chăm sóc vật nuôi tại trang trại riêng!"
+    icon: "IRON_HOE"
+    unlocked-by-default: false
+    prerequisite-chapter: "ch1_origin"
+    next-chapter: ""
+    quests:
+      ql_farm_first_seed:
+        title: "<green>Mầm Xanh Đầu Tiên</green>"
+        description:
+          - "<gray>Gieo thành công <white>1 hạt giống</white> Nông Trại bất kỳ (xem tại <green>/et farm</green>)."
+        icon: "WHEAT_SEEDS"
+        icon-oraxen: "et_seed_cabbage"
+        type: FARM_PLANT
+        target: "ANY"
+        amount: 1
+        rewards:
+          vault: 180.0
+          coins: 2
+          xp: 80
+          items:
+            - "et_seed_cabbage:4"
+            - "et_seed_eggplant:4"
+            - "et_fertilizer_basic:2"
+
+      ql_farm_harvest_10:
+        title: "<yellow>Mùa Màng Bội Thu</yellow>"
+        description:
+          - "<gray>Thu hoạch thành công <white>10 cây trồng</white> Nông Trại."
+        icon: "POTATO"
+        icon-oraxen: "et_crop_eggplant"
+        prerequisite-quests:
+          - "ql_farm_first_seed"
+        type: FARM_HARVEST
+        target: "ANY"
+        amount: 10
+        rewards:
+          vault: 360.0
+          coins: 4
+          xp: 160
+          items:
+            - "et_fertilizer_rich:3"
+            - "et_seed_strawberry:2"
+
+      ql_farm_quality:
+        title: "<aqua>Bậc Thầy Canh Tác</aqua>"
+        description:
+          - "<gray>Thu hoạch <white>1 nông sản</white> đạt phẩm chất <aqua>Cao Cấp (EXCELLENT)</aqua> hoặc <gold>Hoàn Hảo</gold>."
+        icon: "SWEET_BERRIES"
+        icon-oraxen: "et_crop_strawberry"
+        prerequisite-quests:
+          - "ql_farm_first_seed"
+        type: FARM_HARVEST
+        target: "EXCELLENT"
+        amount: 1
+        rewards:
+          vault: 480.0
+          coins: 5
+          xp: 220
+          items:
+            - "et_seed_starlight_bloom:1"
+            - "et_fertilizer_arcane:2"
+
+      ql_farm_sprinkler:
+        title: "<gold>Tự Động Hóa Tưới Tiêu</gold>"
+        description:
+          - "<gray>Đặt thành công <white>1 Máy Tưới Tự Động</white> ngoài trang trại."
+        icon: "OAK_SLAB"
+        icon-oraxen: "et_sprinkler_wood"
+        prerequisite-quests:
+          - "ql_farm_harvest_10"
+        type: FARM_MACHINE
+        target: "SPRINKLER"
+        amount: 1
+        rewards:
+          vault: 550.0
+          coins: 6
+          xp: 260
+          items:
+            - "et_compost_bin:1"
+            - "et_farm_registry:1"
+
+      ql_ranch_first_feeder:
+        title: "<yellow>Chủ Trang Trại Chăn Nuôi</yellow>"
+        description:
+          - "<gray>Đặt thành công <white>1 Máng Thức Ăn</white> cho vật nuôi trang trại (<aqua>/et ranch</aqua>)."
+        icon: "HAY_BLOCK"
+        icon-oraxen: "et_feeder_wood"
+        type: RANCH_FEEDER
+        target: "ANY"
+        amount: 1
+        rewards:
+          vault: 380.0
+          coins: 4
+          xp: 180
+          items:
+            - "et_farm_registry:1"
+            - "et_animal_water_trough:1"
+
+      ql_ranch_breed:
+        title: "<light_purple>Đàn Gia Súc Thịnh Vượng</light_purple>"
+        description:
+          - "<gray>Sinh sản thành công <white>1 cặp vật nuôi</white> đã đăng ký trong trang trại."
+        icon: "GOLDEN_CARROT"
+        icon-oraxen: "et_feeder_iron"
+        prerequisite-quests:
+          - "ql_ranch_first_feeder"
+        type: RANCH_BREED
+        target: "ANY"
+        amount: 1
+        rewards:
+          vault: 750.0
+          coins: 8
+          xp: 350
+          unlock-title: "<green>[Điền Chủ Lữ Khách]</green>"
+          items:
+            - "et_feeder_iron:1"
+
 achievements:
   ach_first_boss:
     title: "<green>Thợ Săn Tập Sự</green>"

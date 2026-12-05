@@ -1,0 +1,76 @@
+# ==============================================================================
+# EndlessTraveler v2.4.0 - Ranching Configuration (Phase 2)
+# Hỗ trợ: COW, SHEEP, PIG, CHICKEN, RABBIT (Tách biệt 100% với Pet ALLAY/WOLF/FOX/BREEZE)
+# ==============================================================================
+
+settings:
+  enabled: true
+  max-level: 10
+  batch-interval-seconds: 45
+  max-animals-per-owner: 16
+  max-animals-per-chunk: 24
+  breeding-cooldown-seconds: 1500
+  auto-breeding-enabled: true
+  fed-duration-seconds: 1800
+  watered-duration-seconds: 1800
+  produce-cooldown-seconds: 600
+  max-stations-per-player: 16
+  max-stations-per-chunk: 8
+
+animals:
+  COW:
+    display-name: "Bò Sữa"
+    feeds: ["WHEAT"]
+    produce-item-id: "et_animal_milk"
+    xp-care: 8
+    xp-breed: 25
+  SHEEP:
+    display-name: "Cừu Lông Mịn"
+    feeds: ["WHEAT"]
+    produce-item-id: "et_animal_wool"
+    xp-care: 8
+    xp-breed: 25
+  PIG:
+    display-name: "Lợn Trang Trại"
+    feeds: ["CARROT", "POTATO", "BEETROOT"]
+    produce-item-id: ""
+    xp-care: 7
+    xp-breed: 24
+  CHICKEN:
+    display-name: "Gà Đẻ Trứng"
+    feeds: ["WHEAT_SEEDS", "BEETROOT_SEEDS", "MELON_SEEDS", "PUMPKIN_SEEDS"]
+    produce-item-id: "et_animal_egg"
+    xp-care: 6
+    xp-breed: 20
+  RABBIT:
+    display-name: "Thỏ Đồng Quê"
+    feeds: ["CARROT", "GOLDEN_CARROT", "DANDELION"]
+    produce-item-id: ""
+    xp-care: 6
+    xp-breed: 22
+
+stations:
+  et_feeder_wood:
+    item-id: "et_feeder_wood"
+    display-name: "Máng Thức Ăn Gỗ (Cấp I)"
+    kind: "FEEDER"
+    tier: 1
+    required-ranching-level: 1
+    radius: 6
+    max-capacity: 64
+  et_feeder_iron:
+    item-id: "et_feeder_iron"
+    display-name: "Máng Thức Ăn Sắt (Cấp II)"
+    kind: "FEEDER"
+    tier: 2
+    required-ranching-level: 5
+    radius: 10
+    max-capacity: 192
+  et_animal_water_trough:
+    item-id: "et_animal_water_trough"
+    display-name: "Máng Nước Vật Nuôi"
+    kind: "WATER_TROUGH"
+    tier: 1
+    required-ranching-level: 2
+    radius: 8
+    max-capacity: 80

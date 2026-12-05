@@ -1,0 +1,110 @@
+# ==============================================================================
+# EndlessTraveler - Hidden Recipe Discovery Configuration
+# Công thức bí mật chỉ mở khóa khi đạt đồng thời Cooking Level + điều kiện câu cá
+# Lưu ý: KHÔNG tiêu thụ cá dùng để mở khóa!
+# ==============================================================================
+
+hidden-recipes:
+  star_feast_secret:
+    recipe-id: "star_feast_secret"
+    result-item-id: "et_food_star_feast_secret"
+    display-name: "Bí Mật Ánh Sao"
+    enabled: true
+    discovery:
+      required-level: 5
+      required-fish:
+        - item-id: "et_star_fish"
+          min-rarity: "RARE"
+          min-quality: "NORMAL"
+    visibility:
+      hide-until-discovered: true
+      hide-requirements: true
+      hint: "Ánh sao dưới mặt nước có thể dẫn lối đến một công thức thất truyền."
+    notification:
+      title: "<aqua><bold>✦ Công Thức Bí Mật!</bold></aqua>"
+      message: "<green>Bạn đã khám phá công thức ẩn: <aqua><bold>Bí Mật Ánh Sao</bold></aqua> (Xem trong /et cook)!"
+    persistence:
+      permanent: true
+
+  twilight_banquet_secret:
+    recipe-id: "twilight_banquet_secret"
+    result-item-id: "et_food_twilight_banquet_secret"
+    display-name: "Tiệc Mộ Quang Bí Ẩn"
+    enabled: true
+    discovery:
+      required-level: 7
+      required-fish:
+        - item-id: "et_twilight_carp"
+          min-rarity: "EPIC"
+          min-quality: "FINE"
+    visibility:
+      hide-until-discovered: true
+      hide-requirements: true
+      hint: "Loài cá chép rực sắc tím hoàng hôn đạt phẩm chất Tốt sẽ hé lộ bữa tiệc cổ."
+    notification:
+      title: "<light_purple><bold>✦ Công Thức Bí Mật!</bold></light_purple>"
+      message: "<green>Bạn đã khám phá công thức ẩn: <light_purple><bold>Tiệc Mộ Quang Bí Ẩn</bold></light_purple> (Xem trong /et cook)!"
+    persistence:
+      permanent: true
+
+  galaxy_banquet_secret:
+    recipe-id: "galaxy_banquet_secret"
+    result-item-id: "et_food_galaxy_banquet_secret"
+    display-name: "Đại Tiệc Ngân Hà"
+    enabled: true
+    discovery:
+      required-level: 9
+      required-fish:
+        - item-id: "et_fish_galaxy_starfish"
+          min-rarity: "LEGENDARY"
+          min-quality: "NORMAL"
+    visibility:
+      hide-until-discovered: true
+      hide-requirements: true
+      hint: "Ánh ngân hà từ loài sinh vật Huyền Thoại biển sâu ẩn giấu đại tiệc tối thượng."
+    notification:
+      title: "<gradient:#A855F7:#38BDF8><bold>✦ Công Thức Bí Mật!</bold></gradient>"
+      message: "<green>Bạn đã khám phá công thức ẩn: <gradient:#A855F7:#38BDF8><bold>Đại Tiệc Ngân Hà</bold></gradient> (Xem trong /et cook)!"
+    persistence:
+      permanent: true
+
+  abyss_dragonfish_secret:
+    recipe-id: "abyss_dragonfish_secret"
+    result-item-id: "et_food_abyss_dragonfish_secret"
+    display-name: "Long Ngư Vô Vực"
+    enabled: true
+    discovery:
+      required-level: 10
+      required-fish:
+        - item-id: "et_fish_dragonfish"
+          min-rarity: "LEGENDARY"
+          min-quality: "EXCELLENT"
+    visibility:
+      hide-until-discovered: true
+      hide-requirements: true
+      hint: "Chỉ huyền thoại của Nether & The End đạt phẩm chất Tuyệt Đẹp mới khai mở Long Ngư Vô Vực."
+    notification:
+      title: "<gradient:#F97316:#DC2626><bold>✦ Công Thức Bí Mật!</bold></gradient>"
+      message: "<green>Bạn đã khám phá công thức ẩn: <gradient:#F97316:#DC2626><bold>Long Ngư Vô Vực</bold></gradient> (Xem trong /et cook)!"
+    persistence:
+      permanent: true
+
+  starlight_salad_secret:
+    recipe-id: "starlight_salad_secret"
+    result-item-id: "et_food_starlight_salad_secret"
+    display-name: "Salad Ánh Sao"
+    enabled: true
+    discovery:
+      required-level: 6
+      required-farming-level: 8
+      required-crop: "et_crop_starlight_bloom"
+      min-crop-grade: "FINE"
+    visibility:
+      hide-until-discovered: true
+      hide-requirements: true
+      hint: "Hoa Ánh Sao Tươi Tốt nở dưới bầu trời đêm sẽ hé lộ món Salad tinh tú."
+    notification:
+      title: "<gradient:#38BDF8:#FACC15><bold>✦ Công Thức Bí Mật!</bold></gradient>"
+      message: "<green>Bạn đã khám phá công thức ẩn: <gradient:#38BDF8:#FACC15><bold>Salad Ánh Sao</bold></gradient> (Xem trong /et cook)!"
+    persistence:
+      permanent: true

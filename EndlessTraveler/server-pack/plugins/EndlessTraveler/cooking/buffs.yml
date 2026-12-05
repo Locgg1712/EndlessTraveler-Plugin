@@ -192,3 +192,99 @@ buffs:
     mana-regen-bonus: 4.5
     fishing-luck-bonus: 0.15
     elemental-resist-pct: 0.10
+
+  # ==================== BUFF MÓN BÍ MẬT (HIDDEN RECIPES) ====================
+  buff_star_feast_secret:
+    group: "EXPLORATION"
+    display-name: "Dẫn Lối Tinh Tú"
+    duration-seconds: 600
+    potions:
+      - "NIGHT_VISION:0:600"
+      - "LUCK:0:600"
+      - "SPEED:0:600"
+    mana-regen-bonus: 3.5
+    fishing-luck-bonus: 0.14
+    elemental-resist-pct: 0.0
+
+  buff_twilight_banquet_secret:
+    group: "COMBAT"
+    display-name: "Hoàng Hôn Bất Diệt"
+    duration-seconds: 600
+    potions:
+      - "STRENGTH:1:600"
+      - "NIGHT_VISION:0:600"
+      - "RESISTANCE:0:480"
+    mana-regen-bonus: 2.5
+    fishing-luck-bonus: 0.0
+    elemental-resist-pct: 0.08
+
+  buff_galaxy_banquet_secret:
+    group: "EXPLORATION"
+    display-name: "Ngân Hà Tụ Hội"
+    duration-seconds: 720
+    potions:
+      - "LUCK:1:720"
+      - "DOLPHINS_GRACE:0:420"
+      - "NIGHT_VISION:0:720"
+    mana-regen-bonus: 4.0
+    fishing-luck-bonus: 0.20
+    elemental-resist-pct: 0.06
+
+  buff_abyss_dragonfish_secret:
+    group: "ELEMENTAL_RES"
+    display-name: "Long Lân Hộ Thể"
+    duration-seconds: 720
+    potions:
+      - "FIRE_RESISTANCE:0:720"
+      - "RESISTANCE:0:720"
+      - "STRENGTH:1:600"
+      - "ABSORPTION:1:720"
+    mana-regen-bonus: 4.5
+    fishing-luck-bonus: 0.0
+    elemental-resist-pct: 0.14
+
+  # --- 4 Buff Ẩm Thực Farm-to-Table (Nông Trại & Chăn Nuôi) ---
+  buff_cabbage_soup:
+    group: "SURVIVAL"
+    display-name: "Ấm Áp Đồng Quê"
+    duration-seconds: 360
+    potions:
+      - "REGENERATION:0:360"
+      - "SATURATION:0:20"
+    mana-regen-bonus: 1.5
+    fishing-luck-bonus: 0.0
+    elemental-resist-pct: 0.0
+
+  buff_herb_omelette:
+    group: "MOBILITY"
+    display-name: "Nhẹ Nhàng Thảo Mộc"
+    duration-seconds: 420
+    potions:
+      - "SPEED:0:420"
+      - "JUMP_BOOST:0:300"
+    mana-regen-bonus: 2.0
+    fishing-luck-bonus: 0.0
+    elemental-resist-pct: 0.0
+
+  buff_farm_steak:
+    group: "COMBAT"
+    display-name: "Thịnh Soạn Trang Trại"
+    duration-seconds: 540
+    potions:
+      - "STRENGTH:1:540"
+      - "RESISTANCE:0:360"
+    mana-regen-bonus: 1.5
+    fishing-luck-bonus: 0.0
+    elemental-resist-pct: 0.06
+
+  buff_starlight_salad_secret:
+    group: "EXPLORATION"
+    display-name: "Tinh Hoa Ánh Sao"
+    duration-seconds: 600
+    potions:
+      - "SPEED:1:600"
+      - "LUCK:1:600"
+      - "NIGHT_VISION:0:600"
+    mana-regen-bonus: 4.5
+    fishing-luck-bonus: 0.10
+    elemental-resist-pct: 0.04

@@ -168,6 +168,10 @@ public class FishingManager {
     private final NamespacedKey keyWeight;
     private final NamespacedKey keyQuality;
     private final NamespacedKey keyCaughtValid;
+    private final NamespacedKey keyCatcherUuid;
+    private final NamespacedKey keyCatcherName;
+    private final NamespacedKey keyCaughtAt;
+    private final NamespacedKey keyIsRecord;
     private final NamespacedKey keyRodBranch;
     private final NamespacedKey keyRodLevel;
 
@@ -203,6 +207,10 @@ public class FishingManager {
         this.keyWeight = new NamespacedKey(plugin, "et_fish_weight");
         this.keyQuality = new NamespacedKey(plugin, "et_fish_quality");
         this.keyCaughtValid = new NamespacedKey(plugin, "et_fish_caught_valid");
+        this.keyCatcherUuid = new NamespacedKey(plugin, "et_fish_catcher_uuid");
+        this.keyCatcherName = new NamespacedKey(plugin, "et_fish_catcher_name");
+        this.keyCaughtAt = new NamespacedKey(plugin, "et_fish_caught_at");
+        this.keyIsRecord = new NamespacedKey(plugin, "et_fish_is_record");
         this.keyRodBranch = new NamespacedKey(plugin, "et_rod_branch");
         this.keyRodLevel = new NamespacedKey(plugin, "et_rod_level");
         reload();
@@ -587,13 +595,32 @@ public class FishingManager {
                 RaritySpec rSpec = rarities.getOrDefault(caught.rarity(),
                         new RaritySpec("COMMON", "<white>Phổ Thông</white>", "<white>", 55, 1.0, 4, 5.0, 1.0));
 
-                ItemStack fishItem = createFishItem(caught, weightKg, quality, true);
+                CodexEntry prevEntry = getCodex(uuid).get(caught.id());
+                boolean isRecord = prevEntry == null || weightKg > prevEntry.largestWeight();
+
+                ItemStack fishItem = createFishItem(caught, weightKg, quality, true,
+                        uuid, player.getName(), now, isRecord);
                 if (fishItem != null) {
                     InventoryUtil.giveOrDrop(plugin, player, fishItem);
                 }
 
                 // Record Codex & Stats (legitimate catch only!)
                 boolean isNewDiscovery = recordValidCatch(uuid, caught, weightKg, quality.id(), streak);
+
+                if (plugin.getCookingManager() != null) {
+                    plugin.getCookingManager().checkHiddenRecipeDiscoveries(
+                            player,
+                            new CookingManager.DiscoveryCheckContext(
+                                    caught.id(),
+                                    caught.rarity(),
+                                    quality.id(),
+                                    ctx.worldEnvironment(),
+                                    ctx.biomeKey(),
+                                    isNight,
+                                    storming
+                            )
+                    );
+                }
 
                 manaGain = Math.max(manaGain, rSpec.manaReward());
                 if (rSpec.expReward() > 0) {
@@ -932,6 +959,11 @@ public class FishingManager {
     // =========================================================================
 
     public ItemStack createFishItem(FishSpec fish, double weightKg, FishQualitySpec quality, boolean caughtValid) {
+        return createFishItem(fish, weightKg, quality, caughtValid, null, "", 0L, false);
+    }
+
+    public ItemStack createFishItem(FishSpec fish, double weightKg, FishQualitySpec quality, boolean caughtValid,
+                                    UUID catcherUuid, String catcherName, long caughtAt, boolean isRecord) {
         ItemStack stack = plugin.getOraxenHook().createItem(fish.itemId(), 1);
         if (stack == null) return null;
         ItemMeta meta = stack.getItemMeta();
@@ -948,6 +980,16 @@ public class FishingManager {
         pdc.set(keyWeight, PersistentDataType.DOUBLE, weightKg);
         pdc.set(keyQuality, PersistentDataType.STRING, quality != null ? quality.id() : "NORMAL");
         pdc.set(keyCaughtValid, PersistentDataType.BYTE, (byte) (caughtValid ? 1 : 0));
+        if (catcherUuid != null) {
+            pdc.set(keyCatcherUuid, PersistentDataType.STRING, catcherUuid.toString());
+        }
+        if (catcherName != null && !catcherName.isBlank()) {
+            pdc.set(keyCatcherName, PersistentDataType.STRING, catcherName);
+        }
+        if (caughtAt > 0L) {
+            pdc.set(keyCaughtAt, PersistentDataType.LONG, caughtAt);
+        }
+        pdc.set(keyIsRecord, PersistentDataType.BYTE, (byte) (isRecord ? 1 : 0));
 
         List<Component> lore = new ArrayList<>();
         lore.add(plugin.getMessages().parse("<gray>" + fish.description() + "</gray>"));
@@ -955,8 +997,12 @@ public class FishingManager {
         lore.add(plugin.getMessages().parse("<gray>• Độ hiếm: " + rDisp));
         lore.add(plugin.getMessages().parse("<gray>• Phẩm chất: " + qDisp));
         lore.add(plugin.getMessages().parse(String.format(Locale.US, "<gray>• Trọng lượng: <yellow>%.2f kg</yellow>", weightKg)));
+        if (catcherName != null && !catcherName.isBlank()) {
+            lore.add(plugin.getMessages().parse("<gray>• Người câu: <aqua>" + catcherName + "</aqua>"
+                    + (isRecord ? " <gold>★ Kỷ Lục</gold>" : "")));
+        }
         lore.add(plugin.getMessages().parse(String.format(Locale.US, "<gray>• Giá thu mua dự kiến: <gold>%.0f Vault</gold>", value)));
-        lore.add(plugin.getMessages().parse("<dark_gray>Dùng làm nguyên liệu nấu ăn hoặc bán tại /et fish</dark_gray>"));
+        lore.add(plugin.getMessages().parse("<dark_gray>Dùng để nấu ăn, bán tại /et fish hoặc trưng bày Trophy</dark_gray>"));
         meta.lore(lore);
         stack.setItemMeta(meta);
         return stack;
@@ -1232,6 +1278,61 @@ public class FishingManager {
     public double getFishCookingScoreBonus(ItemStack stack) {
         if (getFishSpecFromItem(stack) == null) return 0.0;
         return getFishQualitySpec(stack).cookingScoreBonus();
+    }
+
+    public String getFishRarityId(ItemStack stack, FishSpec fallback) {
+        if (stack != null && stack.getItemMeta() != null) {
+            String r = stack.getItemMeta().getPersistentDataContainer().get(keyRarity, PersistentDataType.STRING);
+            if (r != null && !r.isBlank()) return r.toUpperCase(Locale.ROOT);
+        }
+        return fallback != null ? fallback.rarity() : "COMMON";
+    }
+
+    public UUID getFishCatcherUuid(ItemStack stack) {
+        if (stack == null || stack.getItemMeta() == null) return null;
+        String raw = stack.getItemMeta().getPersistentDataContainer().get(keyCatcherUuid, PersistentDataType.STRING);
+        if (raw == null || raw.isBlank()) return null;
+        try {
+            return UUID.fromString(raw);
+        } catch (IllegalArgumentException e) {
+            return null;
+        }
+    }
+
+    public String getFishCatcherName(ItemStack stack) {
+        if (stack == null || stack.getItemMeta() == null) return "";
+        String n = stack.getItemMeta().getPersistentDataContainer().get(keyCatcherName, PersistentDataType.STRING);
+        return n != null ? n : "";
+    }
+
+    public long getFishCaughtAt(ItemStack stack) {
+        if (stack == null || stack.getItemMeta() == null) return 0L;
+        Long t = stack.getItemMeta().getPersistentDataContainer().get(keyCaughtAt, PersistentDataType.LONG);
+        return t != null ? Math.max(0L, t) : 0L;
+    }
+
+    public boolean isFishCaughtValid(ItemStack stack) {
+        if (stack == null || stack.getItemMeta() == null) return false;
+        Byte b = stack.getItemMeta().getPersistentDataContainer().get(keyCaughtValid, PersistentDataType.BYTE);
+        return b != null && b == 1;
+    }
+
+    public boolean isFishPersonalRecord(ItemStack stack) {
+        if (stack == null || stack.getItemMeta() == null) return false;
+        Byte b = stack.getItemMeta().getPersistentDataContainer().get(keyIsRecord, PersistentDataType.BYTE);
+        return b != null && b == 1;
+    }
+
+    public static int rarityRank(String rarityId) {
+        if (rarityId == null || rarityId.isBlank()) return 0;
+        int idx = RARITY_ORDER.indexOf(rarityId.toUpperCase(Locale.ROOT));
+        return Math.max(0, idx);
+    }
+
+    public static int qualityRank(String qualityId) {
+        if (qualityId == null || qualityId.isBlank()) return 1;
+        int idx = QUALITY_ORDER.indexOf(qualityId.toUpperCase(Locale.ROOT));
+        return idx >= 0 ? idx : 1;
     }
 
     // =========================================================================

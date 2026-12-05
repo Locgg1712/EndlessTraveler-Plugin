@@ -4,7 +4,11 @@ import vn.endlesstraveler.EndlessTravelerPlugin;
 import vn.endlesstraveler.model.PlayerProfile;
 
 import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 import java.sql.*;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -176,8 +180,180 @@ public class DatabaseManager {
                     )
                     """);
             }
+
+            backupBeforeMigrationIfNeeded(path, List.of(
+                    "discovered_recipes", "fish_trophy_stands", "fish_trophy_contents", "et_placed_feasts",
+                    "player_farming_progress", "farm_crops", "farm_machines",
+                    "ranch_animals", "ranch_stations"));
+
+            try (Statement st = connection.createStatement()) {
+                st.executeUpdate("""
+                    CREATE TABLE IF NOT EXISTS et_placed_feasts (
+                        feast_id TEXT PRIMARY KEY,
+                        world_name TEXT NOT NULL,
+                        block_x INTEGER NOT NULL,
+                        block_y INTEGER NOT NULL,
+                        block_z INTEGER NOT NULL,
+                        facing TEXT NOT NULL DEFAULT 'NORTH',
+                        item_id TEXT NOT NULL,
+                        recipe_id TEXT NOT NULL DEFAULT '',
+                        quality_id TEXT NOT NULL DEFAULT 'NORMAL',
+                        buff_id TEXT NOT NULL DEFAULT '',
+                        servings INTEGER NOT NULL DEFAULT 4,
+                        max_servings INTEGER NOT NULL DEFAULT 4,
+                        owner_uuid TEXT NOT NULL,
+                        owner_name TEXT NOT NULL DEFAULT '',
+                        created_at INTEGER NOT NULL
+                    )
+                    """);
+                st.executeUpdate("""
+                    CREATE TABLE IF NOT EXISTS discovered_recipes (
+                        player_uuid TEXT NOT NULL,
+                        recipe_id TEXT NOT NULL,
+                        discovered_at INTEGER NOT NULL,
+                        discovery_source TEXT NOT NULL DEFAULT '',
+                        PRIMARY KEY (player_uuid, recipe_id)
+                    )
+                    """);
+                st.executeUpdate("""
+                    CREATE TABLE IF NOT EXISTS fish_trophy_stands (
+                        stand_id TEXT PRIMARY KEY,
+                        world_name TEXT NOT NULL,
+                        block_x INTEGER NOT NULL,
+                        block_y INTEGER NOT NULL,
+                        block_z INTEGER NOT NULL,
+                        facing TEXT NOT NULL DEFAULT 'NORTH',
+                        stand_type TEXT NOT NULL,
+                        owner_uuid TEXT NOT NULL,
+                        owner_name TEXT NOT NULL DEFAULT '',
+                        created_at INTEGER NOT NULL
+                    )
+                    """);
+                st.executeUpdate("""
+                    CREATE TABLE IF NOT EXISTS fish_trophy_contents (
+                        stand_id TEXT PRIMARY KEY,
+                        fish_id TEXT NOT NULL,
+                        fish_weight REAL NOT NULL,
+                        fish_rarity TEXT NOT NULL,
+                        fish_quality TEXT NOT NULL,
+                        catcher_uuid TEXT NOT NULL,
+                        catcher_name TEXT NOT NULL DEFAULT '',
+                        caught_at INTEGER NOT NULL DEFAULT 0,
+                        is_record INTEGER NOT NULL DEFAULT 0,
+                        fish_metadata TEXT NOT NULL DEFAULT '',
+                        FOREIGN KEY (stand_id) REFERENCES fish_trophy_stands(stand_id) ON DELETE CASCADE
+                    )
+                    """);
+                st.executeUpdate("""
+                    CREATE TABLE IF NOT EXISTS player_farming_progress (
+                        player_uuid TEXT PRIMARY KEY,
+                        farming_xp INTEGER NOT NULL DEFAULT 0,
+                        farming_level INTEGER NOT NULL DEFAULT 1,
+                        ranching_xp INTEGER NOT NULL DEFAULT 0,
+                        ranching_level INTEGER NOT NULL DEFAULT 1,
+                        total_harvested INTEGER NOT NULL DEFAULT 0,
+                        data_version INTEGER NOT NULL DEFAULT 1
+                    )
+                    """);
+                st.executeUpdate("""
+                    CREATE TABLE IF NOT EXISTS farm_crops (
+                        crop_id TEXT PRIMARY KEY,
+                        world_name TEXT NOT NULL,
+                        block_x INTEGER NOT NULL,
+                        block_y INTEGER NOT NULL,
+                        block_z INTEGER NOT NULL,
+                        crop_type TEXT NOT NULL,
+                        owner_uuid TEXT NOT NULL,
+                        planted_at INTEGER NOT NULL,
+                        last_watered_at INTEGER NOT NULL DEFAULT 0,
+                        last_harvest_at INTEGER NOT NULL DEFAULT 0,
+                        fertilizer_id TEXT NOT NULL DEFAULT '',
+                        regrow_count INTEGER NOT NULL DEFAULT 0,
+                        finalized_grade TEXT NOT NULL DEFAULT '',
+                        data_version INTEGER NOT NULL DEFAULT 1
+                    )
+                    """);
+                st.executeUpdate("""
+                    CREATE TABLE IF NOT EXISTS farm_machines (
+                        machine_id TEXT PRIMARY KEY,
+                        owner_uuid TEXT NOT NULL,
+                        owner_name TEXT NOT NULL DEFAULT '',
+                        world_name TEXT NOT NULL,
+                        block_x INTEGER NOT NULL,
+                        block_y INTEGER NOT NULL,
+                        block_z INTEGER NOT NULL,
+                        machine_type TEXT NOT NULL,
+                        machine_level INTEGER NOT NULL DEFAULT 1,
+                        stored_water INTEGER NOT NULL DEFAULT 0,
+                        stored_items TEXT NOT NULL DEFAULT '',
+                        last_cycle_at INTEGER NOT NULL DEFAULT 0,
+                        enabled INTEGER NOT NULL DEFAULT 1,
+                        data_version INTEGER NOT NULL DEFAULT 1
+                    )
+                    """);
+                st.executeUpdate("""
+                    CREATE TABLE IF NOT EXISTS ranch_animals (
+                        entity_uuid TEXT PRIMARY KEY,
+                        owner_uuid TEXT NOT NULL,
+                        owner_name TEXT NOT NULL DEFAULT '',
+                        world_name TEXT NOT NULL,
+                        animal_type TEXT NOT NULL,
+                        last_fed_at INTEGER NOT NULL DEFAULT 0,
+                        last_watered_at INTEGER NOT NULL DEFAULT 0,
+                        last_bred_at INTEGER NOT NULL DEFAULT 0,
+                        last_produce_at INTEGER NOT NULL DEFAULT 0,
+                        data_version INTEGER NOT NULL DEFAULT 1
+                    )
+                    """);
+                st.executeUpdate("""
+                    CREATE TABLE IF NOT EXISTS ranch_stations (
+                        station_id TEXT PRIMARY KEY,
+                        owner_uuid TEXT NOT NULL,
+                        owner_name TEXT NOT NULL DEFAULT '',
+                        world_name TEXT NOT NULL,
+                        block_x INTEGER NOT NULL,
+                        block_y INTEGER NOT NULL,
+                        block_z INTEGER NOT NULL,
+                        station_type TEXT NOT NULL,
+                        stored_amount INTEGER NOT NULL DEFAULT 0,
+                        stored_food_type TEXT NOT NULL DEFAULT '',
+                        last_cycle_at INTEGER NOT NULL DEFAULT 0,
+                        enabled INTEGER NOT NULL DEFAULT 1,
+                        data_version INTEGER NOT NULL DEFAULT 1
+                    )
+                    """);
+            }
         } catch (Exception e) {
             plugin.getLogger().severe("Lỗi khởi tạo SQLite: " + e.getMessage());
+        }
+    }
+
+    private void backupBeforeMigrationIfNeeded(File dbPath, List<String> requiredTables) {
+        if (connection == null || dbPath == null || !dbPath.exists() || dbPath.length() == 0L) return;
+        boolean needsMigration = false;
+        try (PreparedStatement ps = connection.prepareStatement(
+                "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?")) {
+            for (String tbl : requiredTables) {
+                ps.setString(1, tbl);
+                try (ResultSet rs = ps.executeQuery()) {
+                    if (!rs.next()) {
+                        needsMigration = true;
+                        break;
+                    }
+                }
+            }
+        } catch (SQLException ignored) {
+            return;
+        }
+        if (!needsMigration) return;
+
+        String stamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss"));
+        File bakFile = new File(dbPath.getParentFile(), dbPath.getName() + ".bak-" + stamp);
+        try {
+            Files.copy(dbPath.toPath(), bakFile.toPath(), StandardCopyOption.REPLACE_EXISTING);
+            plugin.getLogger().info("[Database] Đã sao lưu database trước khi nâng cấp bảng: " + bakFile.getName());
+        } catch (Exception e) {
+            plugin.getLogger().warning("[Database] Không thể tạo file backup trước migration: " + e.getMessage());
         }
     }
 

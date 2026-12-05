@@ -1,0 +1,221 @@
+# ==============================================================================
+# EndlessTraveler v2.4.0 - Farming Crops, Grades & Fertilizers Registry
+# ==============================================================================
+
+settings:
+  enabled: true
+  max-level: 10
+  water-duration-seconds: 1800
+  batch-interval-seconds: 30
+  max-crops-per-player: 80
+  max-crops-per-chunk: 48
+
+grades:
+  WILTED:
+    display-name: "Kém Chất Lượng"
+    color: "<gray>"
+    price-multiplier: 0.75
+  COMMON:
+    display-name: "Bình Thường"
+    color: "<white>"
+    price-multiplier: 1.00
+  FINE:
+    display-name: "Tươi Tốt"
+    color: "<green>"
+    price-multiplier: 1.15
+  EXCELLENT:
+    display-name: "Cao Cấp"
+    color: "<aqua>"
+    price-multiplier: 1.35
+  PERFECT:
+    display-name: "Hoàn Hảo"
+    color: "<gold>"
+    price-multiplier: 1.60
+
+fertilizers:
+  et_fertilizer_basic:
+    item-id: "et_fertilizer_basic"
+    display-name: "Phân Hữu Cơ"
+    growth-speed-bonus: 0.20
+    quality-bonus: 0.08
+  et_fertilizer_rich:
+    item-id: "et_fertilizer_rich"
+    display-name: "Phân Dinh Dưỡng"
+    growth-speed-bonus: 0.35
+    quality-bonus: 0.20
+  et_fertilizer_arcane:
+    item-id: "et_fertilizer_arcane"
+    display-name: "Phân Tinh Tú"
+    growth-speed-bonus: 0.45
+    quality-bonus: 0.35
+
+crops:
+  eggplant:
+    display-name: "Cà Tím"
+    seed-item-id: "et_seed_eggplant"
+    produce-item-id: "et_crop_eggplant"
+    stage-model-prefix: "et_crop_stage_eggplant_s"
+    required-farming-level: 1
+    base-growth-seconds: 360
+    water-group: "NORMAL_WATER"
+    night-only: false
+    regrow-max-harvests: 0
+    regrow-stage: 0
+    min-yield: 1
+    max-yield: 3
+    xp-reward: 14
+    base-value: 28.0
+    cooking-tags: ["crop_vegetable", "veg"]
+
+  cabbage:
+    display-name: "Bắp Cải"
+    seed-item-id: "et_seed_cabbage"
+    produce-item-id: "et_crop_cabbage"
+    stage-model-prefix: "et_crop_stage_cabbage_s"
+    required-farming-level: 1
+    base-growth-seconds: 360
+    water-group: "NORMAL_WATER"
+    night-only: false
+    regrow-max-harvests: 0
+    regrow-stage: 0
+    min-yield: 1
+    max-yield: 2
+    xp-reward: 14
+    base-value: 32.0
+    cooking-tags: ["crop_vegetable", "veg"]
+
+  bell_pepper:
+    display-name: "Ớt Chuông"
+    seed-item-id: "et_seed_bell_pepper"
+    produce-item-id: "et_crop_bell_pepper"
+    stage-model-prefix: "et_crop_stage_bell_pepper_s"
+    required-farming-level: 2
+    base-growth-seconds: 420
+    water-group: "NORMAL_WATER"
+    night-only: false
+    regrow-max-harvests: 0
+    regrow-stage: 0
+    min-yield: 1
+    max-yield: 3
+    xp-reward: 18
+    base-value: 38.0
+    cooking-tags: ["crop_vegetable", "crop_spice", "veg"]
+
+  cauliflower:
+    display-name: "Súp Lơ"
+    seed-item-id: "et_seed_cauliflower"
+    produce-item-id: "et_crop_cauliflower"
+    stage-model-prefix: "et_crop_stage_cauliflower_s"
+    required-farming-level: 2
+    base-growth-seconds: 480
+    water-group: "HIGH_WATER"
+    night-only: false
+    regrow-max-harvests: 0
+    regrow-stage: 0
+    min-yield: 1
+    max-yield: 2
+    xp-reward: 22
+    base-value: 52.0
+    cooking-tags: ["crop_vegetable", "veg"]
+
+  strawberry:
+    display-name: "Dâu Tây"
+    seed-item-id: "et_seed_strawberry"
+    produce-item-id: "et_crop_strawberry"
+    stage-model-prefix: "et_crop_stage_strawberry_s"
+    required-farming-level: 3
+    base-growth-seconds: 450
+    water-group: "NORMAL_WATER"
+    night-only: false
+    regrow-max-harvests: 3
+    regrow-stage: 2
+    min-yield: 2
+    max-yield: 4
+    xp-reward: 20
+    base-value: 34.0
+    cooking-tags: ["crop_fruit", "berry", "sweet"]
+
+  shallot:
+    display-name: "Hành Tím"
+    seed-item-id: "et_seed_shallot"
+    produce-item-id: "et_crop_shallot"
+    stage-model-prefix: "et_crop_stage_shallot_s"
+    required-farming-level: 2
+    base-growth-seconds: 330
+    water-group: "LOW_WATER"
+    night-only: false
+    regrow-max-harvests: 0
+    regrow-stage: 0
+    min-yield: 2
+    max-yield: 4
+    xp-reward: 16
+    base-value: 24.0
+    cooking-tags: ["crop_spice", "spice"]
+
+  garlic:
+    display-name: "Tỏi"
+    seed-item-id: "et_seed_garlic"
+    produce-item-id: "et_crop_garlic"
+    stage-model-prefix: "et_crop_stage_garlic_s"
+    required-farming-level: 4
+    base-growth-seconds: 480
+    water-group: "LOW_WATER"
+    night-only: false
+    regrow-max-harvests: 0
+    regrow-stage: 0
+    min-yield: 2
+    max-yield: 4
+    xp-reward: 24
+    base-value: 42.0
+    cooking-tags: ["crop_spice", "spice"]
+
+  rosemary:
+    display-name: "Hương Thảo"
+    seed-item-id: "et_seed_rosemary"
+    produce-item-id: "et_crop_rosemary"
+    stage-model-prefix: "et_crop_stage_rosemary_s"
+    required-farming-level: 6
+    base-growth-seconds: 540
+    water-group: "LOW_WATER"
+    night-only: false
+    regrow-max-harvests: 0
+    regrow-stage: 0
+    min-yield: 1
+    max-yield: 3
+    xp-reward: 30
+    base-value: 58.0
+    cooking-tags: ["crop_herb", "herb"]
+
+  starlight_bloom:
+    display-name: "Hoa Ánh Sao"
+    seed-item-id: "et_seed_starlight_bloom"
+    produce-item-id: "et_crop_starlight_bloom"
+    stage-model-prefix: "et_crop_stage_starlight_bloom_s"
+    required-farming-level: 8
+    base-growth-seconds: 960
+    water-group: "HIGH_WATER"
+    night-only: true
+    regrow-max-harvests: 0
+    regrow-stage: 0
+    min-yield: 1
+    max-yield: 2
+    xp-reward: 65
+    base-value: 185.0
+    cooking-tags: ["crop_rare", "herb"]
+
+  twilight_lotus:
+    display-name: "Sen Mộ Quang"
+    seed-item-id: "et_seed_twilight_lotus"
+    produce-item-id: "et_crop_twilight_lotus"
+    stage-model-prefix: "et_crop_stage_twilight_lotus_s"
+    required-farming-level: 10
+    base-growth-seconds: 1200
+    water-group: "AQUATIC"
+    night-only: true
+    regrow-max-harvests: 0
+    regrow-stage: 0
+    min-yield: 1
+    max-yield: 2
+    xp-reward: 95
+    base-value: 260.0
+    cooking-tags: ["crop_rare", "herb"]

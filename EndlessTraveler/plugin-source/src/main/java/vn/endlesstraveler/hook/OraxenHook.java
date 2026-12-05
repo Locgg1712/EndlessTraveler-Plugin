@@ -148,7 +148,7 @@ public class OraxenHook {
         }
     }
 
-    private static Material resolveFallbackMaterial(String id) {
+    public static Material resolveFallbackMaterial(String id) {
         if (id == null) return Material.CHEST;
         return switch (id) {
             case "et_handbook", "et_guide_book" -> Material.BOOK;
@@ -174,8 +174,9 @@ public class OraxenHook {
             case "et_herb_vital" -> Material.DRIED_KELP;
             case "et_stew_traveler" -> Material.RABBIT_STEW;
             case "et_honey_cake" -> Material.PUMPKIN_PIE;
-            case "et_star_fish" -> Material.TROPICAL_FISH;
-            case "et_twilight_carp" -> Material.COD;
+            case "et_star_fish", "et_fish_easter_crystal_octopus" -> Material.TROPICAL_FISH;
+            case "et_twilight_carp", "et_fish_easter_lantern_angler" -> Material.COD;
+            case "et_fish_easter_crown_koi", "et_fish_easter_phoenix_betta" -> Material.SALMON;
             case "et_dish_herb_soup" -> Material.MUSHROOM_STEW;
             case "et_dish_star_feast" -> Material.COOKED_SALMON;
             case "et_dish_dragon_steak" -> Material.COOKED_BEEF;
@@ -193,6 +194,32 @@ public class OraxenHook {
             case "et_food_swamp_stew", "et_food_nether_hotpot", "et_food_abyssal_banquet" -> Material.RABBIT_STEW;
             case "et_food_herb_grilled_fish", "et_food_twilight_roast", "et_food_void_feast" -> Material.COOKED_SALMON;
             case "et_food_crispy_fillet", "et_food_smoked_cave_trout" -> Material.COOKED_COD;
+            case "et_food_star_feast_secret", "et_food_twilight_banquet_secret" -> Material.COOKED_SALMON;
+            case "et_food_galaxy_banquet_secret" -> Material.RABBIT_STEW;
+            case "et_food_abyss_dragonfish_secret" -> Material.COOKED_BEEF;
+            case "et_fish_trophy_stand" -> Material.OAK_SLAB;
+            case "et_fish_trophy_wall" -> Material.OAK_SIGN;
+            case "et_fertilizer_basic", "et_fertilizer_rich", "et_fertilizer_arcane" -> Material.BONE_MEAL;
+            case "et_sprinkler_wood" -> Material.OAK_SLAB;
+            case "et_sprinkler_copper" -> Material.COPPER_INGOT;
+            case "et_sprinkler_crystal" -> Material.PRISMARINE_SHARD;
+            case "et_sprinkler_starlight" -> Material.NETHER_STAR;
+            case "et_compost_bin" -> Material.COMPOSTER;
+            case "et_crop_strawberry" -> Material.SWEET_BERRIES;
+            case "et_crop_bell_pepper", "et_crop_shallot" -> Material.CARROT;
+            case "et_crop_rosemary" -> Material.KELP;
+            case "et_crop_starlight_bloom", "et_crop_twilight_lotus" -> Material.AMETHYST_SHARD;
+            case "et_crop_eggplant", "et_crop_cabbage", "et_crop_cauliflower", "et_crop_garlic" -> Material.POTATO;
+            case "et_farm_registry" -> Material.BOOK;
+            case "et_feeder_wood" -> Material.OAK_SLAB;
+            case "et_feeder_iron" -> Material.IRON_INGOT;
+            case "et_animal_water_trough" -> Material.CAULDRON;
+            case "et_animal_egg" -> Material.EGG;
+            case "et_animal_milk" -> Material.MILK_BUCKET;
+            case "et_animal_wool" -> Material.WHITE_WOOL;
+            case "et_food_cabbage_soup", "et_food_starlight_salad_secret" -> Material.MUSHROOM_STEW;
+            case "et_food_herb_omelette" -> Material.COOKED_COD;
+            case "et_food_farm_steak" -> Material.COOKED_BEEF;
             case "et_ring_mana" -> Material.PRISMARINE_CRYSTALS;
             case "et_ring_power" -> Material.BLAZE_POWDER;
             case "et_ring_vampiric" -> Material.REDSTONE;
@@ -207,7 +234,9 @@ public class OraxenHook {
                     "et_halo_valkyrie", "et_crown_overlord", "et_crown_honey",
                     "et_crown_starlight", "et_crown_slime", "et_hat_demon_horns",
                     "et_hat_witch", "et_hat_chef" -> Material.GOLDEN_HELMET;
-            default -> id.startsWith("et_key_") ? Material.TRIPWIRE_HOOK
+            default -> id.startsWith("et_seed_") ? Material.WHEAT_SEEDS
+                    : id.startsWith("et_crop_") ? Material.POTATO
+                    : id.startsWith("et_key_") ? Material.TRIPWIRE_HOOK
                     : id.startsWith("et_summon_") ? Material.NETHER_STAR
                     : id.startsWith("et_rod_") ? Material.FISHING_ROD
                     : id.startsWith("et_fish_") ? Material.COD
@@ -338,6 +367,10 @@ public class OraxenHook {
             case "et_fish_ender_eel" -> "Lươn Hư Không";
             case "et_fish_galaxy_starfish" -> "Sao Biển Ngân Hà";
             case "et_fish_dragonfish" -> "Long Ngư Hư Vô";
+            case "et_fish_easter_crown_koi" -> "Cá Koi Vương Miện";
+            case "et_fish_easter_lantern_angler" -> "Cá Đèn Lồng Vực Sâu";
+            case "et_fish_easter_crystal_octopus" -> "Bạch Tuộc Pha Lê Biển";
+            case "et_fish_easter_phoenix_betta" -> "Cá Phượng Hoàng Dung Nham";
             case "et_rod_traveler" -> "Cần Câu Lữ Khách";
             case "et_rod_hunter" -> "Cần Câu Thợ Săn";
             case "et_rod_ocean" -> "Cần Câu Đại Dương";
@@ -370,6 +403,51 @@ public class OraxenHook {
             case "et_food_twilight_roast" -> "Cá Chép Mộ Quang Nướng";
             case "et_food_smoked_cave_trout" -> "Cá Hang Xông Khói Phát Sáng";
             case "et_food_void_feast" -> "Yến Tiệc Hư Không Nướng";
+            case "et_food_star_feast_secret" -> "Bí Mật Ánh Sao";
+            case "et_food_twilight_banquet_secret" -> "Tiệc Mộ Quang Bí Ẩn";
+            case "et_food_galaxy_banquet_secret" -> "Đại Tiệc Ngân Hà";
+            case "et_food_abyss_dragonfish_secret" -> "Long Ngư Vô Vực";
+            case "et_fish_trophy_stand" -> "Giá Trưng Bày Cá Đặt Sàn";
+            case "et_fish_trophy_wall" -> "Khung Treo Cá Tường";
+            case "et_seed_eggplant" -> "Hạt Giống Cà Tím";
+            case "et_seed_cabbage" -> "Hạt Giống Bắp Cải";
+            case "et_seed_bell_pepper" -> "Hạt Giống Ớt Chuông";
+            case "et_seed_cauliflower" -> "Hạt Giống Súp Lơ";
+            case "et_seed_strawberry" -> "Hạt Giống Dâu Tây";
+            case "et_seed_shallot" -> "Củ Giống Hành Tím";
+            case "et_seed_garlic" -> "Tép Giống Tỏi";
+            case "et_seed_rosemary" -> "Hạt Giống Hương Thảo";
+            case "et_seed_starlight_bloom" -> "Hạt Giống Hoa Ánh Sao";
+            case "et_seed_twilight_lotus" -> "Hạt Giống Sen Mộ Quang";
+            case "et_crop_eggplant" -> "Cà Tím Tươi";
+            case "et_crop_cabbage" -> "Bắp Cải Cuộn";
+            case "et_crop_bell_pepper" -> "Ớt Chuông Ngọt";
+            case "et_crop_cauliflower" -> "Bông Súp Lơ Trắng";
+            case "et_crop_strawberry" -> "Dâu Tây Chín Mọng";
+            case "et_crop_shallot" -> "Củ Hành Tím";
+            case "et_crop_garlic" -> "Củ Tỏi Trắng";
+            case "et_crop_rosemary" -> "Nhánh Hương Thảo";
+            case "et_crop_starlight_bloom" -> "Hoa Ánh Sao";
+            case "et_crop_twilight_lotus" -> "Sen Mộ Quang";
+            case "et_fertilizer_basic" -> "Phân Hữu Cơ";
+            case "et_fertilizer_rich" -> "Phân Dinh Dưỡng";
+            case "et_fertilizer_arcane" -> "Phân Tinh Tú";
+            case "et_sprinkler_wood" -> "Máy Tưới Gỗ Cấp I";
+            case "et_sprinkler_copper" -> "Máy Tưới Đồng Cấp II";
+            case "et_sprinkler_crystal" -> "Máy Tưới Pha Lê Cấp III";
+            case "et_sprinkler_starlight" -> "Máy Tưới Ánh Sao Cấp IV";
+            case "et_compost_bin" -> "Thùng Ủ Phân Hữu Cơ";
+            case "et_farm_registry" -> "Sổ Đăng Ký Trang Trại";
+            case "et_feeder_wood" -> "Máng Thức Ăn Gỗ Cấp I";
+            case "et_feeder_iron" -> "Máng Thức Ăn Sắt Cấp II";
+            case "et_animal_water_trough" -> "Máng Nước Vật Nuôi";
+            case "et_animal_egg" -> "Trứng Tươi Trang Trại";
+            case "et_animal_milk" -> "Sữa Tươi Trang Trại";
+            case "et_animal_wool" -> "Len Mịn Trang Trại";
+            case "et_food_cabbage_soup" -> "Súp Bắp Cải Đồng Quê";
+            case "et_food_herb_omelette" -> "Trứng Cuộn Thảo Mộc";
+            case "et_food_farm_steak" -> "Bít Tết Gia Vị Trang Trại";
+            case "et_food_starlight_salad_secret" -> "Salad Ánh Sao";
             case "et_spellbook_fire" -> "Sách Phép: Hỏa Ngục";
             case "et_spellbook_frost" -> "Sách Phép: Băng Hàn";
             case "et_spellbook_lightning" -> "Sách Phép: Thiên Lôi";

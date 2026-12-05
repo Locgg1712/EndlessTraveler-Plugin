@@ -536,6 +536,12 @@ public class CookingStationManager implements Listener {
             player.playSound(block.getLocation(), Sound.ENTITY_VILLAGER_NO, 0.8f, 1.0f);
             return;
         }
+        if (cm.isHiddenRecipe(matched.id()) && !cm.isRecipeUnlockedForPlayer(player.getUniqueId(), matched)) {
+            plugin.getMessages().sendRaw(player,
+                    "<light_purple>🔒 Bạn chưa khám phá công thức bí mật này! <gray>(Đạt cấp Đầu Bếp và câu đúng loài cá mục tiêu để khai mở trong /et cook)</gray>");
+            player.playSound(block.getLocation(), Sound.ENTITY_VILLAGER_NO, 0.8f, 0.9f);
+            return;
+        }
         if (matched.needsWater() && !st.hasWater) {
             plugin.getMessages().sendRaw(player, "<aqua>💧 Món " + matched.displayName()
                     + " <aqua>cần có nước! Hãy chuột phải Nồi bằng Xô Nước hoặc Chai Nước trước.");

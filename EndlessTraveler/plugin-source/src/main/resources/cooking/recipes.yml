@@ -417,3 +417,179 @@ recipes:
       - "CHORUS_FRUIT"
       - "et_herb_vital"
     hint: "Nướng lửa Cao: Cá The End → Ngũ Vị → Quả Điệp Khúc → Thảo Dược, lật 2 lần."
+
+  # ==================== CÔNG THỨC BÍ MẬT (MỞ KHÓA QUA KHÁM PHÁ) ====================
+  star_feast_secret:
+    result-item-id: "et_food_star_feast_secret"
+    result-amount: 1
+    display-name: "<aqua><bold>Bí Mật Ánh Sao</bold></aqua>"
+    station: "COOKING_POT"
+    required-level: 5
+    hidden: true
+    needs-water: true
+    heat: "MEDIUM"
+    min-time: 38
+    ideal-time: 54
+    max-time: 78
+    stir-count: 2
+    cooking-xp: 95
+    buff-id: "buff_star_feast_secret"
+    harvest-container: "BOWL"
+    ingredients:
+      - "et_star_fish"
+      - "et_ingredient_sea_salt"
+      - "GLOW_BERRIES"
+      - "HONEY_BOTTLE"
+    hint: "Nồi nước lửa Vừa: Cá Ánh Sao → Muối Biển → Quả Mọng Phát Sáng → Mật Ong, khuấy 2 lần."
+
+  twilight_banquet_secret:
+    result-item-id: "et_food_twilight_banquet_secret"
+    result-amount: 1
+    display-name: "<light_purple><bold>Tiệc Mộ Quang Bí Ẩn</bold></light_purple>"
+    station: "GRILL"
+    required-level: 7
+    hidden: true
+    needs-water: false
+    heat: "MEDIUM"
+    min-time: 30
+    ideal-time: 46
+    max-time: 68
+    stir-count: 2
+    cooking-xp: 115
+    buff-id: "buff_twilight_banquet_secret"
+    ingredients:
+      - "et_twilight_carp"
+      - "et_ingredient_spice_mix"
+      - "GLOW_BERRIES"
+      - "GOLDEN_CARROT"
+    hint: "Nướng lửa Vừa: Cá Chép Mộ Quang → Ngũ Vị → Quả Mọng Phát Sáng → Cà Rốt Vàng, lật 2 lần."
+
+  galaxy_banquet_secret:
+    result-item-id: "et_food_galaxy_banquet_secret"
+    result-amount: 1
+    display-name: "<gradient:#A855F7:#38BDF8><bold>Đại Tiệc Ngân Hà</bold></gradient>"
+    station: "COOKING_POT"
+    required-level: 9
+    hidden: true
+    needs-water: true
+    heat: "HIGH"
+    min-time: 44
+    ideal-time: 64
+    max-time: 90
+    stir-count: 3
+    cooking-xp: 145
+    buff-id: "buff_galaxy_banquet_secret"
+    harvest-container: "BOWL"
+    ingredients:
+      - "et_fish_galaxy_starfish"
+      - "et_ingredient_herb_blend"
+      - "CHORUS_FRUIT"
+      - "HONEY_BOTTLE"
+    hint: "Nồi nước lửa Cao: Sao Biển Ngân Hà → Thảo Mộc Băm → Quả Điệp Khúc → Mật Ong, khuấy 3 lần."
+
+  abyss_dragonfish_secret:
+    result-item-id: "et_food_abyss_dragonfish_secret"
+    result-amount: 1
+    display-name: "<gradient:#F97316:#DC2626><bold>Long Ngư Vô Vực</bold></gradient>"
+    station: "GRILL"
+    required-level: 10
+    hidden: true
+    needs-water: false
+    heat: "HIGH"
+    min-time: 42
+    ideal-time: 62
+    max-time: 88
+    stir-count: 3
+    cooking-xp: 165
+    buff-id: "buff_abyss_dragonfish_secret"
+    ingredients:
+      - "et_fish_dragonfish"
+      - "et_ingredient_spice_mix"
+      - "BLAZE_POWDER"
+      - "GOLDEN_CARROT"
+    hint: "Nướng lửa Cao: Long Ngư Hư Vô → Ngũ Vị → Bột Quỷ Lửa → Cà Rốt Vàng, lật 3 lần."
+
+  # ==================== 4 MÓN FARM-TO-TABLE (NÔNG TRẠI & CHĂN NUÔI) ====================
+  food_cabbage_soup:
+    result-item-id: "et_food_cabbage_soup"
+    result-amount: 1
+    display-name: "<green><bold>Súp Bắp Cải Đồng Quê</bold></green>"
+    station: "COOKING_POT"
+    required-level: 1
+    needs-water: true
+    heat: "LOW"
+    min-time: 18
+    ideal-time: 26
+    max-time: 40
+    stir-count: 1
+    cooking-xp: 28
+    buff-id: "buff_cabbage_soup"
+    harvest-container: "BOWL"
+    ingredients:
+      - "et_crop_cabbage"
+      - "POTATO"
+      - "et_ingredient_sea_salt"
+    hint: "Nồi nước lửa Nhỏ: Bắp Cải → Khoai Tây → Muối Biển, khuấy 1 lần."
+
+  food_herb_omelette:
+    result-item-id: "et_food_herb_omelette"
+    result-amount: 1
+    display-name: "<yellow><bold>Trứng Cuộn Thảo Mộc</bold></yellow>"
+    station: "GRILL"
+    required-level: 3
+    needs-water: false
+    heat: "MEDIUM"
+    min-time: 18
+    ideal-time: 28
+    max-time: 44
+    stir-count: 1
+    cooking-xp: 44
+    buff-id: "buff_herb_omelette"
+    ingredients:
+      - "tag:animal_egg"
+      - "et_crop_shallot"
+      - "et_crop_rosemary"
+    hint: "Vỉ nướng lửa Vừa: Trứng Tươi → Hành Tím → Nhánh Hương Thảo, lật 1 lần."
+
+  food_farm_steak:
+    result-item-id: "et_food_farm_steak"
+    result-amount: 1
+    display-name: "<red><bold>Bít Tết Gia Vị Trang Trại</bold></red>"
+    station: "GRILL"
+    required-level: 5
+    needs-water: false
+    heat: "HIGH"
+    min-time: 26
+    ideal-time: 38
+    max-time: 56
+    stir-count: 2
+    cooking-xp: 75
+    buff-id: "buff_farm_steak"
+    ingredients:
+      - "COOKED_BEEF"
+      - "et_crop_garlic"
+      - "et_crop_rosemary"
+      - "et_crop_bell_pepper"
+    hint: "Vỉ nướng lửa Cao: Thịt Bò → Tỏi → Hương Thảo → Ớt Chuông Ngọt, lật 2 lần."
+
+  starlight_salad_secret:
+    result-item-id: "et_food_starlight_salad_secret"
+    result-amount: 1
+    display-name: "<gradient:#38BDF8:#FACC15><bold>Salad Ánh Sao</bold></gradient>"
+    station: "CUTTING_BOARD"
+    required-level: 6
+    hidden: true
+    needs-water: false
+    heat: "NONE"
+    min-time: 12
+    ideal-time: 20
+    max-time: 35
+    stir-count: 2
+    cooking-xp: 120
+    buff-id: "buff_starlight_salad_secret"
+    harvest-container: "BOWL"
+    ingredients:
+      - "et_crop_starlight_bloom"
+      - "et_crop_strawberry"
+      - "HONEY_BOTTLE"
+    hint: "Thớt Sơ Chế: Hoa Ánh Sao → Dâu Tây Chín Mọng → Mật Ong (mở khóa ở Farming Lv.8)."

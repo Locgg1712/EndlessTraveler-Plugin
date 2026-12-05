@@ -1,0 +1,68 @@
+# ==============================================================================
+# EndlessTraveler v2.4.0 - Irrigation Sprinklers & Compost Bin Configuration
+# ==============================================================================
+
+limits:
+  max-machines-per-player: 20
+  max-machines-per-chunk: 8
+  cycle-seconds: 30
+
+sprinklers:
+  et_sprinkler_wood:
+    item-id: "et_sprinkler_wood"
+    display-name: "Máy Tưới Gỗ (Cấp I)"
+    tier: 1
+    required-farming-level: 4
+    radius: 2
+    max-water: 40
+    water-per-crop: 1
+
+  et_sprinkler_copper:
+    item-id: "et_sprinkler_copper"
+    display-name: "Máy Tưới Đồng (Cấp II)"
+    tier: 2
+    required-farming-level: 5
+    radius: 3
+    max-water: 80
+    water-per-crop: 1
+
+  et_sprinkler_crystal:
+    item-id: "et_sprinkler_crystal"
+    display-name: "Máy Tưới Pha Lê (Cấp III)"
+    tier: 3
+    required-farming-level: 7
+    radius: 4
+    max-water: 150
+    water-per-crop: 1
+
+  et_sprinkler_starlight:
+    item-id: "et_sprinkler_starlight"
+    display-name: "Máy Tưới Ánh Sao (Cấp IV)"
+    tier: 4
+    required-farming-level: 9
+    radius: 5
+    max-water: 250
+    water-per-crop: 1
+
+compost-bin:
+  item-id: "et_compost_bin"
+  display-name: "Thùng Ủ Phân Hữu Cơ"
+  required-farming-level: 1
+  input-needed: 8
+  process-seconds: 120
+  output-basic: "et_fertilizer_basic"
+  output-rich: "et_fertilizer_rich"
+  rich-chance: 0.25
+  whitelist:
+    - "WHEAT_SEEDS"
+    - "BEETROOT_SEEDS"
+    - "MELON_SEEDS"
+    - "PUMPKIN_SEEDS"
+    - "CARROT"
+    - "POTATO"
+    - "BEETROOT"
+    - "MELON_SLICE"
+    - "APPLE"
+    - "SWEET_BERRIES"
+    - "OAK_LEAVES"
+    - "ROTTEN_FLESH"

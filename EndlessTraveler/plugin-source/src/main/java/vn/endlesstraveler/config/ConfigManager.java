@@ -22,10 +22,15 @@ public class ConfigManager {
     private YamlConfiguration fishingFish;
     private YamlConfiguration fishingRods;
     private YamlConfiguration fishingBaits;
+    private YamlConfiguration fishingTrophy;
     private YamlConfiguration cookingIngredients;
     private YamlConfiguration cookingRecipes;
+    private YamlConfiguration cookingHiddenRecipes;
     private YamlConfiguration cookingQuality;
     private YamlConfiguration cookingBuffs;
+    private YamlConfiguration farmingCrops;
+    private YamlConfiguration farmingMachines;
+    private YamlConfiguration ranchingConfig;
 
     public ConfigManager(EndlessTravelerPlugin plugin) {
         this.plugin = plugin;
@@ -43,6 +48,8 @@ public class ConfigManager {
         this.bosses = loadYaml("bosses.yml");
         reloadFishingConfigs();
         reloadCookingConfigs();
+        reloadFarmingConfigs();
+        reloadRanchingConfigs();
     }
 
     public void reloadFishingConfigs() {
@@ -50,13 +57,24 @@ public class ConfigManager {
         this.fishingFish = loadYaml("fishing/fish.yml");
         this.fishingRods = loadYaml("fishing/rods.yml");
         this.fishingBaits = loadYaml("fishing/baits.yml");
+        this.fishingTrophy = loadYaml("fishing/trophy.yml");
     }
 
     public void reloadCookingConfigs() {
         this.cookingIngredients = loadYaml("cooking/ingredients.yml");
         this.cookingRecipes = loadYaml("cooking/recipes.yml");
+        this.cookingHiddenRecipes = loadYaml("cooking/hidden_recipes.yml");
         this.cookingQuality = loadYaml("cooking/quality.yml");
         this.cookingBuffs = loadYaml("cooking/buffs.yml");
+    }
+
+    public void reloadFarmingConfigs() {
+        this.farmingCrops = loadYaml("farming/crops.yml");
+        this.farmingMachines = loadYaml("farming/machines.yml");
+    }
+
+    public void reloadRanchingConfigs() {
+        this.ranchingConfig = loadYaml("ranching/ranching.yml");
     }
 
     private YamlConfiguration loadYaml(String fileName) {
@@ -75,7 +93,14 @@ public class ConfigManager {
                         new InputStreamReader(defStream, StandardCharsets.UTF_8));
                 // Merge BEFORE calling setDefaults so contains()/isConfigurationSection() don't falsely hit defaults!
                 boolean dirty = false;
-                if ("messages.yml".equals(fileName)) {
+                if ("messages.yml".equals(fileName)
+                        || "cooking/recipes.yml".equals(fileName)
+                        || "cooking/buffs.yml".equals(fileName)
+                        || "cooking/hidden_recipes.yml".equals(fileName)
+                        || "fishing/trophy.yml".equals(fileName)
+                        || "farming/crops.yml".equals(fileName)
+                        || "farming/machines.yml".equals(fileName)
+                        || "ranching/ranching.yml".equals(fileName)) {
                     dirty = mergeMissingKeys(cfg, defCfg, "");
                 } else if ("shop.yml".equals(fileName)) {
                     dirty = mergeShopDefaults(cfg, defCfg);
@@ -179,8 +204,13 @@ public class ConfigManager {
     public YamlConfiguration getFishingFish() { return fishingFish; }
     public YamlConfiguration getFishingRods() { return fishingRods; }
     public YamlConfiguration getFishingBaits() { return fishingBaits; }
+    public YamlConfiguration getFishingTrophy() { return fishingTrophy; }
     public YamlConfiguration getCookingIngredients() { return cookingIngredients; }
     public YamlConfiguration getCookingRecipes() { return cookingRecipes; }
+    public YamlConfiguration getCookingHiddenRecipes() { return cookingHiddenRecipes; }
     public YamlConfiguration getCookingQuality() { return cookingQuality; }
     public YamlConfiguration getCookingBuffs() { return cookingBuffs; }
+    public YamlConfiguration getFarmingCrops() { return farmingCrops; }
+    public YamlConfiguration getFarmingMachines() { return farmingMachines; }
+    public YamlConfiguration getRanchingConfig() { return ranchingConfig; }
 }

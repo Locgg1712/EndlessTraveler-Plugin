@@ -392,3 +392,78 @@ fish:
     base-value: 750.0
     vault-bonus: 200.0
     cooking-tags: ["fish_legendary", "fish_nether", "fish_end"]
+
+  # ==================== EASTER EGG 3D (4 LOÀI ĐỘC BẢN) ====================
+  et_fish_easter_crown_koi:
+    item-id: "et_fish_easter_crown_koi"
+    display-name: "Cá Koi Vương Miện"
+    description: "Cá Koi quý tộc thân vảy ngọc trai dải đỏ Kohaku đội vương miện nạm ngọc, ưa thích sông và hồ hoa anh đào ban ngày."
+    rarity: "EPIC"
+    category: "SPECIAL"
+    weight: 8.5
+    worlds: ["NORMAL"]
+    biomes: ["river", "cherry", "meadow", "flower"]
+    time: "DAY"
+    weather: "ANY"
+    fishing-type: "WATER"
+    min-weight: 2.8
+    max-weight: 9.5
+    base-value: 340.0
+    vault-bonus: 45.0
+    cooking-tags: ["fish_epic", "fish_river"]
+
+  et_fish_easter_lantern_angler:
+    item-id: "et_fish_easter_lantern_angler"
+    display-name: "Cá Đèn Lồng Vực Sâu"
+    description: "Quái ngư cổ đại dưới hang sâu (Y ≤ 40) mang hàm răng nanh khổng lồ và chiếc đèn dẫn dụ phát sáng."
+    rarity: "LEGENDARY"
+    category: "CAVE"
+    weight: 7.5
+    worlds: ["NORMAL"]
+    biomes: []
+    max-y: 40
+    time: "ANY"
+    weather: "ANY"
+    fishing-type: "WATER"
+    min-weight: 4.5
+    max-weight: 15.0
+    base-value: 620.0
+    vault-bonus: 140.0
+    cooking-tags: ["fish_legendary", "fish_cave"]
+
+  et_fish_easter_crystal_octopus:
+    item-id: "et_fish_easter_crystal_octopus"
+    display-name: "Bạch Tuộc Pha Lê Biển"
+    description: "Sinh vật pha lê huyền bí với 8 xúc tu tỏa sáng dưới lòng đại dương sâu — trời mưa dễ bắt gặp hơn."
+    rarity: "LEGENDARY"
+    category: "OCEAN"
+    weight: 7.5
+    worlds: ["NORMAL"]
+    biomes: ["ocean", "deep", "warm_ocean"]
+    time: "ANY"
+    weather: "ANY"
+    rain-multiplier: 1.8
+    fishing-type: "WATER"
+    min-weight: 5.5
+    max-weight: 17.5
+    base-value: 680.0
+    vault-bonus: 160.0
+    cooking-tags: ["fish_legendary", "fish_ocean"]
+
+  et_fish_easter_phoenix_betta:
+    item-id: "et_fish_easter_phoenix_betta"
+    display-name: "Cá Phượng Hoàng Dung Nham"
+    description: "Báu vật hệ Hỏa sống trong biển dung nham Địa Ngục với bộ đuôi lửa 5 tầng rực cháy."
+    rarity: "LEGENDARY"
+    category: "NETHER"
+    weight: 7.5
+    worlds: ["NETHER"]
+    biomes: []
+    time: "ANY"
+    weather: "ANY"
+    fishing-type: "LAVA_OR_WATER"
+    min-weight: 4.2
+    max-weight: 14.0
+    base-value: 720.0
+    vault-bonus: 180.0
+    cooking-tags: ["fish_legendary", "fish_nether"]

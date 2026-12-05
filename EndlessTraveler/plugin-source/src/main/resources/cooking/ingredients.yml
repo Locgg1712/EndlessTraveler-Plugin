@@ -16,6 +16,22 @@ ingredients:
   et_ingredient_sea_salt: ["spice", "salt"]
   et_ingredient_spice_mix: ["spice", "spice_rare"]
 
+  # --- Nông sản Farming Phase 1 ---
+  et_crop_eggplant: ["crop_vegetable", "veg"]
+  et_crop_cabbage: ["crop_vegetable", "veg"]
+  et_crop_bell_pepper: ["crop_vegetable", "crop_spice", "veg"]
+  et_crop_cauliflower: ["crop_vegetable", "veg"]
+  et_crop_strawberry: ["crop_fruit", "berry", "sweet"]
+  et_crop_shallot: ["crop_spice", "spice"]
+  et_crop_garlic: ["crop_spice", "spice"]
+  et_crop_rosemary: ["crop_herb", "herb"]
+  et_crop_starlight_bloom: ["crop_rare", "herb"]
+  et_crop_twilight_lotus: ["crop_rare", "herb"]
+  et_animal_egg: ["animal_egg", "egg"]
+  et_animal_milk: ["animal_dairy", "dairy"]
+  EGG: ["animal_egg", "egg"]
+  MILK_BUCKET: ["animal_dairy", "dairy"]
+
   # --- Thảo dược & nguyên liệu cũ ---
   et_herb_vital: ["herb"]
   CARROT: ["veg"]

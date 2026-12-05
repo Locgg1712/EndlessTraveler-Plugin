@@ -91,6 +91,8 @@ public class EndlessTravelerCommand implements CommandExecutor, TabCompleter {
                         FishCodexGui.openRodUpgrade(plugin, player);
                     } else if (fSub.equals("sell")) {
                         plugin.getFishingManager().sellAllCaughtFish(player);
+                    } else if (fSub.equals("trophy")) {
+                        FishTrophyGui.open(plugin, player);
                     } else {
                         FishCodexGui.open(plugin, player);
                     }
@@ -99,6 +101,54 @@ public class EndlessTravelerCommand implements CommandExecutor, TabCompleter {
                 }
             }
             case "pet" -> CompanionGui.open(plugin, player);
+            case "farm" -> {
+                if (!player.hasPermission("endlesstraveler.farm.use")) {
+                    plugin.getMessages().sendRaw(player, "<red>Bạn không có quyền sử dụng Nông Trại.");
+                    return true;
+                }
+                if (args.length >= 2) {
+                    String fSub = args[1].toLowerCase(Locale.ROOT);
+                    if (fSub.equals("level")) {
+                        var fs = plugin.getFarmingManager().getStats(player.getUniqueId());
+                        int need = vn.endlesstraveler.manager.FarmingManager.computeXpForNextLevel(fs.farmingLevel);
+                        plugin.getMessages().sendRaw(player, "<green>🌾 Nông Nghiệp: <yellow>Farming Lv."
+                                + fs.farmingLevel + "/" + plugin.getFarmingManager().getMaxLevel()
+                                + "</yellow> <gray>(XP: " + fs.farmingXp + "/" + need
+                                + " · Đã thu hoạch: " + fs.totalHarvested + ")</gray>");
+                    } else if (fSub.equals("crops")) {
+                        FarmGui.openCropBook(plugin, player);
+                    } else if (fSub.equals("guide")) {
+                        FarmGui.openGuide(plugin, player);
+                    } else {
+                        FarmGui.openOverview(plugin, player);
+                    }
+                } else {
+                    FarmGui.openOverview(plugin, player);
+                }
+            }
+            case "ranch" -> {
+                if (!player.hasPermission("endlesstraveler.ranch.use")) {
+                    plugin.getMessages().sendRaw(player, "<red>Bạn không có quyền sử dụng Chăn Nuôi.");
+                    return true;
+                }
+                if (args.length >= 2) {
+                    String rSub = args[1].toLowerCase(Locale.ROOT);
+                    if (rSub.equals("level")) {
+                        var fs = plugin.getFarmingManager().getStats(player.getUniqueId());
+                        int need = vn.endlesstraveler.manager.RanchingManager.computeXpForNextLevel(fs.ranchingLevel);
+                        plugin.getMessages().sendRaw(player, "<gold>🐄 Chăn Nuôi: <yellow>Ranching Lv."
+                                + fs.ranchingLevel + "/" + plugin.getRanchingManager().getMaxLevel()
+                                + "</yellow> <gray>(XP: " + fs.ranchingXp + "/" + need
+                                + " · Vật nuôi: " + plugin.getRanchingManager().countOwnerAnimals(player.getUniqueId()) + ")</gray>");
+                    } else if (rSub.equals("animals")) {
+                        RanchGui.openAnimalBook(plugin, player);
+                    } else {
+                        RanchGui.openOverview(plugin, player);
+                    }
+                } else {
+                    RanchGui.openOverview(plugin, player);
+                }
+            }
             case "top" -> LeaderboardGui.open(plugin, player, "BOSSES");
             case "progress", "stats", "tientrinh" -> ProgressGui.open(plugin, player, 0);
             case "backpack", "bp" -> plugin.getBackpackManager().open(player);
@@ -418,7 +468,195 @@ public class EndlessTravelerCommand implements CommandExecutor, TabCompleter {
                     plugin.getMessages().sendRaw(sender, "<yellow>/et admin cooking <reload | give <player> <id> [amount]>");
                 }
             }
-            default -> plugin.getMessages().sendRaw(sender, "<yellow>/et admin <reload|give|summon|unlock|coins|worldboss|setorigin|setelement|fixend|fish|cooking>");
+            case "trophy" -> {
+                if (args.length < 3) {
+                    plugin.getMessages().sendRaw(sender, "<yellow>/et admin trophy <reload | list | remove <stand-id> | restore <stand-id>>");
+                    return true;
+                }
+                String subAct = args[2].toLowerCase(Locale.ROOT);
+                var tm = plugin.getFishTrophyManager();
+                switch (subAct) {
+                    case "reload" -> {
+                        plugin.getConfigManager().reloadFishingConfigs();
+                        tm.reload();
+                        for (var st : tm.getAllStands()) tm.spawnDisplays(st);
+                        plugin.getMessages().sendRaw(sender, "<green>✔ Đã tải lại cấu hình Fish Trophy Display!");
+                    }
+                    case "list" -> {
+                        var all = tm.getAllStands();
+                        plugin.getMessages().sendRaw(sender, "<gold><bold>🏆 Danh sách Giá Trưng Bày Cá (" + all.size() + "):</bold></gold>");
+                        int shown = 0;
+                        for (var st : all) {
+                            if (shown++ >= 25) break;
+                            String fishLabel = st.content != null ? st.content.fishId() + " (" + st.content.weightKg() + "kg)" : "Trống";
+                            plugin.getMessages().sendRaw(sender, "<gray>• <yellow>" + st.standId + "</yellow> [" + st.type.name()
+                                    + "] @ " + st.worldName + " (" + st.x + "," + st.y + "," + st.z + ") · Chủ: " + st.ownerName + " · Cá: <aqua>" + fishLabel + "</aqua>");
+                        }
+                    }
+                    case "remove" -> {
+                        if (args.length < 4) {
+                            plugin.getMessages().sendRaw(sender, "<yellow>Dùng: /et admin trophy remove <stand-id>");
+                            return true;
+                        }
+                        if (tm.adminRemoveStand(sender, args[3])) {
+                            plugin.getMessages().sendRaw(sender, "<green>✔ Đã tháo giá " + args[3] + " và hoàn trả cá an toàn.");
+                        } else {
+                            plugin.getMessages().sendRaw(sender, "<red>Không tìm thấy stand-id: " + args[3]);
+                        }
+                    }
+                    case "restore" -> {
+                        if (args.length < 4) {
+                            plugin.getMessages().sendRaw(sender, "<yellow>Dùng: /et admin trophy restore <stand-id>");
+                            return true;
+                        }
+                        if (tm.adminRestoreStand(args[3])) {
+                            plugin.getMessages().sendRaw(sender, "<green>✔ Đã khôi phục hiển thị 3D cho giá " + args[3] + "!");
+                        } else {
+                            plugin.getMessages().sendRaw(sender, "<red>Không tìm thấy stand-id: " + args[3]);
+                        }
+                    }
+                    default -> plugin.getMessages().sendRaw(sender, "<yellow>/et admin trophy <reload | list | remove <stand-id> | restore <stand-id>>");
+                }
+            }
+            case "recipe-discovery", "recipediscovery" -> {
+                if (args.length < 4) {
+                    plugin.getMessages().sendRaw(sender, "<yellow>/et admin recipe-discovery <status <player> | unlock <player> <recipe-id> | reset <player> <recipe-id>>");
+                    return true;
+                }
+                String subAct = args[2].toLowerCase(Locale.ROOT);
+                Player target = Bukkit.getPlayerExact(args[3]);
+                UUID targetUuid = target != null ? target.getUniqueId() : Bukkit.getOfflinePlayer(args[3]).getUniqueId();
+                var cm = plugin.getCookingManager();
+                switch (subAct) {
+                    case "status" -> {
+                        Set<String> disc = cm.getDiscoveredHiddenRecipeIds(targetUuid);
+                        plugin.getMessages().sendRaw(sender, "<gold><bold>📖 Công thức bí mật của " + args[3] + ":</bold></gold>");
+                        for (var rule : cm.getAllHiddenRules().values()) {
+                            boolean has = disc.contains(rule.recipeId());
+                            plugin.getMessages().sendRaw(sender, "  " + (has ? "<green>✔ Đã mở" : "<red>🔒 Khóa")
+                                    + " <yellow>" + rule.recipeId() + "</yellow> <gray>(" + rule.displayName() + ")</gray>");
+                        }
+                    }
+                    case "unlock" -> {
+                        if (args.length < 5) {
+                            plugin.getMessages().sendRaw(sender, "<yellow>Dùng: /et admin recipe-discovery unlock <player> <recipe-id>");
+                            return true;
+                        }
+                        String rid = args[4].toLowerCase(Locale.ROOT);
+                        if (cm.getRecipe(rid) == null) {
+                            plugin.getMessages().sendRaw(sender, "<red>Không tìm thấy recipe-id: " + rid);
+                            return true;
+                        }
+                        cm.grantHiddenRecipeDiscovery(targetUuid, rid, "admin:" + sender.getName());
+                        plugin.getMessages().sendRaw(sender, "<green>✔ Đã mở khóa công thức bí mật <yellow>" + rid + "</yellow> cho " + args[3] + ".");
+                    }
+                    case "reset" -> {
+                        if (args.length < 5) {
+                            plugin.getMessages().sendRaw(sender, "<yellow>Dùng: /et admin recipe-discovery reset <player> <recipe-id>");
+                            return true;
+                        }
+                        String rid = args[4].toLowerCase(Locale.ROOT);
+                        cm.resetHiddenRecipeDiscovery(targetUuid, rid);
+                        plugin.getMessages().sendRaw(sender, "<yellow>✔ Đã đặt lại trạng thái khám phá <white>" + rid + "</white> cho " + args[3] + ".");
+                    }
+                    default -> plugin.getMessages().sendRaw(sender, "<yellow>/et admin recipe-discovery <status <player> | unlock <player> <recipe-id> | reset <player> <recipe-id>>");
+                }
+            }
+            case "farm" -> {
+                if (args.length < 3) {
+                    plugin.getMessages().sendRaw(sender, "<yellow>/et admin farm <reload | give <player> <item-id> [amount] | remove <machine-id>>");
+                    return true;
+                }
+                var fm = plugin.getFarmingManager();
+                String subAct = args[2].toLowerCase(Locale.ROOT);
+                switch (subAct) {
+                    case "reload" -> {
+                        plugin.getConfigManager().reloadFarmingConfigs();
+                        fm.reload();
+                        fm.restartTask();
+                        plugin.getMessages().sendRaw(sender, "<green>✔ Đã tải lại cấu hình Farming.");
+                    }
+                    case "give" -> {
+                        if (args.length < 5) {
+                            plugin.getMessages().sendRaw(sender, "<yellow>Dùng: /et admin farm give <player> <item-id> [amount]");
+                            return true;
+                        }
+                        Player target = Bukkit.getPlayerExact(args[3]);
+                        if (target == null) {
+                            plugin.getMessages().send(sender, "player-not-found");
+                            return true;
+                        }
+                        int amt = Math.max(1, Math.min(64, args.length >= 6 ? parseInt(args[5], 1) : 1));
+                        ItemStack stack = plugin.getOraxenHook().createItem(args[4].toLowerCase(Locale.ROOT), amt);
+                        if (stack == null) {
+                            plugin.getMessages().send(sender, "invalid-item", Map.of("item", args[4]));
+                            return true;
+                        }
+                        InventoryUtil.giveOrDrop(plugin, target, stack);
+                        plugin.getMessages().sendRaw(sender, "<green>✔ Đã trao " + amt + "x <aqua>" + plugin.getOraxenHook().friendlyName(args[4]) + "</aqua> cho " + target.getName());
+                    }
+                    case "remove" -> {
+                        if (args.length < 4) {
+                            plugin.getMessages().sendRaw(sender, "<yellow>Dùng: /et admin farm remove <machine-id>");
+                            return true;
+                        }
+                        if (fm.adminRemoveMachine(args[3])) {
+                            plugin.getMessages().sendRaw(sender, "<green>✔ Đã xóa máy nông trại " + args[3] + ".");
+                        } else {
+                            plugin.getMessages().sendRaw(sender, "<red>Không tìm thấy machine-id: " + args[3]);
+                        }
+                    }
+                    default -> plugin.getMessages().sendRaw(sender, "<yellow>/et admin farm <reload | give <player> <item-id> [amount] | remove <machine-id>>");
+                }
+            }
+            case "ranch" -> {
+                if (args.length < 3) {
+                    plugin.getMessages().sendRaw(sender, "<yellow>/et admin ranch <reload | give <player> <item-id> [amount] | remove <station-id>>");
+                    return true;
+                }
+                var rm = plugin.getRanchingManager();
+                String subAct = args[2].toLowerCase(Locale.ROOT);
+                switch (subAct) {
+                    case "reload" -> {
+                        plugin.getConfigManager().reloadRanchingConfigs();
+                        rm.reload();
+                        rm.restartTask();
+                        plugin.getMessages().sendRaw(sender, "<green>✔ Đã tải lại cấu hình Chăn Nuôi.");
+                    }
+                    case "give" -> {
+                        if (args.length < 5) {
+                            plugin.getMessages().sendRaw(sender, "<yellow>Dùng: /et admin ranch give <player> <item-id> [amount]");
+                            return true;
+                        }
+                        Player target = Bukkit.getPlayerExact(args[3]);
+                        if (target == null) {
+                            plugin.getMessages().send(sender, "player-not-found");
+                            return true;
+                        }
+                        int amt = Math.max(1, Math.min(64, args.length >= 6 ? parseInt(args[5], 1) : 1));
+                        ItemStack stack = plugin.getOraxenHook().createItem(args[4].toLowerCase(Locale.ROOT), amt);
+                        if (stack == null) {
+                            plugin.getMessages().send(sender, "invalid-item", Map.of("item", args[4]));
+                            return true;
+                        }
+                        InventoryUtil.giveOrDrop(plugin, target, stack);
+                        plugin.getMessages().sendRaw(sender, "<green>✔ Đã trao " + amt + "x <gold>" + plugin.getOraxenHook().friendlyName(args[4]) + "</gold> cho " + target.getName());
+                    }
+                    case "remove" -> {
+                        if (args.length < 4) {
+                            plugin.getMessages().sendRaw(sender, "<yellow>Dùng: /et admin ranch remove <station-id>");
+                            return true;
+                        }
+                        if (rm.adminRemoveStation(args[3])) {
+                            plugin.getMessages().sendRaw(sender, "<green>✔ Đã xóa thiết bị chăn nuôi " + args[3] + ".");
+                        } else {
+                            plugin.getMessages().sendRaw(sender, "<red>Không tìm thấy station-id: " + args[3]);
+                        }
+                    }
+                    default -> plugin.getMessages().sendRaw(sender, "<yellow>/et admin ranch <reload | give <player> <item-id> [amount] | remove <station-id>>");
+                }
+            }
+            default -> plugin.getMessages().sendRaw(sender, "<yellow>/et admin <reload|give|summon|unlock|coins|worldboss|setorigin|setelement|fixend|fish|cooking|farm|ranch|trophy|recipe-discovery>");
         }
         return true;
     }
@@ -427,13 +665,19 @@ public class EndlessTravelerCommand implements CommandExecutor, TabCompleter {
     public @Nullable List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command, @NotNull String alias, @NotNull String[] args) {
         if (args.length == 1) {
             List<String> list = new ArrayList<>(List.of("quests", "shop", "market", "sell", "titles",
-                    "accessories", "forge", "cook", "cooking", "fish", "pet", "top", "progress", "backpack", "waystone", "ritual",
+                    "accessories", "forge", "cook", "cooking", "fish", "farm", "ranch", "pet", "top", "progress", "backpack", "waystone", "ritual",
                     "origin", "element", "power", "rebirth", "guide", "hud", "regiontitle", "fontsize", "handbook"));
             if (sender.hasPermission("endlesstraveler.admin")) list.add("admin");
             return filter(list, args[0]);
         }
         if (args.length == 2 && args[0].equalsIgnoreCase("fish")) {
-            return filter(List.of("stats", "rod", "sell"), args[1]);
+            return filter(List.of("stats", "rod", "sell", "trophy"), args[1]);
+        }
+        if (args.length == 2 && args[0].equalsIgnoreCase("farm")) {
+            return filter(List.of("level", "crops", "guide"), args[1]);
+        }
+        if (args.length == 2 && args[0].equalsIgnoreCase("ranch")) {
+            return filter(List.of("level", "animals"), args[1]);
         }
         if (args.length == 2 && (args[0].equalsIgnoreCase("sell") || args[0].equalsIgnoreCase("dangban"))) {
             return filter(List.of("100", "500", "1000", "5000", "10000"), args[1]);
@@ -451,7 +695,33 @@ public class EndlessTravelerCommand implements CommandExecutor, TabCompleter {
             }
         }
         if (args.length == 2 && args[0].equalsIgnoreCase("admin") && sender.hasPermission("endlesstraveler.admin")) {
-            return filter(List.of("reload", "give", "summon", "worldboss", "unlock", "coins", "setorigin", "setelement", "fixend", "fish", "cooking"), args[1]);
+            return filter(List.of("reload", "give", "summon", "worldboss", "unlock", "coins", "setorigin", "setelement", "fixend", "fish", "cooking", "farm", "ranch", "trophy", "recipe-discovery"), args[1]);
+        }
+        if (args.length >= 3 && args[0].equalsIgnoreCase("admin") && args[1].equalsIgnoreCase("ranch") && sender.hasPermission("endlesstraveler.admin")) {
+            if (args.length == 3) return filter(List.of("reload", "give", "remove"), args[2]);
+            if (args.length == 4 && args[2].equalsIgnoreCase("give")) {
+                return filter(Bukkit.getOnlinePlayers().stream().map(Player::getName).toList(), args[3]);
+            }
+            if (args.length == 5 && args[2].equalsIgnoreCase("give")) {
+                return filter(List.of("et_farm_registry", "et_feeder_wood", "et_feeder_iron", "et_animal_water_trough",
+                        "et_animal_egg", "et_animal_milk", "et_animal_wool"), args[4]);
+            }
+        }
+        if (args.length >= 3 && args[0].equalsIgnoreCase("admin") && args[1].equalsIgnoreCase("farm") && sender.hasPermission("endlesstraveler.admin")) {
+            if (args.length == 3) return filter(List.of("reload", "give", "remove"), args[2]);
+            if (args.length == 4 && args[2].equalsIgnoreCase("give")) {
+                return filter(Bukkit.getOnlinePlayers().stream().map(Player::getName).toList(), args[3]);
+            }
+            if (args.length == 5 && args[2].equalsIgnoreCase("give")) {
+                List<String> ids = new ArrayList<>();
+                for (var c : plugin.getFarmingManager().getAllCrops().values()) {
+                    ids.add(c.seedItemId());
+                    ids.add(c.produceItemId());
+                }
+                ids.addAll(List.of("et_fertilizer_basic", "et_fertilizer_rich", "et_fertilizer_arcane",
+                        "et_sprinkler_wood", "et_sprinkler_copper", "et_sprinkler_crystal", "et_sprinkler_starlight", "et_compost_bin"));
+                return filter(ids, args[4]);
+            }
         }
         if (args[0].equalsIgnoreCase("admin") && sender.hasPermission("endlesstraveler.admin")) {
             String sub = args[1].toLowerCase(Locale.ROOT);
@@ -461,8 +731,20 @@ public class EndlessTravelerCommand implements CommandExecutor, TabCompleter {
                     case "summon", "worldboss" -> filter(new ArrayList<>(plugin.getBossVisualManager().getBossIds()), args[2]);
                     case "fixend" -> filter(List.of("awaken"), args[2]);
                     case "fish", "cooking" -> filter(List.of("reload", "give"), args[2]);
+                    case "trophy" -> filter(List.of("reload", "list", "remove", "restore"), args[2]);
+                    case "recipe-discovery", "recipediscovery" -> filter(List.of("status", "unlock", "reset"), args[2]);
                     default -> List.of();
                 };
+            }
+            if (args.length == 4 && sub.equals("trophy") && (args[2].equalsIgnoreCase("remove") || args[2].equalsIgnoreCase("restore"))) {
+                return filter(plugin.getFishTrophyManager().getAllStands().stream().map(s -> s.standId).toList(), args[3]);
+            }
+            if (args.length == 4 && (sub.equals("recipe-discovery") || sub.equals("recipediscovery"))) {
+                return filter(Bukkit.getOnlinePlayers().stream().map(Player::getName).toList(), args[3]);
+            }
+            if (args.length == 5 && (sub.equals("recipe-discovery") || sub.equals("recipediscovery"))
+                    && (args[2].equalsIgnoreCase("unlock") || args[2].equalsIgnoreCase("reset"))) {
+                return filter(new ArrayList<>(plugin.getCookingManager().getAllHiddenRules().keySet()), args[4]);
             }
             if (args.length == 4 && (sub.equals("fish") || sub.equals("cooking")) && args[2].equalsIgnoreCase("give")) {
                 return filter(Bukkit.getOnlinePlayers().stream().map(Player::getName).toList(), args[3]);
@@ -472,6 +754,8 @@ public class EndlessTravelerCommand implements CommandExecutor, TabCompleter {
                 ids.addAll(plugin.getFishingManager().getAllFish().keySet());
                 ids.addAll(plugin.getFishingManager().getAllRods().keySet());
                 ids.addAll(plugin.getFishingManager().getAllBaits().keySet());
+                ids.add("et_fish_trophy_stand");
+                ids.add("et_fish_trophy_wall");
                 return filter(ids, args[4]);
             }
             if (args.length == 5 && sub.equals("cooking") && args[2].equalsIgnoreCase("give")) {
